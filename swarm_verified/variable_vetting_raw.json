@@ -1,0 +1,730 @@
+[
+  {
+    "tic": 114078350,
+    "simbad_id": "BD-12  4984",
+    "ra": 274.584492951327,
+    "dec": -11.9593494667949,
+    "tmag": 9.03470039,
+    "cand_class": "EA_CAND",
+    "best_period_d": 1.707825,
+    "bjd_t0": 2460776.44931,
+    "prim_depth_pct": 18.39,
+    "sec_depth_pct": 0.39,
+    "crowdsap_s91": 0.86188716,
+    "crowdsap_s92": 0.81551582,
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "vsx_vizier": [
+      {
+        "error": "HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Read timed out. (read timeout=25)"
+      }
+    ],
+    "vsx_aavso_direct": {
+      "VSXObjects": {
+        "VSXObject": [
+          {
+            "Name": "Gaia DR3 4153682697537383936",
+            "RA2000": "274.57713",
+            "Declination2000": "-11.96444",
+            "ProperMotionRA": "-3.2360",
+            "ProperMotionDec": "-5.9490",
+            "VariabilityType": "L",
+            "MaxMag": "17.45 G",
+            "MinMag": "17.89 G",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "9774135",
+            "Constellation": "Ser"
+          },
+          {
+            "Name": "ASAS J181820-1157.6",
+            "RA2000": "274.58450",
+            "Declination2000": "-11.95936",
+            "ProperMotionRA": "-0.7240",
+            "ProperMotionDec": "-2.9530",
+            "VariabilityType": "ED",
+            "Period": "3.41618",
+            "Epoch": "2451951.9",
+            "MaxMag": "9.86 V",
+            "MinMag": "(0.21) V",
+            "SpectralType": "OB",
+            "Category": "Variable",
+            "OID": "110098",
+            "Constellation": "Ser"
+          },
+          {
+            "Name": "Gaia DR3 4153682873677229312",
+            "RA2000": "274.59868",
+            "Declination2000": "-11.96247",
+            "ProperMotionRA": "-3.0280",
+            "ProperMotionDec": "-6.0540",
+            "VariabilityType": "L",
+            "MaxMag": "16.89 G",
+            "MinMag": "17.17 G",
+            "SpectralType": "M",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "9774136",
+            "Constellation": "Ser"
+          }
+        ]
+      }
+    },
+    "gaia_primary": {
+      "source_id": 4153683079835355392,
+      "ra": 274.5844897627126,
+      "dec": -11.95936130420255,
+      "phot_g_mean_mag": 9.60714,
+      "bp_rp": 1.1955605,
+      "parallax": 0.493368759297447,
+      "ruwe": 1.1706269,
+      "non_single_star": 0,
+      "sep_arcsec": 0.0440694860347862
+    },
+    "gaia_n_neighbors_42as": 19,
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/variable_TIC_114078350.png"
+  },
+  {
+    "tic": 114968229,
+    "simbad_id": "HD 168207",
+    "ra": 274.787653162554,
+    "dec": -14.1668321298793,
+    "tmag": 9.04090023,
+    "cand_class": "EA_CAND",
+    "best_period_d": 0.893389,
+    "bjd_t0": 2460775.50592,
+    "prim_depth_pct": 12.97,
+    "sec_depth_pct": -0.81,
+    "crowdsap_s91": 0.93004823,
+    "crowdsap_s92": 0.9438709,
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "vsx_vizier": [
+      {
+        "error": "HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Read timed out. (read timeout=25)"
+      }
+    ],
+    "vsx_aavso_direct": {
+      "VSXObjects": {
+        "VSXObject": [
+          {
+            "Name": "ASAS J181909-1410.0",
+            "RA2000": "274.78767",
+            "Declination2000": "-14.16683",
+            "ProperMotionRA": "1.3740",
+            "ProperMotionDec": "-2.8100",
+            "VariabilityType": "EA",
+            "Period": "1.786820",
+            "Epoch": "2454803.012",
+            "MaxMag": "9.3 V",
+            "MinMag": "(0.16) V",
+            "SpectralType": "B1/2(N)",
+            "Category": "Variable",
+            "OID": "110180",
+            "Constellation": "Ser"
+          }
+        ]
+      }
+    },
+    "gaia_primary": {
+      "source_id": 4146394000590379264,
+      "ra": 274.787653850956,
+      "dec": -14.166840579484806,
+      "phot_g_mean_mag": 9.198429,
+      "bp_rp": 0.67092323,
+      "parallax": 0.5595774376520523,
+      "ruwe": 3.871847,
+      "non_single_star": 0,
+      "sep_arcsec": 0.0305133383086772
+    },
+    "gaia_n_neighbors_42as": 17,
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/variable_TIC_114968229.png"
+  },
+  {
+    "tic": 108882149,
+    "simbad_id": "HD 166803",
+    "ra": 273.233945194889,
+    "dec": -15.1923752416003,
+    "tmag": 8.08100033,
+    "cand_class": "EA_CAND",
+    "best_period_d": 6.426642,
+    "bjd_t0": 2460781.25807,
+    "prim_depth_pct": 6.26,
+    "sec_depth_pct": 2.09,
+    "crowdsap_s91": 0.95951378,
+    "crowdsap_s92": 0.96113771,
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "vsx_vizier": [
+      {
+        "error": "HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Read timed out. (read timeout=25)"
+      }
+    ],
+    "vsx_aavso_direct": {
+      "VSXObjects": {
+        "VSXObject": [
+          {
+            "Name": "Gaia DR3 4146025084426758016",
+            "RA2000": "273.23355",
+            "Declination2000": "-15.19474",
+            "ProperMotionRA": "0.8230",
+            "ProperMotionDec": "0.2560",
+            "VariabilityType": "L",
+            "MaxMag": "16.68 G",
+            "MinMag": "16.89 G",
+            "SpectralType": "M",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "10855321",
+            "Constellation": "Ser"
+          },
+          {
+            "Name": "ASAS J181256-1511.5",
+            "RA2000": "273.23398",
+            "Declination2000": "-15.19235",
+            "ProperMotionRA": "0.2500",
+            "ProperMotionDec": "-1.3600",
+            "VariabilityType": "MISC",
+            "Period": "663.0",
+            "Epoch": "2453883.8",
+            "MaxMag": "7.820 Ic",
+            "MinMag": "(0.398) Ic",
+            "SpectralType": "B0.5III",
+            "Category": "Variable",
+            "OID": "413936",
+            "Constellation": "Ser"
+          },
+          {
+            "Name": "Gaia DR3 4146028138105881856",
+            "RA2000": "273.23909",
+            "Declination2000": "-15.18219",
+            "ProperMotionRA": "-3.1620",
+            "ProperMotionDec": "-5.6870",
+            "VariabilityType": "L",
+            "MaxMag": "18.97 G",
+            "MinMag": "19.69 G",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "9746364",
+            "Constellation": "Ser"
+          },
+          {
+            "Name": "Gaia DR3 4146028172465312512",
+            "RA2000": "273.23944",
+            "Declination2000": "-15.17777",
+            "ProperMotionRA": "-3.5910",
+            "ProperMotionDec": "-4.9190",
+            "VariabilityType": "L",
+            "MaxMag": "18.34 G",
+            "MinMag": "18.57 G",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "9746365",
+            "Constellation": "Ser"
+          },
+          {
+            "Name": "Gaia DR3 4146025183165895296",
+            "RA2000": "273.24999",
+            "Declination2000": "-15.19320",
+            "ProperMotionRA": "-2.2790",
+            "ProperMotionDec": "-1.4000",
+            "VariabilityType": "L",
+            "MaxMag": "17.27 G",
+            "MinMag": "18.57 G",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "9746359",
+            "Constellation": "Ser"
+          }
+        ]
+      }
+    },
+    "gaia_primary": {
+      "source_id": 4146025187503963520,
+      "ra": 273.23394436091843,
+      "dec": -15.192381884436708,
+      "phot_g_mean_mag": 8.120566,
+      "bp_rp": 0.2185173,
+      "parallax": 0.6588714557815741,
+      "ruwe": 0.8418743,
+      "non_single_star": 0,
+      "sep_arcsec": 0.0240890894708903
+    },
+    "gaia_n_neighbors_42as": 19,
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/variable_TIC_108882149.png"
+  },
+  {
+    "tic": 196907008,
+    "simbad_id": "HD 170251",
+    "ra": 277.483001102616,
+    "dec": -33.4812648853116,
+    "tmag": 8.41049957,
+    "cand_class": "EA_CAND",
+    "best_period_d": 0.872523,
+    "bjd_t0": 2460775.77775,
+    "prim_depth_pct": 1.47,
+    "sec_depth_pct": 0.07,
+    "crowdsap_s91": 0.96529931,
+    "crowdsap_s92": 0.94505948,
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "vsx_vizier": [
+      {
+        "error": "HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Read timed out. (read timeout=25)"
+      }
+    ],
+    "vsx_aavso_direct": {
+      "VSXObjects": {
+        "VSXObject": [
+          {
+            "Name": "Gaia DR3 4044845546195225088",
+            "RA2000": "277.47095",
+            "Declination2000": "-33.47578",
+            "ProperMotionRA": "-1.5190",
+            "ProperMotionDec": "-4.4900",
+            "VariabilityType": "BE|GCAS|SDOR|WR",
+            "MaxMag": "13.29 G",
+            "MinMag": "13.42 G",
+            "SpectralType": "B",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "7014220",
+            "Constellation": "Sgr"
+          }
+        ]
+      }
+    },
+    "gaia_primary": {
+      "source_id": 4044845481780143872,
+      "ra": 277.4830749280204,
+      "dec": -33.48182601907558,
+      "phot_g_mean_mag": 8.982523,
+      "bp_rp": 1.0927124,
+      "parallax": 7.923657904023856,
+      "ruwe": 0.8728428,
+      "non_single_star": 0,
+      "sep_arcsec": 2.032207466055819
+    },
+    "gaia_n_neighbors_42as": 19,
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/variable_TIC_196907008.png"
+  },
+  {
+    "tic": 163772030,
+    "simbad_id": "UCAC4 294-128773",
+    "ra": 262.891738914936,
+    "dec": -31.3732213158553,
+    "tmag": 13.5546999,
+    "cand_class": "EA_CAND",
+    "best_period_d": 5.74509,
+    "bjd_t0": 2460780.70094,
+    "prim_depth_pct": 21.84,
+    "sec_depth_pct": 7.69,
+    "crowdsap_s91": 0.33055139,
+    "crowdsap_s92": 0.2922875,
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "vsx_vizier": [
+      {
+        "error": "HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Read timed out. (read timeout=25)"
+      }
+    ],
+    "vsx_aavso_direct": {
+      "VSXObjects": {
+        "VSXObject": [
+          {
+            "Name": "Gaia DR3 4057931830517152896",
+            "RA2000": "262.88475",
+            "Declination2000": "-31.38182",
+            "ProperMotionRA": "-2.5770",
+            "ProperMotionDec": "-1.3260",
+            "VariabilityType": "L",
+            "MaxMag": "19.03 G",
+            "MinMag": "19.90 G",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "9020216",
+            "Constellation": "Sco"
+          },
+          {
+            "Name": "Gaia DR3 4057931830505040000",
+            "RA2000": "262.89001",
+            "Declination2000": "-31.37782",
+            "ProperMotionRA": "-3.7300",
+            "ProperMotionDec": "-5.8540",
+            "VariabilityType": "L",
+            "MaxMag": "17.52 G",
+            "MinMag": "17.69 G",
+            "SpectralType": "M",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "6460802",
+            "Constellation": "Sco"
+          },
+          {
+            "Name": "Gaia DR3 4057931864876894080",
+            "RA2000": "262.89144",
+            "Declination2000": "-31.37473",
+            "ProperMotionRA": "-2.8710",
+            "ProperMotionDec": "-2.9220",
+            "VariabilityType": "L",
+            "MaxMag": "19.19 G",
+            "MinMag": "19.59 G",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "9020248",
+            "Constellation": "Sco"
+          },
+          {
+            "Name": "Gaia DR3 4057931864864738432",
+            "RA2000": "262.89174",
+            "Declination2000": "-31.37322",
+            "ProperMotionRA": "-4.2150",
+            "ProperMotionDec": "-25.8180",
+            "VariabilityType": "YSO",
+            "MaxMag": "14.85 G",
+            "MinMag": "14.90 G",
+            "SpectralType": "M",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "6460859",
+            "Constellation": "Sco"
+          },
+          {
+            "Name": "Gaia DR3 4057931869183218688",
+            "RA2000": "262.89341",
+            "Declination2000": "-31.36916",
+            "ProperMotionRA": "3.2520",
+            "ProperMotionDec": "-0.9950",
+            "VariabilityType": "RRAB",
+            "Period": "0.60526",
+            "MaxMag": "19.64 G",
+            "MinMag": "20.24 G",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "9020261",
+            "Constellation": "Sco"
+          },
+          {
+            "Name": "Gaia DR3 4057931864864739968",
+            "RA2000": "262.89750",
+            "Declination2000": "-31.36696",
+            "ProperMotionRA": "-1.7490",
+            "ProperMotionDec": "-0.6540",
+            "VariabilityType": "L",
+            "MaxMag": "18.28 G",
+            "MinMag": "19.70 G",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "6461074",
+            "Constellation": "Sco"
+          },
+          {
+            "Name": "Gaia DR3 4057931113306932352",
+            "RA2000": "262.90204",
+            "Declination2000": "-31.36770",
+            "ProperMotionRA": "-3.8300",
+            "ProperMotionDec": "-8.5440",
+            "VariabilityType": "L",
+            "MaxMag": "17.45 G",
+            "MinMag": "17.84 G",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "6461256",
+            "Constellation": "Sco"
+          },
+          {
+            "Name": "Gaia DR3 4057931113306934144",
+            "RA2000": "262.90653",
+            "Declination2000": "-31.37695",
+            "ProperMotionRA": "-9.9290",
+            "ProperMotionDec": "-8.8950",
+            "VariabilityType": "L",
+            "MaxMag": "18.81 G",
+            "MinMag": "19.67 G",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "6461429",
+            "Constellation": "Sco"
+          },
+          {
+            "Name": "Gaia DR3 4057931212029752448",
+            "RA2000": "262.90729",
+            "Declination2000": "-31.36668",
+            "ProperMotionRA": "-6.1880",
+            "ProperMotionDec": "-5.0870",
+            "VariabilityType": "L",
+            "MaxMag": "17.74 G",
+            "MinMag": "18.36 G",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "6461447",
+            "Constellation": "Sco"
+          }
+        ]
+      }
+    },
+    "gaia_primary": null,
+    "gaia_n_neighbors_42as": null,
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/variable_TIC_163772030.png"
+  },
+  {
+    "tic": 207485592,
+    "simbad_id": "UPM J1753-1554",
+    "ra": 268.344333185725,
+    "dec": -15.9065593689866,
+    "tmag": 10.95429993,
+    "cand_class": "HB_CAND",
+    "best_period_d": 0.444536,
+    "bjd_t0": 2460775.37352,
+    "prim_depth_pct": 0.54,
+    "sec_depth_pct": 0.45,
+    "crowdsap_s91": 0.6707657,
+    "crowdsap_s92": 0.6969319,
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "vsx_vizier": [
+      {
+        "error": "HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Read timed out. (read timeout=25)"
+      }
+    ],
+    "vsx_aavso_direct": {
+      "VSXObjects": {
+        "VSXObject": [
+          {
+            "Name": "Gaia DR3 4147993519521703296",
+            "RA2000": "268.34758",
+            "Declination2000": "-15.91178",
+            "ProperMotionRA": "0.0010",
+            "ProperMotionDec": "-0.1760",
+            "VariabilityType": "E",
+            "Period": "2.83931",
+            "EclipseDuration": "18.0",
+            "MaxMag": "17.14 G",
+            "MinMag": "18.07 G",
+            "SpectralType": "F",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "9539841",
+            "Constellation": "Ser"
+          },
+          {
+            "Name": "MGAB-V2017",
+            "RA2000": "268.34978",
+            "Declination2000": "-15.89122",
+            "VariabilityType": "M",
+            "MaxMag": "15.7: r",
+            "MinMag": "18.3 r",
+            "Discoverer": "Gabriel Murawski",
+            "Category": "Variable",
+            "OID": "1541498",
+            "Constellation": "Ser"
+          },
+          {
+            "Name": "ASASSN-V J175325.47-155450.3",
+            "RA2000": "268.35610",
+            "Declination2000": "-15.91396",
+            "VariabilityType": "M",
+            "Period": "284.9",
+            "Epoch": "2457784.2",
+            "MaxMag": "12.560 Ic",
+            "MinMag": "(1.252) Ic",
+            "Category": "Variable",
+            "OID": "570545",
+            "Constellation": "Ser"
+          }
+        ]
+      }
+    },
+    "gaia_primary": {
+      "source_id": 4147993588172928640,
+      "ra": 268.3443284518111,
+      "dec": -15.906019471165733,
+      "phot_g_mean_mag": 12.181019,
+      "bp_rp": 2.6463995,
+      "parallax": 43.23620190649317,
+      "ruwe": 2.0351236,
+      "non_single_star": 0,
+      "sep_arcsec": 1.9437012559539564
+    },
+    "gaia_n_neighbors_42as": 19,
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/variable_TIC_207485592.png"
+  },
+  {
+    "tic": 117566590,
+    "simbad_id": "UCAC4 364-126809",
+    "ra": 275.402533345274,
+    "dec": -17.3761228336155,
+    "tmag": 12.99100018,
+    "cand_class": "EB_EW_CAND",
+    "best_period_d": 0.552009,
+    "bjd_t0": 2460775.76788,
+    "prim_depth_pct": 8.9,
+    "sec_depth_pct": -0.7,
+    "crowdsap_s91": 0.21802223,
+    "crowdsap_s92": 0.26026675,
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "vsx_vizier": [
+      {
+        "error": "HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Read timed out. (read timeout=25)"
+      }
+    ],
+    "vsx_aavso_direct": {
+      "VSXObjects": {
+        "VSXObject": [
+          {
+            "Name": "UCAC4 364-126809",
+            "AUID": "000-BQM-250",
+            "RA2000": "275.40254",
+            "Declination2000": "-17.37611",
+            "VariabilityType": "UV",
+            "MaxMag": "13.1 CV",
+            "MinMag": "15.5 r",
+            "SpectralType": "M",
+            "Discoverer": "Kirill Sokolovsky, Katie Barnhart, Darien Perla, Vallia Antoniou, Elias Aydi",
+            "Category": "Variable",
+            "OID": "10875904",
+            "Constellation": "Sgr"
+          },
+          {
+            "Name": "Gaia DR3 4096570357111750656",
+            "RA2000": "275.41420",
+            "Declination2000": "-17.37387",
+            "ProperMotionRA": "-3.7890",
+            "ProperMotionDec": "-6.5620",
+            "VariabilityType": "L",
+            "MaxMag": "16.90 G",
+            "MinMag": "17.14 G",
+            "SpectralType": "M",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "9772501",
+            "Constellation": "Sgr"
+          }
+        ]
+      }
+    },
+    "gaia_primary": {
+      "source_id": 4096570318374054272,
+      "ra": 275.40256907758334,
+      "dec": -17.376295386733137,
+      "phot_g_mean_mag": 14.39561,
+      "bp_rp": 3.171854,
+      "parallax": 12.682896417707529,
+      "ruwe": 1.0981642,
+      "non_single_star": 0,
+      "sep_arcsec": 0.6332061333986816
+    },
+    "gaia_n_neighbors_42as": 19,
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/variable_TIC_117566590.png"
+  },
+  {
+    "tic": 1427667489,
+    "simbad_id": "RX J1724.6-3152C",
+    "ra": 261.151765238367,
+    "dec": -31.8803110747227,
+    "tmag": 11.13070011,
+    "cand_class": "EB_EW_CAND",
+    "best_period_d": 0.750951,
+    "bjd_t0": 2460775.38806,
+    "prim_depth_pct": 6.73,
+    "sec_depth_pct": -0.3,
+    "crowdsap_s91": 0.38651127,
+    "crowdsap_s92": 0.38989946,
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "vsx_vizier": [
+      {
+        "error": "HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Read timed out. (read timeout=25)"
+      }
+    ],
+    "vsx_aavso_direct": {
+      "VSXObjects": {
+        "VSXObject": [
+          {
+            "Name": "Gaia DR3 4057846107279912192",
+            "RA2000": "261.13547",
+            "Declination2000": "-31.88432",
+            "ProperMotionRA": "-4.7790",
+            "ProperMotionDec": "-5.2910",
+            "VariabilityType": "L",
+            "MaxMag": "16.81 G",
+            "MinMag": "16.97 G",
+            "SpectralType": "M",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "10350374",
+            "Constellation": "Sco"
+          },
+          {
+            "Name": "Gaia DR3 4057845450126088448",
+            "RA2000": "261.14802",
+            "Declination2000": "-31.88954",
+            "ProperMotionRA": "-1.6740",
+            "ProperMotionDec": "-2.9920",
+            "VariabilityType": "SR|M",
+            "Period": "66.04",
+            "MaxMag": "15.48 G",
+            "MinMag": "15.98 G",
+            "SpectralType": "M",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "10350373",
+            "Constellation": "Sco"
+          },
+          {
+            "Name": "ASASSN-20hv",
+            "AUID": "000-BNP-083",
+            "RA2000": "261.15188",
+            "Declination2000": "-31.88003",
+            "VariabilityType": "UV",
+            "MaxMag": "12.22 g",
+            "MinMag": "12.45 g",
+            "SpectralType": "K7Ve",
+            "Discoverer": "ASAS-SN",
+            "Category": "Variable",
+            "OID": "1545841",
+            "Constellation": "Sco"
+          }
+        ]
+      }
+    },
+    "gaia_primary": {
+      "source_id": 4057846210342377600,
+      "ra": 261.15174736891186,
+      "dec": -31.880436368832303,
+      "phot_g_mean_mag": 12.01818,
+      "bp_rp": 1.7740355,
+      "parallax": 8.64377551591871,
+      "ruwe": 1.1595465,
+      "non_single_star": 0,
+      "sep_arcsec": 0.4543545295442251
+    },
+    "gaia_n_neighbors_42as": 19,
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/variable_TIC_1427667489.png"
+  }
+]

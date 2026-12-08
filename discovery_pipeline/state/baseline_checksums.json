@@ -1,0 +1,862 @@
+{
+  "brown_dwarf_hunter.py": {
+    "mtime_ns": 1796469988396405400,
+    "sha256": "9c31f84a6199b07745439a48c9a8a839a5fd31f471168d020f4917d50aeec0cf",
+    "size": 8735
+  },
+  "brown_dwarf_hunter_v2.py": {
+    "mtime_ns": 1796478856187432005,
+    "sha256": "dc050c25d579f2d4f5af9d8195e35f8e13ad82bb9efcfc8fa4cac5737398b722",
+    "size": 11028
+  },
+  "refine_tic_419729543.py": {
+    "mtime_ns": 1796555063875549758,
+    "sha256": "37892911a529711040602ec39d02d4d4497db0790153a81d1a5947d86951ed15",
+    "size": 7700
+  },
+  "results_brown_dwarfs/brown_dwarf_candidates.png": {
+    "mtime_ns": 1796470487483439065,
+    "sha256": "705137ebd40fb423ce8719fb9ce5250a9b6d8ab96a1e4d49fee1c725309b75a8",
+    "size": 1430630
+  },
+  "results_brown_dwarfs/motion_dipole_verification.png": {
+    "mtime_ns": 1796471203265829493,
+    "sha256": "ab8fe321d0c7d10d929bb3303e43563466258f1c595fa80b2c7ad3f64eb87421",
+    "size": 198863
+  },
+  "results_brown_dwarfs/novel_brown_dwarf_candidates.csv": {
+    "mtime_ns": 1796470059389310440,
+    "sha256": "3022d3c30d25fcd40030ccb339b5baff02524f522e8adecae120783323b68ae7",
+    "size": 23886
+  },
+  "results_brown_dwarfs/recovered_known_objects.csv": {
+    "mtime_ns": 1796470059390702454,
+    "sha256": "6a1872d4aa5e921f998e57343d0ce09e9d02f651fac52254d5a50324cbe32c84",
+    "size": 166
+  },
+  "results_brown_dwarfs/vetted_brown_dwarf_candidates.csv": {
+    "mtime_ns": 1796470476126066596,
+    "sha256": "8119b65e8d5b4e8c83f4fe117fa84cb6bead4b081d388fb14fe79fef42088bc8",
+    "size": 12459
+  },
+  "results_brown_dwarfs_v2/gold_brown_dwarf_candidates.csv": {
+    "mtime_ns": 1796481447007092433,
+    "sha256": "c5affdfd66e4c4a4c2ae6b493bf1d3c263dcf4af278a3ef11ff89b695cdaf6b4",
+    "size": 588
+  },
+  "results_brown_dwarfs_v2/gold_brown_dwarf_candidates.png": {
+    "mtime_ns": 1796481449262753775,
+    "sha256": "0822c212929c06b1f9caca980fde0c11b5fb88c0eddb5ac44a99f1a6ba1cb5e7",
+    "size": 239196
+  },
+  "results_tess/tess_dip_candidates.csv": {
+    "mtime_ns": 1796470665264185182,
+    "sha256": "48bff58186284b0641c03520fb1b97e30a857eb9efaa8ddee5cf0ef5e172d9c7",
+    "size": 943
+  },
+  "results_tess/tess_dip_candidates.png": {
+    "mtime_ns": 1796470665621363198,
+    "sha256": "75afc5ffc6455c64e1760a0456bb15ee567d6ac2258cb19ceea2ddd4082581eb",
+    "size": 844422
+  },
+  "results_tess/tess_v2_candidates.csv": {
+    "mtime_ns": 1796481543911875071,
+    "sha256": "40d117549356b920f82df6e68b1f3dc60bd483f300a7c3befbddd7c93e47c1b3",
+    "size": 656
+  },
+  "results_tess/tess_v2_candidates.png": {
+    "mtime_ns": 1796481544290836247,
+    "sha256": "2b6f2cf925c7c7ceee7be17bf5ec4ba86b718b8bed81f247ad72ba1f6c54a9f4",
+    "size": 458062
+  },
+  "results_tess/tic_419729543_vetting.png": {
+    "mtime_ns": 1796482997166950601,
+    "sha256": "147452a3088e319e4121367cb5c7451c27cdd61b853ef5bbe84b986f527b808e",
+    "size": 481546
+  },
+  "results_tess/tic_419729543_vsx_phase.png": {
+    "mtime_ns": 1796555138392521196,
+    "sha256": "e0621c063b7555e0f3ba6372b9080f468a9152782a98ab7cfb31ed8fda8022af",
+    "size": 296177
+  },
+  "swarm_brown_dwarfs/cutouts/no_aw_01_J123819.01-205019.8.png": {
+    "mtime_ns": 1796620868867241481,
+    "sha256": "bc35507ec730da115b85a3d22c52fecbe4347558fa310ab3d859ac5fc83f2cfa",
+    "size": 126195
+  },
+  "swarm_brown_dwarfs/cutouts/no_aw_02_J105104.57-211240.5.png": {
+    "mtime_ns": 1796620870940941694,
+    "sha256": "d170ef1430c357ebe5656e2564afd6c65697ba25cee48e474b49ebc83f4e628c",
+    "size": 115870
+  },
+  "swarm_brown_dwarfs/cutouts/no_aw_03_J020641.85+232509.9.png": {
+    "mtime_ns": 1796620872582126141,
+    "sha256": "46c7a9206fc738ff5958dad0f5fbe7badbec6e2eec211c0e4b39d1e6863f1f2f",
+    "size": 118569
+  },
+  "swarm_brown_dwarfs/cutouts/no_aw_04_J024824.47-361921.2.png": {
+    "mtime_ns": 1796620874467494237,
+    "sha256": "8053370a4b755adab1f3c1aca397c98d7716478fb14af70db651fc02941237ef",
+    "size": 114466
+  },
+  "swarm_brown_dwarfs/cutouts/no_aw_05_J020643.84+232507.9.png": {
+    "mtime_ns": 1796620875718196839,
+    "sha256": "5a1533b0e34900fbff172130cbba153db922c3d8b338ccd7beaeb97fff39c3fe",
+    "size": 114689
+  },
+  "swarm_brown_dwarfs/cutouts/no_aw_06_J020641.28+232536.9.png": {
+    "mtime_ns": 1796620877226248864,
+    "sha256": "02b6054264ab66c172299904bc51f9a55fad1820a5aabde467787d166150333d",
+    "size": 117955
+  },
+  "swarm_brown_dwarfs/gold_brown_dwarf_candidates.csv": {
+    "mtime_ns": 1796621016869556508,
+    "sha256": "8d268b08ad7af536c84f167e36dbbba394d7bca403c649684f74f5bd7cc70ee7",
+    "size": 233
+  },
+  "swarm_brown_dwarfs/hunter.py": {
+    "mtime_ns": 1796630098030739690,
+    "sha256": "4c1b1e7dd5280e176a0993f14bb74b6a8f42c4752e171fe43fc75baac8d57bdb",
+    "size": 14203
+  },
+  "swarm_brown_dwarfs/no_allwise_clean_candidates.csv": {
+    "mtime_ns": 1796620867047097881,
+    "sha256": "d997942f86a52811510cd267088d36a5601f641565b426cac00feb47d4ee0d1f",
+    "size": 3291
+  },
+  "swarm_brown_dwarfs/raw_catwise_hits.csv": {
+    "mtime_ns": 1796620003427973970,
+    "sha256": "85cd5fc086ff5be411aef7c8cd84e87e4b62d482a37b70e73415d1f2650f298a",
+    "size": 13925
+  },
+  "swarm_brown_dwarfs/raw_catwise_hits_all.csv": {
+    "mtime_ns": 1796620617437952358,
+    "sha256": "a85cedcf8ba61c7d60db17aaeca4595be92f3b14c51c77e0e81aa95c9e798522",
+    "size": 22590
+  },
+  "swarm_brown_dwarfs/recovered_known_simbad_bds.csv": {
+    "mtime_ns": 1796620997799228457,
+    "sha256": "364452bf89f1a7d23aef8307baea8e06e7da7833a615e6b1ff6b96620a907f7c",
+    "size": 3306
+  },
+  "swarm_brown_dwarfs/round2/cutouts/01_J025237.31-275455.8.png": {
+    "mtime_ns": 1796630017210906154,
+    "sha256": "41ffefbffff0d7ee98f2c7d880fd0c6bab1628db054799841db7588458429e70",
+    "size": 120733
+  },
+  "swarm_brown_dwarfs/round2/cutouts/02_J121121.26+264659.8.png": {
+    "mtime_ns": 1796630019568995579,
+    "sha256": "f48296fb8edf4e9e121ca838d8aed224d041b30e7a1385bc00c9fead1f042309",
+    "size": 123828
+  },
+  "swarm_brown_dwarfs/round2/cutouts/03_J012047.43-014813.9.png": {
+    "mtime_ns": 1796630021825344402,
+    "sha256": "bf80f23957ab8f7335b04cc5da9370a76c80bb71305a0973e1448bfbcfd9a951",
+    "size": 116380
+  },
+  "swarm_brown_dwarfs/round2/cutouts/04_J231541.91-113519.0.png": {
+    "mtime_ns": 1796630024246152916,
+    "sha256": "bcf49a600a1d8c1da82bf56f7781642330cd1363543609f283752059820b4aec",
+    "size": 129644
+  },
+  "swarm_brown_dwarfs/round2/cutouts/05_J135217.46+350525.6.png": {
+    "mtime_ns": 1796630026249955174,
+    "sha256": "66c0fb28f3f2f5110939bf78597a7206062bad37a2981698f1b9e7879ee6cc45",
+    "size": 125487
+  },
+  "swarm_brown_dwarfs/round2/deep_south/cutouts/01_J030132.57-405211.8.png": {
+    "mtime_ns": 1796630332554612835,
+    "sha256": "1a2ea33348804e39bb7c800308e7aaf2f601f5e881f5aed46f1fa983c128c1a5",
+    "size": 106421
+  },
+  "swarm_brown_dwarfs/round2/deep_south/deep_south_survivors.csv": {
+    "mtime_ns": 1796630329644737549,
+    "sha256": "4c3c2cb7937ae7d5065245a2ca9b52371eba57bdb3caecaabb998530ab2a9393",
+    "size": 589
+  },
+  "swarm_brown_dwarfs/round2/deep_south/raw_deep_south_hits.csv": {
+    "mtime_ns": 1796630300002921384,
+    "sha256": "5b19a256a747f7f0b09fdc07a66b783cc1a0b5f7c7dd6da028602bb2fb48922a",
+    "size": 1546
+  },
+  "swarm_brown_dwarfs/round2/deep_south/recovered_known_deep_south.csv": {
+    "mtime_ns": 1796630329641468191,
+    "sha256": "9039a1af6d41f6cb4a9f991db22b2b40134a97679a0b8b1c65f5586b1d22b72c",
+    "size": 138
+  },
+  "swarm_brown_dwarfs/round2/raw_faint_catwise_hits.csv": {
+    "mtime_ns": 1796629870225930375,
+    "sha256": "1367ac33872cb909f12e22cc6f4bf8d38a9ad327f62dafac7f3329a46ac10ff1",
+    "size": 13615
+  },
+  "swarm_brown_dwarfs/round2/recovered_known_faint_bds.csv": {
+    "mtime_ns": 1796630014972241928,
+    "sha256": "97b130722e74347c6fead2ccd4a91abc4236dd9d4f84c59d437dcf71a6fcbbd0",
+    "size": 150
+  },
+  "swarm_brown_dwarfs/round2/round2_faint_bd_survivors.csv": {
+    "mtime_ns": 1796630014979492272,
+    "sha256": "892d50d0a2600822013ee4ade316861d803feac621f1abc0400177487a0e6d64",
+    "size": 2286
+  },
+  "swarm_brown_dwarfs/round2/round2_summary.md": {
+    "mtime_ns": 1796630364515685349,
+    "sha256": "0f0ec83ee9196512514fa6c7a2b4ae29fff59bbd41776b3991945e9e6583757f",
+    "size": 3029
+  },
+  "swarm_brown_dwarfs/round3/__pycache__/round3_bd_sweep.cpython-312.pyc": {
+    "mtime_ns": 1796649826010118786,
+    "sha256": "6b19dabc5a6a8ad3b8903813d75015b29a24bdb418580c160dac932853850ea7",
+    "size": 23569
+  },
+  "swarm_brown_dwarfs/round3/round3_bd_sweep.py": {
+    "mtime_ns": 1796649816028525596,
+    "sha256": "b79292e9858dba254d508de22a9d4f67a34fd0b122f49115cc7aee4edf6a5ead",
+    "size": 16474
+  },
+  "swarm_brown_dwarfs/sweep_summary.md": {
+    "mtime_ns": 1796621016874279366,
+    "sha256": "35267bcd17a181eaf857ebf5b454db2f945a12cd6cdbfe35989bec804eaeeb12",
+    "size": 2439
+  },
+  "swarm_comets/__pycache__/soho_comet_hunter.cpython-312.pyc": {
+    "mtime_ns": 1796660277446234568,
+    "sha256": "3bee346dc93ab1cc73f0c8c616086c01b8eb030f916a8d394c00b9990e410660",
+    "size": 33804
+  },
+  "swarm_comets/soho_c2_diff.gif": {
+    "mtime_ns": 1796660663278676574,
+    "sha256": "846e5a04ec30e6b33996e3abba5a0a37e80b0a464e0659f3a13b8ce6289d339b",
+    "size": 1442310
+  },
+  "swarm_comets/soho_c3_diff.gif": {
+    "mtime_ns": 1796660668575143904,
+    "sha256": "39e92502caa087eb0761d8cbcbeae85f68f4db189d6689b17a64567af685f9e2",
+    "size": 2509776
+  },
+  "swarm_comets/soho_comet_hunter.py": {
+    "mtime_ns": 1796660269402987511,
+    "sha256": "6672e8cf1310031ac37259a7e129340ba3db8afd5a7d6ab9de36535dee5516ab",
+    "size": 22770
+  },
+  "swarm_comets/soho_comet_summary.png": {
+    "mtime_ns": 1796660669112374742,
+    "sha256": "2eae111083a49b34c6487b7ac60e537dd0268b58106f3462cb45aff5d83a25bb",
+    "size": 1248816
+  },
+  "swarm_comets/soho_comet_tracklets.csv": {
+    "mtime_ns": 1796660669301417978,
+    "sha256": "5c052cb2b56e1a74524b44419a1d0ac1b94259b0cc22b3c8eba49d6a1853db0d",
+    "size": 130437
+  },
+  "swarm_supernovae/__pycache__/ztf_supernova_hunter.cpython-312.pyc": {
+    "mtime_ns": 1796658684865012021,
+    "sha256": "79953955e83242f9cd51c3c87b1997f25b47f9d313ceaba130ab6d2e2edeaaca",
+    "size": 32348
+  },
+  "swarm_supernovae/all_vetted_candidates.csv": {
+    "mtime_ns": 1796660503930300557,
+    "sha256": "c9615e28bd64d752d32052204e6021d72f49d345ca644b234962129ff7ddb2ec",
+    "size": 9330
+  },
+  "swarm_supernovae/plots/01_ZTF26acjulza_diag.png": {
+    "mtime_ns": 1796660505414796921,
+    "sha256": "715aeb2f923d20e53026db20022fe565a8fcea7fad84b90e9da4f9dfb19797be",
+    "size": 114005
+  },
+  "swarm_supernovae/plots/02_ZTF26ackbjwx_diag.png": {
+    "mtime_ns": 1796660507834280645,
+    "sha256": "00c4bf75fb5a66a709ca45a1058350787003b695f9e6433270ecb6271f7995e2",
+    "size": 140817
+  },
+  "swarm_supernovae/plots/03_ZTF26acjsbvh_diag.png": {
+    "mtime_ns": 1796660511102728396,
+    "sha256": "f69ebc4c7684d6bb90b8f19e4ee21dd2e7a2b92ed3294075f690665b01c04268",
+    "size": 136281
+  },
+  "swarm_supernovae/plots/04_ZTF26acibsje_diag.png": {
+    "mtime_ns": 1796660513845800723,
+    "sha256": "49044d185d8e665ae0e3fa6fb4f3f722e3b3b3701131fd483ca216c939f43007",
+    "size": 137920
+  },
+  "swarm_supernovae/plots/05_ZTF26ackbjqm_diag.png": {
+    "mtime_ns": 1796660519262291406,
+    "sha256": "ed94080bbe3c163b298c12a7f4e169ce35c976dfa53f230e0fb15e6db03b4385",
+    "size": 142446
+  },
+  "swarm_supernovae/plots/06_ZTF26acjobys_diag.png": {
+    "mtime_ns": 1796660521994110282,
+    "sha256": "006217a8f4f5fd07ea8814ade5d24067defc40980dcf72699d21fdf36a434651",
+    "size": 148771
+  },
+  "swarm_supernovae/plots/07_ZTF26acjqubj_diag.png": {
+    "mtime_ns": 1796660529634738452,
+    "sha256": "afcdaa87bc96f8340b3ba20b0c52040fe75cbe3a800d1ce66025c9cd43eb3e56",
+    "size": 144777
+  },
+  "swarm_supernovae/plots/08_ZTF26acjnrwc_diag.png": {
+    "mtime_ns": 1796660532003542583,
+    "sha256": "caaae1ea0830d1cac533b3d034c902f10ef69016c04b57c6491f93e272f83070",
+    "size": 147371
+  },
+  "swarm_supernovae/plots/09_ZTF26acjquna_diag.png": {
+    "mtime_ns": 1796660544316214113,
+    "sha256": "9b0044040826c280ba3935b3d66ec79cd01f7480616802eae0e59d4fca40abb1",
+    "size": 151692
+  },
+  "swarm_supernovae/plots/10_ZTF26acjpvup_diag.png": {
+    "mtime_ns": 1796660548430920917,
+    "sha256": "1f64d5087d504c0016afac180479f25f981b2d16bfd3fb66435e8a20cb107182",
+    "size": 147933
+  },
+  "swarm_supernovae/plots/11_ZTF25abignzl_diag.png": {
+    "mtime_ns": 1796660553142266835,
+    "sha256": "018dfe325365bab17bd34ba3b111ea476f8deb0135a4b27b94f3a7d8493d86a6",
+    "size": 141726
+  },
+  "swarm_supernovae/plots/12_ZTF26ackbdlf_diag.png": {
+    "mtime_ns": 1796660553901167046,
+    "sha256": "1cded384fd8f801fae2bf412cd03023d9034833dfc4d307b50903e559697949f",
+    "size": 143480
+  },
+  "swarm_supernovae/unreported_transients.csv": {
+    "mtime_ns": 1796660553937424499,
+    "sha256": "4c7d5fee4ebdfc2b1a70ef03f4d67508ccee2ee507992c4988983bc57ea00892",
+    "size": 7719
+  },
+  "swarm_supernovae/ztf_supernova_hunter.py": {
+    "mtime_ns": 1796658675234253281,
+    "sha256": "02977b345a252cc214fac524714da1afdab2d5f1cca24ad5d4b6e9c66ece3633",
+    "size": 23261
+  },
+  "swarm_tess_planets/round2/__pycache__/round2_scan.cpython-312.pyc": {
+    "mtime_ns": 1796629713781541473,
+    "sha256": "cd07cb2c224c756c312b3a92bd0f7d623fcdb2bbb69ffc90421898fab002642b",
+    "size": 48934
+  },
+  "swarm_tess_planets/round2/plots/tic_140889464_r2_diag.png": {
+    "mtime_ns": 1796630551144261132,
+    "sha256": "0e3b0edeb632530e1e9d1bcd3f5cdc0bf54410845c21eb9420d78dac33c38c60",
+    "size": 1005275
+  },
+  "swarm_tess_planets/round2/plots/tic_32431480_r2_diag.png": {
+    "mtime_ns": 1796630548623680104,
+    "sha256": "3b0086025deebd280d48e41925894f80a41d1595b0c6e8184842a3b8e5e838bd",
+    "size": 375360
+  },
+  "swarm_tess_planets/round2/round2_candidates.csv": {
+    "mtime_ns": 1796630551266738906,
+    "sha256": "4e93b3e00e7df53d5996deb4f16c2ffd3d5d1ba56201a49b735b6153ba3f07b8",
+    "size": 2279
+  },
+  "swarm_tess_planets/round2/round2_scan.py": {
+    "mtime_ns": 1796629623337704441,
+    "sha256": "0e4f6bedba9e461fe9bef4749db3e071746c4d4878393d679e3d0c59bc742105",
+    "size": 32588
+  },
+  "swarm_tess_planets/round3/__pycache__/round3_scan.cpython-312.pyc": {
+    "mtime_ns": 1796649888452512316,
+    "sha256": "f8b5c38198d608a0988720b31a3b32cd28bc5b0669faf2a1f06696687801aecd",
+    "size": 60966
+  },
+  "swarm_tess_planets/round3/round3_candidates.csv": {
+    "mtime_ns": 1796651505900909188,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "size": 1
+  },
+  "swarm_tess_planets/round3/round3_scan.py": {
+    "mtime_ns": 1796649877071160404,
+    "sha256": "2cc406d0adccf6a2c354eff524c27ce15c0ff284fddc2d35c324532a73aca9d0",
+    "size": 39161
+  },
+  "swarm_tess_planets/round4/__pycache__/round4_scan.cpython-312.pyc": {
+    "mtime_ns": 1796653043172589292,
+    "sha256": "0c5dd8f060e69990ac1219b556ee4411b153daced1807767868edcd70ebbef29",
+    "size": 61909
+  },
+  "swarm_tess_planets/round4/round4_scan.py": {
+    "mtime_ns": 1796653036984801483,
+    "sha256": "1fb004de7587efdfe2191a18697353d27863ff8dec2232719d3e3e5f5d303d48",
+    "size": 39199
+  },
+  "swarm_tess_planets/round4/scanned_tics_r4.json": {
+    "mtime_ns": 1796656138922834876,
+    "sha256": "a5676589fecac0631abd32991d2e6ee6e6d40d6b0194237a72f1967343256645",
+    "size": 37991
+  },
+  "swarm_tess_planets/round5/__pycache__/round5_scan.cpython-312.pyc": {
+    "mtime_ns": 1796658699239230298,
+    "sha256": "977f5278e15ff81e28d8b2ac7452ddd046fc9a7284ad1a0ad12d04b0c1f6f16e",
+    "size": 60858
+  },
+  "swarm_tess_planets/round5/round5_candidates.csv": {
+    "mtime_ns": 1796661154238651903,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "size": 1
+  },
+  "swarm_tess_planets/round5/round5_scan.py": {
+    "mtime_ns": 1796658691476184040,
+    "sha256": "edf48b84b6c0787eb9e40bf0e825755b9c1c15e1e5baf82aaed2d368211024c1",
+    "size": 38014
+  },
+  "swarm_tess_planets/round5/scanned_tics_r5.json": {
+    "mtime_ns": 1796660655825818589,
+    "sha256": "950f06eed8599a820d917e4bfa8c79532ca3d4974055a4b833df0f25e6ff7046",
+    "size": 21800
+  },
+  "swarm_tess_planets/scan_planets.py": {
+    "mtime_ns": 1796618379465759126,
+    "sha256": "d3e9ac6ca56f27609c3f2eb792a900982104b6acfb2aee2baa8907c9d5b1efe4",
+    "size": 16696
+  },
+  "swarm_tess_planets/sector_91_92_index.json": {
+    "mtime_ns": 1796618483514237767,
+    "sha256": "b77e2db07e9833f221c321cf5936f9e3ce695120e3608eb849c0697cc651875c",
+    "size": 3664472
+  },
+  "swarm_tess_planets/stage1_planet_hits.csv": {
+    "mtime_ns": 1796619111166253591,
+    "sha256": "c51282308045798c164425c8ec8bbae36ef5adf174063c73bf6e010dd2445a37",
+    "size": 5875
+  },
+  "swarm_tess_planets/top_planet_candidates.csv": {
+    "mtime_ns": 1796619210843254656,
+    "sha256": "8757282c2fb322816f7b17d5348b4a15479b69f92f9d50295f2022622752b37e",
+    "size": 1890
+  },
+  "swarm_tess_planets/vet_and_plot.py": {
+    "mtime_ns": 1796618821578766818,
+    "sha256": "b97f99dcebf055912c3915578dfe8cbfe8ff5b243a692af712e7a49d7b707740",
+    "size": 27779
+  },
+  "swarm_variables/crossmatched_candidates.csv": {
+    "mtime_ns": 1796619403736277454,
+    "sha256": "7dddefac618aec7c32927f07ec000c22f261ab63b5f54826509a681e2ccb9c22",
+    "size": 114060
+  },
+  "swarm_variables/filter_uncatalogued.py": {
+    "mtime_ns": 1796619211344841392,
+    "sha256": "e1a134aa893b0f9aeee4aa9afc8917d73029f4a3a35a831967bde4d29cbdc273",
+    "size": 11829
+  },
+  "swarm_variables/raw_s91_s92_variable_hits.csv": {
+    "mtime_ns": 1796619038531860306,
+    "sha256": "6ea7b4b1b0403dbddce13b975788a5f051ab063917591c8f64cf642ac8bf35f4",
+    "size": 93581
+  },
+  "swarm_variables/refine_and_vet_variables.py": {
+    "mtime_ns": 1796619510594334695,
+    "sha256": "767b68beead2f22f711908cd8d2e4f7c655fa82854415c83db111539d97e915f",
+    "size": 23662
+  },
+  "swarm_variables/round2/__pycache__/run_round2_variables.cpython-312.pyc": {
+    "mtime_ns": 1796629788039477701,
+    "sha256": "109b1452af4bff79b2200a3c0aaa355c40323a36fffbec877056cec60b30311d",
+    "size": 75376
+  },
+  "swarm_variables/round2/plots/tic_196907008_neb_tpf_localization.png": {
+    "mtime_ns": 1796630125155794283,
+    "sha256": "30a2c3e8f96da18230d91053b035b48233367c20807c9455b8e8f8293cdca35b",
+    "size": 188314
+  },
+  "swarm_variables/round2/plots/tic_203063538_vsx_phase.png": {
+    "mtime_ns": 1796630804117761226,
+    "sha256": "7f09ef592642b4b87481c192160bc6c8c688b5f54f71234d66d94ce5de6ff00d",
+    "size": 335246
+  },
+  "swarm_variables/round2/plots/tic_87121142_vsx_phase.png": {
+    "mtime_ns": 1796630768074539082,
+    "sha256": "1e490611b76ab3668480ea381281e9dfcfa3aed1298a0bc5d465beeb737867a7",
+    "size": 460198
+  },
+  "swarm_variables/round2/round2_crossmatched_hits.csv": {
+    "mtime_ns": 1796630724494209871,
+    "sha256": "c29d861a90b599ce0231dcfcae01aa95523a562ebf084ff6a5bb1a8770b28c89",
+    "size": 8166
+  },
+  "swarm_variables/round2/round2_raw_ontarget_hits.csv": {
+    "mtime_ns": 1796630720257838717,
+    "sha256": "1e29954afaf9d4ec624982b7a94a66d1add1f3d6b5e7a73eb5c972cda957bea6",
+    "size": 6835
+  },
+  "swarm_variables/round2/round2_top_variables.csv": {
+    "mtime_ns": 1796630804246655710,
+    "sha256": "4ca17ea9baeea3fb4f3a8e150b3f61072aacb9ab845af8ad08fa0904f7602306",
+    "size": 1063
+  },
+  "swarm_variables/round2/run_round2_variables.py": {
+    "mtime_ns": 1796629704141918080,
+    "sha256": "105c0a12f3928f8a89931250561240971f8d28efdf1d36ce55f7de6f0e94e2d9",
+    "size": 47223
+  },
+  "swarm_variables/round2/tic_196907008_neb_localization.json": {
+    "mtime_ns": 1796630125243966545,
+    "sha256": "029e3cde00d71450eb0a19ec3ebec3182e962232069894befc5843a23fc4cbf1",
+    "size": 2775
+  },
+  "swarm_variables/round3/__pycache__/run_round3_variables.cpython-312.pyc": {
+    "mtime_ns": 1796649902118864091,
+    "sha256": "b244a8047ee38fe5798d52e6a0cacbc2a416fbc696e871ebc38d000018421115",
+    "size": 70082
+  },
+  "swarm_variables/round3/gaia_4093079235917853184_vsx_summary.json": {
+    "mtime_ns": 1796650549403722488,
+    "sha256": "95306ac0ca1481c87a695c5bc0067a0a76dc469ed090f417af3522a8a89dfc78",
+    "size": 1135
+  },
+  "swarm_variables/round3/plots/gaia_4093079235917853184_vsx_ready.png": {
+    "mtime_ns": 1796650549330753513,
+    "sha256": "5a35614e8c7de6b45bd9b233e41dc246647241659b4127ed5571f9349530917b",
+    "size": 456029
+  },
+  "swarm_variables/round3/plots/tic_269762258_vsx_ready.png": {
+    "mtime_ns": 1796652293783671509,
+    "sha256": "487fe4af63d912eb0eae2ac9f669ce03c37ef555da41f65877e012f7dd134018",
+    "size": 106880
+  },
+  "swarm_variables/round3/plots/tic_55602946_vsx_ready.png": {
+    "mtime_ns": 1796652323110322204,
+    "sha256": "81c286b102e85a9c76b2ac2ad0bcfadb8a6481945d59bb9ad286c815ebe30ea1",
+    "size": 233271
+  },
+  "swarm_variables/round3/round3_crossmatched_eas.csv": {
+    "mtime_ns": 1796651525847630820,
+    "sha256": "95646ec52c31e78489afac0d33b98ce406650c16447df49613ecf603637d5e6c",
+    "size": 4819
+  },
+  "swarm_variables/round3/round3_raw_ea_hits.csv": {
+    "mtime_ns": 1796651519046638897,
+    "sha256": "7a97118442c7fd70c90823ae6466005a9b0117f73ac3bab2bba5a0081f547667",
+    "size": 3993
+  },
+  "swarm_variables/round3/round3_uncatalogued_eas.csv": {
+    "mtime_ns": 1796651525849863458,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "size": 1
+  },
+  "swarm_variables/round3/run_round3_variables.py": {
+    "mtime_ns": 1796649891953676296,
+    "sha256": "d156c8a9228eea6291d36e43206ca6a36cb70013f261caba6727a82d048bc886",
+    "size": 42903
+  },
+  "swarm_variables/round3/vet_s95_two_eas.py": {
+    "mtime_ns": 1796652257060301251,
+    "sha256": "c561e3afb34c8d67e0e24eeaa5d1f44fd5e6636a9f0e397fc4417e4e5155dcb7",
+    "size": 7254
+  },
+  "swarm_variables/round4/__pycache__/run_round4_variables.cpython-312.pyc": {
+    "mtime_ns": 1796656924303914633,
+    "sha256": "2e6e356d00c699acd42f0231bde05d5f7a6e26ab348551a1dad1a996385ffcb7",
+    "size": 53710
+  },
+  "swarm_variables/round4/round4_crossmatched_eas.csv": {
+    "mtime_ns": 1796657717237022328,
+    "sha256": "d7f06b9963647d2422206256c6d69b58b40321fd5044974a2c51bbf9d09f90f3",
+    "size": 1734
+  },
+  "swarm_variables/round4/round4_ea_candidates.csv": {
+    "mtime_ns": 1796657735145656017,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "size": 1
+  },
+  "swarm_variables/round4/round4_raw_ea_hits.csv": {
+    "mtime_ns": 1796657673529731496,
+    "sha256": "b414aa1a7e2f9a0d9850a1f598de8376487027d2c8b46b98a094c1b184a26a6a",
+    "size": 1440
+  },
+  "swarm_variables/round4/run_round4_variables.py": {
+    "mtime_ns": 1796656912348235579,
+    "sha256": "9988fa302e9ba5d53152c282e8abe7339c4532713b4d08f67a6826ca46c643d2",
+    "size": 31834
+  },
+  "swarm_variables/scan_s91_s92_variables.py": {
+    "mtime_ns": 1796618381828089307,
+    "sha256": "fac2afc0c0601cb433af69b6c72f42c2db700794cc899bc617768a258de421e5",
+    "size": 11479
+  },
+  "swarm_variables/top_uncatalogued_variables.csv": {
+    "mtime_ns": 1796619608463936763,
+    "sha256": "2b3c2a0cc9c921aa40d269584754fa348cb5e2de811ba9ae1d19eb1541db9061",
+    "size": 3309
+  },
+  "swarm_variables/uncatalogued_candidates.csv": {
+    "mtime_ns": 1796619403787902006,
+    "sha256": "baa6918119d193de44f8dcf6367911b7eefa229fe05873329b08f73443e012e8",
+    "size": 16683
+  },
+  "swarm_verified/VERIFIED_REPORT.md": {
+    "mtime_ns": 1796632482306390472,
+    "sha256": "2b4a66f77cbe170709546ae35fa40db129aaa6bca6a2008c97ccdc68870b7ec2",
+    "size": 6518
+  },
+  "swarm_verified/__pycache__/vet_round2_exoplanets.cpython-312.pyc": {
+    "mtime_ns": 1796630720946273056,
+    "sha256": "dafe702813f49a1b7439239d515b40863e0424f910914a09b0bd26b3815323ef",
+    "size": 22509
+  },
+  "swarm_verified/exoplanet_vetting_raw.json": {
+    "mtime_ns": 1796628676967154388,
+    "sha256": "4b75cd580169d430460264c34d8188f61363542aa5b0de7a9b7c9509999475fb",
+    "size": 9862
+  },
+  "swarm_verified/plots/exoplanet_TIC_187879681.png": {
+    "mtime_ns": 1796628676966050213,
+    "sha256": "51f9ea0074020a6a98cc3d3a349e100159128557671b0d38ee6ea44836c28cd3",
+    "size": 440782
+  },
+  "swarm_verified/plots/exoplanet_TIC_251000423.png": {
+    "mtime_ns": 1796628532800665321,
+    "sha256": "1cc018dac1d2df9ddc4066d361f996c21652851f6a7bbbafd2d71e75ac8ac4ca",
+    "size": 538486
+  },
+  "swarm_verified/plots/exoplanet_TIC_289513804.png": {
+    "mtime_ns": 1796628602649650214,
+    "sha256": "dd3dd2fb86cdd78c6b7ffdcb9c32839cb67f6d11e17c0a268212c3d48b2acb3b",
+    "size": 300889
+  },
+  "swarm_verified/plots/exoplanet_TIC_29545619.png": {
+    "mtime_ns": 1796628643459828531,
+    "sha256": "a3fb608a63f3b0b9d69affb76e61db5503856b1b355058d6c93580637bcd9547",
+    "size": 322688
+  },
+  "swarm_verified/plots/exoplanet_TIC_440868439.png": {
+    "mtime_ns": 1796628571016664528,
+    "sha256": "2939ac12a75560506aec725e9889c1a687c701c0fad7b42210f2891e8a315c13",
+    "size": 394525
+  },
+  "swarm_verified/plots/r2_vet_TIC_140889464.png": {
+    "mtime_ns": 1796632330969525841,
+    "sha256": "6d83546eda27e3e172c3b7c5b786959aa860bc7d2055923236b11652615f1937",
+    "size": 286761
+  },
+  "swarm_verified/plots/r2_vet_TIC_32431480.png": {
+    "mtime_ns": 1796632372109950768,
+    "sha256": "7c70d7030fc12148657b2899568e2a8e69f454136e846b536118daaa3fe93f1f",
+    "size": 79576
+  },
+  "swarm_verified/plots/variable_TIC_108882149.png": {
+    "mtime_ns": 1796628656354711502,
+    "sha256": "68bbf657450d8a4ce003860df26ccd3e6c76c141e92e98741c77328aefcfdf6e",
+    "size": 155268
+  },
+  "swarm_verified/plots/variable_TIC_114078350.png": {
+    "mtime_ns": 1796628543622535404,
+    "sha256": "38695c81bf5a006ece1252b2f6c5fad4234880705c7e2bd9583154ba151df7bd",
+    "size": 217834
+  },
+  "swarm_verified/plots/variable_TIC_114968229.png": {
+    "mtime_ns": 1796628597906836314,
+    "sha256": "d9d5069d4226db5586c41192c6a3418e78fff39ba779c84046096fb92e401dc4",
+    "size": 197950
+  },
+  "swarm_verified/plots/variable_TIC_117566590.png": {
+    "mtime_ns": 1796628881450972672,
+    "sha256": "db27c69e4b1c56975ef8f3b6d8f0eb45992aa577837ab2efe5d4aed6678c1a62",
+    "size": 127377
+  },
+  "swarm_verified/plots/variable_TIC_1427667489.png": {
+    "mtime_ns": 1796628932721335464,
+    "sha256": "896b41cc6c2510b24564b8b88f65aade43ee8e03bb65c3977ba0ffd485048087",
+    "size": 153727
+  },
+  "swarm_verified/plots/variable_TIC_163772030.png": {
+    "mtime_ns": 1796628782681099247,
+    "sha256": "c765c15b55eef7bde8fbef496714439340a0de8b707ca2df1d336485b07a4e78",
+    "size": 236353
+  },
+  "swarm_verified/plots/variable_TIC_196907008.png": {
+    "mtime_ns": 1796628713328563378,
+    "sha256": "104a1a24ffa1b1aa23d3bf88f18ebd07bf116d1b3845a2ec8eea27391971e73e",
+    "size": 264149
+  },
+  "swarm_verified/plots/variable_TIC_207485592.png": {
+    "mtime_ns": 1796628833690503899,
+    "sha256": "64f45057cb1b6d2364ffb00ec2472f5328c6a13cf5b9c3b3806b8d9e1a4207f2",
+    "size": 210075
+  },
+  "swarm_verified/r2_tic140889464_s92.fits": {
+    "mtime_ns": 1796632329358145297,
+    "sha256": "9e19d196acf6bb986b85e283b36782eee23c0fae20707e2d963947d056ddde23",
+    "size": 1949760
+  },
+  "swarm_verified/r2_tic32431480_s91.fits": {
+    "mtime_ns": 1796632371828703580,
+    "sha256": "845d821c550e312cc25b22e61f262c33a9710c0f7ea8d2466f7a22c9cf3e1ea9",
+    "size": 2007360
+  },
+  "swarm_verified/round2_exoplanet_vetting.json": {
+    "mtime_ns": 1796632372110988566,
+    "sha256": "5700730b162ae0a3aa47f2400fa9211489013341c0db8a7ff9c7da46f5412c06",
+    "size": 6055
+  },
+  "swarm_verified/tic187879681_s92.fits": {
+    "mtime_ns": 1796628676694140826,
+    "sha256": "4fd9b4b852cf27dbbac43425c0bc22f70ac9002aead57fbcda10d0c2a00aaf61",
+    "size": 1949760
+  },
+  "swarm_verified/tic251000423_s92.fits": {
+    "mtime_ns": 1796628532489037192,
+    "sha256": "e283f270672ce99e3d50088b6c5ba96ce395c4dba5afc2ede99f75323e5a3e54",
+    "size": 1949760
+  },
+  "swarm_verified/tic289513804_s91.fits": {
+    "mtime_ns": 1796628602423116414,
+    "sha256": "1c3011fbc06dd29a54f02cc4853194c4880ebb4adc6f813691b36e9d0a1b42e9",
+    "size": 2007360
+  },
+  "swarm_verified/tic29545619_s92.fits": {
+    "mtime_ns": 1796628643249157806,
+    "sha256": "2c9953e35aee8e8e34333275660c1bf064afaad6eb2ae73d20cfc3e717fb6f4e",
+    "size": 1949760
+  },
+  "swarm_verified/tic440868439_s91.fits": {
+    "mtime_ns": 1796628570661870336,
+    "sha256": "e50f2642dc9ed7a0883dc13b59501aadde124107f2f9e9271342019b87869452",
+    "size": 2007360
+  },
+  "swarm_verified/tpf_check_tic140889464.py": {
+    "mtime_ns": 1796632996489966050,
+    "sha256": "924caaa3c99dfe8d77927f7fa1ea015a96ef0029e5420c0da89634a14f0b26fa",
+    "size": 9771
+  },
+  "swarm_verified/var_tic108882149_s91.fits": {
+    "mtime_ns": 1796628654508700257,
+    "sha256": "172001ebabb5299a8296f06f8c51ccea19a9d70c8aadf46b4039cd1d21a001ab",
+    "size": 2007360
+  },
+  "swarm_verified/var_tic108882149_s92.fits": {
+    "mtime_ns": 1796628655757836417,
+    "sha256": "d30f33d94d9e4248d3cdaebd5aff9f6c63b6b3f321789bafa161de1326cd0a34",
+    "size": 1949760
+  },
+  "swarm_verified/var_tic114078350_s91.fits": {
+    "mtime_ns": 1796628542102751220,
+    "sha256": "7e0240dc8505548001c1b0850371f1e069fb3460e648294a86d7c9df66afdc88",
+    "size": 2007360
+  },
+  "swarm_verified/var_tic114078350_s92.fits": {
+    "mtime_ns": 1796628543042245605,
+    "sha256": "c7f4ee8090fbc1e7093809e86c38ca7f6b816dfb71938a4cf4c1cb9dfb21daff",
+    "size": 1949760
+  },
+  "swarm_verified/var_tic114968229_s91.fits": {
+    "mtime_ns": 1796628595389589041,
+    "sha256": "bb944c7f46174a53f96b2e1010e7f930942ce77f0faea1a731a9d56365b9577b",
+    "size": 2007360
+  },
+  "swarm_verified/var_tic114968229_s92.fits": {
+    "mtime_ns": 1796628597424537250,
+    "sha256": "a0dc4772ba8accdf0419c3216d40d7890d18caab6cc4551517b6ff31d8d92f4d",
+    "size": 1949760
+  },
+  "swarm_verified/var_tic117566590_s91.fits": {
+    "mtime_ns": 1796628879472333903,
+    "sha256": "c5526038405d3000c1794dcd7b5ec579515f2d60ac71bd429f9c19b39cbdba92",
+    "size": 2007360
+  },
+  "swarm_verified/var_tic117566590_s92.fits": {
+    "mtime_ns": 1796628880868017566,
+    "sha256": "cfb41e320c0425aa670cb039f1857b400bf39f263b4c5c97d9bf08e338ee9435",
+    "size": 1949760
+  },
+  "swarm_verified/var_tic1427667489_s91.fits": {
+    "mtime_ns": 1796628931302608130,
+    "sha256": "fc4ebd0459382ceada8a10fc860ac485674b49f6a1507e3ca3bb91f3a6265d47",
+    "size": 2007360
+  },
+  "swarm_verified/var_tic1427667489_s92.fits": {
+    "mtime_ns": 1796628932233383519,
+    "sha256": "7d416af161730bb7a10025499337c6736d8ac426b6a1eb85539faf8e6a8bef60",
+    "size": 1949760
+  },
+  "swarm_verified/var_tic163772030_s91.fits": {
+    "mtime_ns": 1796628781102182853,
+    "sha256": "8b30c5d321bfed1a7436852ef0f06ebe2d5f25307f965bce219d69d446e15bae",
+    "size": 2007360
+  },
+  "swarm_verified/var_tic163772030_s92.fits": {
+    "mtime_ns": 1796628781955377418,
+    "sha256": "da8d1574029ee41689746a1d242945aeaebb283dc2af4a4fbaa2b2f96133d76c",
+    "size": 1949760
+  },
+  "swarm_verified/var_tic196907008_s91.fits": {
+    "mtime_ns": 1796628711937110329,
+    "sha256": "daf2e5bb822be89022c734f184f1ff3d8745b296300c41d99e72520d64e5e22e",
+    "size": 2007360
+  },
+  "swarm_verified/var_tic196907008_s92.fits": {
+    "mtime_ns": 1796628712756561769,
+    "sha256": "0606a09dc05475f86722c65e91a0193e3b26610961ec3df9dc0f379b26a3208a",
+    "size": 1949760
+  },
+  "swarm_verified/var_tic207485592_s91.fits": {
+    "mtime_ns": 1796628832244008110,
+    "sha256": "30f1f45d46ab8bddade785123ec1dddb99728685acf27d1c5bff42b0482b6828",
+    "size": 2007360
+  },
+  "swarm_verified/var_tic207485592_s92.fits": {
+    "mtime_ns": 1796628833228524772,
+    "sha256": "74c815024cfd1c76b0103641c850d7ae35a29cea13dbe075e6eb66c415e199aa",
+    "size": 1949760
+  },
+  "swarm_verified/variable_vetting_raw.json": {
+    "mtime_ns": 1796628932722953976,
+    "sha256": "cfb1d1bf0f7ba0f54362497fc3832cc265593f31752f01e11610eec80451fd2a",
+    "size": 23161
+  },
+  "swarm_verified/verified_discoveries.csv": {
+    "mtime_ns": 1796632482250427644,
+    "sha256": "0662c4cc0ed4408b8f9ec3cb63771c46706b5f8295249c9c1d76ecb15ce0cd4d",
+    "size": 6702
+  },
+  "swarm_verified/vet_exoplanets.py": {
+    "mtime_ns": 1796622624742529503,
+    "sha256": "4b93c37af54193301b4c14a87de1339d8338ed758bdc49a8228c43546b146f7f",
+    "size": 16405
+  },
+  "swarm_verified/vet_round2_exoplanets.py": {
+    "mtime_ns": 1796630709457220811,
+    "sha256": "a60e0e4d45a9c320ad7518ec8d7a76f217424ec930a95338143812d53fdb67d8",
+    "size": 14802
+  },
+  "swarm_verified/vet_variables.py": {
+    "mtime_ns": 1796622636356957852,
+    "sha256": "993a0d6401c4f66f6646e6929365782467906343d402a5d9ec626497353a917f",
+    "size": 9108
+  },
+  "swarm_wd_debris/__pycache__/wd_debris_hunter.cpython-312.pyc": {
+    "mtime_ns": 1796662927018765135,
+    "sha256": "92f87b36e6653f09ded1979ee40fcfaecf2893db26fff79761d5e5f720f0b4f6",
+    "size": 24732
+  },
+  "swarm_wd_debris/wd_debris_hunter.py": {
+    "mtime_ns": 1796662903715707266,
+    "sha256": "05685d58b02ae770a406199a204818e3def02b0da1f5a2fc46dba8e4353836ec",
+    "size": 17284
+  },
+  "tess_exoplanet_hunter.py": {
+    "mtime_ns": 1796470589266292324,
+    "sha256": "28232dec2eb87296e95b52b2f0acc59441b7ab56cd6b22cb844f605742e615e5",
+    "size": 10670
+  },
+  "tess_exoplanet_hunter_v2.py": {
+    "mtime_ns": 1796478835371073833,
+    "sha256": "d6f0cafa8f56edc53e93d1a803cc6fce65d22d32ad8903800e4151117e61702d",
+    "size": 11368
+  },
+  "verify_movers.py": {
+    "mtime_ns": 1796471147716676333,
+    "sha256": "42c663d5337e38219c714f92b15dad29f421eef043f5ea8b91c90d1186bee249",
+    "size": 7221
+  },
+  "vet_brown_dwarfs.py": {
+    "mtime_ns": 1796470093471042589,
+    "sha256": "38fa1baa08d4de9e31af81e86954931382e89a341009823bdf0fd6248b403857",
+    "size": 6198
+  },
+  "vet_tic_419729543.py": {
+    "mtime_ns": 1796482938048318873,
+    "sha256": "18e252c4c010dce83c09c5afc96911a2437bfc334cdf6070f0dbe7102fd29fd1",
+    "size": 10378
+  }
+}

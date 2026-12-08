@@ -1,0 +1,1811 @@
+{
+  "track": "einstein_rings",
+  "run_timestamp_utc": "2026-12-08T10:04:43Z",
+  "python_executable": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/.venv/bin/python",
+  "queries": [
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 500\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -34.0 AND -32.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0\n  AND rchisq_g > 1.8\n  AND (rchisq_g / CASE WHEN rchisq_z > 0.5 THEN rchisq_z ELSE 0.5 END) > 1.25\nORDER BY rchisq_g DESC",
+      "rows_returned": 3,
+      "elapsed_s": 19.184,
+      "name": "subquery_a_tile_ra18.0_20.0_dec-34.0_-32.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 400\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -34.0 AND -32.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0",
+      "rows_returned": 400,
+      "elapsed_s": 15.729,
+      "name": "etg_base_tile_ra18.0_20.0_dec-34.0_-32.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 19.220697 AND 19.224381 AND dec BETWEEN -33.951285 AND -33.948229) OR (ra BETWEEN 19.153591 AND 19.157272 AND dec BETWEEN -33.890459 AND -33.887403) OR (ra BETWEEN 18.532414 AND 18.536073 AND dec BETWEEN -33.372008 AND -33.368952) OR (ra BETWEEN 18.383629 AND 18.387287 AND dec BETWEEN -33.372091 AND -33.369035) OR (ra BETWEEN 18.036725 AND 18.040384 AND dec BETWEEN -33.369996 AND -33.366941) OR (ra BETWEEN 18.791762 AND 18.795421 AND dec BETWEEN -33.382155 AND -33.379099) OR (ra BETWEEN 18.567228 AND 18.570888 AND dec BETWEEN -33.397555 AND -33.394499) OR (ra BETWEEN 18.547086 AND 18.550765 AND dec BETWEEN -33.867684 AND -33.864628) OR (ra BETWEEN 19.211216 AND 19.214889 AND dec BETWEEN -33.700065 AND -33.697009) OR (ra BETWEEN 18.646853 AND 18.650536 AND dec BETWEEN -33.952026 AND -33.948971) OR (ra BETWEEN 18.326595 AND 18.330261 AND dec BETWEEN -33.541959 AND -33.538903) OR (ra BETWEEN 18.337614 AND 18.341293 AND dec BETWEEN -33.854356 AND -33.851300) OR (ra BETWEEN 18.528552 AND 18.532227 AND dec BETWEEN -33.758696 AND -33.755640) OR (ra BETWEEN 18.718879 AND 18.722550 AND dec BETWEEN -33.644453 AND -33.641398) OR (ra BETWEEN 18.506672 AND 18.510324 AND dec BETWEEN -33.231541 AND -33.228485) OR (ra BETWEEN 18.470692 AND 18.474343 AND dec BETWEEN -33.194159 AND -33.191103) OR (ra BETWEEN 19.274793 AND 19.278471 AND dec BETWEEN -33.822429 AND -33.819374) OR (ra BETWEEN 19.100516 AND 19.104190 AND dec BETWEEN -33.719153 AND -33.716098) OR (ra BETWEEN 18.046541 AND 18.050206 AND dec BETWEEN -33.517427 AND -33.514371) OR (ra BETWEEN 18.426711 AND 18.430373 AND dec BETWEEN -33.454650 AND -33.451595) OR (ra BETWEEN 18.531797 AND 18.535456 AND dec BETWEEN -33.393809 AND -33.390753) OR (ra BETWEEN 18.705852 AND 18.709536 AND dec BETWEEN -33.965594 AND -33.962539) OR (ra BETWEEN 19.173473 AND 19.177144 AND dec BETWEEN -33.676313 AND -33.673257) OR (ra BETWEEN 18.217299 AND 18.220962 AND dec BETWEEN -33.475777 AND -33.472721) OR (ra BETWEEN 18.543512 AND 18.547172 AND dec BETWEEN -33.387267 AND -33.384211))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 11,
+      "elapsed_s": 3.028,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-34.0_-32.0_b0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 18.659409 AND 18.663066 AND dec BETWEEN -33.344502 AND -33.341446) OR (ra BETWEEN 18.859352 AND 18.863002 AND dec BETWEEN -33.177345 AND -33.174289) OR (ra BETWEEN 18.005280 AND 18.008957 AND dec BETWEEN -33.808241 AND -33.805185) OR (ra BETWEEN 18.035768 AND 18.039427 AND dec BETWEEN -33.393244 AND -33.390188) OR (ra BETWEEN 19.646621 AND 19.650299 AND dec BETWEEN -33.827318 AND -33.824262) OR (ra BETWEEN 18.506734 AND 18.510407 AND dec BETWEEN -33.705074 AND -33.702019) OR (ra BETWEEN 18.312982 AND 18.316653 AND dec BETWEEN -33.650331 AND -33.647275) OR (ra BETWEEN 18.914660 AND 18.918330 AND dec BETWEEN -33.645109 AND -33.642053) OR (ra BETWEEN 18.261542 AND 18.265195 AND dec BETWEEN -33.218387 AND -33.215332) OR (ra BETWEEN 18.699148 AND 18.702824 AND dec BETWEEN -33.778399 AND -33.775344) OR (ra BETWEEN 18.105421 AND 18.109089 AND dec BETWEEN -33.596854 AND -33.593798) OR (ra BETWEEN 18.996668 AND 19.000351 AND dec BETWEEN -33.920773 AND -33.917717) OR (ra BETWEEN 18.760504 AND 18.764168 AND dec BETWEEN -33.486777 AND -33.483722) OR (ra BETWEEN 18.023686 AND 18.027357 AND dec BETWEEN -33.652900 AND -33.649845) OR (ra BETWEEN 19.369892 AND 19.373573 AND dec BETWEEN -33.904984 AND -33.901928) OR (ra BETWEEN 18.603112 AND 18.606777 AND dec BETWEEN -33.499610 AND -33.496555) OR (ra BETWEEN 18.512358 AND 18.516019 AND dec BETWEEN -33.421728 AND -33.418672) OR (ra BETWEEN 18.240002 AND 18.243685 AND dec BETWEEN -33.950946 AND -33.947891) OR (ra BETWEEN 18.438196 AND 18.441869 AND dec BETWEEN -33.697801 AND -33.694746) OR (ra BETWEEN 18.368039 AND 18.371720 AND dec BETWEEN -33.894036 AND -33.890981) OR (ra BETWEEN 18.790272 AND 18.793955 AND dec BETWEEN -33.955257 AND -33.952201) OR (ra BETWEEN 18.695572 AND 18.699233 AND dec BETWEEN -33.421229 AND -33.418173) OR (ra BETWEEN 19.190269 AND 19.193945 AND dec BETWEEN -33.770484 AND -33.767429) OR (ra BETWEEN 19.338334 AND 19.342018 AND dec BETWEEN -33.957398 AND -33.954342) OR (ra BETWEEN 18.549674 AND 18.553326 AND dec BETWEEN -33.222144 AND -33.219089))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 15,
+      "elapsed_s": 2.85,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-34.0_-32.0_b25"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 500\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -32.0 AND -30.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0\n  AND rchisq_g > 1.8\n  AND (rchisq_g / CASE WHEN rchisq_z > 0.5 THEN rchisq_z ELSE 0.5 END) > 1.25\nORDER BY rchisq_g DESC",
+      "rows_returned": 1,
+      "elapsed_s": 17.873,
+      "name": "subquery_a_tile_ra18.0_20.0_dec-32.0_-30.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 400\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -32.0 AND -30.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0",
+      "rows_returned": 400,
+      "elapsed_s": 17.981,
+      "name": "etg_base_tile_ra18.0_20.0_dec-32.0_-30.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 19.221847 AND 19.225441 AND dec BETWEEN -31.792323 AND -31.789268) OR (ra BETWEEN 18.922555 AND 18.926138 AND dec BETWEEN -31.495029 AND -31.491973) OR (ra BETWEEN 18.878149 AND 18.881745 AND dec BETWEEN -31.807083 AND -31.804027) OR (ra BETWEEN 19.738751 AND 19.742343 AND dec BETWEEN -31.713098 AND -31.710043) OR (ra BETWEEN 18.587155 AND 18.590747 AND dec BETWEEN -31.725043 AND -31.721988) OR (ra BETWEEN 18.634539 AND 18.638131 AND dec BETWEEN -31.722971 AND -31.719915) OR (ra BETWEEN 18.871768 AND 18.875368 AND dec BETWEEN -31.943209 AND -31.940154) OR (ra BETWEEN 18.739763 AND 18.743362 AND dec BETWEEN -31.914975 AND -31.911920) OR (ra BETWEEN 18.434403 AND 18.437997 AND dec BETWEEN -31.765599 AND -31.762544) OR (ra BETWEEN 18.464385 AND 18.467963 AND dec BETWEEN -31.365524 AND -31.362469) OR (ra BETWEEN 18.215701 AND 18.219302 AND dec BETWEEN -31.938577 AND -31.935522) OR (ra BETWEEN 18.045112 AND 18.048698 AND dec BETWEEN -31.564318 AND -31.561262) OR (ra BETWEEN 18.470074 AND 18.473667 AND dec BETWEEN -31.752636 AND -31.749580) OR (ra BETWEEN 19.156703 AND 19.160302 AND dec BETWEEN -31.897276 AND -31.894220) OR (ra BETWEEN 18.925304 AND 18.928900 AND dec BETWEEN -31.808199 AND -31.805143) OR (ra BETWEEN 18.736704 AND 18.740282 AND dec BETWEEN -31.354043 AND -31.350987) OR (ra BETWEEN 18.899649 AND 18.903248 AND dec BETWEEN -31.899326 AND -31.896270) OR (ra BETWEEN 18.474172 AND 18.477750 AND dec BETWEEN -31.350477 AND -31.347422) OR (ra BETWEEN 18.182278 AND 18.185872 AND dec BETWEEN -31.778236 AND -31.775181) OR (ra BETWEEN 19.169095 AND 19.172691 AND dec BETWEEN -31.831725 AND -31.828669) OR (ra BETWEEN 18.879448 AND 18.883039 AND dec BETWEEN -31.698127 AND -31.695071) OR (ra BETWEEN 18.793930 AND 18.797531 AND dec BETWEEN -31.933252 AND -31.930197) OR (ra BETWEEN 18.554738 AND 18.558334 AND dec BETWEEN -31.843497 AND -31.840441) OR (ra BETWEEN 18.008695 AND 18.012255 AND dec BETWEEN -30.870179 AND -30.867123) OR (ra BETWEEN 19.513509 AND 19.517108 AND dec BETWEEN -31.920711 AND -31.917656))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 10,
+      "elapsed_s": 2.901,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-32.0_-30.0_b0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 18.381822 AND 18.385401 AND dec BETWEEN -31.375522 AND -31.372467) OR (ra BETWEEN 19.848901 AND 19.852493 AND dec BETWEEN -31.718069 AND -31.715013) OR (ra BETWEEN 18.280347 AND 18.283947 AND dec BETWEEN -31.929025 AND -31.925969) OR (ra BETWEEN 18.223289 AND 18.226887 AND dec BETWEEN -31.874318 AND -31.871263) OR (ra BETWEEN 19.266378 AND 19.269978 AND dec BETWEEN -31.918370 AND -31.915315) OR (ra BETWEEN 18.423975 AND 18.427552 AND dec BETWEEN -31.322200 AND -31.319145) OR (ra BETWEEN 18.444838 AND 18.448429 AND dec BETWEEN -31.714639 AND -31.711584) OR (ra BETWEEN 18.873520 AND 18.877116 AND dec BETWEEN -31.821903 AND -31.818847) OR (ra BETWEEN 18.406397 AND 18.409987 AND dec BETWEEN -31.643437 AND -31.640381) OR (ra BETWEEN 18.139099 AND 18.142671 AND dec BETWEEN -31.201114 AND -31.198058) OR (ra BETWEEN 18.868579 AND 18.872171 AND dec BETWEEN -31.737550 AND -31.734494) OR (ra BETWEEN 19.311445 AND 19.315040 AND dec BETWEEN -31.789901 AND -31.786846) OR (ra BETWEEN 18.957501 AND 18.961098 AND dec BETWEEN -31.852812 AND -31.849757) OR (ra BETWEEN 18.135533 AND 18.139131 AND dec BETWEEN -31.864808 AND -31.861753) OR (ra BETWEEN 19.904415 AND 19.908006 AND dec BETWEEN -31.680053 AND -31.676997) OR (ra BETWEEN 18.293892 AND 18.297486 AND dec BETWEEN -31.760158 AND -31.757103) OR (ra BETWEEN 19.075352 AND 19.078953 AND dec BETWEEN -31.941025 AND -31.937969) OR (ra BETWEEN 19.573932 AND 19.577528 AND dec BETWEEN -31.814719 AND -31.811663) OR (ra BETWEEN 18.180930 AND 18.184524 AND dec BETWEEN -31.773500 AND -31.770445) OR (ra BETWEEN 18.208608 AND 18.212190 AND dec BETWEEN -31.468870 AND -31.465814) OR (ra BETWEEN 18.101731 AND 18.105331 AND dec BETWEEN -31.938242 AND -31.935186) OR (ra BETWEEN 19.263885 AND 19.267481 AND dec BETWEEN -31.812849 AND -31.809793) OR (ra BETWEEN 19.275303 AND 19.278905 AND dec BETWEEN -31.986405 AND -31.983349) OR (ra BETWEEN 18.851239 AND 18.854825 AND dec BETWEEN -31.561742 AND -31.558686) OR (ra BETWEEN 18.343739 AND 18.347337 AND dec BETWEEN -31.870220 AND -31.867164))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 11,
+      "elapsed_s": 2.667,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-32.0_-30.0_b25"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 500\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -30.0 AND -28.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0\n  AND rchisq_g > 1.8\n  AND (rchisq_g / CASE WHEN rchisq_z > 0.5 THEN rchisq_z ELSE 0.5 END) > 1.25\nORDER BY rchisq_g DESC",
+      "rows_returned": 5,
+      "elapsed_s": 18.492,
+      "name": "subquery_a_tile_ra18.0_20.0_dec-30.0_-28.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 400\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -30.0 AND -28.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0",
+      "rows_returned": 400,
+      "elapsed_s": 16.176,
+      "name": "etg_base_tile_ra18.0_20.0_dec-30.0_-28.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 18.349694 AND 18.353208 AND dec BETWEEN -29.610366 AND -29.607310) OR (ra BETWEEN 19.237732 AND 19.241255 AND dec BETWEEN -29.847254 AND -29.844198) OR (ra BETWEEN 19.622300 AND 19.625815 AND dec BETWEEN -29.633624 AND -29.630569) OR (ra BETWEEN 19.857562 AND 19.861087 AND dec BETWEEN -29.894630 AND -29.891574) OR (ra BETWEEN 19.478936 AND 19.482454 AND dec BETWEEN -29.736111 AND -29.733056) OR (ra BETWEEN 19.852001 AND 19.855526 AND dec BETWEEN -29.901233 AND -29.898178) OR (ra BETWEEN 18.180940 AND 18.184465 AND dec BETWEEN -29.908422 AND -29.905367) OR (ra BETWEEN 18.478466 AND 18.481976 AND dec BETWEEN -29.481332 AND -29.478277) OR (ra BETWEEN 19.080459 AND 19.083981 AND dec BETWEEN -29.818526 AND -29.815471) OR (ra BETWEEN 18.251135 AND 18.254663 AND dec BETWEEN -29.991641 AND -29.988586) OR (ra BETWEEN 18.952911 AND 18.956429 AND dec BETWEEN -29.695303 AND -29.692247) OR (ra BETWEEN 18.191970 AND 18.195498 AND dec BETWEEN -29.996875 AND -29.993819) OR (ra BETWEEN 18.841950 AND 18.845466 AND dec BETWEEN -29.652112 AND -29.649056) OR (ra BETWEEN 19.679971 AND 19.683486 AND dec BETWEEN -29.610545 AND -29.607489) OR (ra BETWEEN 18.021494 AND 18.025016 AND dec BETWEEN -29.814739 AND -29.811684) OR (ra BETWEEN 18.419041 AND 18.422565 AND dec BETWEEN -29.896213 AND -29.893157) OR (ra BETWEEN 18.090898 AND 18.094418 AND dec BETWEEN -29.786701 AND -29.783645) OR (ra BETWEEN 19.124954 AND 19.128476 AND dec BETWEEN -29.818161 AND -29.815106) OR (ra BETWEEN 18.789627 AND 18.793143 AND dec BETWEEN -29.653982 AND -29.650927) OR (ra BETWEEN 19.740597 AND 19.744109 AND dec BETWEEN -29.538166 AND -29.535111) OR (ra BETWEEN 19.431531 AND 19.435056 AND dec BETWEEN -29.892389 AND -29.889333) OR (ra BETWEEN 18.347316 AND 18.350830 AND dec BETWEEN -29.601762 AND -29.598707) OR (ra BETWEEN 18.392282 AND 18.395790 AND dec BETWEEN -29.427493 AND -29.424437) OR (ra BETWEEN 18.027683 AND 18.031211 AND dec BETWEEN -29.985654 AND -29.982598) OR (ra BETWEEN 19.974363 AND 19.977887 AND dec BETWEEN -29.881911 AND -29.878856))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 16,
+      "elapsed_s": 2.503,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-30.0_-28.0_b0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 18.072391 AND 18.075905 AND dec BETWEEN -29.593773 AND -29.590717) OR (ra BETWEEN 19.128237 AND 19.131759 AND dec BETWEEN -29.822362 AND -29.819307) OR (ra BETWEEN 18.743260 AND 18.746784 AND dec BETWEEN -29.855929 AND -29.852874) OR (ra BETWEEN 18.132628 AND 18.136148 AND dec BETWEEN -29.784908 AND -29.781852) OR (ra BETWEEN 18.338900 AND 18.342413 AND dec BETWEEN -29.568134 AND -29.565078) OR (ra BETWEEN 18.452793 AND 18.456306 AND dec BETWEEN -29.560455 AND -29.557399) OR (ra BETWEEN 19.130044 AND 19.133569 AND dec BETWEEN -29.916069 AND -29.913014) OR (ra BETWEEN 19.012203 AND 19.015726 AND dec BETWEEN -29.853429 AND -29.850374) OR (ra BETWEEN 18.883169 AND 18.886695 AND dec BETWEEN -29.937337 AND -29.934281) OR (ra BETWEEN 18.918555 AND 18.922070 AND dec BETWEEN -29.620453 AND -29.617397) OR (ra BETWEEN 19.365948 AND 19.369461 AND dec BETWEEN -29.572027 AND -29.568971) OR (ra BETWEEN 18.098583 AND 18.102104 AND dec BETWEEN -29.800194 AND -29.797138) OR (ra BETWEEN 18.147874 AND 18.151391 AND dec BETWEEN -29.666859 AND -29.663803) OR (ra BETWEEN 18.032013 AND 18.035535 AND dec BETWEEN -29.836944 AND -29.833889) OR (ra BETWEEN 18.531472 AND 18.534992 AND dec BETWEEN -29.771203 AND -29.768147) OR (ra BETWEEN 18.829877 AND 18.833401 AND dec BETWEEN -29.876482 AND -29.873427) OR (ra BETWEEN 19.044223 AND 19.047739 AND dec BETWEEN -29.659721 AND -29.656665) OR (ra BETWEEN 19.486796 AND 19.490315 AND dec BETWEEN -29.730941 AND -29.727886) OR (ra BETWEEN 19.123987 AND 19.127509 AND dec BETWEEN -29.815312 AND -29.812256) OR (ra BETWEEN 19.960010 AND 19.963534 AND dec BETWEEN -29.880139 AND -29.877083) OR (ra BETWEEN 18.824209 AND 18.827734 AND dec BETWEEN -29.912330 AND -29.909274) OR (ra BETWEEN 19.769025 AND 19.772552 AND dec BETWEEN -29.963403 AND -29.960348) OR (ra BETWEEN 18.699510 AND 18.703030 AND dec BETWEEN -29.778071 AND -29.775015) OR (ra BETWEEN 19.344736 AND 19.348253 AND dec BETWEEN -29.693714 AND -29.690659) OR (ra BETWEEN 19.667643 AND 19.671157 AND dec BETWEEN -29.613423 AND -29.610367))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 8,
+      "elapsed_s": 3.27,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-30.0_-28.0_b25"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 500\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -28.0 AND -26.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0\n  AND rchisq_g > 1.8\n  AND (rchisq_g / CASE WHEN rchisq_z > 0.5 THEN rchisq_z ELSE 0.5 END) > 1.25\nORDER BY rchisq_g DESC",
+      "rows_returned": 2,
+      "elapsed_s": 19.766,
+      "name": "subquery_a_tile_ra18.0_20.0_dec-28.0_-26.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 400\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -28.0 AND -26.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0",
+      "rows_returned": 400,
+      "elapsed_s": 16.149,
+      "name": "etg_base_tile_ra18.0_20.0_dec-28.0_-26.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 18.912148 AND 18.915602 AND dec BETWEEN -27.777126 AND -27.774071) OR (ra BETWEEN 18.765579 AND 18.769012 AND dec BETWEEN -27.139091 AND -27.136035) OR (ra BETWEEN 18.219111 AND 18.222563 AND dec BETWEEN -27.751584 AND -27.748528) OR (ra BETWEEN 18.780730 AND 18.784170 AND dec BETWEEN -27.325086 AND -27.322031) OR (ra BETWEEN 18.655843 AND 18.659288 AND dec BETWEEN -27.499951 AND -27.496895) OR (ra BETWEEN 18.295100 AND 18.298552 AND dec BETWEEN -27.720224 AND -27.717168) OR (ra BETWEEN 18.326320 AND 18.329750 AND dec BETWEEN -27.023829 AND -27.020773) OR (ra BETWEEN 18.945847 AND 18.949278 AND dec BETWEEN -27.038420 AND -27.035364) OR (ra BETWEEN 18.764249 AND 18.767685 AND dec BETWEEN -27.190515 AND -27.187459) OR (ra BETWEEN 18.132572 AND 18.136030 AND dec BETWEEN -27.925697 AND -27.922642) OR (ra BETWEEN 18.054233 AND 18.057681 AND dec BETWEEN -27.600465 AND -27.597409) OR (ra BETWEEN 18.473155 AND 18.476602 AND dec BETWEEN -27.547774 AND -27.544718) OR (ra BETWEEN 18.049707 AND 18.053144 AND dec BETWEEN -27.272148 AND -27.269093) OR (ra BETWEEN 18.945667 AND 18.949119 AND dec BETWEEN -27.717672 AND -27.714617) OR (ra BETWEEN 18.813448 AND 18.816905 AND dec BETWEEN -27.908124 AND -27.905069) OR (ra BETWEEN 18.533466 AND 18.536913 AND dec BETWEEN -27.572734 AND -27.569678) OR (ra BETWEEN 18.374335 AND 18.377785 AND dec BETWEEN -27.646910 AND -27.643854) OR (ra BETWEEN 18.251638 AND 18.255061 AND dec BETWEEN -26.783670 AND -26.780615) OR (ra BETWEEN 18.276201 AND 18.279650 AND dec BETWEEN -27.617970 AND -27.614915) OR (ra BETWEEN 18.228163 AND 18.231615 AND dec BETWEEN -27.716484 AND -27.713428) OR (ra BETWEEN 18.089519 AND 18.092975 AND dec BETWEEN -27.875192 AND -27.872136) OR (ra BETWEEN 18.379038 AND 18.382490 AND dec BETWEEN -27.731822 AND -27.728766) OR (ra BETWEEN 18.225367 AND 18.228811 AND dec BETWEEN -27.478773 AND -27.475717) OR (ra BETWEEN 18.462434 AND 18.465874 AND dec BETWEEN -27.331702 AND -27.328647) OR (ra BETWEEN 18.342146 AND 18.345605 AND dec BETWEEN -27.929123 AND -27.926068))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 18,
+      "elapsed_s": 2.354,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-28.0_-26.0_b0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 18.839449 AND 18.842885 AND dec BETWEEN -27.223678 AND -27.220623) OR (ra BETWEEN 18.854070 AND 18.857526 AND dec BETWEEN -27.851397 AND -27.848342) OR (ra BETWEEN 18.229136 AND 18.232586 AND dec BETWEEN -27.679040 AND -27.675984) OR (ra BETWEEN 18.511816 AND 18.515268 AND dec BETWEEN -27.740043 AND -27.736987) OR (ra BETWEEN 18.624871 AND 18.628322 AND dec BETWEEN -27.714640 AND -27.711585) OR (ra BETWEEN 18.936359 AND 18.939810 AND dec BETWEEN -27.698916 AND -27.695860) OR (ra BETWEEN 18.272210 AND 18.275647 AND dec BETWEEN -27.272855 AND -27.269800) OR (ra BETWEEN 18.090499 AND 18.093935 AND dec BETWEEN -27.191540 AND -27.188484) OR (ra BETWEEN 18.587418 AND 18.590857 AND dec BETWEEN -27.314683 AND -27.311628) OR (ra BETWEEN 18.104588 AND 18.108033 AND dec BETWEEN -27.502018 AND -27.498962) OR (ra BETWEEN 18.129324 AND 18.132748 AND dec BETWEEN -26.840431 AND -26.837375) OR (ra BETWEEN 18.215497 AND 18.218950 AND dec BETWEEN -27.760477 AND -27.757421) OR (ra BETWEEN 18.231531 AND 18.234982 AND dec BETWEEN -27.710324 AND -27.707268) OR (ra BETWEEN 18.033960 AND 18.037389 AND dec BETWEEN -26.986300 AND -26.983244) OR (ra BETWEEN 18.047656 AND 18.051110 AND dec BETWEEN -27.793573 AND -27.790518) OR (ra BETWEEN 18.428710 AND 18.432166 AND dec BETWEEN -27.844549 AND -27.841493) OR (ra BETWEEN 18.711618 AND 18.715078 AND dec BETWEEN -27.965178 AND -27.962123) OR (ra BETWEEN 18.253455 AND 18.256889 AND dec BETWEEN -27.142646 AND -27.139590) OR (ra BETWEEN 18.169385 AND 18.172812 AND dec BETWEEN -26.933128 AND -26.930073) OR (ra BETWEEN 18.840486 AND 18.843937 AND dec BETWEEN -27.715002 AND -27.711946) OR (ra BETWEEN 18.052527 AND 18.055978 AND dec BETWEEN -27.673076 AND -27.670021) OR (ra BETWEEN 18.777399 AND 18.780841 AND dec BETWEEN -27.422804 AND -27.419748) OR (ra BETWEEN 18.950569 AND 18.954013 AND dec BETWEEN -27.469703 AND -27.466648) OR (ra BETWEEN 18.460087 AND 18.463532 AND dec BETWEEN -27.519916 AND -27.516861) OR (ra BETWEEN 18.869474 AND 18.872915 AND dec BETWEEN -27.380137 AND -27.377082))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 8,
+      "elapsed_s": 2.39,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-28.0_-26.0_b25"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 500\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -26.0 AND -24.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0\n  AND rchisq_g > 1.8\n  AND (rchisq_g / CASE WHEN rchisq_z > 0.5 THEN rchisq_z ELSE 0.5 END) > 1.25\nORDER BY rchisq_g DESC",
+      "rows_returned": 1,
+      "elapsed_s": 17.343,
+      "name": "subquery_a_tile_ra18.0_20.0_dec-26.0_-24.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 400\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -26.0 AND -24.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0",
+      "rows_returned": 400,
+      "elapsed_s": 15.563,
+      "name": "etg_base_tile_ra18.0_20.0_dec-26.0_-24.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 18.350619 AND 18.354011 AND dec BETWEEN -25.728390 AND -25.725334) OR (ra BETWEEN 18.880684 AND 18.884076 AND dec BETWEEN -25.726199 AND -25.723144) OR (ra BETWEEN 19.975977 AND 19.979355 AND dec BETWEEN -25.238042 AND -25.234987) OR (ra BETWEEN 18.595276 AND 18.598669 AND dec BETWEEN -25.779269 AND -25.776213) OR (ra BETWEEN 18.393785 AND 18.397183 AND dec BETWEEN -25.953208 AND -25.950152) OR (ra BETWEEN 19.819800 AND 19.823178 AND dec BETWEEN -25.256184 AND -25.253128) OR (ra BETWEEN 19.165202 AND 19.168586 AND dec BETWEEN -25.449835 AND -25.446780) OR (ra BETWEEN 18.569594 AND 18.572979 AND dec BETWEEN -25.478417 AND -25.475362) OR (ra BETWEEN 19.818560 AND 19.821938 AND dec BETWEEN -25.257209 AND -25.254154) OR (ra BETWEEN 18.760468 AND 18.763863 AND dec BETWEEN -25.854806 AND -25.851750) OR (ra BETWEEN 18.845057 AND 18.848450 AND dec BETWEEN -25.772303 AND -25.769247) OR (ra BETWEEN 18.382959 AND 18.386357 AND dec BETWEEN -25.942227 AND -25.939171) OR (ra BETWEEN 18.090820 AND 18.094212 AND dec BETWEEN -25.751856 AND -25.748800) OR (ra BETWEEN 19.254203 AND 19.257583 AND dec BETWEEN -25.313252 AND -25.310196) OR (ra BETWEEN 18.085523 AND 18.088918 AND dec BETWEEN -25.843674 AND -25.840618) OR (ra BETWEEN 19.187261 AND 19.190650 AND dec BETWEEN -25.636449 AND -25.633394) OR (ra BETWEEN 19.275505 AND 19.278890 AND dec BETWEEN -25.510106 AND -25.507051) OR (ra BETWEEN 18.763291 AND 18.766684 AND dec BETWEEN -25.768633 AND -25.765578) OR (ra BETWEEN 19.922629 AND 19.926008 AND dec BETWEEN -25.264845 AND -25.261790) OR (ra BETWEEN 19.144030 AND 19.147417 AND dec BETWEEN -25.581308 AND -25.578252) OR (ra BETWEEN 18.162817 AND 18.166213 AND dec BETWEEN -25.895177 AND -25.892122) OR (ra BETWEEN 18.246909 AND 18.250299 AND dec BETWEEN -25.652822 AND -25.649766) OR (ra BETWEEN 19.534523 AND 19.537904 AND dec BETWEEN -25.344248 AND -25.341192) OR (ra BETWEEN 18.110617 AND 18.113998 AND dec BETWEEN -25.343257 AND -25.340202) OR (ra BETWEEN 18.267956 AND 18.271348 AND dec BETWEEN -25.740798 AND -25.737742))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 12,
+      "elapsed_s": 2.114,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-26.0_-24.0_b0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 19.282374 AND 19.285755 AND dec BETWEEN -25.345795 AND -25.342740) OR (ra BETWEEN 19.910339 AND 19.913716 AND dec BETWEEN -25.206498 AND -25.203443) OR (ra BETWEEN 19.578158 AND 19.581554 AND dec BETWEEN -25.876097 AND -25.873041) OR (ra BETWEEN 18.273247 AND 18.276641 AND dec BETWEEN -25.817958 AND -25.814902) OR (ra BETWEEN 18.119666 AND 18.123039 AND dec BETWEEN -25.059838 AND -25.056783) OR (ra BETWEEN 19.777391 AND 19.780771 AND dec BETWEEN -25.286053 AND -25.282998) OR (ra BETWEEN 19.041805 AND 19.045194 AND dec BETWEEN -25.650843 AND -25.647788) OR (ra BETWEEN 19.861478 AND 19.864869 AND dec BETWEEN -25.705565 AND -25.702509) OR (ra BETWEEN 19.209266 AND 19.212664 AND dec BETWEEN -25.914444 AND -25.911388) OR (ra BETWEEN 19.690809 AND 19.694190 AND dec BETWEEN -25.324973 AND -25.321917) OR (ra BETWEEN 18.453593 AND 18.456984 AND dec BETWEEN -25.708584 AND -25.705529) OR (ra BETWEEN 18.879783 AND 18.883179 AND dec BETWEEN -25.862264 AND -25.859208) OR (ra BETWEEN 19.485220 AND 19.488618 AND dec BETWEEN -25.949492 AND -25.946436) OR (ra BETWEEN 18.037543 AND 18.040932 AND dec BETWEEN -25.634350 AND -25.631294) OR (ra BETWEEN 19.277349 AND 19.280740 AND dec BETWEEN -25.707808 AND -25.704752) OR (ra BETWEEN 18.954993 AND 18.958386 AND dec BETWEEN -25.778889 AND -25.775834) OR (ra BETWEEN 18.022041 AND 18.025419 AND dec BETWEEN -25.235729 AND -25.232674) OR (ra BETWEEN 19.710258 AND 19.713658 AND dec BETWEEN -25.997881 AND -25.994825) OR (ra BETWEEN 18.926392 AND 18.929784 AND dec BETWEEN -25.729947 AND -25.726892) OR (ra BETWEEN 18.289138 AND 18.292530 AND dec BETWEEN -25.735003 AND -25.731948) OR (ra BETWEEN 18.321133 AND 18.324516 AND dec BETWEEN -25.440261 AND -25.437205) OR (ra BETWEEN 19.559565 AND 19.562958 AND dec BETWEEN -25.787680 AND -25.784624) OR (ra BETWEEN 19.650110 AND 19.653493 AND dec BETWEEN -25.418943 AND -25.415887) OR (ra BETWEEN 19.263475 AND 19.266863 AND dec BETWEEN -25.577244 AND -25.574188) OR (ra BETWEEN 18.078839 AND 18.082227 AND dec BETWEEN -25.609443 AND -25.606387))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 8,
+      "elapsed_s": 2.3,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-26.0_-24.0_b25"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 500\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -24.0 AND -22.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0\n  AND rchisq_g > 1.8\n  AND (rchisq_g / CASE WHEN rchisq_z > 0.5 THEN rchisq_z ELSE 0.5 END) > 1.25\nORDER BY rchisq_g DESC",
+      "rows_returned": 5,
+      "elapsed_s": 16.976,
+      "name": "subquery_a_tile_ra18.0_20.0_dec-24.0_-22.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 400\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -24.0 AND -22.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0",
+      "rows_returned": 400,
+      "elapsed_s": 15.025,
+      "name": "etg_base_tile_ra18.0_20.0_dec-24.0_-22.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 18.313969 AND 18.317298 AND dec BETWEEN -23.415210 AND -23.412155) OR (ra BETWEEN 18.216997 AND 18.220334 AND dec BETWEEN -23.728887 AND -23.725831) OR (ra BETWEEN 18.481705 AND 18.485039 AND dec BETWEEN -23.590197 AND -23.587141) OR (ra BETWEEN 18.335620 AND 18.338956 AND dec BETWEEN -23.627345 AND -23.624289) OR (ra BETWEEN 18.719848 AND 18.723189 AND dec BETWEEN -23.876880 AND -23.873825) OR (ra BETWEEN 18.234750 AND 18.238092 AND dec BETWEEN -23.871426 AND -23.868370) OR (ra BETWEEN 18.234150 AND 18.237492 AND dec BETWEEN -23.917030 AND -23.913975) OR (ra BETWEEN 18.274351 AND 18.277688 AND dec BETWEEN -23.700010 AND -23.696955) OR (ra BETWEEN 18.585897 AND 18.589239 AND dec BETWEEN -23.881883 AND -23.878828) OR (ra BETWEEN 18.745523 AND 18.748857 AND dec BETWEEN -23.585777 AND -23.582722) OR (ra BETWEEN 18.653303 AND 18.656630 AND dec BETWEEN -23.344776 AND -23.341720) OR (ra BETWEEN 18.313281 AND 18.316610 AND dec BETWEEN -23.381757 AND -23.378702) OR (ra BETWEEN 19.333815 AND 19.337156 AND dec BETWEEN -23.878819 AND -23.875764) OR (ra BETWEEN 18.679365 AND 18.682707 AND dec BETWEEN -23.871900 AND -23.868844) OR (ra BETWEEN 18.219637 AND 18.222972 AND dec BETWEEN -23.622813 AND -23.619757) OR (ra BETWEEN 18.499399 AND 18.502734 AND dec BETWEEN -23.644110 AND -23.641054) OR (ra BETWEEN 18.833870 AND 18.837214 AND dec BETWEEN -23.998680 AND -23.995625) OR (ra BETWEEN 18.515817 AND 18.519156 AND dec BETWEEN -23.767594 AND -23.764539) OR (ra BETWEEN 18.237518 AND 18.240858 AND dec BETWEEN -23.794818 AND -23.791763) OR (ra BETWEEN 18.545793 AND 18.549121 AND dec BETWEEN -23.361195 AND -23.358140) OR (ra BETWEEN 18.100439 AND 18.103773 AND dec BETWEEN -23.576477 AND -23.573422) OR (ra BETWEEN 19.370661 AND 19.374004 AND dec BETWEEN -23.917353 AND -23.914297) OR (ra BETWEEN 18.582221 AND 18.585547 AND dec BETWEEN -23.252097 AND -23.249042) OR (ra BETWEEN 18.224381 AND 18.227723 AND dec BETWEEN -23.909095 AND -23.906040) OR (ra BETWEEN 18.414968 AND 18.418306 AND dec BETWEEN -23.760994 AND -23.757938))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 18,
+      "elapsed_s": 2.09,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-24.0_-22.0_b0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 18.904976 AND 18.908315 AND dec BETWEEN -23.790562 AND -23.787507) OR (ra BETWEEN 18.724059 AND 18.727392 AND dec BETWEEN -23.558093 AND -23.555037) OR (ra BETWEEN 18.503112 AND 18.506447 AND dec BETWEEN -23.615196 AND -23.612140) OR (ra BETWEEN 18.270628 AND 18.273966 AND dec BETWEEN -23.713626 AND -23.710570) OR (ra BETWEEN 19.383168 AND 19.386510 AND dec BETWEEN -23.890114 AND -23.887059) OR (ra BETWEEN 18.896255 AND 18.899588 AND dec BETWEEN -23.557270 AND -23.554214) OR (ra BETWEEN 18.250781 AND 18.254118 AND dec BETWEEN -23.718642 AND -23.715587) OR (ra BETWEEN 18.516722 AND 18.520051 AND dec BETWEEN -23.372212 AND -23.369157) OR (ra BETWEEN 18.571527 AND 18.574866 AND dec BETWEEN -23.780256 AND -23.777201) OR (ra BETWEEN 18.465995 AND 18.469332 AND dec BETWEEN -23.736306 AND -23.733251) OR (ra BETWEEN 18.488205 AND 18.491546 AND dec BETWEEN -23.875177 AND -23.872121) OR (ra BETWEEN 19.958869 AND 19.962213 AND dec BETWEEN -23.969255 AND -23.966199) OR (ra BETWEEN 19.090927 AND 19.094272 AND dec BETWEEN -23.985438 AND -23.982383) OR (ra BETWEEN 18.524028 AND 18.527354 AND dec BETWEEN -23.258212 AND -23.255156) OR (ra BETWEEN 18.649562 AND 18.652897 AND dec BETWEEN -23.613240 AND -23.610185) OR (ra BETWEEN 18.678667 AND 18.681996 AND dec BETWEEN -23.385234 AND -23.382178) OR (ra BETWEEN 18.957845 AND 18.961174 AND dec BETWEEN -23.416817 AND -23.413761) OR (ra BETWEEN 19.834662 AND 19.838003 AND dec BETWEEN -23.837875 AND -23.834819) OR (ra BETWEEN 18.717148 AND 18.720490 AND dec BETWEEN -23.896159 AND -23.893104) OR (ra BETWEEN 18.701026 AND 18.704354 AND dec BETWEEN -23.335718 AND -23.332662) OR (ra BETWEEN 18.225195 AND 18.228531 AND dec BETWEEN -23.656186 AND -23.653130) OR (ra BETWEEN 18.702107 AND 18.705447 AND dec BETWEEN -23.810275 AND -23.807219) OR (ra BETWEEN 18.037417 AND 18.040758 AND dec BETWEEN -23.860841 AND -23.857785) OR (ra BETWEEN 18.734802 AND 18.738131 AND dec BETWEEN -23.378359 AND -23.375303) OR (ra BETWEEN 18.745279 AND 18.748608 AND dec BETWEEN -23.410761 AND -23.407705))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 13,
+      "elapsed_s": 2.393,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-24.0_-22.0_b25"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 500\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -22.0 AND -20.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0\n  AND rchisq_g > 1.8\n  AND (rchisq_g / CASE WHEN rchisq_z > 0.5 THEN rchisq_z ELSE 0.5 END) > 1.25\nORDER BY rchisq_g DESC",
+      "rows_returned": 9,
+      "elapsed_s": 16.214,
+      "name": "subquery_a_tile_ra18.0_20.0_dec-22.0_-20.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 400\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -22.0 AND -20.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0",
+      "rows_returned": 400,
+      "elapsed_s": 15.084,
+      "name": "etg_base_tile_ra18.0_20.0_dec-22.0_-20.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 18.008691 AND 18.011982 AND dec BETWEEN -21.803291 AND -21.800236) OR (ra BETWEEN 19.148262 AND 19.151556 AND dec BETWEEN -21.923755 AND -21.920699) OR (ra BETWEEN 18.107881 AND 18.111160 AND dec BETWEEN -21.257614 AND -21.254559) OR (ra BETWEEN 18.748210 AND 18.751488 AND dec BETWEEN -21.251775 AND -21.248720) OR (ra BETWEEN 19.098305 AND 19.101597 AND dec BETWEEN -21.829000 AND -21.825944) OR (ra BETWEEN 19.001047 AND 19.004340 AND dec BETWEEN -21.884848 AND -21.881793) OR (ra BETWEEN 18.391294 AND 18.394579 AND dec BETWEEN -21.549740 AND -21.546685) OR (ra BETWEEN 18.297296 AND 18.300577 AND dec BETWEEN -21.370464 AND -21.367409) OR (ra BETWEEN 18.452588 AND 18.455872 AND dec BETWEEN -21.500368 AND -21.497313) OR (ra BETWEEN 18.438578 AND 18.441865 AND dec BETWEEN -21.658999 AND -21.655944) OR (ra BETWEEN 18.136216 AND 18.139504 AND dec BETWEEN -21.685043 AND -21.681987) OR (ra BETWEEN 18.633307 AND 18.636592 AND dec BETWEEN -21.568646 AND -21.565590) OR (ra BETWEEN 18.553077 AND 18.556355 AND dec BETWEEN -21.205029 AND -21.201973) OR (ra BETWEEN 19.388359 AND 19.391653 AND dec BETWEEN -21.944350 AND -21.941294) OR (ra BETWEEN 18.569180 AND 18.572461 AND dec BETWEEN -21.354887 AND -21.351832) OR (ra BETWEEN 18.271457 AND 18.274736 AND dec BETWEEN -21.279769 AND -21.276713) OR (ra BETWEEN 18.319110 AND 18.322391 AND dec BETWEEN -21.362125 AND -21.359069) OR (ra BETWEEN 18.774883 AND 18.778159 AND dec BETWEEN -21.156833 AND -21.153778) OR (ra BETWEEN 18.788335 AND 18.791614 AND dec BETWEEN -21.290985 AND -21.287930) OR (ra BETWEEN 18.883587 AND 18.886880 AND dec BETWEEN -21.897075 AND -21.894019) OR (ra BETWEEN 18.516925 AND 18.520221 AND dec BETWEEN -22.000758 AND -21.997703) OR (ra BETWEEN 18.145033 AND 18.148326 AND dec BETWEEN -21.900612 AND -21.897556) OR (ra BETWEEN 18.121968 AND 18.125246 AND dec BETWEEN -21.221178 AND -21.218122) OR (ra BETWEEN 18.938501 AND 18.941794 AND dec BETWEEN -21.888223 AND -21.885167) OR (ra BETWEEN 18.153640 AND 18.156931 AND dec BETWEEN -21.809341 AND -21.806286))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 12,
+      "elapsed_s": 2.418,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-22.0_-20.0_b0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 19.509796 AND 19.513091 AND dec BETWEEN -21.969269 AND -21.966214) OR (ra BETWEEN 18.612005 AND 18.615287 AND dec BETWEEN -21.414983 AND -21.411928) OR (ra BETWEEN 18.487712 AND 18.490998 AND dec BETWEEN -21.604011 AND -21.600956) OR (ra BETWEEN 18.792579 AND 18.795864 AND dec BETWEEN -21.505643 AND -21.502587) OR (ra BETWEEN 18.363179 AND 18.366471 AND dec BETWEEN -21.834489 AND -21.831433) OR (ra BETWEEN 18.743701 AND 18.746976 AND dec BETWEEN -21.068484 AND -21.065428) OR (ra BETWEEN 18.675439 AND 18.678719 AND dec BETWEEN -21.312860 AND -21.309804) OR (ra BETWEEN 18.986470 AND 18.989764 AND dec BETWEEN -21.927076 AND -21.924021) OR (ra BETWEEN 18.730792 AND 18.734074 AND dec BETWEEN -21.398147 AND -21.395092) OR (ra BETWEEN 18.842640 AND 18.845919 AND dec BETWEEN -21.277993 AND -21.274937) OR (ra BETWEEN 18.684672 AND 18.687950 AND dec BETWEEN -21.242419 AND -21.239364) OR (ra BETWEEN 18.049552 AND 18.052840 AND dec BETWEEN -21.675025 AND -21.671969) OR (ra BETWEEN 18.183377 AND 18.186666 AND dec BETWEEN -21.722333 AND -21.719278) OR (ra BETWEEN 19.098895 AND 19.102186 AND dec BETWEEN -21.793211 AND -21.790155) OR (ra BETWEEN 18.652853 AND 18.656139 AND dec BETWEEN -21.584070 AND -21.581015) OR (ra BETWEEN 18.287784 AND 18.291065 AND dec BETWEEN -21.353224 AND -21.350169) OR (ra BETWEEN 18.915305 AND 18.918581 AND dec BETWEEN -21.165345 AND -21.162290) OR (ra BETWEEN 18.776782 AND 18.780058 AND dec BETWEEN -21.147802 AND -21.144747) OR (ra BETWEEN 18.516237 AND 18.519524 AND dec BETWEEN -21.661191 AND -21.658135) OR (ra BETWEEN 18.780842 AND 18.784133 AND dec BETWEEN -21.819047 AND -21.815991) OR (ra BETWEEN 18.102037 AND 18.105319 AND dec BETWEEN -21.427406 AND -21.424350) OR (ra BETWEEN 18.475965 AND 18.479242 AND dec BETWEEN -21.180175 AND -21.177119) OR (ra BETWEEN 18.372096 AND 18.375390 AND dec BETWEEN -21.908410 AND -21.905354) OR (ra BETWEEN 18.696768 AND 18.700048 AND dec BETWEEN -21.306194 AND -21.303139) OR (ra BETWEEN 18.331080 AND 18.334370 AND dec BETWEEN -21.775294 AND -21.772239))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 5,
+      "elapsed_s": 2.249,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-22.0_-20.0_b25"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 500\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -20.0 AND -18.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0\n  AND rchisq_g > 1.8\n  AND (rchisq_g / CASE WHEN rchisq_z > 0.5 THEN rchisq_z ELSE 0.5 END) > 1.25\nORDER BY rchisq_g DESC",
+      "rows_returned": 5,
+      "elapsed_s": 17.727,
+      "name": "subquery_a_tile_ra18.0_20.0_dec-20.0_-18.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 400\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 18.0 AND 20.0\n  AND dec BETWEEN -20.0 AND -18.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0",
+      "rows_returned": 400,
+      "elapsed_s": 15.848,
+      "name": "etg_base_tile_ra18.0_20.0_dec-20.0_-18.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 18.049080 AND 18.052327 AND dec BETWEEN -19.764698 AND -19.761642) OR (ra BETWEEN 18.215410 AND 18.218653 AND dec BETWEEN -19.596451 AND -19.593396) OR (ra BETWEEN 19.090392 AND 19.093643 AND dec BETWEEN -19.956226 AND -19.953171) OR (ra BETWEEN 18.487853 AND 18.491103 AND dec BETWEEN -19.905535 AND -19.902480) OR (ra BETWEEN 18.024032 AND 18.027278 AND dec BETWEEN -19.770589 AND -19.767534) OR (ra BETWEEN 18.149796 AND 18.153038 AND dec BETWEEN -19.559979 AND -19.556923) OR (ra BETWEEN 19.320391 AND 19.323639 AND dec BETWEEN -19.847801 AND -19.844746) OR (ra BETWEEN 19.887736 AND 19.890982 AND dec BETWEEN -19.747640 AND -19.744584) OR (ra BETWEEN 18.533018 AND 18.536264 AND dec BETWEEN -19.724015 AND -19.720959) OR (ra BETWEEN 19.609867 AND 19.613115 AND dec BETWEEN -19.827843 AND -19.824788) OR (ra BETWEEN 19.390282 AND 19.393528 AND dec BETWEEN -19.752576 AND -19.749521) OR (ra BETWEEN 18.020544 AND 18.023787 AND dec BETWEEN -19.562746 AND -19.559691) OR (ra BETWEEN 18.352061 AND 18.355299 AND dec BETWEEN -19.343817 AND -19.340761) OR (ra BETWEEN 18.568136 AND 18.571385 AND dec BETWEEN -19.904685 AND -19.901629) OR (ra BETWEEN 18.129540 AND 18.132785 AND dec BETWEEN -19.684015 AND -19.680959) OR (ra BETWEEN 18.042135 AND 18.045367 AND dec BETWEEN -19.008946 AND -19.005890) OR (ra BETWEEN 19.643143 AND 19.646388 AND dec BETWEEN -19.657635 AND -19.654580) OR (ra BETWEEN 18.212460 AND 18.215705 AND dec BETWEEN -19.669893 AND -19.666838) OR (ra BETWEEN 19.489207 AND 19.492448 AND dec BETWEEN -19.505078 AND -19.502022) OR (ra BETWEEN 19.220539 AND 19.223783 AND dec BETWEEN -19.638075 AND -19.635019) OR (ra BETWEEN 19.136009 AND 19.139259 AND dec BETWEEN -19.934164 AND -19.931108) OR (ra BETWEEN 18.455057 AND 18.458308 AND dec BETWEEN -19.988684 AND -19.985628) OR (ra BETWEEN 18.451914 AND 18.455165 AND dec BETWEEN -19.985790 AND -19.982734) OR (ra BETWEEN 19.761277 AND 19.764525 AND dec BETWEEN -19.808679 AND -19.805623) OR (ra BETWEEN 18.129711 AND 18.132956 AND dec BETWEEN -19.703567 AND -19.700511))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 18,
+      "elapsed_s": 1.936,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-20.0_-18.0_b0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 18.450728 AND 18.453970 AND dec BETWEEN -19.520439 AND -19.517384) OR (ra BETWEEN 19.770810 AND 19.774054 AND dec BETWEEN -19.609419 AND -19.606363) OR (ra BETWEEN 19.090403 AND 19.093653 AND dec BETWEEN -19.923060 AND -19.920004) OR (ra BETWEEN 18.013683 AND 18.016920 AND dec BETWEEN -19.237540 AND -19.234484) OR (ra BETWEEN 18.554509 AND 18.557760 AND dec BETWEEN -19.976792 AND -19.973736) OR (ra BETWEEN 19.390221 AND 19.393466 AND dec BETWEEN -19.677508 AND -19.674453) OR (ra BETWEEN 19.308211 AND 19.311455 AND dec BETWEEN -19.606737 AND -19.603682) OR (ra BETWEEN 18.509513 AND 18.512756 AND dec BETWEEN -19.566028 AND -19.562972) OR (ra BETWEEN 19.748250 AND 19.751502 AND dec BETWEEN -19.982781 AND -19.979725) OR (ra BETWEEN 18.839011 AND 18.842254 AND dec BETWEEN -19.588277 AND -19.585221) OR (ra BETWEEN 19.402709 AND 19.405958 AND dec BETWEEN -19.865917 AND -19.862861) OR (ra BETWEEN 18.441287 AND 18.444537 AND dec BETWEEN -19.919213 AND -19.916158) OR (ra BETWEEN 18.378152 AND 18.381401 AND dec BETWEEN -19.845712 AND -19.842657) OR (ra BETWEEN 18.173926 AND 18.177177 AND dec BETWEEN -19.970892 AND -19.967836) OR (ra BETWEEN 18.235743 AND 18.238994 AND dec BETWEEN -19.970707 AND -19.967651) OR (ra BETWEEN 19.200001 AND 19.203251 AND dec BETWEEN -19.915710 AND -19.912655) OR (ra BETWEEN 19.870823 AND 19.874070 AND dec BETWEEN -19.777418 AND -19.774362) OR (ra BETWEEN 19.576966 AND 19.580208 AND dec BETWEEN -19.502466 AND -19.499411) OR (ra BETWEEN 19.173934 AND 19.177183 AND dec BETWEEN -19.830788 AND -19.827732) OR (ra BETWEEN 18.454148 AND 18.457400 AND dec BETWEEN -19.995809 AND -19.992753) OR (ra BETWEEN 18.044673 AND 18.047919 AND dec BETWEEN -19.745615 AND -19.742559) OR (ra BETWEEN 18.457178 AND 18.460430 AND dec BETWEEN -19.982841 AND -19.979785) OR (ra BETWEEN 19.410216 AND 19.413463 AND dec BETWEEN -19.771107 AND -19.768052) OR (ra BETWEEN 18.696666 AND 18.699917 AND dec BETWEEN -19.995163 AND -19.992107) OR (ra BETWEEN 18.201484 AND 18.204729 AND dec BETWEEN -19.665357 AND -19.662302))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 7,
+      "elapsed_s": 1.875,
+      "name": "blue_comp_tile_ra18.0_20.0_dec-20.0_-18.0_b25"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 500\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 20.0 AND 22.0\n  AND dec BETWEEN -34.0 AND -32.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0\n  AND rchisq_g > 1.8\n  AND (rchisq_g / CASE WHEN rchisq_z > 0.5 THEN rchisq_z ELSE 0.5 END) > 1.25\nORDER BY rchisq_g DESC",
+      "rows_returned": 2,
+      "elapsed_s": 16.854,
+      "name": "subquery_a_tile_ra20.0_22.0_dec-34.0_-32.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 400\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 20.0 AND 22.0\n  AND dec BETWEEN -34.0 AND -32.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0",
+      "rows_returned": 400,
+      "elapsed_s": 15.765,
+      "name": "etg_base_tile_ra20.0_22.0_dec-34.0_-32.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 20.295270 AND 20.298878 AND dec BETWEEN -32.133529 AND -32.130473) OR (ra BETWEEN 20.207116 AND 20.210736 AND dec BETWEEN -32.417807 AND -32.414752) OR (ra BETWEEN 20.086140 AND 20.089746 AND dec BETWEEN -32.091910 AND -32.088854) OR (ra BETWEEN 20.208917 AND 20.212525 AND dec BETWEEN -32.117450 AND -32.114395) OR (ra BETWEEN 20.385775 AND 20.389402 AND dec BETWEEN -32.587702 AND -32.584647) OR (ra BETWEEN 20.547464 AND 20.551100 AND dec BETWEEN -32.821745 AND -32.818689) OR (ra BETWEEN 20.325266 AND 20.328913 AND dec BETWEEN -33.110208 AND -33.107152) OR (ra BETWEEN 20.207896 AND 20.211504 AND dec BETWEEN -32.126842 AND -32.123786) OR (ra BETWEEN 20.265652 AND 20.269308 AND dec BETWEEN -33.304433 AND -33.301378) OR (ra BETWEEN 20.528049 AND 20.531703 AND dec BETWEEN -33.247713 AND -33.244658) OR (ra BETWEEN 20.398392 AND 20.402064 AND dec BETWEEN -33.697569 AND -33.694514) OR (ra BETWEEN 20.336318 AND 20.339942 AND dec BETWEEN -32.536073 AND -32.533018) OR (ra BETWEEN 20.117394 AND 20.121042 AND dec BETWEEN -33.133555 AND -33.130499) OR (ra BETWEEN 20.497546 AND 20.501203 AND dec BETWEEN -33.340583 AND -33.337528) OR (ra BETWEEN 20.459241 AND 20.462861 AND dec BETWEEN -32.435951 AND -32.432895) OR (ra BETWEEN 21.072774 AND 21.076453 AND dec BETWEEN -33.853374 AND -33.850318) OR (ra BETWEEN 20.262690 AND 20.266348 AND dec BETWEEN -33.344464 AND -33.341408) OR (ra BETWEEN 20.465620 AND 20.469226 AND dec BETWEEN -32.068481 AND -32.065425) OR (ra BETWEEN 20.208355 AND 20.211962 AND dec BETWEEN -32.113907 AND -32.110851) OR (ra BETWEEN 20.426869 AND 20.430542 AND dec BETWEEN -33.705022 AND -33.701967) OR (ra BETWEEN 20.336841 AND 20.340482 AND dec BETWEEN -32.951214 AND -32.948159) OR (ra BETWEEN 20.547601 AND 20.551234 AND dec BETWEEN -32.741318 AND -32.738263) OR (ra BETWEEN 20.174380 AND 20.178000 AND dec BETWEEN -32.430115 AND -32.427059) OR (ra BETWEEN 20.116624 AND 20.120277 AND dec BETWEEN -33.252477 AND -33.249421) OR (ra BETWEEN 20.361240 AND 20.364906 AND dec BETWEEN -33.560241 AND -33.557185))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 21,
+      "elapsed_s": 2.356,
+      "name": "blue_comp_tile_ra20.0_22.0_dec-34.0_-32.0_b0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT ls_id, brickid, objid, ra, dec, maskbits, ebv,\n       flux_g, flux_r, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ((ra BETWEEN 20.531012 AND 20.534676 AND dec BETWEEN -33.494511 AND -33.491455) OR (ra BETWEEN 21.204004 AND 21.207685 AND dec BETWEEN -33.892760 AND -33.889705) OR (ra BETWEEN 20.149438 AND 20.153071 AND dec BETWEEN -32.737183 AND -32.734127) OR (ra BETWEEN 20.171628 AND 20.175281 AND dec BETWEEN -33.233262 AND -33.230207) OR (ra BETWEEN 20.488488 AND 20.492137 AND dec BETWEEN -33.124870 AND -33.121814) OR (ra BETWEEN 20.385592 AND 20.389202 AND dec BETWEEN -32.185722 AND -32.182666) OR (ra BETWEEN 20.078261 AND 20.081933 AND dec BETWEEN -33.686422 AND -33.683367) OR (ra BETWEEN 20.290206 AND 20.293886 AND dec BETWEEN -33.859480 AND -33.856424) OR (ra BETWEEN 20.441068 AND 20.444716 AND dec BETWEEN -33.120434 AND -33.117379) OR (ra BETWEEN 20.077938 AND 20.081573 AND dec BETWEEN -32.788888 AND -32.785833) OR (ra BETWEEN 20.003185 AND 20.006859 AND dec BETWEEN -33.735553 AND -33.732498) OR (ra BETWEEN 20.256336 AND 20.259985 AND dec BETWEEN -33.151471 AND -33.148415) OR (ra BETWEEN 20.492717 AND 20.496394 AND dec BETWEEN -33.804994 AND -33.801939) OR (ra BETWEEN 20.803607 AND 20.807292 AND dec BETWEEN -33.990358 AND -33.987302) OR (ra BETWEEN 20.300148 AND 20.303753 AND dec BETWEEN -32.052284 AND -32.049228) OR (ra BETWEEN 20.203969 AND 20.207621 AND dec BETWEEN -33.205664 AND -33.202609) OR (ra BETWEEN 20.119582 AND 20.123237 AND dec BETWEEN -33.277262 AND -33.274207) OR (ra BETWEEN 20.299376 AND 20.303014 AND dec BETWEEN -32.876880 AND -32.873825) OR (ra BETWEEN 20.079268 AND 20.082873 AND dec BETWEEN -32.029225 AND -32.026169) OR (ra BETWEEN 20.005680 AND 20.009358 AND dec BETWEEN -33.830001 AND -33.826945) OR (ra BETWEEN 20.222966 AND 20.226639 AND dec BETWEEN -33.716839 AND -33.713784) OR (ra BETWEEN 20.117500 AND 20.121169 AND dec BETWEEN -33.628114 AND -33.625059) OR (ra BETWEEN 20.346538 AND 20.350160 AND dec BETWEEN -32.487331 AND -32.484276) OR (ra BETWEEN 20.258661 AND 20.262305 AND dec BETWEEN -33.030435 AND -33.027380) OR (ra BETWEEN 20.328294 AND 20.331928 AND dec BETWEEN -32.766183 AND -32.763128))\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND flux_g > 0 AND flux_r > 0\n  AND dered_mag_g BETWEEN 19.5 AND 23.8\n  AND (dered_mag_g - dered_mag_r) < 0.7",
+      "rows_returned": 16,
+      "elapsed_s": 2.202,
+      "name": "blue_comp_tile_ra20.0_22.0_dec-34.0_-32.0_b25"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 500\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 20.0 AND 22.0\n  AND dec BETWEEN -32.0 AND -30.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0\n  AND rchisq_g > 1.8\n  AND (rchisq_g / CASE WHEN rchisq_z > 0.5 THEN rchisq_z ELSE 0.5 END) > 1.25\nORDER BY rchisq_g DESC",
+      "rows_returned": 7,
+      "elapsed_s": 18.048,
+      "name": "subquery_a_tile_ra20.0_22.0_dec-32.0_-30.0"
+    },
+    {
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 400\n    ls_id, brickid, objid, ra, dec, type, sersic, shape_r, shape_e1, shape_e2,\n    maskbits, ebv, nobs_g, nobs_r, nobs_z, flux_g, flux_r, flux_z,\n    rchisq_g, rchisq_r, rchisq_z, dered_mag_g, dered_mag_r, dered_mag_z\nFROM ls_dr10.tractor\nWHERE ra BETWEEN 20.0 AND 22.0\n  AND dec BETWEEN -32.0 AND -30.0\n  AND dec BETWEEN -65.0 AND 32.0\n  AND ebv < 0.15\n  AND (maskbits = 0 OR maskbits = 4096)\n  AND (type = 'DEV' OR (type = 'SER' AND sersic >= 3.0))\n  AND SQRT(shape_e1 * shape_e1 + shape_e2 * shape_e2) < 0.45\n  AND nobs_g >= 2 AND nobs_r >= 2 AND nobs_z >= 2\n  AND dered_mag_r BETWEEN 16.5 AND 20.5\n  AND (dered_mag_g - dered_mag_r) > 1.1\n  AND (dered_mag_r - dered_mag_z) > 0.55\n  AND shape_r BETWEEN 0.6 AND 3.5\n  AND flux_g > 0 AND flux_r > 0 AND flux_z > 0\n  AND rchisq_z < 2.0",
+      "rows_returned": 400,
+      "elapsed_s": 14.708,
+      "name": "etg_base_tile_ra20.0_22.0_dec-32.0_-30.0"
+    },
+    {
+      "name": "nersc_survey_bricks_dr10_south",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/survey-bricks-dr10-south.fits.gz",
+      "adql_or_params": "survey-bricks-dr10-south.fits.gz",
+      "rows_returned": 366912,
+      "elapsed_s": 1.144
+    },
+    {
+      "name": "nersc_tractor_0201m307",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m307.fits",
+      "adql_or_params": "brickname=0201m307",
+      "rows_returned": 10886,
+      "elapsed_s": 16.073
+    },
+    {
+      "name": "nersc_tractor_0200m300",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m300.fits",
+      "adql_or_params": "brickname=0200m300",
+      "rows_returned": 9407,
+      "elapsed_s": 17.208
+    },
+    {
+      "name": "nersc_tractor_0200m315",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m315.fits",
+      "adql_or_params": "brickname=0200m315",
+      "rows_returned": 9254,
+      "elapsed_s": 17.245
+    },
+    {
+      "name": "nersc_tractor_0201m305",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m305.fits",
+      "adql_or_params": "brickname=0201m305",
+      "rows_returned": 10949,
+      "elapsed_s": 19.761
+    },
+    {
+      "name": "nersc_tractor_0200m317",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m317.fits",
+      "adql_or_params": "brickname=0200m317",
+      "rows_returned": 9694,
+      "elapsed_s": 22.766
+    },
+    {
+      "name": "nersc_tractor_0200m302",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m302.fits",
+      "adql_or_params": "brickname=0200m302",
+      "rows_returned": 10772,
+      "elapsed_s": 28.39
+    },
+    {
+      "name": "nersc_tractor_0200m287",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m287.fits",
+      "adql_or_params": "brickname=0200m287",
+      "rows_returned": 10403,
+      "elapsed_s": 6.464
+    },
+    {
+      "name": "nersc_tractor_0200m285",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m285.fits",
+      "adql_or_params": "brickname=0200m285",
+      "rows_returned": 10397,
+      "elapsed_s": 10.256
+    },
+    {
+      "name": "nersc_tractor_0201m290",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m290.fits",
+      "adql_or_params": "brickname=0201m290",
+      "rows_returned": 10414,
+      "elapsed_s": 12.342
+    },
+    {
+      "name": "nersc_tractor_0200m300",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m300.fits",
+      "adql_or_params": "brickname=0200m300",
+      "rows_returned": 9407,
+      "elapsed_s": 14.398
+    },
+    {
+      "name": "nersc_tractor_0201m292",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m292.fits",
+      "adql_or_params": "brickname=0201m292",
+      "rows_returned": 9620,
+      "elapsed_s": 17.809
+    },
+    {
+      "name": "nersc_tractor_0202m280",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0202m280.fits",
+      "adql_or_params": "brickname=0202m280",
+      "rows_returned": 10843,
+      "elapsed_s": 80.262
+    },
+    {
+      "name": "nersc_tractor_0200m272",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m272.fits",
+      "adql_or_params": "brickname=0200m272",
+      "rows_returned": 10409,
+      "elapsed_s": 5.295
+    },
+    {
+      "name": "nersc_tractor_0201m277",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m277.fits",
+      "adql_or_params": "brickname=0201m277",
+      "rows_returned": 11277,
+      "elapsed_s": 12.691
+    },
+    {
+      "name": "nersc_tractor_0201m275",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m275.fits",
+      "adql_or_params": "brickname=0201m275",
+      "rows_returned": 11383,
+      "elapsed_s": 13.452
+    },
+    {
+      "name": "nersc_tractor_0200m270",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m270.fits",
+      "adql_or_params": "brickname=0200m270",
+      "rows_returned": 10476,
+      "elapsed_s": 13.57
+    },
+    {
+      "name": "nersc_tractor_0201m262",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m262.fits",
+      "adql_or_params": "brickname=0201m262",
+      "rows_returned": 11454,
+      "elapsed_s": 13.611
+    },
+    {
+      "name": "nersc_tractor_0201m260",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m260.fits",
+      "adql_or_params": "brickname=0201m260",
+      "rows_returned": 11888,
+      "elapsed_s": 17.93
+    },
+    {
+      "name": "nersc_tractor_0201m242",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m242.fits",
+      "adql_or_params": "brickname=0201m242",
+      "rows_returned": 9493,
+      "elapsed_s": 6.981
+    },
+    {
+      "name": "nersc_tractor_0200m240",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m240.fits",
+      "adql_or_params": "brickname=0200m240",
+      "rows_returned": 10501,
+      "elapsed_s": 9.413
+    },
+    {
+      "name": "nersc_tractor_0200m252",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m252.fits",
+      "adql_or_params": "brickname=0200m252",
+      "rows_returned": 10520,
+      "elapsed_s": 16.444
+    },
+    {
+      "name": "nersc_tractor_0201m245",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m245.fits",
+      "adql_or_params": "brickname=0201m245",
+      "rows_returned": 10198,
+      "elapsed_s": 16.592
+    },
+    {
+      "name": "nersc_tractor_0200m257",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m257.fits",
+      "adql_or_params": "brickname=0200m257",
+      "rows_returned": 10829,
+      "elapsed_s": 17.54
+    },
+    {
+      "name": "nersc_tractor_0200m255",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m255.fits",
+      "adql_or_params": "brickname=0200m255",
+      "rows_returned": 11120,
+      "elapsed_s": 17.783
+    },
+    {
+      "name": "nersc_tractor_0200m237",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m237.fits",
+      "adql_or_params": "brickname=0200m237",
+      "rows_returned": 10914,
+      "elapsed_s": 9.991
+    },
+    {
+      "name": "nersc_tractor_0200m235",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m235.fits",
+      "adql_or_params": "brickname=0200m235",
+      "rows_returned": 9818,
+      "elapsed_s": 10.756
+    },
+    {
+      "name": "nersc_tractor_0201m225",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m225.fits",
+      "adql_or_params": "brickname=0201m225",
+      "rows_returned": 9922,
+      "elapsed_s": 15.278
+    },
+    {
+      "name": "nersc_tractor_0201m222",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m222.fits",
+      "adql_or_params": "brickname=0201m222",
+      "rows_returned": 10791,
+      "elapsed_s": 15.935
+    },
+    {
+      "name": "nersc_tractor_0200m220",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m220.fits",
+      "adql_or_params": "brickname=0200m220",
+      "rows_returned": 11431,
+      "elapsed_s": 16.473
+    },
+    {
+      "name": "nersc_tractor_0200m240",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m240.fits",
+      "adql_or_params": "brickname=0200m240",
+      "rows_returned": 10501,
+      "elapsed_s": 19.144
+    },
+    {
+      "name": "nersc_tractor_0200m200",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m200.fits",
+      "adql_or_params": "brickname=0200m200",
+      "rows_returned": 11692,
+      "elapsed_s": 14.833
+    },
+    {
+      "name": "nersc_tractor_0201m205",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m205.fits",
+      "adql_or_params": "brickname=0201m205",
+      "rows_returned": 11318,
+      "elapsed_s": 15.038
+    },
+    {
+      "name": "nersc_tractor_0200m202",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m202.fits",
+      "adql_or_params": "brickname=0200m202",
+      "rows_returned": 12019,
+      "elapsed_s": 16.501
+    },
+    {
+      "name": "nersc_tractor_0200m217",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m217.fits",
+      "adql_or_params": "brickname=0200m217",
+      "rows_returned": 13033,
+      "elapsed_s": 18.769
+    },
+    {
+      "name": "nersc_tractor_0201m207",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m207.fits",
+      "adql_or_params": "brickname=0201m207",
+      "rows_returned": 11433,
+      "elapsed_s": 24.406
+    },
+    {
+      "name": "nersc_tractor_0200m220",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m220.fits",
+      "adql_or_params": "brickname=0200m220",
+      "rows_returned": 11431,
+      "elapsed_s": 26.023
+    },
+    {
+      "name": "nersc_tractor_0201m185",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m185.fits",
+      "adql_or_params": "brickname=0201m185",
+      "rows_returned": 12529,
+      "elapsed_s": 9.805
+    },
+    {
+      "name": "nersc_tractor_0200m197",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m197.fits",
+      "adql_or_params": "brickname=0200m197",
+      "rows_returned": 11221,
+      "elapsed_s": 10.275
+    },
+    {
+      "name": "nersc_tractor_0200m180",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m180.fits",
+      "adql_or_params": "brickname=0200m180",
+      "rows_returned": 14434,
+      "elapsed_s": 14.918
+    },
+    {
+      "name": "nersc_tractor_0200m200",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0200m200.fits",
+      "adql_or_params": "brickname=0200m200",
+      "rows_returned": 11692,
+      "elapsed_s": 15.947
+    },
+    {
+      "name": "nersc_tractor_0201m182",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m182.fits",
+      "adql_or_params": "brickname=0201m182",
+      "rows_returned": 12365,
+      "elapsed_s": 16.797
+    },
+    {
+      "name": "nersc_tractor_0201m187",
+      "endpoint": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/south/tractor/020/tractor-0201m187.fits",
+      "adql_or_params": "brickname=0201m187",
+      "rows_returned": 12728,
+      "elapsed_s": 16.956
+    },
+    {
+      "name": "vizier_cfa_SLACS_2008_ER_LSDR10_018.05070_m19.76317",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/682/964 c=18.05070,-19.76317 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 4.064
+    },
+    {
+      "name": "vizier_cfa_SLACS_2009_ER_LSDR10_018.05070_m19.76317",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/705/1099 c=18.05070,-19.76317 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 4.079
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2017_ER_LSDR10_018.05070_m19.76317",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/851/48 c=18.05070,-19.76317 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 4.08
+    },
+    {
+      "name": "vizier_cfa_BELLS_GALLERY_2016_ER_LSDR10_018.05070_m19.76317",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/824/86 c=18.05070,-19.76317 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 4.083
+    },
+    {
+      "name": "vizier_cfa_LS_DR8_LENSES_2020_ER_LSDR10_018.05070_m19.76317",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/247/12 c=18.05070,-19.76317 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 4.083
+    },
+    {
+      "name": "vizier_cfa_LS_DR9_LENSES_2021_ER_LSDR10_018.05070_m19.76317",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/909/27 c=18.05070,-19.76317 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 4.123
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2020_ER_LSDR10_018.05070_m19.76317",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/PASJ/72/84 c=18.05070,-19.76317 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 4.147
+    },
+    {
+      "name": "vizier_cfa_BELLS_2012_ER_LSDR10_018.05070_m19.76317",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/744/41 c=18.05070,-19.76317 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 4.15
+    },
+    {
+      "name": "vizier_cfa_SLACS_2008_ER_LSDR10_018.31563_m23.41368",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/682/964 c=18.31563,-23.41368 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.381
+    },
+    {
+      "name": "vizier_cfa_DES_LENSES_2019_ER_LSDR10_018.05070_m19.76317",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/MNRAS/484/3879 c=18.05070,-19.76317 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.417
+    },
+    {
+      "name": "vizier_cfa_SLACS_2009_ER_LSDR10_018.31563_m23.41368",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/705/1099 c=18.31563,-23.41368 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.397
+    },
+    {
+      "name": "vizier_cfa_BELLS_GALLERY_2016_ER_LSDR10_018.31563_m23.41368",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/824/86 c=18.31563,-23.41368 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.393
+    },
+    {
+      "name": "vizier_cfa_DESI_LENSES_2022_ER_LSDR10_018.05070_m19.76317",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/259/20 c=18.05070,-19.76317 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.444
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2017_ER_LSDR10_018.31563_m23.41368",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/851/48 c=18.31563,-23.41368 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.388
+    },
+    {
+      "name": "vizier_cfa_BELLS_2012_ER_LSDR10_018.31563_m23.41368",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/744/41 c=18.31563,-23.41368 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.464
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2020_ER_LSDR10_018.31563_m23.41368",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/PASJ/72/84 c=18.31563,-23.41368 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.485
+    },
+    {
+      "name": "vizier_cfa_LS_DR8_LENSES_2020_ER_LSDR10_018.31563_m23.41368",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/247/12 c=18.31563,-23.41368 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.419
+    },
+    {
+      "name": "vizier_cfa_LS_DR9_LENSES_2021_ER_LSDR10_018.31563_m23.41368",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/909/27 c=18.31563,-23.41368 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.417
+    },
+    {
+      "name": "vizier_cfa_SLACS_2008_ER_LSDR10_018.10252_m23.05110",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/682/964 c=18.10252,-23.05110 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.379
+    },
+    {
+      "name": "vizier_cfa_DES_LENSES_2019_ER_LSDR10_018.31563_m23.41368",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/MNRAS/484/3879 c=18.31563,-23.41368 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.427
+    },
+    {
+      "name": "vizier_cfa_DESI_LENSES_2022_ER_LSDR10_018.31563_m23.41368",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/259/20 c=18.31563,-23.41368 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.413
+    },
+    {
+      "name": "vizier_cfa_SLACS_2009_ER_LSDR10_018.10252_m23.05110",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/705/1099 c=18.10252,-23.05110 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.397
+    },
+    {
+      "name": "vizier_cfa_BELLS_2012_ER_LSDR10_018.10252_m23.05110",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/744/41 c=18.10252,-23.05110 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.439
+    },
+    {
+      "name": "vizier_cfa_BELLS_GALLERY_2016_ER_LSDR10_018.10252_m23.05110",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/824/86 c=18.10252,-23.05110 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.374
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2017_ER_LSDR10_018.10252_m23.05110",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/851/48 c=18.10252,-23.05110 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.38
+    },
+    {
+      "name": "vizier_cfa_LS_DR8_LENSES_2020_ER_LSDR10_018.10252_m23.05110",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/247/12 c=18.10252,-23.05110 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.407
+    },
+    {
+      "name": "vizier_cfa_LS_DR9_LENSES_2021_ER_LSDR10_018.10252_m23.05110",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/909/27 c=18.10252,-23.05110 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.431
+    },
+    {
+      "name": "vizier_cfa_DES_LENSES_2019_ER_LSDR10_018.10252_m23.05110",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/MNRAS/484/3879 c=18.10252,-23.05110 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.421
+    },
+    {
+      "name": "vizier_cfa_DESI_LENSES_2022_ER_LSDR10_018.10252_m23.05110",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/259/20 c=18.10252,-23.05110 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.439
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2020_ER_LSDR10_018.10252_m23.05110",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/PASJ/72/84 c=18.10252,-23.05110 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.481
+    },
+    {
+      "name": "vizier_cfa_SLACS_2008_ER_LSDR10_019.62460_m28.38386",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/682/964 c=19.62460,-28.38386 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.397
+    },
+    {
+      "name": "vizier_cfa_SLACS_2009_ER_LSDR10_019.62460_m28.38386",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/705/1099 c=19.62460,-28.38386 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.401
+    },
+    {
+      "name": "vizier_cfa_BELLS_GALLERY_2016_ER_LSDR10_019.62460_m28.38386",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/824/86 c=19.62460,-28.38386 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.419
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2017_ER_LSDR10_019.62460_m28.38386",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/851/48 c=19.62460,-28.38386 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.4
+    },
+    {
+      "name": "vizier_cfa_BELLS_2012_ER_LSDR10_019.62460_m28.38386",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/744/41 c=19.62460,-28.38386 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.499
+    },
+    {
+      "name": "vizier_cfa_LS_DR8_LENSES_2020_ER_LSDR10_019.62460_m28.38386",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/247/12 c=19.62460,-28.38386 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.42
+    },
+    {
+      "name": "vizier_cfa_LS_DR9_LENSES_2021_ER_LSDR10_019.62460_m28.38386",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/909/27 c=19.62460,-28.38386 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.431
+    },
+    {
+      "name": "vizier_cfa_DES_LENSES_2019_ER_LSDR10_019.62460_m28.38386",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/MNRAS/484/3879 c=19.62460,-28.38386 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.445
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2020_ER_LSDR10_019.62460_m28.38386",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/PASJ/72/84 c=19.62460,-28.38386 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.498
+    },
+    {
+      "name": "vizier_cfa_DESI_LENSES_2022_ER_LSDR10_019.62460_m28.38386",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/259/20 c=19.62460,-28.38386 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.446
+    },
+    {
+      "name": "vizier_cfa_SLACS_2008_ER_LSDR10_018.53464_m19.72249",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/682/964 c=18.53464,-19.72249 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.423
+    },
+    {
+      "name": "vizier_cfa_SLACS_2009_ER_LSDR10_018.53464_m19.72249",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/705/1099 c=18.53464,-19.72249 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.427
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2017_ER_LSDR10_018.53464_m19.72249",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/851/48 c=18.53464,-19.72249 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.41
+    },
+    {
+      "name": "vizier_cfa_BELLS_GALLERY_2016_ER_LSDR10_018.53464_m19.72249",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/824/86 c=18.53464,-19.72249 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.427
+    },
+    {
+      "name": "vizier_cfa_LS_DR8_LENSES_2020_ER_LSDR10_018.53464_m19.72249",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/247/12 c=18.53464,-19.72249 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.407
+    },
+    {
+      "name": "vizier_cfa_BELLS_2012_ER_LSDR10_018.53464_m19.72249",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/744/41 c=18.53464,-19.72249 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.501
+    },
+    {
+      "name": "vizier_cfa_LS_DR9_LENSES_2021_ER_LSDR10_018.53464_m19.72249",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/909/27 c=18.53464,-19.72249 rs=10.0",
+      "rows_returned": 1,
+      "elapsed_s": 0.43
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2020_ER_LSDR10_018.53464_m19.72249",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/PASJ/72/84 c=18.53464,-19.72249 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.497
+    },
+    {
+      "name": "vizier_cfa_DES_LENSES_2019_ER_LSDR10_018.53464_m19.72249",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/MNRAS/484/3879 c=18.53464,-19.72249 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.432
+    },
+    {
+      "name": "vizier_cfa_DESI_LENSES_2022_ER_LSDR10_018.53464_m19.72249",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/259/20 c=18.53464,-19.72249 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.42
+    },
+    {
+      "name": "vizier_cfa_SLACS_2009_ER_LSDR10_020.20228_m18.32899",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/705/1099 c=20.20228,-18.32899 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.382
+    },
+    {
+      "name": "vizier_cfa_SLACS_2008_ER_LSDR10_020.20228_m18.32899",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/682/964 c=20.20228,-18.32899 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.393
+    },
+    {
+      "name": "vizier_cfa_BELLS_GALLERY_2016_ER_LSDR10_020.20228_m18.32899",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/824/86 c=20.20228,-18.32899 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.381
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2017_ER_LSDR10_020.20228_m18.32899",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/851/48 c=20.20228,-18.32899 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.382
+    },
+    {
+      "name": "vizier_cfa_BELLS_2012_ER_LSDR10_020.20228_m18.32899",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/744/41 c=20.20228,-18.32899 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.445
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2020_ER_LSDR10_020.20228_m18.32899",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/PASJ/72/84 c=20.20228,-18.32899 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.436
+    },
+    {
+      "name": "vizier_cfa_LS_DR8_LENSES_2020_ER_LSDR10_020.20228_m18.32899",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/247/12 c=20.20228,-18.32899 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.4
+    },
+    {
+      "name": "vizier_cfa_LS_DR9_LENSES_2021_ER_LSDR10_020.20228_m18.32899",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/909/27 c=20.20228,-18.32899 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.413
+    },
+    {
+      "name": "vizier_cfa_SLACS_2008_ER_LSDR10_018.87357_m31.94168",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/682/964 c=18.87357,-31.94168 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.397
+    },
+    {
+      "name": "vizier_cfa_DESI_LENSES_2022_ER_LSDR10_020.20228_m18.32899",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/259/20 c=20.20228,-18.32899 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.429
+    },
+    {
+      "name": "vizier_cfa_DES_LENSES_2019_ER_LSDR10_020.20228_m18.32899",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/MNRAS/484/3879 c=20.20228,-18.32899 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.445
+    },
+    {
+      "name": "vizier_cfa_SLACS_2009_ER_LSDR10_018.87357_m31.94168",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/705/1099 c=18.87357,-31.94168 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.423
+    },
+    {
+      "name": "vizier_cfa_BELLS_GALLERY_2016_ER_LSDR10_018.87357_m31.94168",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/824/86 c=18.87357,-31.94168 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.387
+    },
+    {
+      "name": "vizier_cfa_BELLS_2012_ER_LSDR10_018.87357_m31.94168",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/744/41 c=18.87357,-31.94168 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.492
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2017_ER_LSDR10_018.87357_m31.94168",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/851/48 c=18.87357,-31.94168 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.382
+    },
+    {
+      "name": "vizier_cfa_LS_DR8_LENSES_2020_ER_LSDR10_018.87357_m31.94168",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/247/12 c=18.87357,-31.94168 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.4
+    },
+    {
+      "name": "vizier_cfa_LS_DR9_LENSES_2021_ER_LSDR10_018.87357_m31.94168",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/909/27 c=18.87357,-31.94168 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.41
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2020_ER_LSDR10_018.87357_m31.94168",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/PASJ/72/84 c=18.87357,-31.94168 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.454
+    },
+    {
+      "name": "vizier_cfa_DES_LENSES_2019_ER_LSDR10_018.87357_m31.94168",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/MNRAS/484/3879 c=18.87357,-31.94168 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.412
+    },
+    {
+      "name": "vizier_cfa_DESI_LENSES_2022_ER_LSDR10_018.87357_m31.94168",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/259/20 c=18.87357,-31.94168 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.431
+    },
+    {
+      "name": "vizier_cfa_SLACS_2008_ER_LSDR10_018.29683_m27.71870",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/682/964 c=18.29683,-27.71870 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.391
+    },
+    {
+      "name": "vizier_cfa_SLACS_2009_ER_LSDR10_018.29683_m27.71870",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/705/1099 c=18.29683,-27.71870 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.389
+    },
+    {
+      "name": "vizier_cfa_BELLS_2012_ER_LSDR10_018.29683_m27.71870",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/744/41 c=18.29683,-27.71870 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.464
+    },
+    {
+      "name": "vizier_cfa_BELLS_GALLERY_2016_ER_LSDR10_018.29683_m27.71870",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/824/86 c=18.29683,-27.71870 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.397
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2017_ER_LSDR10_018.29683_m27.71870",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/851/48 c=18.29683,-27.71870 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.389
+    },
+    {
+      "name": "vizier_cfa_LS_DR8_LENSES_2020_ER_LSDR10_018.29683_m27.71870",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/247/12 c=18.29683,-27.71870 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.406
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2020_ER_LSDR10_018.29683_m27.71870",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/PASJ/72/84 c=18.29683,-27.71870 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.45
+    },
+    {
+      "name": "vizier_cfa_LS_DR9_LENSES_2021_ER_LSDR10_018.29683_m27.71870",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/909/27 c=18.29683,-27.71870 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.413
+    },
+    {
+      "name": "vizier_cfa_DES_LENSES_2019_ER_LSDR10_018.29683_m27.71870",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/MNRAS/484/3879 c=18.29683,-27.71870 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.413
+    },
+    {
+      "name": "vizier_cfa_DESI_LENSES_2022_ER_LSDR10_018.29683_m27.71870",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/259/20 c=18.29683,-27.71870 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.416
+    },
+    {
+      "name": "vizier_cfa_SLACS_2008_ER_LSDR10_019.61149_m19.82632",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/682/964 c=19.61149,-19.82632 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.376
+    },
+    {
+      "name": "vizier_cfa_SLACS_2009_ER_LSDR10_019.61149_m19.82632",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/705/1099 c=19.61149,-19.82632 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.379
+    },
+    {
+      "name": "vizier_cfa_BELLS_GALLERY_2016_ER_LSDR10_019.61149_m19.82632",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/824/86 c=19.61149,-19.82632 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.381
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2017_ER_LSDR10_019.61149_m19.82632",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/851/48 c=19.61149,-19.82632 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.372
+    },
+    {
+      "name": "vizier_cfa_BELLS_2012_ER_LSDR10_019.61149_m19.82632",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/744/41 c=19.61149,-19.82632 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.472
+    },
+    {
+      "name": "vizier_cfa_LS_DR8_LENSES_2020_ER_LSDR10_019.61149_m19.82632",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/247/12 c=19.61149,-19.82632 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.384
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2020_ER_LSDR10_019.61149_m19.82632",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/PASJ/72/84 c=19.61149,-19.82632 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.445
+    },
+    {
+      "name": "vizier_cfa_LS_DR9_LENSES_2021_ER_LSDR10_019.61149_m19.82632",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/909/27 c=19.61149,-19.82632 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.404
+    },
+    {
+      "name": "vizier_cfa_DES_LENSES_2019_ER_LSDR10_019.61149_m19.82632",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/MNRAS/484/3879 c=19.61149,-19.82632 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.528
+    },
+    {
+      "name": "vizier_cfa_SLACS_2008_ER_LSDR10_020.32709_m33.10868",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/682/964 c=20.32709,-33.10868 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.491
+    },
+    {
+      "name": "vizier_cfa_SLACS_2009_ER_LSDR10_020.32709_m33.10868",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/705/1099 c=20.32709,-33.10868 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.462
+    },
+    {
+      "name": "vizier_cfa_DESI_LENSES_2022_ER_LSDR10_019.61149_m19.82632",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/259/20 c=19.61149,-19.82632 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.524
+    },
+    {
+      "name": "vizier_cfa_BELLS_GALLERY_2016_ER_LSDR10_020.32709_m33.10868",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/824/86 c=20.32709,-33.10868 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.468
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2017_ER_LSDR10_020.32709_m33.10868",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/851/48 c=20.32709,-33.10868 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.44
+    },
+    {
+      "name": "vizier_cfa_BELLS_2012_ER_LSDR10_020.32709_m33.10868",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/744/41 c=20.32709,-33.10868 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.587
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2020_ER_LSDR10_020.32709_m33.10868",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/PASJ/72/84 c=20.32709,-33.10868 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.498
+    },
+    {
+      "name": "vizier_cfa_LS_DR8_LENSES_2020_ER_LSDR10_020.32709_m33.10868",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/247/12 c=20.32709,-33.10868 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.405
+    },
+    {
+      "name": "vizier_cfa_LS_DR9_LENSES_2021_ER_LSDR10_020.32709_m33.10868",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/909/27 c=20.32709,-33.10868 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.41
+    },
+    {
+      "name": "vizier_cfa_DES_LENSES_2019_ER_LSDR10_020.32709_m33.10868",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/MNRAS/484/3879 c=20.32709,-33.10868 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.422
+    },
+    {
+      "name": "vizier_cfa_SLACS_2008_ER_LSDR10_019.09995_m21.82747",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/682/964 c=19.09995,-21.82747 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.395
+    },
+    {
+      "name": "vizier_cfa_DESI_LENSES_2022_ER_LSDR10_020.32709_m33.10868",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/259/20 c=20.32709,-33.10868 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.469
+    },
+    {
+      "name": "vizier_cfa_SLACS_2009_ER_LSDR10_019.09995_m21.82747",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/705/1099 c=19.09995,-21.82747 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.454
+    },
+    {
+      "name": "vizier_cfa_BELLS_2012_ER_LSDR10_019.09995_m21.82747",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/744/41 c=19.09995,-21.82747 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.446
+    },
+    {
+      "name": "vizier_cfa_BELLS_GALLERY_2016_ER_LSDR10_019.09995_m21.82747",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/824/86 c=19.09995,-21.82747 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.623
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2017_ER_LSDR10_019.09995_m21.82747",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/851/48 c=19.09995,-21.82747 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.41
+    },
+    {
+      "name": "vizier_cfa_LS_DR8_LENSES_2020_ER_LSDR10_019.09995_m21.82747",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/247/12 c=19.09995,-21.82747 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.457
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2020_ER_LSDR10_019.09995_m21.82747",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/PASJ/72/84 c=19.09995,-21.82747 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.472
+    },
+    {
+      "name": "vizier_cfa_LS_DR9_LENSES_2021_ER_LSDR10_019.09995_m21.82747",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/909/27 c=19.09995,-21.82747 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.43
+    },
+    {
+      "name": "vizier_cfa_DESI_LENSES_2022_ER_LSDR10_019.09995_m21.82747",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/259/20 c=19.09995,-21.82747 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.402
+    },
+    {
+      "name": "vizier_cfa_DES_LENSES_2019_ER_LSDR10_019.09995_m21.82747",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/MNRAS/484/3879 c=19.09995,-21.82747 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.485
+    },
+    {
+      "name": "vizier_cfa_SLACS_2008_ER_LSDR10_018.46617_m31.36400",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/682/964 c=18.46617,-31.36400 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.379
+    },
+    {
+      "name": "vizier_cfa_SLACS_2009_ER_LSDR10_018.46617_m31.36400",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/705/1099 c=18.46617,-31.36400 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.385
+    },
+    {
+      "name": "vizier_cfa_BELLS_2012_ER_LSDR10_018.46617_m31.36400",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/744/41 c=18.46617,-31.36400 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.438
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2017_ER_LSDR10_018.46617_m31.36400",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/851/48 c=18.46617,-31.36400 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.372
+    },
+    {
+      "name": "vizier_cfa_BELLS_GALLERY_2016_ER_LSDR10_018.46617_m31.36400",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/824/86 c=18.46617,-31.36400 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.39
+    },
+    {
+      "name": "vizier_cfa_LS_DR8_LENSES_2020_ER_LSDR10_018.46617_m31.36400",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/247/12 c=18.46617,-31.36400 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.389
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2020_ER_LSDR10_018.46617_m31.36400",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/PASJ/72/84 c=18.46617,-31.36400 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.445
+    },
+    {
+      "name": "vizier_cfa_LS_DR9_LENSES_2021_ER_LSDR10_018.46617_m31.36400",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/909/27 c=18.46617,-31.36400 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.4
+    },
+    {
+      "name": "vizier_cfa_DES_LENSES_2019_ER_LSDR10_018.46617_m31.36400",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/MNRAS/484/3879 c=18.46617,-31.36400 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.395
+    },
+    {
+      "name": "vizier_cfa_DESI_LENSES_2022_ER_LSDR10_018.46617_m31.36400",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/259/20 c=18.46617,-31.36400 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.388
+    },
+    {
+      "name": "vizier_cfa_SLACS_2008_ER_LSDR10_020.52988_m33.24619",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/682/964 c=20.52988,-33.24619 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.376
+    },
+    {
+      "name": "vizier_cfa_SLACS_2009_ER_LSDR10_020.52988_m33.24619",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/705/1099 c=20.52988,-33.24619 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.377
+    },
+    {
+      "name": "vizier_cfa_BELLS_GALLERY_2016_ER_LSDR10_020.52988_m33.24619",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/824/86 c=20.52988,-33.24619 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.372
+    },
+    {
+      "name": "vizier_cfa_BELLS_2012_ER_LSDR10_020.52988_m33.24619",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/744/41 c=20.52988,-33.24619 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.438
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2017_ER_LSDR10_020.52988_m33.24619",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/851/48 c=20.52988,-33.24619 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.378
+    },
+    {
+      "name": "vizier_cfa_LS_DR8_LENSES_2020_ER_LSDR10_020.52988_m33.24619",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/247/12 c=20.52988,-33.24619 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.379
+    },
+    {
+      "name": "vizier_cfa_SUGOHI_2020_ER_LSDR10_020.52988_m33.24619",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/PASJ/72/84 c=20.52988,-33.24619 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.435
+    },
+    {
+      "name": "vizier_cfa_LS_DR9_LENSES_2021_ER_LSDR10_020.52988_m33.24619",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJ/909/27 c=20.52988,-33.24619 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.402
+    },
+    {
+      "name": "vizier_cfa_DESI_LENSES_2022_ER_LSDR10_020.52988_m33.24619",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/ApJS/259/20 c=20.52988,-33.24619 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.394
+    },
+    {
+      "name": "vizier_cfa_DES_LENSES_2019_ER_LSDR10_020.52988_m33.24619",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "adql_or_params": "source=J/MNRAS/484/3879 c=20.52988,-33.24619 rs=10.0",
+      "rows_returned": 0,
+      "elapsed_s": 0.412
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, parallax, parallax_over_error, pmra, pmdec, pm, phot_g_mean_mag,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.0507037, -19.7631698)) * 3600.0 AS sep_arcsec\nFROM gaiadr3.gaia_source\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 18.0507037, -19.7631698, 0.025000))\n  AND (phot_g_mean_mag < 14.5 OR DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.0507037, -19.7631698)) * 3600.0 <= 15.0)\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 1.992,
+      "name": "gaia_cone_18.0507_-19.7632"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 20 main_id, otype, ra, dec,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.0507037, -19.7631698)) * 3600.0 AS sep_arcsec\nFROM basic\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 18.0507037, -19.7631698, 0.002778))\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 0.862,
+      "name": "simbad_cone_18.0507_-19.7632"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, parallax, parallax_over_error, pmra, pmdec, pm, phot_g_mean_mag,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.3156336, -23.4136827)) * 3600.0 AS sep_arcsec\nFROM gaiadr3.gaia_source\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 18.3156336, -23.4136827, 0.025000))\n  AND (phot_g_mean_mag < 14.5 OR DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.3156336, -23.4136827)) * 3600.0 <= 15.0)\nORDER BY sep_arcsec ASC",
+      "rows_returned": 1,
+      "elapsed_s": 3.128,
+      "name": "gaia_cone_18.3156_-23.4137"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 20 main_id, otype, ra, dec,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.3156336, -23.4136827)) * 3600.0 AS sep_arcsec\nFROM basic\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 18.3156336, -23.4136827, 0.002778))\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 0.321,
+      "name": "simbad_cone_18.3156_-23.4137"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, parallax, parallax_over_error, pmra, pmdec, pm, phot_g_mean_mag,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.1025165, -23.0510965)) * 3600.0 AS sep_arcsec\nFROM gaiadr3.gaia_source\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 18.1025165, -23.0510965, 0.025000))\n  AND (phot_g_mean_mag < 14.5 OR DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.1025165, -23.0510965)) * 3600.0 <= 15.0)\nORDER BY sep_arcsec ASC",
+      "rows_returned": 1,
+      "elapsed_s": 1.191,
+      "name": "gaia_cone_18.1025_-23.0511"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 20 main_id, otype, ra, dec,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.1025165, -23.0510965)) * 3600.0 AS sep_arcsec\nFROM basic\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 18.1025165, -23.0510965, 0.002778))\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 0.33,
+      "name": "simbad_cone_18.1025_-23.0511"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, parallax, parallax_over_error, pmra, pmdec, pm, phot_g_mean_mag,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 19.6246024, -28.3838623)) * 3600.0 AS sep_arcsec\nFROM gaiadr3.gaia_source\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.6246024, -28.3838623, 0.025000))\n  AND (phot_g_mean_mag < 14.5 OR DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 19.6246024, -28.3838623)) * 3600.0 <= 15.0)\nORDER BY sep_arcsec ASC",
+      "rows_returned": 1,
+      "elapsed_s": 1.043,
+      "name": "gaia_cone_19.6246_-28.3839"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 20 main_id, otype, ra, dec,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 19.6246024, -28.3838623)) * 3600.0 AS sep_arcsec\nFROM basic\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.6246024, -28.3838623, 0.002778))\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 0.341,
+      "name": "simbad_cone_19.6246_-28.3839"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, parallax, parallax_over_error, pmra, pmdec, pm, phot_g_mean_mag,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.5346411, -19.7224869)) * 3600.0 AS sep_arcsec\nFROM gaiadr3.gaia_source\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 18.5346411, -19.7224869, 0.025000))\n  AND (phot_g_mean_mag < 14.5 OR DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.5346411, -19.7224869)) * 3600.0 <= 15.0)\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 1.015,
+      "name": "gaia_cone_18.5346_-19.7225"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 20 main_id, otype, ra, dec,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.5346411, -19.7224869)) * 3600.0 AS sep_arcsec\nFROM basic\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 18.5346411, -19.7224869, 0.002778))\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 0.314,
+      "name": "simbad_cone_18.5346_-19.7225"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, parallax, parallax_over_error, pmra, pmdec, pm, phot_g_mean_mag,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 20.2022802, -18.3289870)) * 3600.0 AS sep_arcsec\nFROM gaiadr3.gaia_source\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 20.2022802, -18.3289870, 0.025000))\n  AND (phot_g_mean_mag < 14.5 OR DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 20.2022802, -18.3289870)) * 3600.0 <= 15.0)\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 1.086,
+      "name": "gaia_cone_20.2023_-18.3290"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 20 main_id, otype, ra, dec,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 20.2022802, -18.3289870)) * 3600.0 AS sep_arcsec\nFROM basic\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 20.2022802, -18.3289870, 0.002778))\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 0.301,
+      "name": "simbad_cone_20.2023_-18.3290"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, parallax, parallax_over_error, pmra, pmdec, pm, phot_g_mean_mag,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.8735679, -31.9416814)) * 3600.0 AS sep_arcsec\nFROM gaiadr3.gaia_source\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 18.8735679, -31.9416814, 0.025000))\n  AND (phot_g_mean_mag < 14.5 OR DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.8735679, -31.9416814)) * 3600.0 <= 15.0)\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 1.126,
+      "name": "gaia_cone_18.8736_-31.9417"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 20 main_id, otype, ra, dec,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.8735679, -31.9416814)) * 3600.0 AS sep_arcsec\nFROM basic\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 18.8735679, -31.9416814, 0.002778))\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 0.308,
+      "name": "simbad_cone_18.8736_-31.9417"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, parallax, parallax_over_error, pmra, pmdec, pm, phot_g_mean_mag,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.2968263, -27.7186962)) * 3600.0 AS sep_arcsec\nFROM gaiadr3.gaia_source\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 18.2968263, -27.7186962, 0.025000))\n  AND (phot_g_mean_mag < 14.5 OR DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.2968263, -27.7186962)) * 3600.0 <= 15.0)\nORDER BY sep_arcsec ASC",
+      "rows_returned": 2,
+      "elapsed_s": 1.082,
+      "name": "gaia_cone_18.2968_-27.7187"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 20 main_id, otype, ra, dec,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.2968263, -27.7186962)) * 3600.0 AS sep_arcsec\nFROM basic\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 18.2968263, -27.7186962, 0.002778))\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 0.3,
+      "name": "simbad_cone_18.2968_-27.7187"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, parallax, parallax_over_error, pmra, pmdec, pm, phot_g_mean_mag,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 19.6114913, -19.8263157)) * 3600.0 AS sep_arcsec\nFROM gaiadr3.gaia_source\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.6114913, -19.8263157, 0.025000))\n  AND (phot_g_mean_mag < 14.5 OR DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 19.6114913, -19.8263157)) * 3600.0 <= 15.0)\nORDER BY sep_arcsec ASC",
+      "rows_returned": 1,
+      "elapsed_s": 1.085,
+      "name": "gaia_cone_19.6115_-19.8263"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 20 main_id, otype, ra, dec,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 19.6114913, -19.8263157)) * 3600.0 AS sep_arcsec\nFROM basic\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.6114913, -19.8263157, 0.002778))\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 0.302,
+      "name": "simbad_cone_19.6115_-19.8263"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, parallax, parallax_over_error, pmra, pmdec, pm, phot_g_mean_mag,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 20.3270894, -33.1086801)) * 3600.0 AS sep_arcsec\nFROM gaiadr3.gaia_source\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 20.3270894, -33.1086801, 0.025000))\n  AND (phot_g_mean_mag < 14.5 OR DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 20.3270894, -33.1086801)) * 3600.0 <= 15.0)\nORDER BY sep_arcsec ASC",
+      "rows_returned": 1,
+      "elapsed_s": 1.122,
+      "name": "gaia_cone_20.3271_-33.1087"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 20 main_id, otype, ra, dec,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 20.3270894, -33.1086801)) * 3600.0 AS sep_arcsec\nFROM basic\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 20.3270894, -33.1086801, 0.002778))\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 0.305,
+      "name": "simbad_cone_20.3271_-33.1087"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, parallax, parallax_over_error, pmra, pmdec, pm, phot_g_mean_mag,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 19.0999508, -21.8274720)) * 3600.0 AS sep_arcsec\nFROM gaiadr3.gaia_source\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.0999508, -21.8274720, 0.025000))\n  AND (phot_g_mean_mag < 14.5 OR DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 19.0999508, -21.8274720)) * 3600.0 <= 15.0)\nORDER BY sep_arcsec ASC",
+      "rows_returned": 1,
+      "elapsed_s": 1.182,
+      "name": "gaia_cone_19.1000_-21.8275"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 20 main_id, otype, ra, dec,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 19.0999508, -21.8274720)) * 3600.0 AS sep_arcsec\nFROM basic\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.0999508, -21.8274720, 0.002778))\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 0.306,
+      "name": "simbad_cone_19.1000_-21.8275"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, parallax, parallax_over_error, pmra, pmdec, pm, phot_g_mean_mag,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.4661739, -31.3639966)) * 3600.0 AS sep_arcsec\nFROM gaiadr3.gaia_source\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 18.4661739, -31.3639966, 0.025000))\n  AND (phot_g_mean_mag < 14.5 OR DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.4661739, -31.3639966)) * 3600.0 <= 15.0)\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 1.354,
+      "name": "gaia_cone_18.4662_-31.3640"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 20 main_id, otype, ra, dec,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 18.4661739, -31.3639966)) * 3600.0 AS sep_arcsec\nFROM basic\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 18.4661739, -31.3639966, 0.002778))\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 0.332,
+      "name": "simbad_cone_18.4662_-31.3640"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, parallax, parallax_over_error, pmra, pmdec, pm, phot_g_mean_mag,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 20.5298760, -33.2461856)) * 3600.0 AS sep_arcsec\nFROM gaiadr3.gaia_source\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 20.5298760, -33.2461856, 0.025000))\n  AND (phot_g_mean_mag < 14.5 OR DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 20.5298760, -33.2461856)) * 3600.0 <= 15.0)\nORDER BY sep_arcsec ASC",
+      "rows_returned": 1,
+      "elapsed_s": 1.444,
+      "name": "gaia_cone_20.5299_-33.2462"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT TOP 20 main_id, otype, ra, dec,\n       DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 20.5298760, -33.2461856)) * 3600.0 AS sep_arcsec\nFROM basic\nWHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 20.5298760, -33.2461856, 0.002778))\nORDER BY sep_arcsec ASC",
+      "rows_returned": 0,
+      "elapsed_s": 0.297,
+      "name": "simbad_cone_20.5299_-33.2462"
+    }
+  ],
+  "funnel_steps": [
+    {
+      "step": "tile_etg_base_selection",
+      "criterion": "High-|b| (>20 deg), clean ETG (DEV or SER>=3, e<0.45, g-r>1.1, r-z>0.55, rchisq_z<2.0)",
+      "count_in": 16,
+      "count_out": 5183,
+      "rejected": 0
+    },
+    {
+      "step": "subquery_a_and_b_union",
+      "criterion": "Sub-query A (rchisq_g>1.8 & ratio>1.25) UNION Sub-query B (blue companion 1.0\"-4.5\")",
+      "count_in": 5183,
+      "count_out": 325,
+      "rejected": 4858
+    },
+    {
+      "step": "cutout_residual_morphology_and_color",
+      "criterion": "ls-dr10-resid |core_z_snr|<5.0, arc_peak_snr>=5.0, az_cov>=0.25, clump_contrast>=0.30, delta_gr>=0.35, tan_align>=0.55",
+      "count_in": 85,
+      "count_out": 13,
+      "rejected": 72
+    },
+    {
+      "step": "gaia_simbad_vizier_and_rubric_exclusion",
+      "criterion": "Not in SLACS/BELLS/SuGOHI/DESI/SIMBAD lenses, no Gaia foreground star/halo, extended_lens rubric PASS",
+      "count_in": 13,
+      "count_out": 12,
+      "rejected": 1
+    }
+  ],
+  "cut_thresholds": {
+    "min_abs_galactic_b_deg": 20.0,
+    "dec_min_deg": -65.0,
+    "dec_max_deg": 32.0,
+    "max_ebv": 0.15,
+    "allowed_maskbits": [
+      0,
+      4096
+    ],
+    "allowed_morph_types": [
+      "DEV",
+      "SER(sersic>=3.0)"
+    ],
+    "max_ellipticity": 0.45,
+    "min_nobs_grz": 2,
+    "dered_mag_r_min": 16.5,
+    "dered_mag_r_max": 20.5,
+    "min_g_minus_r": 1.1,
+    "min_r_minus_z": 0.55,
+    "shape_r_min_arcsec": 0.6,
+    "shape_r_max_arcsec": 3.5,
+    "max_rchisq_z": 2.0,
+    "subquery_a_min_rchisq_g": 1.8,
+    "subquery_a_min_rchisq_g_z_ratio": 1.25,
+    "subquery_b_sep_min_arcsec": 1.0,
+    "subquery_b_sep_max_arcsec": 4.5,
+    "subquery_b_max_g_minus_r": 0.7,
+    "subquery_b_g_min": 19.5,
+    "subquery_b_g_max": 23.8,
+    "max_abs_core_resid_z_snr": 5.0,
+    "min_arc_peak_snr": 5.0,
+    "min_unsmoothed_arc_peak_snr": 3.0,
+    "min_sci_diff_arc_peak_snr": 4.0,
+    "min_arc_to_etg_g_ratio": 0.25,
+    "min_delta_gr_total": 0.3,
+    "min_core_mean_g_snr": -4.5,
+    "min_ring_az_coverage": 0.25,
+    "sector_peak_snr_threshold": 2.5,
+    "min_arc_clump_contrast": 0.3,
+    "min_delta_gr_color": 0.35,
+    "min_tangential_alignment": 0.55,
+    "known_lens_match_arcsec": 10.0,
+    "gaia_foreground_star_arcsec": 5.0
+  },
+  "final_vetted_count": 12,
+  "known_recovered_count": 1,
+  "errors": [
+    "tile_ra20.0_22.0_dec-32.0_-30.0 DataLab ls_dr10.tractor fallback to NERSC bricks: All TAP sync endpoints failed (['https://datalab.noirlab.edu/tap/sync']): HTTP POST https://datalab.noirlab.edu/tap/sync failed after 1 attempts: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=20.0)",
+    "DataLab ls_dr10.bricks_s unavailable (All TAP sync endpoints failed (['https://datalab.noirlab.edu/tap/sync']): HTTP POST https://datalab.noirlab.edu/tap/sync failed after 1 attempts: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=15.0)); using NERSC survey-bricks-dr10-south",
+    "VizieR CDS TAP unavailable (falling back to VizieR CfA ASU-TSV): All TAP sync endpoints failed (['https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync']): HTTP POST https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync failed after 1 attempts: HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Read timed out. (read timeout=15.0)"
+  ]
+}

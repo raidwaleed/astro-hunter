@@ -1,0 +1,3127 @@
+{
+  "track": "hypervelocity",
+  "run_timestamp_utc": "2026-12-07T18:34:55Z",
+  "python_executable": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/.venv/bin/python",
+  "queries": [
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/async",
+      "mode": "async",
+      "job_url": "https://gea.esac.esa.int/tap-server/tap/async/ad4b643a-f26a-11f1-9646-bc97e148b76b-O",
+      "adql_or_params": "SELECT TOP 1000\n    source_id,\n    ra,\n    dec,\n    l,\n    b,\n    parallax,\n    parallax_error,\n    parallax_over_error,\n    pmra,\n    pmra_error,\n    pmdec,\n    pmdec_error,\n    pm,\n    ruwe,\n    astrometric_params_solved,\n    visibility_periods_used,\n    astrometric_matched_transits,\n    astrometric_excess_noise,\n    astrometric_excess_noise_sig,\n    ipd_frac_multi_peak,\n    ipd_gof_harmonic_amplitude,\n    duplicated_source,\n    phot_g_mean_mag,\n    phot_bp_mean_mag,\n    phot_rp_mean_mag,\n    bp_rp,\n    phot_bp_rp_excess_factor,\n    radial_velocity,\n    radial_velocity_error,\n    4.740470463533348 * SQRT(pmra * pmra + pmdec * pmdec) / parallax AS v_tan_approx\nFROM gaiadr3.gaia_source\nWHERE parallax > 0.1 AND parallax <= 0.5 AND pm > 9.4\n  AND parallax_over_error >= 10.0\n  AND ABS(b) > 15.0\n  AND ruwe < 1.4\n  AND astrometric_params_solved IN (31, 95)\n  AND visibility_periods_used >= 12\n  AND astrometric_matched_transits >= 12\n  AND astrometric_excess_noise < 1.0\n  AND astrometric_excess_noise_sig < 2.0\n  AND ipd_frac_multi_peak <= 2\n  AND ipd_gof_harmonic_amplitude < 0.1\n  AND duplicated_source = 'false'\n  AND phot_g_mean_mag < 19.0\n  AND (\n      bp_rp IS NULL\n      OR (\n          phot_bp_rp_excess_factor >= (1.0 + 0.015 * bp_rp * bp_rp)\n          AND phot_bp_rp_excess_factor <= (1.3 + 0.06 * bp_rp * bp_rp)\n      )\n  )\n  AND 4.740470463533348 * SQRT(pmra * pmra + pmdec * pmdec) / parallax > 450.0",
+      "rows_returned": 1000,
+      "elapsed_s": 51.411,
+      "name": "shell_0.1_0.5"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/async",
+      "mode": "async",
+      "job_url": "https://gea.esac.esa.int/tap-server/tap/async/cb5f98db-f26a-11f1-9646-bc97e148b76b-O",
+      "adql_or_params": "SELECT TOP 1000\n    source_id,\n    ra,\n    dec,\n    l,\n    b,\n    parallax,\n    parallax_error,\n    parallax_over_error,\n    pmra,\n    pmra_error,\n    pmdec,\n    pmdec_error,\n    pm,\n    ruwe,\n    astrometric_params_solved,\n    visibility_periods_used,\n    astrometric_matched_transits,\n    astrometric_excess_noise,\n    astrometric_excess_noise_sig,\n    ipd_frac_multi_peak,\n    ipd_gof_harmonic_amplitude,\n    duplicated_source,\n    phot_g_mean_mag,\n    phot_bp_mean_mag,\n    phot_rp_mean_mag,\n    bp_rp,\n    phot_bp_rp_excess_factor,\n    radial_velocity,\n    radial_velocity_error,\n    4.740470463533348 * SQRT(pmra * pmra + pmdec * pmdec) / parallax AS v_tan_approx\nFROM gaiadr3.gaia_source\nWHERE parallax > 0.5 AND parallax <= 1.5 AND pm > 47.4\n  AND parallax_over_error >= 10.0\n  AND ABS(b) > 15.0\n  AND ruwe < 1.4\n  AND astrometric_params_solved IN (31, 95)\n  AND visibility_periods_used >= 12\n  AND astrometric_matched_transits >= 12\n  AND astrometric_excess_noise < 1.0\n  AND astrometric_excess_noise_sig < 2.0\n  AND ipd_frac_multi_peak <= 2\n  AND ipd_gof_harmonic_amplitude < 0.1\n  AND duplicated_source = 'false'\n  AND phot_g_mean_mag < 19.0\n  AND (\n      bp_rp IS NULL\n      OR (\n          phot_bp_rp_excess_factor >= (1.0 + 0.015 * bp_rp * bp_rp)\n          AND phot_bp_rp_excess_factor <= (1.3 + 0.06 * bp_rp * bp_rp)\n      )\n  )\n  AND 4.740470463533348 * SQRT(pmra * pmra + pmdec * pmdec) / parallax > 450.0",
+      "rows_returned": 1000,
+      "elapsed_s": 34.212,
+      "name": "shell_0.5_1.5"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 198.2787965, 39.4110049, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.825,
+      "name": "simbad_j2016_1523236887699560576"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 198.2789020, 39.4110913, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2000_1523236887699560576"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 324.6125036, 25.3737449, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.825,
+      "name": "simbad_j2016_1798008584396457088"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 324.6120202, 25.3726774, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_1798008584396457088"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 192.4977920, 38.9470310, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.841,
+      "name": "simbad_j2016_1520968079814522496"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 192.4980933, 38.9473298, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.358,
+      "name": "simbad_j2000_1520968079814522496"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 209.3342710, 35.8276092, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.886,
+      "name": "simbad_j2016_1483144261344524288"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 209.3344696, 35.8277506, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.36,
+      "name": "simbad_j2000_1483144261344524288"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 223.5531801, 0.0048273, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.364,
+      "name": "simbad_j2016_3651059068770938624"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 223.5532818, 0.0048835, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.284,
+      "name": "simbad_j2000_3651059068770938624"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 320.3067601, -13.6513628, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.347,
+      "name": "simbad_j2016_6890611406740962432"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 320.3068470, -13.6510517, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.283,
+      "name": "simbad_j2000_6890611406740962432"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 216.0064315, 20.4552829, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.283,
+      "name": "simbad_j2016_1240475894700468736"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 216.0065188, 20.4555185, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_1240475894700468736"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 193.4370440, 55.0579113, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2016_1570348658847157888"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 193.4372282, 55.0580871, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.354,
+      "name": "simbad_j2000_1570348658847157888"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 36.5775982, -21.7032278, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.287,
+      "name": "simbad_j2016_5129614617119649280"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 36.5772693, -21.7030452, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2000_5129614617119649280"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 56.1414944, -37.5314681, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.291,
+      "name": "simbad_j2016_4856695936817617280"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 56.1411638, -37.5313940, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.288,
+      "name": "simbad_j2000_4856695936817617280"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 171.7746452, 42.4078657, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2016_771877714117984768"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 171.7748836, 42.4079855, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.287,
+      "name": "simbad_j2000_771877714117984768"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 220.7770989, 48.0989211, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2016_1591118433495659520"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 220.7772275, 48.0989903, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.284,
+      "name": "simbad_j2000_1591118433495659520"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 230.9196301, 45.8402009, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.384,
+      "name": "simbad_j2016_1395639113051405824"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 230.9197906, 45.8402377, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.465,
+      "name": "simbad_j2000_1395639113051405824"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 216.4755834, 18.0291787, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.387,
+      "name": "simbad_j2016_1238626653581242112"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 216.4757544, 18.0291925, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.354,
+      "name": "simbad_j2000_1238626653581242112"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 352.2507958, 1.6198632, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.642,
+      "name": "simbad_j2016_2645576644610040448"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 352.2507847, 1.6201204, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_2645576644610040448"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 191.7836176, 9.5379653, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.55,
+      "name": "simbad_j2016_3734972318734522752"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 191.7837516, 9.5380201, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.329,
+      "name": "simbad_j2000_3734972318734522752"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 7.3460153, -28.3611278, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.287,
+      "name": "simbad_j2016_2319177237696228992"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 7.3459139, -28.3610002, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_2319177237696228992"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 174.3563477, 7.8264832, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.336,
+      "name": "simbad_j2016_3910919261787056512"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 174.3564723, 7.8265626, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_3910919261787056512"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 317.3397527, -4.6491300, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.27,
+      "name": "simbad_j2016_6912107374460268288"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 317.3398377, -4.6489752, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2000_6912107374460268288"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 30.1210578, -29.1734658, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.524,
+      "name": "simbad_j2016_5021236889840270336"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 30.1211915, -29.1728157, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_5021236889840270336"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 184.1632144, -31.1451689, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.274,
+      "name": "simbad_j2016_3472846032253003008"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 184.1633449, -31.1451485, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.347,
+      "name": "simbad_j2000_3472846032253003008"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 316.6574970, 1.4493161, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.43,
+      "name": "simbad_j2016_1729956515513945472"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 316.6575823, 1.4494104, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2000_1729956515513945472"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 334.0684526, -25.5606481, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.385,
+      "name": "simbad_j2016_6625197335678814208"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 334.0684870, -25.5605266, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2000_6625197335678814208"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 6.7576094, 7.3949447, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.359,
+      "name": "simbad_j2016_2748106103900285440"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 6.7573577, 7.3948302, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2000_2748106103900285440"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 317.3849368, 18.5782534, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2016_1788329175516075264"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 317.3853271, 18.5783298, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_1788329175516075264"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 146.2475428, -17.4683650, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2016_5684072251965544448"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 146.2473446, -17.4683351, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.275,
+      "name": "simbad_j2000_5684072251965544448"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 346.4864661, -33.2185338, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.274,
+      "name": "simbad_j2016_6556416015709446528"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 346.4864401, -33.2184207, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_6556416015709446528"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 199.4705484, 27.6846136, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2016_1461443475224302720"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 199.4707193, 27.6847987, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.274,
+      "name": "simbad_j2000_1461443475224302720"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 144.4737494, 27.7544597, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.29,
+      "name": "simbad_j2016_647887059163750528"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 144.4738245, 27.7548400, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_647887059163750528"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 339.2645587, -40.1506731, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.283,
+      "name": "simbad_j2016_6545797791401774464"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 339.2644829, -40.1504295, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_6545797791401774464"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 331.5389592, -36.0259494, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.331,
+      "name": "simbad_j2016_6587253365498854656"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 331.5388497, -36.0255925, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_6587253365498854656"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 202.5608242, 55.3759337, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.317,
+      "name": "simbad_j2016_1565159685518596096"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 202.5609864, 55.3760352, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2000_1565159685518596096"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 209.7198392, 11.1513113, 0.0041667))",
+      "rows_returned": 2,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2016_3727307245219281792"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 209.7199420, 11.1513772, 0.0041667))",
+      "rows_returned": 2,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_3727307245219281792"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 172.7112426, 53.3856765, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2016_841123444607704192"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 172.7115659, 53.3859980, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.309,
+      "name": "simbad_j2000_841123444607704192"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 330.0912723, -25.0397399, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.274,
+      "name": "simbad_j2016_6812361977394894464"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 330.0912742, -25.0395754, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.361,
+      "name": "simbad_j2000_6812361977394894464"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 216.1293888, 8.0427491, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.305,
+      "name": "simbad_j2016_1175732183290809728"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 216.1295609, 8.0428366, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.605,
+      "name": "simbad_j2000_1175732183290809728"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 30.8084490, 40.7664754, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.527,
+      "name": "simbad_j2016_344978718179641856"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 30.8081530, 40.7666336, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_344978718179641856"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 146.7641245, 42.8021734, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.42,
+      "name": "simbad_j2016_819721931809539200"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 146.7641812, 42.8024724, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.313,
+      "name": "simbad_j2000_819721931809539200"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 315.0386150, -24.8766522, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.556,
+      "name": "simbad_j2016_6802679098181960192"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 315.0386550, -24.8765127, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.312,
+      "name": "simbad_j2000_6802679098181960192"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 190.9425334, -4.9145303, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2016_3680183482523273856"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 190.9430692, -4.9140539, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.372,
+      "name": "simbad_j2000_3680183482523273856"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 214.7865826, 4.1795902, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2016_3669398682203817984"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 214.7867235, 4.1796825, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2000_3669398682203817984"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 179.3949489, 45.5885632, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.273,
+      "name": "simbad_j2016_773392841141366528"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 179.3950235, 45.5886887, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2000_773392841141366528"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 166.7011842, 25.8113583, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2016_3996552972569480192"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 166.7014784, 25.8119133, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.274,
+      "name": "simbad_j2000_3996552972569480192"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 342.2784435, -42.9784826, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2016_6544314790733831552"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 342.2785247, -42.9781427, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.275,
+      "name": "simbad_j2000_6544314790733831552"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 226.5152885, 46.4544674, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.302,
+      "name": "simbad_j2016_1586391907885793792"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 226.5154146, 46.4545110, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2000_1586391907885793792"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 138.1477082, 43.4077027, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2016_817072589822236416"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 138.1478125, 43.4080242, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_817072589822236416"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 31.0583702, 35.4752705, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.285,
+      "name": "simbad_j2016_329319748453056512"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 31.0580449, 35.4755113, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.287,
+      "name": "simbad_j2000_329319748453056512"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 194.6510691, 9.3874940, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.273,
+      "name": "simbad_j2016_3734353706004868480"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 194.6514700, 9.3879225, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.271,
+      "name": "simbad_j2000_3734353706004868480"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 39.8299734, 24.6128054, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2016_114081757381108480"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 39.8294690, 24.6131263, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.273,
+      "name": "simbad_j2000_114081757381108480"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 208.4900663, -11.4913547, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.29,
+      "name": "simbad_j2016_3613618430102440064"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 208.4905593, -11.4910293, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_3613618430102440064"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 26.9523443, 5.5135073, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2016_2561348659443092224"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 26.9519223, 5.5137570, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2000_2561348659443092224"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 352.8391519, -34.0815381, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2016_2324988809483726848"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 352.8391363, -34.0813284, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2000_2324988809483726848"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 23.5377006, -28.9913939, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2016_5023167185581927936"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 23.5370012, -28.9910220, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_5023167185581927936"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 193.9531910, 50.8474343, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2016_1555978179311251200"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 193.9532518, 50.8475045, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.283,
+      "name": "simbad_j2000_1555978179311251200"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 23.2286095, -26.2308248, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2016_5036880599546188672"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 23.2281587, -26.2306361, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.292,
+      "name": "simbad_j2000_5036880599546188672"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.8037140, -42.8270419, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.283,
+      "name": "simbad_j2016_4983510584308890880"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.8033160, -42.8267103, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.272,
+      "name": "simbad_j2000_4983510584308890880"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 116.1999802, 30.4603820, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2016_879168986470372224"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 116.2000424, 30.4606642, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.273,
+      "name": "simbad_j2000_879168986470372224"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 196.8150908, 3.7042479, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.275,
+      "name": "simbad_j2016_3692815595520316416"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 196.8151188, 3.7043821, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2000_3692815595520316416"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 346.9602175, -23.5661622, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.286,
+      "name": "simbad_j2016_2384270284565339136"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 346.9602160, -23.5658531, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.273,
+      "name": "simbad_j2000_2384270284565339136"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 27.6914645, 16.4247368, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2016_90595364377722880"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 27.6912340, 16.4248302, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.287,
+      "name": "simbad_j2000_90595364377722880"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 330.7756597, -25.0756862, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2016_6812326659879409280"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 330.7757282, -25.0753957, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.526,
+      "name": "simbad_j2000_6812326659879409280"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 323.9828489, -25.9001051, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.315,
+      "name": "simbad_j2016_6814172946061038080"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 323.9827599, -25.8998969, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.572,
+      "name": "simbad_j2000_6814172946061038080"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 359.4623429, -38.0923648, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2016_2307619893019359360"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 359.4623872, -38.0921115, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.622,
+      "name": "simbad_j2000_2307619893019359360"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 356.0931060, -34.4866795, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.529,
+      "name": "simbad_j2016_2312388818546868736"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 356.0931008, -34.4863497, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2000_2312388818546868736"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 25.4028371, -40.3743041, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.341,
+      "name": "simbad_j2016_4960288039735046400"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 25.4023339, -40.3739225, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.286,
+      "name": "simbad_j2000_4960288039735046400"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 49.5742251, -16.6546406, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2016_5106202338072182272"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 49.5739174, -16.6542763, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2000_5106202338072182272"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 141.9363911, 23.4004327, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.289,
+      "name": "simbad_j2016_639140238006097024"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 141.9364857, 23.4009261, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.274,
+      "name": "simbad_j2000_639140238006097024"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 331.0742570, -23.8225922, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2016_6818736189898538880"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 331.0742199, -23.8224046, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2000_6818736189898538880"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 343.7774093, -28.3012237, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.291,
+      "name": "simbad_j2016_6609299192110962816"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 343.7773086, -28.3011233, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2000_6609299192110962816"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 174.3058277, -6.0729680, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.528,
+      "name": "simbad_j2016_3593447992370015744"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 174.3059911, -6.0727531, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_3593447992370015744"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.9229112, -42.4114992, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.391,
+      "name": "simbad_j2016_4984083253771175424"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.9222568, -42.4109014, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_4984083253771175424"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 353.8317102, -6.4344430, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.584,
+      "name": "simbad_j2016_2440672443636147200"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 353.8317622, -6.4336303, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_2440672443636147200"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 34.5129181, 15.4158251, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.291,
+      "name": "simbad_j2016_78968269432304640"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 34.5126478, 15.4159577, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_78968269432304640"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 196.3322912, 10.5890157, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2016_3736034103369343104"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 196.3327471, 10.5895008, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.288,
+      "name": "simbad_j2000_3736034103369343104"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 149.1878638, 55.7305186, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2016_1045194108392237056"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 149.1886135, 55.7312965, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.285,
+      "name": "simbad_j2000_1045194108392237056"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 168.1741165, 79.3311992, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.275,
+      "name": "simbad_j2016_1130141380322501632"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 168.1752872, 79.3314380, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2000_1130141380322501632"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 149.5163216, 63.0683021, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2016_1051576498513947136"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 149.5164660, 63.0686395, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.291,
+      "name": "simbad_j2000_1051576498513947136"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 358.7076854, -30.0683647, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2016_2326902440752892288"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 358.7074206, -30.0680026, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.386,
+      "name": "simbad_j2000_2326902440752892288"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 216.9761597, 29.8479087, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.438,
+      "name": "simbad_j2016_1284444436982250752"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 216.9762134, 29.8480354, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2000_1284444436982250752"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 200.5918290, 27.5914751, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.431,
+      "name": "simbad_j2016_1449430898373839744"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 200.5922722, 27.5918178, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2000_1449430898373839744"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 10.9132581, -20.4407426, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.386,
+      "name": "simbad_j2016_2350667800471461248"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 10.9129970, -20.4405170, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.293,
+      "name": "simbad_j2000_2350667800471461248"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 208.1301961, -3.7904615, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2016_3657056526743053952"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 208.1302829, -3.7902463, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_3657056526743053952"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 63.1939085, -34.2244877, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.285,
+      "name": "simbad_j2016_4882090566610735360"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 63.1936075, -34.2244184, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.35,
+      "name": "simbad_j2000_4882090566610735360"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 144.7604613, 25.8394244, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2016_645138348813857280"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 144.7604141, 25.8397425, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2000_645138348813857280"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 32.1679796, 25.2183868, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2016_104648767952686080"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 32.1678566, 25.2184679, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2000_104648767952686080"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 350.4354909, 8.0169888, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.435,
+      "name": "simbad_j2016_2664933993493886336"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 350.4352419, 8.0171096, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_2664933993493886336"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 320.4407636, -21.5137984, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2016_6829225157165439744"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 320.4407539, -21.5133462, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2000_6829225157165439744"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.3555905, -36.8125077, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.293,
+      "name": "simbad_j2016_5012951966646911744"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.3551943, -36.8121154, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.283,
+      "name": "simbad_j2000_5012951966646911744"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 147.4980120, 49.1847518, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2016_826701906500077056"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 147.4980794, 49.1850431, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_826701906500077056"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 156.4270893, 45.0742588, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2016_830166914317121536"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 156.4270665, 45.0746254, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.275,
+      "name": "simbad_j2000_830166914317121536"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.5834433, 1.0224003, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2016_2535100465029928448"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.5830842, 1.0225982, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2000_2535100465029928448"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 349.6067526, -38.0871304, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.527,
+      "name": "simbad_j2016_6549213424273493248"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 349.6065432, -38.0869639, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.286,
+      "name": "simbad_j2000_6549213424273493248"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 201.9403139, 40.6782646, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2016_1477020496973892736"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 201.9406556, 40.6783102, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.3,
+      "name": "simbad_j2000_1477020496973892736"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 37.3094291, -10.3661557, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2016_5174912056642239872"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 37.3090333, -10.3658385, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2000_5174912056642239872"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 207.5627923, 41.4910749, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.451,
+      "name": "simbad_j2016_1500418894687086592"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 207.5629339, 41.4913182, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.301,
+      "name": "simbad_j2000_1500418894687086592"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 151.7700754, 32.2843733, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.292,
+      "name": "simbad_j2016_745879624240482432"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 151.7703931, 32.2848142, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_745879624240482432"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 146.2338516, 53.8546180, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2016_1020603324678949632"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 146.2338838, 53.8548295, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.273,
+      "name": "simbad_j2000_1020603324678949632"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 206.4089547, 44.1846201, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.275,
+      "name": "simbad_j2016_1503123933809908736"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 206.4090706, 44.1846492, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.285,
+      "name": "simbad_j2000_1503123933809908736"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 332.5034537, -1.3706023, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2016_2676998792850806528"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 332.5035481, -1.3701707, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.274,
+      "name": "simbad_j2000_2676998792850806528"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 11.7174327, -18.1492552, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.274,
+      "name": "simbad_j2016_2369121075918947712"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 11.7171865, -18.1489347, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.328,
+      "name": "simbad_j2000_2369121075918947712"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 341.8699209, -20.7860602, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.378,
+      "name": "simbad_j2016_2397975215969166720"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 341.8699358, -20.7859444, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_2397975215969166720"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 244.1901800, 59.2980882, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2016_1624696316017203072"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 244.1906584, 59.2980606, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.275,
+      "name": "simbad_j2000_1624696316017203072"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 24.8008103, -25.0499298, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.464,
+      "name": "simbad_j2016_5038552445631942144"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 24.8004367, -25.0494727, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.273,
+      "name": "simbad_j2000_5038552445631942144"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 184.1416656, 61.3238314, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.337,
+      "name": "simbad_j2016_1582504653244572544"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 184.1422280, 61.3239938, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2000_1582504653244572544"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 16.6696962, -24.9786007, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2016_5035011777672267008"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 16.6692392, -24.9783027, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.274,
+      "name": "simbad_j2000_5035011777672267008"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 169.2793819, 58.3136478, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.275,
+      "name": "simbad_j2016_857436932988175616"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 169.2798305, 58.3138747, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.275,
+      "name": "simbad_j2000_857436932988175616"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 318.5757456, -30.6530777, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.271,
+      "name": "simbad_j2016_6787581944538804608"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 318.5758743, -30.6528372, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.337,
+      "name": "simbad_j2000_6787581944538804608"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 60.7288715, -8.1168105, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.435,
+      "name": "simbad_j2016_3196441247256194176"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 60.7285095, -8.1162188, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.272,
+      "name": "simbad_j2000_3196441247256194176"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 26.9110936, -31.1693378, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2016_5022085541018883072"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 26.9104158, -31.1688395, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.275,
+      "name": "simbad_j2000_5022085541018883072"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 158.3418235, 52.5962298, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.273,
+      "name": "simbad_j2016_847797239669737088"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 158.3420156, 52.5963910, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.275,
+      "name": "simbad_j2000_847797239669737088"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 5.5001515, -31.0880388, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2016_2316981409896303232"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 5.5000901, -31.0877061, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.272,
+      "name": "simbad_j2000_2316981409896303232"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 33.0439037, 29.9653521, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.27,
+      "name": "simbad_j2016_300228113890870528"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 33.0436506, 29.9654430, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.275,
+      "name": "simbad_j2000_300228113890870528"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 163.6770343, 64.2909401, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.287,
+      "name": "simbad_j2016_1055451074410890752"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 163.6773055, 64.2910899, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2000_1055451074410890752"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 201.7386688, 20.3540085, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2016_1441441434569648256"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 201.7390074, 20.3542947, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2000_1441441434569648256"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 232.1746214, 65.6045879, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2016_1644465706882623616"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 232.1750836, 65.6046895, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.398,
+      "name": "simbad_j2000_1644465706882623616"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 355.1853945, -34.2990928, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.398,
+      "name": "simbad_j2016_2324055358471498368"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 355.1851662, -34.2989425, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.291,
+      "name": "simbad_j2000_2324055358471498368"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 163.8954643, 54.5722463, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.405,
+      "name": "simbad_j2016_849732929890823040"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 163.8959268, 54.5726135, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2000_849732929890823040"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 207.4604492, 26.9564548, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2016_1451440427672606848"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 207.4606490, 26.9566180, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.296,
+      "name": "simbad_j2000_1451440427672606848"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 189.5937609, -6.3673526, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2016_3676586464592728960"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 189.5938686, -6.3670777, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2000_3676586464592728960"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 110.1469585, 61.7940300, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.305,
+      "name": "simbad_j2016_1087370412360620928"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 110.1469118, 61.7946888, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2000_1087370412360620928"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 330.4930252, -35.0986921, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.307,
+      "name": "simbad_j2016_6587532744531243776"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 330.4930395, -35.0985861, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.283,
+      "name": "simbad_j2000_6587532744531243776"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 221.1800533, 32.9914587, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.689,
+      "name": "simbad_j2016_1286581853230214784"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 221.1803464, 32.9915818, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.296,
+      "name": "simbad_j2000_1286581853230214784"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 153.7242048, 72.3687668, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2016_1077626918273068800"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 153.7254346, 72.3695042, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2000_1077626918273068800"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 152.5458973, 17.9256490, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.284,
+      "name": "simbad_j2016_623353003377798144"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 152.5459119, 17.9262164, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2000_623353003377798144"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 27.1388628, -1.1791030, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2016_2506056624864013952"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 27.1381864, -1.1786118, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.283,
+      "name": "simbad_j2000_2506056624864013952"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 62.8551170, 73.2332472, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2016_549580858398475264"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 62.8541565, 73.2335501, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.285,
+      "name": "simbad_j2000_549580858398475264"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 179.5177401, -13.0261509, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2016_3574002785636820992"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 179.5178068, -13.0260110, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_3574002785636820992"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 39.9302712, 10.0513580, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2016_21811325693380736"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 39.9298767, 10.0516102, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.285,
+      "name": "simbad_j2000_21811325693380736"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 161.0564777, 68.3379357, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.289,
+      "name": "simbad_j2016_1072117815261731072"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 161.0570599, 68.3381672, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2000_1072117815261731072"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.8672671, 37.9648111, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2016_321926219951183104"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.8667222, 37.9649985, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_321926219951183104"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 15.5538895, 11.2250365, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2016_2583969187039380224"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 15.5535106, 11.2252295, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_2583969187039380224"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 161.2842541, 52.7550587, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2016_849124006606972032"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 161.2843652, 52.7551377, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2000_849124006606972032"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 101.0908413, 65.9726823, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2016_1101094138542959616"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 101.0904026, 65.9732434, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_1101094138542959616"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 321.4717926, -9.0895397, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.283,
+      "name": "simbad_j2016_6894396436865459328"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 321.4718276, -9.0894582, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_6894396436865459328"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 112.8638832, 37.2841710, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2016_898707303799931392"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 112.8636153, 37.2845429, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2000_898707303799931392"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 330.4666034, -16.3584037, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2016_6826788398880823680"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 330.4665817, -16.3580171, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.329,
+      "name": "simbad_j2000_6826788398880823680"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 150.7097619, 17.8957079, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.462,
+      "name": "simbad_j2016_623162719146914304"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 150.7099495, 17.8959943, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.306,
+      "name": "simbad_j2000_623162719146914304"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 16.2366455, -33.4531577, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2016_5026533787108123008"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 16.2364612, -33.4531113, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2000_5026533787108123008"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 189.9640909, -19.3256429, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2016_3516047493375530112"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 189.9642001, -19.3256365, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_3516047493375530112"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 23.1071428, -15.7493637, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.278,
+      "name": "simbad_j2016_2451869462032400896"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 23.1065097, -15.7489241, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.283,
+      "name": "simbad_j2000_2451869462032400896"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 243.1293712, 59.0287107, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.274,
+      "name": "simbad_j2016_1623235408660997376"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 243.1297982, 59.0287403, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.276,
+      "name": "simbad_j2000_1623235408660997376"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 233.4904006, 46.4629689, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2016_1400935185684894080"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 233.4905814, 46.4630119, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2000_1400935185684894080"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 7.1956087, -16.1519727, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.281,
+      "name": "simbad_j2016_2367741188826620544"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 7.1955711, -16.1516507, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_2367741188826620544"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 176.5334284, -2.3436711, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.499,
+      "name": "simbad_j2016_3792840680855962240"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 176.5336081, -2.3434731, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.28,
+      "name": "simbad_j2000_3792840680855962240"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 333.2530865, -29.2814594, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2016_6615189997455242112"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 333.2532024, -29.2812089, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2000_6615189997455242112"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 33.7913398, -13.7983811, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.333,
+      "name": "simbad_j2016_5149972384145044992"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 33.7909814, -13.7979340, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.285,
+      "name": "simbad_j2000_5149972384145044992"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 122.4282819, 41.5226870, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2016_921683218465344896"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 122.4282193, 41.5229481, 0.0041667))",
+      "rows_returned": 1,
+      "elapsed_s": 0.282,
+      "name": "simbad_j2000_921683218465344896"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 112.2657015, 42.0205849, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.273,
+      "name": "simbad_j2016_972783330605363584"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 112.2654230, 42.0207525, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.274,
+      "name": "simbad_j2000_972783330605363584"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 340.9984524, -39.3779479, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.277,
+      "name": "simbad_j2016_6547389914303160704"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 340.9982365, -39.3778348, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_6547389914303160704"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 349.3828995, 5.0486669, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2016_2660908539690071680"
+    },
+    {
+      "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT oid, main_id, otype, ra, dec, pmra, pmdec FROM basic WHERE ra IS NOT NULL AND dec IS NOT NULL AND 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 349.3827830, 5.0491361, 0.0041667))",
+      "rows_returned": 0,
+      "elapsed_s": 0.279,
+      "name": "simbad_j2000_2660908539690071680"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 198.27879655, 39.41100490)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 198.27879655, 39.41100490, 0.0250000)) AND source_id != 1523236887699560576 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 198.27879655, 39.41100490, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.51,
+      "name": "gaia_neighbors_1523236887699560576"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 223.55318014, 0.00482730)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 223.55318014, 0.00482730, 0.0250000)) AND source_id != 3651059068770938624 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 223.55318014, 0.00482730, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.568,
+      "name": "gaia_neighbors_3651059068770938624"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 320.30676012, -13.65136278)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 320.30676012, -13.65136278, 0.0250000)) AND source_id != 6890611406740962432 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 320.30676012, -13.65136278, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.689,
+      "name": "gaia_neighbors_6890611406740962432"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 191.78361763, 9.53796527)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 191.78361763, 9.53796527, 0.0250000)) AND source_id != 3734972318734522752 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 191.78361763, 9.53796527, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 1,
+      "elapsed_s": 1.552,
+      "name": "gaia_neighbors_3734972318734522752"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 7.34601527, -28.36112784)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 7.34601527, -28.36112784, 0.0250000)) AND source_id != 2319177237696228992 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 7.34601527, -28.36112784, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 0.945,
+      "name": "gaia_neighbors_2319177237696228992"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 317.33975269, -4.64913003)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 317.33975269, -4.64913003, 0.0250000)) AND source_id != 6912107374460268288 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 317.33975269, -4.64913003, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 1,
+      "elapsed_s": 1.515,
+      "name": "gaia_neighbors_6912107374460268288"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 30.12105779, -29.17346578)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 30.12105779, -29.17346578, 0.0250000)) AND source_id != 5021236889840270336 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 30.12105779, -29.17346578, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.612,
+      "name": "gaia_neighbors_5021236889840270336"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 184.16321438, -31.14516888)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 184.16321438, -31.14516888, 0.0250000)) AND source_id != 3472846032253003008 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 184.16321438, -31.14516888, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.605,
+      "name": "gaia_neighbors_3472846032253003008"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 316.65749701, 1.44931613)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 316.65749701, 1.44931613, 0.0250000)) AND source_id != 1729956515513945472 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 316.65749701, 1.44931613, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 1,
+      "elapsed_s": 0.878,
+      "name": "gaia_neighbors_1729956515513945472"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 6.75760939, 7.39494471)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 6.75760939, 7.39494471, 0.0250000)) AND source_id != 2748106103900285440 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 6.75760939, 7.39494471, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.705,
+      "name": "gaia_neighbors_2748106103900285440"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 146.24754276, -17.46836496)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 146.24754276, -17.46836496, 0.0250000)) AND source_id != 5684072251965544448 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 146.24754276, -17.46836496, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.491,
+      "name": "gaia_neighbors_5684072251965544448"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 199.47054842, 27.68461356)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 199.47054842, 27.68461356, 0.0250000)) AND source_id != 1461443475224302720 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 199.47054842, 27.68461356, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 2,
+      "elapsed_s": 0.862,
+      "name": "gaia_neighbors_1461443475224302720"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 339.26455875, -40.15067311)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 339.26455875, -40.15067311, 0.0250000)) AND source_id != 6545797791401774464 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 339.26455875, -40.15067311, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.7,
+      "name": "gaia_neighbors_6545797791401774464"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 331.53895919, -36.02594942)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 331.53895919, -36.02594942, 0.0250000)) AND source_id != 6587253365498854656 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 331.53895919, -36.02594942, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 0.826,
+      "name": "gaia_neighbors_6587253365498854656"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 172.71124257, 53.38567654)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 172.71124257, 53.38567654, 0.0250000)) AND source_id != 841123444607704192 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 172.71124257, 53.38567654, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 0.882,
+      "name": "gaia_neighbors_841123444607704192"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 216.12938883, 8.04274911)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 216.12938883, 8.04274911, 0.0250000)) AND source_id != 1175732183290809728 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 216.12938883, 8.04274911, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.452,
+      "name": "gaia_neighbors_1175732183290809728"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 30.80844897, 40.76647538)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 30.80844897, 40.76647538, 0.0250000)) AND source_id != 344978718179641856 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 30.80844897, 40.76647538, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.476,
+      "name": "gaia_neighbors_344978718179641856"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 315.03861501, -24.87665219)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 315.03861501, -24.87665219, 0.0250000)) AND source_id != 6802679098181960192 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 315.03861501, -24.87665219, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.611,
+      "name": "gaia_neighbors_6802679098181960192"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 146.76412447, 42.80217338)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 146.76412447, 42.80217338, 0.0250000)) AND source_id != 819721931809539200 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 146.76412447, 42.80217338, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.323,
+      "name": "gaia_neighbors_819721931809539200"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 190.94253342, -4.91453033)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 190.94253342, -4.91453033, 0.0250000)) AND source_id != 3680183482523273856 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 190.94253342, -4.91453033, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.386,
+      "name": "gaia_neighbors_3680183482523273856"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 179.39494891, 45.58856318)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 179.39494891, 45.58856318, 0.0250000)) AND source_id != 773392841141366528 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 179.39494891, 45.58856318, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.344,
+      "name": "gaia_neighbors_773392841141366528"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 342.27844352, -42.97848264)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 342.27844352, -42.97848264, 0.0250000)) AND source_id != 6544314790733831552 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 342.27844352, -42.97848264, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.538,
+      "name": "gaia_neighbors_6544314790733831552"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 138.14770820, 43.40770273)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 138.14770820, 43.40770273, 0.0250000)) AND source_id != 817072589822236416 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 138.14770820, 43.40770273, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.461,
+      "name": "gaia_neighbors_817072589822236416"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 31.05837020, 35.47527052)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 31.05837020, 35.47527052, 0.0250000)) AND source_id != 329319748453056512 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 31.05837020, 35.47527052, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 1,
+      "elapsed_s": 2.909,
+      "name": "gaia_neighbors_329319748453056512"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 194.65106912, 9.38749401)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 194.65106912, 9.38749401, 0.0250000)) AND source_id != 3734353706004868480 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 194.65106912, 9.38749401, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 2.583,
+      "name": "gaia_neighbors_3734353706004868480"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 39.82997337, 24.61280535)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 39.82997337, 24.61280535, 0.0250000)) AND source_id != 114081757381108480 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 39.82997337, 24.61280535, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 0.773,
+      "name": "gaia_neighbors_114081757381108480"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 208.49006630, -11.49135471)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 208.49006630, -11.49135471, 0.0250000)) AND source_id != 3613618430102440064 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 208.49006630, -11.49135471, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.422,
+      "name": "gaia_neighbors_3613618430102440064"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 26.95234427, 5.51350733)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 26.95234427, 5.51350733, 0.0250000)) AND source_id != 2561348659443092224 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 26.95234427, 5.51350733, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.375,
+      "name": "gaia_neighbors_2561348659443092224"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 352.83915191, -34.08153814)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 352.83915191, -34.08153814, 0.0250000)) AND source_id != 2324988809483726848 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 352.83915191, -34.08153814, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 0.956,
+      "name": "gaia_neighbors_2324988809483726848"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 23.53770059, -28.99139394)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 23.53770059, -28.99139394, 0.0250000)) AND source_id != 5023167185581927936 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 23.53770059, -28.99139394, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.252,
+      "name": "gaia_neighbors_5023167185581927936"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 23.22860947, -26.23082476)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 23.22860947, -26.23082476, 0.0250000)) AND source_id != 5036880599546188672 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 23.22860947, -26.23082476, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.43,
+      "name": "gaia_neighbors_5036880599546188672"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 19.80371398, -42.82704195)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.80371398, -42.82704195, 0.0250000)) AND source_id != 4983510584308890880 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.80371398, -42.82704195, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.489,
+      "name": "gaia_neighbors_4983510584308890880"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 116.19998023, 30.46038201)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 116.19998023, 30.46038201, 0.0250000)) AND source_id != 879168986470372224 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 116.19998023, 30.46038201, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.301,
+      "name": "gaia_neighbors_879168986470372224"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 196.81509082, 3.70424791)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 196.81509082, 3.70424791, 0.0250000)) AND source_id != 3692815595520316416 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 196.81509082, 3.70424791, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.437,
+      "name": "gaia_neighbors_3692815595520316416"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 346.96021745, -23.56616222)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 346.96021745, -23.56616222, 0.0250000)) AND source_id != 2384270284565339136 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 346.96021745, -23.56616222, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.431,
+      "name": "gaia_neighbors_2384270284565339136"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 27.69146453, 16.42473678)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 27.69146453, 16.42473678, 0.0250000)) AND source_id != 90595364377722880 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 27.69146453, 16.42473678, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.498,
+      "name": "gaia_neighbors_90595364377722880"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 330.77565968, -25.07568616)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 330.77565968, -25.07568616, 0.0250000)) AND source_id != 6812326659879409280 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 330.77565968, -25.07568616, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.414,
+      "name": "gaia_neighbors_6812326659879409280"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 359.46234286, -38.09236484)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 359.46234286, -38.09236484, 0.0250000)) AND source_id != 2307619893019359360 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 359.46234286, -38.09236484, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 2.816,
+      "name": "gaia_neighbors_2307619893019359360"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 323.98284893, -25.90010506)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 323.98284893, -25.90010506, 0.0250000)) AND source_id != 6814172946061038080 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 323.98284893, -25.90010506, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 0.774,
+      "name": "gaia_neighbors_6814172946061038080"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 49.57422513, -16.65464057)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 49.57422513, -16.65464057, 0.0250000)) AND source_id != 5106202338072182272 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 49.57422513, -16.65464057, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.682,
+      "name": "gaia_neighbors_5106202338072182272"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 331.07425701, -23.82259217)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 331.07425701, -23.82259217, 0.0250000)) AND source_id != 6818736189898538880 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 331.07425701, -23.82259217, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 0.864,
+      "name": "gaia_neighbors_6818736189898538880"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 174.30582766, -6.07296801)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 174.30582766, -6.07296801, 0.0250000)) AND source_id != 3593447992370015744 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 174.30582766, -6.07296801, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.359,
+      "name": "gaia_neighbors_3593447992370015744"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 343.77740925, -28.30122375)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 343.77740925, -28.30122375, 0.0250000)) AND source_id != 6609299192110962816 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 343.77740925, -28.30122375, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.545,
+      "name": "gaia_neighbors_6609299192110962816"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 34.51291807, 15.41582512)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 34.51291807, 15.41582512, 0.0250000)) AND source_id != 78968269432304640 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 34.51291807, 15.41582512, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.386,
+      "name": "gaia_neighbors_78968269432304640"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 196.33229116, 10.58901567)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 196.33229116, 10.58901567, 0.0250000)) AND source_id != 3736034103369343104 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 196.33229116, 10.58901567, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.499,
+      "name": "gaia_neighbors_3736034103369343104"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 168.17411651, 79.33119918)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 168.17411651, 79.33119918, 0.0250000)) AND source_id != 1130141380322501632 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 168.17411651, 79.33119918, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.657,
+      "name": "gaia_neighbors_1130141380322501632"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 149.51632161, 63.06830209)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 149.51632161, 63.06830209, 0.0250000)) AND source_id != 1051576498513947136 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 149.51632161, 63.06830209, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.611,
+      "name": "gaia_neighbors_1051576498513947136"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 358.70768540, -30.06836474)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 358.70768540, -30.06836474, 0.0250000)) AND source_id != 2326902440752892288 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 358.70768540, -30.06836474, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.365,
+      "name": "gaia_neighbors_2326902440752892288"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 200.59182902, 27.59147506)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 200.59182902, 27.59147506, 0.0250000)) AND source_id != 1449430898373839744 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 200.59182902, 27.59147506, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.473,
+      "name": "gaia_neighbors_1449430898373839744"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 144.76046129, 25.83942441)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 144.76046129, 25.83942441, 0.0250000)) AND source_id != 645138348813857280 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 144.76046129, 25.83942441, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.391,
+      "name": "gaia_neighbors_645138348813857280"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 350.43549094, 8.01698885)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 350.43549094, 8.01698885, 0.0250000)) AND source_id != 2664933993493886336 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 350.43549094, 8.01698885, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.391,
+      "name": "gaia_neighbors_2664933993493886336"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 320.44076358, -21.51379837)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 320.44076358, -21.51379837, 0.0250000)) AND source_id != 6829225157165439744 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 320.44076358, -21.51379837, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 4.89,
+      "name": "gaia_neighbors_6829225157165439744"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 19.35559052, -36.81250774)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.35559052, -36.81250774, 0.0250000)) AND source_id != 5012951966646911744 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 19.35559052, -36.81250774, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.469,
+      "name": "gaia_neighbors_5012951966646911744"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 147.49801203, 49.18475175)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 147.49801203, 49.18475175, 0.0250000)) AND source_id != 826701906500077056 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 147.49801203, 49.18475175, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.493,
+      "name": "gaia_neighbors_826701906500077056"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 156.42708929, 45.07425883)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 156.42708929, 45.07425883, 0.0250000)) AND source_id != 830166914317121536 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 156.42708929, 45.07425883, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.883,
+      "name": "gaia_neighbors_830166914317121536"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 349.60675258, -38.08713043)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 349.60675258, -38.08713043, 0.0250000)) AND source_id != 6549213424273493248 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 349.60675258, -38.08713043, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 2,
+      "elapsed_s": 1.521,
+      "name": "gaia_neighbors_6549213424273493248"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 37.30942910, -10.36615574)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 37.30942910, -10.36615574, 0.0250000)) AND source_id != 5174912056642239872 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 37.30942910, -10.36615574, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.427,
+      "name": "gaia_neighbors_5174912056642239872"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 207.56279227, 41.49107492)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 207.56279227, 41.49107492, 0.0250000)) AND source_id != 1500418894687086592 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 207.56279227, 41.49107492, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.538,
+      "name": "gaia_neighbors_1500418894687086592"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 151.77007544, 32.28437334)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 151.77007544, 32.28437334, 0.0250000)) AND source_id != 745879624240482432 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 151.77007544, 32.28437334, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 0.805,
+      "name": "gaia_neighbors_745879624240482432"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 146.23385163, 53.85461801)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 146.23385163, 53.85461801, 0.0250000)) AND source_id != 1020603324678949632 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 146.23385163, 53.85461801, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 1,
+      "elapsed_s": 1.383,
+      "name": "gaia_neighbors_1020603324678949632"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 332.50345365, -1.37060230)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 332.50345365, -1.37060230, 0.0250000)) AND source_id != 2676998792850806528 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 332.50345365, -1.37060230, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 1,
+      "elapsed_s": 0.762,
+      "name": "gaia_neighbors_2676998792850806528"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 341.86992089, -20.78606015)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 341.86992089, -20.78606015, 0.0250000)) AND source_id != 2397975215969166720 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 341.86992089, -20.78606015, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 0.738,
+      "name": "gaia_neighbors_2397975215969166720"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 244.19018005, 59.29808819)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 244.19018005, 59.29808819, 0.0250000)) AND source_id != 1624696316017203072 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 244.19018005, 59.29808819, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 0.768,
+      "name": "gaia_neighbors_1624696316017203072"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 24.80081028, -25.04992975)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 24.80081028, -25.04992975, 0.0250000)) AND source_id != 5038552445631942144 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 24.80081028, -25.04992975, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 0.716,
+      "name": "gaia_neighbors_5038552445631942144"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 184.14166561, 61.32383140)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 184.14166561, 61.32383140, 0.0250000)) AND source_id != 1582504653244572544 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 184.14166561, 61.32383140, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.319,
+      "name": "gaia_neighbors_1582504653244572544"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 169.27938188, 58.31364775)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 169.27938188, 58.31364775, 0.0250000)) AND source_id != 857436932988175616 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 169.27938188, 58.31364775, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 0.801,
+      "name": "gaia_neighbors_857436932988175616"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 318.57574560, -30.65307770)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 318.57574560, -30.65307770, 0.0250000)) AND source_id != 6787581944538804608 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 318.57574560, -30.65307770, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 0.887,
+      "name": "gaia_neighbors_6787581944538804608"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 60.72887148, -8.11681052)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 60.72887148, -8.11681052, 0.0250000)) AND source_id != 3196441247256194176 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 60.72887148, -8.11681052, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 1,
+      "elapsed_s": 1.36,
+      "name": "gaia_neighbors_3196441247256194176"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 26.91109362, -31.16933779)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 26.91109362, -31.16933779, 0.0250000)) AND source_id != 5022085541018883072 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 26.91109362, -31.16933779, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.591,
+      "name": "gaia_neighbors_5022085541018883072"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 158.34182350, 52.59622978)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 158.34182350, 52.59622978, 0.0250000)) AND source_id != 847797239669737088 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 158.34182350, 52.59622978, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.544,
+      "name": "gaia_neighbors_847797239669737088"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 33.04390366, 29.96535211)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 33.04390366, 29.96535211, 0.0250000)) AND source_id != 300228113890870528 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 33.04390366, 29.96535211, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.465,
+      "name": "gaia_neighbors_300228113890870528"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 232.17462137, 65.60458786)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 232.17462137, 65.60458786, 0.0250000)) AND source_id != 1644465706882623616 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 232.17462137, 65.60458786, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 0.875,
+      "name": "gaia_neighbors_1644465706882623616"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 163.89546425, 54.57224630)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 163.89546425, 54.57224630, 0.0250000)) AND source_id != 849732929890823040 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 163.89546425, 54.57224630, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 1,
+      "elapsed_s": 0.82,
+      "name": "gaia_neighbors_849732929890823040"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 355.18539448, -34.29909276)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 355.18539448, -34.29909276, 0.0250000)) AND source_id != 2324055358471498368 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 355.18539448, -34.29909276, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.45,
+      "name": "gaia_neighbors_2324055358471498368"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 189.59376092, -6.36735259)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 189.59376092, -6.36735259, 0.0250000)) AND source_id != 3676586464592728960 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 189.59376092, -6.36735259, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.587,
+      "name": "gaia_neighbors_3676586464592728960"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 110.14695847, 61.79402997)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 110.14695847, 61.79402997, 0.0250000)) AND source_id != 1087370412360620928 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 110.14695847, 61.79402997, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.489,
+      "name": "gaia_neighbors_1087370412360620928"
+    },
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "mode": "sync",
+      "adql_or_params": "SELECT source_id, ra, dec, phot_g_mean_mag, pmra, pmdec, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 221.18005328, 32.99145874)) * 3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 221.18005328, 32.99145874, 0.0250000)) AND source_id != 1286581853230214784 AND (CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 221.18005328, 32.99145874, 0.0027778)) = 1 OR phot_g_mean_mag < 11.0)",
+      "rows_returned": 0,
+      "elapsed_s": 1.479,
+      "name": "gaia_neighbors_1286581853230214784"
+    }
+  ],
+  "funnel_steps": [
+    {
+      "step": "gaia_dr3_parallax_shells",
+      "criterion": "4 parallax shells ([0.1,0.5], (0.5,1.5], (1.5,5.0], >5.0), plx/err>=10, |b|>15, RUWE<1.4, Riello BP/RP, v_tan>450",
+      "count_in": 2000,
+      "count_out": 2000,
+      "rejected": 0
+    },
+    {
+      "step": "astrometric_and_zp_sanity",
+      "criterion": "v_tan>450, v_tan_low1sig>400, v_tan_zp>400 (if plx<0.5), RUWE<1.4, all Gaia quality cuts",
+      "count_in": 2000,
+      "count_out": 1954,
+      "rejected": 46
+    },
+    {
+      "step": "simbad_and_known_hvs_exclusion",
+      "criterion": "NOT_IN_SIMBAD across 15\" J2016+J2000 cones (incl. 5\"-15\" high-PM match) and not in VizieR HVS catalogs",
+      "count_in": 150,
+      "count_out": 96,
+      "rejected": 54
+    },
+    {
+      "step": "gaia_4arcsec_neighbor_check",
+      "criterion": "No Gaia DR3 neighbor within 4.0\" of J2016 position (among cutout-queued SIMBAD survivors)",
+      "count_in": 77,
+      "count_out": 77,
+      "rejected": 0
+    },
+    {
+      "step": "multiepoch_cutout_rubric",
+      "criterion": "DSS2 Red (FITS DATE-OBS/EPOCH) + LS-DR10/PS1 point_source artifact rubric pass & DSS2 SNR>=2.0",
+      "count_in": 77,
+      "count_out": 20,
+      "rejected": 57
+    }
+  ],
+  "cut_thresholds": {
+    "parallax_min_mas": 0.1,
+    "parallax_over_error_min": 10.0,
+    "abs_gal_b_min_deg": 15.0,
+    "ruwe_max": 1.4,
+    "astrometric_params_solved": [
+      31,
+      95
+    ],
+    "visibility_periods_used_min": 12,
+    "astrometric_matched_transits_min": 12,
+    "astrometric_excess_noise_max": 1.0,
+    "astrometric_excess_noise_sig_max": 2.0,
+    "ipd_frac_multi_peak_max": 2,
+    "ipd_gof_harmonic_amplitude_max": 0.1,
+    "duplicated_source": false,
+    "phot_g_mean_mag_max": 19.0,
+    "riello_bp_rp_excess_guard": true,
+    "v_tan_min_km_s": 450.0,
+    "v_tan_low1sig_min_km_s": 400.0,
+    "v_tan_zp_min_km_s_if_plx_lt_0.5": 400.0,
+    "gaia_zp_offset_mas": 0.03,
+    "v_gal_escape_tier_min_km_s": 500.0,
+    "simbad_cone_arcsec": 15.0,
+    "simbad_direct_reject_arcsec": 5.0,
+    "simbad_high_pm_epoch_match_arcsec": 3.0,
+    "vizier_hvs_cone_arcsec": 10.0,
+    "gaia_neighbor_reject_arcsec": 4.0,
+    "max_per_parallax_shell": 1000,
+    "default_top_eval_cap": 150,
+    "default_vetted_cutout_cap": 20
+  },
+  "final_vetted_count": 20,
+  "known_recovered_count": 23,
+  "errors": [
+    "shell_1.5_5.0: All TAP async endpoints failed (['https://gea.esac.esa.int/tap-server/tap/async']): UWS TAP async job ended with ABORTED (https://gea.esac.esa.int/tap-server/tap/async/dfc1f58a-f26a-11f1-9646-bc97e148b76b-O): <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<uws:job version=\"1.0\"  xmlns:uws=\"http://www.ivoa.net/xml/UWS/v1.0\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:esatapplus=\"http://esa.int/xml/EsaTapPlus\" xs",
+    "shell_gt_5.0: All TAP async endpoints failed (['https://gea.esac.esa.int/tap-server/tap/async']): UWS TAP async job ended with ABORTED (https://gea.esac.esa.int/tap-server/tap/async/0583f4ff-f26b-11f1-9646-bc97e148b76b-O): <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<uws:job version=\"1.0\"  xmlns:uws=\"http://www.ivoa.net/xml/UWS/v1.0\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:esatapplus=\"http://esa.int/xml/EsaTapPlus\" xs",
+    "HVS_GaiaDR3_3472846032253003008: cutout fetch/vet error: No Pan-STARRS PS1 coverage at (184.16321, -31.14517)",
+    "HVS_GaiaDR3_6545797791401774464: cutout fetch/vet error: No Pan-STARRS PS1 coverage at (339.26456, -40.15067)",
+    "HVS_GaiaDR3_6587253365498854656: cutout fetch/vet error: No Pan-STARRS PS1 coverage at (331.53896, -36.02595)",
+    "HVS_GaiaDR3_2324988809483726848: cutout fetch/vet error: No Pan-STARRS PS1 coverage at (352.83915, -34.08154)",
+    "HVS_GaiaDR3_1500418894687086592: cutout fetch/vet error: No SIMPLE card found, this file does not appear to be a valid FITS file. If this is really a FITS file, try with ignore_missing_simple=True",
+    "HVS_GaiaDR3_1020603324678949632: cutout fetch/vet error: No SIMPLE card found, this file does not appear to be a valid FITS file. If this is really a FITS file, try with ignore_missing_simple=True",
+    "HVS_GaiaDR3_2676998792850806528: cutout fetch/vet error: No SIMPLE card found, this file does not appear to be a valid FITS file. If this is really a FITS file, try with ignore_missing_simple=True",
+    "HVS_GaiaDR3_2397975215969166720: cutout fetch/vet error: No SIMPLE card found, this file does not appear to be a valid FITS file. If this is really a FITS file, try with ignore_missing_simple=True",
+    "HVS_GaiaDR3_1624696316017203072: cutout fetch/vet error: No SIMPLE card found, this file does not appear to be a valid FITS file. If this is really a FITS file, try with ignore_missing_simple=True",
+    "HVS_GaiaDR3_1582504653244572544: cutout fetch/vet error: No SIMPLE card found, this file does not appear to be a valid FITS file. If this is really a FITS file, try with ignore_missing_simple=True",
+    "HVS_GaiaDR3_857436932988175616: cutout fetch/vet error: No SIMPLE card found, this file does not appear to be a valid FITS file. If this is really a FITS file, try with ignore_missing_simple=True"
+  ]
+}

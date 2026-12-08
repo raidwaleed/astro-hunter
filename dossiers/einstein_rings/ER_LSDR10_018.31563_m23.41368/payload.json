@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-08T11:41:29Z",
+  "candidate_id": "ER_LSDR10_018.31563_m23.41368",
+  "track": "einstein_rings",
+  "coord_epoch": "J2000.0",
+  "coordinates": {
+    "primary_epoch": "J2000.0",
+    "ra_deg": 18.31563358,
+    "dec_deg": -23.41368272,
+    "ra_hms": "01:13:15.752",
+    "dec_dms": "-23:24:49.26",
+    "ra_j2000_deg": 18.31563358,
+    "dec_j2000_deg": -23.41368272,
+    "ra_j2000_hms": "01:13:15.752",
+    "dec_j2000_dms": "-23:24:49.26",
+    "ra_j2016_deg": "",
+    "dec_j2016_deg": ""
+  },
+  "catalog_ids": {
+    "primary_catalog_id": "10995324681194679",
+    "secondary_catalog_ids": "brickid=198749;objid=3255"
+  },
+  "simbad": {
+    "simbad_status": "NOT_IN_SIMBAD",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_sep_arcsec": ""
+  },
+  "novelty_status": "NOVEL_CANDIDATE",
+  "vetting_status": "VETTED_SUBMISSION_READY",
+  "artifact_rubric": {
+    "pass": true,
+    "notes": "PASS"
+  },
+  "artifacts": {
+    "cutout_png": {
+      "present": true,
+      "raw_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/track_einstein_rings/cutouts/ER_LSDR10_018.31563_m23.41368.png",
+      "workspace_relative_path": "track_einstein_rings/cutouts/ER_LSDR10_018.31563_m23.41368.png",
+      "dossier_relative_path": "../../../track_einstein_rings/cutouts/ER_LSDR10_018.31563_m23.41368.png",
+      "absolute_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/track_einstein_rings/cutouts/ER_LSDR10_018.31563_m23.41368.png",
+      "exists_on_disk": true
+    },
+    "lightcurve_png": {
+      "present": false,
+      "raw_path": "",
+      "workspace_relative_path": "",
+      "dossier_relative_path": "",
+      "absolute_path": "",
+      "exists_on_disk": false
+    }
+  },
+  "measurements": {
+    "ls_id": "10995324681194679",
+    "brickid": 198749,
+    "objid": 3255,
+    "morph_type": "SER",
+    "sersic": 6.0,
+    "shape_r_arcsec": 0.964,
+    "ellipticity": 0.2457,
+    "maskbits": 0,
+    "ebv": 0.0213,
+    "dered_mag_g": 19.301,
+    "dered_mag_r": 18.115,
+    "dered_mag_z": 17.365,
+    "g_minus_r": 1.186,
+    "r_minus_z": 0.75,
+    "rchisq_g": 3.278,
+    "rchisq_r": 1.858,
+    "rchisq_z": 1.899,
+    "rchisq_g_z_ratio": 1.726,
+    "selection_channel": "SUBQUERY_A_RESID",
+    "residual_mode": "ls_dr10_resid",
+    "core_resid_z_snr": 0.854,
+    "arc_peak_snr": 32.758,
+    "ring_az_coverage": 0.4167,
+    "arc_clump_contrast": 1.473,
+    "delta_gr_color": 4.105,
+    "tangential_alignment": 0.721
+  },
+  "target_portal": "SPACE_WARPS",
+  "portal_official_name": "Space Warps",
+  "portal_tier": "PRIMARY",
+  "portal_url": "https://www.zooniverse.org/projects/aprajita/space-warps-esa-euclid",
+  "secondary_portals": [],
+  "portal_form_fields": {
+    "project_url": "https://www.zooniverse.org/projects/aprajita/space-warps-esa-euclid",
+    "legacy_url": "https://www.zooniverse.org/projects/aprajita/space-warps-hsc",
+    "candidate_id": "ER_LSDR10_018.31563_m23.41368",
+    "ls_dr10_id": "10995324681194679",
+    "brickid": 198749,
+    "objid": 3255,
+    "ra_j2000_deg": 18.31563358,
+    "dec_j2000_deg": -23.41368272,
+    "ra_j2000_hms": "01:13:15.752",
+    "dec_j2000_dms": "-23:24:49.26",
+    "dered_mag_g": 19.301,
+    "dered_mag_r": 18.115,
+    "dered_mag_z": 17.365,
+    "sersic": 6.0,
+    "ellipticity": 0.2457,
+    "arc_peak_snr": 32.758,
+    "ring_az_coverage": 0.4167,
+    "arc_clump_contrast": 1.473,
+    "delta_gr_color": 4.105,
+    "tangential_alignment": 0.721,
+    "simbad_status": "NOT_IN_SIMBAD",
+    "recommended_talk_tags": [
+      "#einstein-ring",
+      "#strong-lens",
+      "#ls-dr10"
+    ],
+    "notes": "Strong-lensing Einstein ring candidate ER_LSDR10_018.31563_m23.41368 in LS-DR10."
+  },
+  "secondary_portal_fields": {},
+  "submission_instructions": [
+    "Sign in to Zooniverse via OAuth (https://www.zooniverse.org/users/sign_in) and open Space Warps (https://www.zooniverse.org/projects/aprajita/space-warps-esa-euclid).",
+    "Submit or annotate the candidate on the Space Warps Talk board with tags #einstein-ring #strong-lens.",
+    "Provide Legacy Survey DR10 coordinates, deflector photometry/Sersic index, residual arc S/N, azimuthal coverage, tangential alignment, and attach the 4-panel LS-DR10 + Tractor residual PNG."
+  ]
+}

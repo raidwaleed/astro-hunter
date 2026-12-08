@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-08T11:41:29Z",
+  "candidate_id": "WD_GaiaDR3_6147071715043982080",
+  "track": "wd_debris",
+  "coord_epoch": "J2016.0",
+  "coordinates": {
+    "primary_epoch": "J2016.0",
+    "ra_deg": 188.95073154,
+    "dec_deg": -40.33411771,
+    "ra_hms": "12:35:48.176",
+    "dec_dms": "-40:20:02.82",
+    "ra_j2000_deg": 188.95078973,
+    "dec_j2000_deg": -40.33385946,
+    "ra_j2000_hms": "12:35:48.190",
+    "dec_j2000_dms": "-40:20:01.89",
+    "ra_j2016_deg": 188.95073154,
+    "dec_j2016_deg": -40.33411771
+  },
+  "catalog_ids": {
+    "primary_catalog_id": "Gaia DR3 6147071715043982080",
+    "secondary_catalog_ids": "AllWISE:J123548.14-402003.1; CatWISE2020:J123548.16-402003.1; TIC:997841878"
+  },
+  "simbad": {
+    "simbad_status": "KNOWN_PLAIN_WD",
+    "simbad_main_id": "Gaia DR3 6147071715043982080",
+    "simbad_otype": "WD*",
+    "simbad_sep_arcsec": 0.0
+  },
+  "novelty_status": "KNOWN_WD_NEW_EXCESS",
+  "vetting_status": "VETTED_SUBMISSION_READY",
+  "artifact_rubric": {
+    "pass": true,
+    "notes": "PASS"
+  },
+  "artifacts": {
+    "cutout_png": {
+      "present": true,
+      "raw_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/track_wd_debris/cutouts/WD_GaiaDR3_6147071715043982080_cutout.png",
+      "workspace_relative_path": "track_wd_debris/cutouts/WD_GaiaDR3_6147071715043982080_cutout.png",
+      "dossier_relative_path": "../../../track_wd_debris/cutouts/WD_GaiaDR3_6147071715043982080_cutout.png",
+      "absolute_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/track_wd_debris/cutouts/WD_GaiaDR3_6147071715043982080_cutout.png",
+      "exists_on_disk": true
+    },
+    "lightcurve_png": {
+      "present": false,
+      "raw_path": "",
+      "workspace_relative_path": "",
+      "dossier_relative_path": "",
+      "absolute_path": "",
+      "exists_on_disk": false
+    }
+  },
+  "measurements": {
+    "gaia_source_id": 6147071715043982080,
+    "wise_designation": "J123548.14-402003.1",
+    "catwise_source_name": "J123548.16-402003.1",
+    "tic_id": 997841878,
+    "parallax_mas": 7.9142,
+    "parallax_error_mas": 0.1583,
+    "distance_pc": 126.36,
+    "pmra_mas_yr": -9.979,
+    "pmdec_mas_yr": -58.106,
+    "phot_g_mean_mag": 18.2944,
+    "bp_rp": 0.279,
+    "abs_g_mag": 12.7865,
+    "ruwe": 1.0576,
+    "w1mpro": 16.547,
+    "w2mpro": 15.542,
+    "w1_err": 0.067,
+    "w2_err": 0.095,
+    "w1_minus_w2": 1.005,
+    "g_minus_w2": 2.7524,
+    "delta_w1_w2": 1.005,
+    "sigma_w1_w2": 8.3709,
+    "delta_g_w1": 1.3206,
+    "sigma_g_w1": 15.7969,
+    "delta_g_w2": 2.3256,
+    "sigma_g_w2": 21.663,
+    "allwise_sep_arcsec": 0.7065,
+    "catwise_sep_arcsec": 0.327,
+    "channel_a_ir_excess": true,
+    "channel_b_tess_dip": false,
+    "tess_author": "SPOC",
+    "tess_limited_metadata": false,
+    "bls_period_d": 14.159975,
+    "bls_sde": 3.048,
+    "dip_time_btjd": 3041.966468,
+    "dip_duration_hr": 4.0,
+    "dip_depth_ppm": 184149.1,
+    "dip_snr": 3.972,
+    "sap_pdc_ratio": 0.1717,
+    "bkg_spike_sigma": 0.2727,
+    "mom_dr_sigma": 2.9153,
+    "crowdsap": 0.1783
+  },
+  "target_portal": "BACKYARD_WORLDS_WD",
+  "portal_official_name": "Backyard Worlds White Dwarf Candidates Form",
+  "portal_tier": "PRIMARY",
+  "portal_url": "https://www.zooniverse.org/projects/marckuchner/backyard-worlds-planet-9",
+  "secondary_portals": [
+    "NASA_DISK_DETECTIVE"
+  ],
+  "portal_form_fields": {
+    "form_url": "https://docs.google.com/forms/d/e/1FAIpQLSfg-JRaoTQ9V0miAmH05kBDole9O_pUmIVKxXXBd9FlA77D-g/viewform",
+    "talk_url": "https://www.zooniverse.org/projects/marckuchner/backyard-worlds-planet-9/talk",
+    "candidate_id": "WD_GaiaDR3_6147071715043982080",
+    "gaia_dr3_source_id": 6147071715043982080,
+    "wise_designation": "AllWISE:J123548.14-402003.1; CatWISE2020:J123548.16-402003.1; TIC:997841878",
+    "ra_j2000_deg": 188.95078973,
+    "dec_j2000_deg": -40.33385946,
+    "ra_j2000_hms": "12:35:48.190",
+    "dec_j2000_dms": "-40:20:01.89",
+    "ra_j2016_deg": 188.95073154,
+    "dec_j2016_deg": -40.33411771,
+    "phot_g_mean_mag": 18.2944,
+    "bp_rp": 0.279,
+    "w1mpro": 16.547,
+    "w2mpro": 15.542,
+    "w1_minus_w2": 1.005,
+    "sigma_w1_w2": 8.3709,
+    "sigma_g_w2": 21.663,
+    "pmra_mas_yr": -9.979,
+    "pmdec_mas_yr": -58.106,
+    "parallax_mas": 7.9142,
+    "simbad_status": "KNOWN_PLAIN_WD",
+    "novelty_status": "KNOWN_WD_NEW_EXCESS",
+    "recommended_talk_tags": [
+      "#white-dwarf",
+      "#ir-excess",
+      "#vetted"
+    ],
+    "comments": "Candidate WD_GaiaDR3_6147071715043982080 (Gaia DR3 6147071715043982080) at J2000 12:35:48.190 -40:20:01.89. SIMBAD: KNOWN_PLAIN_WD; Novelty: KNOWN_WD_NEW_EXCESS."
+  },
+  "secondary_portal_fields": {
+    "NASA_DISK_DETECTIVE": {
+      "project_url": "https://www.zooniverse.org/projects/ssilverberg/disk-detective",
+      "talk_url": "https://www.zooniverse.org/projects/ssilverberg/disk-detective/talk",
+      "candidate_id": "WD_GaiaDR3_6147071715043982080",
+      "wise_designation": "Gaia DR3 6147071715043982080",
+      "gaia_dr3_source_id": 6147071715043982080,
+      "ra_j2000_deg": 188.95078973,
+      "dec_j2000_deg": -40.33385946,
+      "ra_j2000_hms": "12:35:48.190",
+      "dec_j2000_dms": "-40:20:01.89",
+      "w1mpro": 16.547,
+      "w2mpro": 15.542,
+      "sigma_w1_w2": 8.3709,
+      "sigma_g_w2": 21.663,
+      "phot_g_mean_mag": 18.2944,
+      "simbad_status": "KNOWN_PLAIN_WD",
+      "recommended_talk_tags": [
+        "#disk-candidate",
+        "#white-dwarf",
+        "#wise-excess"
+      ],
+      "notes": "IR-excess WD disk candidate WD_GaiaDR3_6147071715043982080; unblended in Gaia/PS1/WISE."
+    }
+  },
+  "submission_instructions": [
+    "Open the Backyard Worlds White Dwarf Candidates Google Form: https://docs.google.com/forms/d/e/1FAIpQLSfg-JRaoTQ9V0miAmH05kBDole9O_pUmIVKxXXBd9FlA77D-g/viewform",
+    "Optionally cross-post on Zooniverse Talk after signing in via OAuth: https://www.zooniverse.org/projects/marckuchner/backyard-worlds-planet-9/talk",
+    "Enter exact J2000.0 and Gaia DR3 J2016.0 ICRS coordinates, Gaia DR3 / AllWISE IDs, WISE W1/W2 magnitudes, and proper motion from the pre-filled fields.",
+    "Attach or reference the local 4-panel verification cutout PNG and summarize the SIMBAD negative/novelty status."
+  ]
+}

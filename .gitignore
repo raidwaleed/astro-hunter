@@ -1,0 +1,32 @@
+# Python / virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large raw FITS data & temporary caches (re-downloadable from MAST/NOIRLab/ESA)
+*.fits
+*.fits.gz
+*.fit
+*.log
+*.tmp
+swarm_tess_planets/sector_91_92_index.json
+swarm_comets/soho_c3_diff.gif
+
+# Secrets / credentials (never commit)
+.env
+.env.*
+*.pem
+*.key
+credentials.json

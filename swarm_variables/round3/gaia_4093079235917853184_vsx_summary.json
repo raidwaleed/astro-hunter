@@ -1,0 +1,42 @@
+{
+  "gaia_source_id": "4093079235917853184",
+  "ra_deg": 277.2066,
+  "dec_deg": -19.178,
+  "gaia_info": {},
+  "parent_tic": 140889464,
+  "peak_pixel_used": [
+    3,
+    4
+  ],
+  "auto_diff_peak_pixel": [
+    3,
+    4
+  ],
+  "n_eclipses_fitted": 11,
+  "p1_refined_d": 1.95547,
+  "p1_err_d": 0.000356,
+  "p2_refined_d": 3.910941,
+  "best_period_d": 1.95547,
+  "best_period_err_d": 0.000356,
+  "epoch_btjd": 3804.73939,
+  "epoch_bjd_tdb": 2460804.73939,
+  "epoch_err_d": 0.0026,
+  "peak_pix_even_depth_pct": 0.29,
+  "peak_pix_odd_depth_pct": 0.586,
+  "odd_even_diff_sigma": 2.85,
+  "p1_sec05_depth_pct": 0.192,
+  "p1_sec05_sigma": 4.09,
+  "pri_dur_hr": 7.45,
+  "pri_dur_pct_p": 15.88,
+  "period_verdict": "P = P1 = 1.955470 d (odd/even consistent at 2.9 sigma; check 2xP=3.910941d if equal-depth EB)",
+  "vsx_n_within_15as": 0,
+  "vsx_matches_15as": [],
+  "simbad": {
+    "simbad_found": false,
+    "simbad_known_var": false,
+    "simbad_id": "",
+    "simbad_otype": "",
+    "simbad_sep": NaN
+  },
+  "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_variables/round3/plots/gaia_4093079235917853184_vsx_ready.png"
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "tic": 251000423,
+    "sector": 92,
+    "ra": 339.27729906922,
+    "dec": -7.40808734923356,
+    "tmag": 9.5991,
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "gaia_primary": {
+      "source_id": 2621869932668982400,
+      "ra": 339.2774488166618,
+      "dec": -7.4080398258026,
+      "phot_g_mean_mag": 9.931115,
+      "bp_rp": 0.6140604,
+      "parallax": 5.0268990688939885,
+      "parallax_error": 0.016769782,
+      "ruwe": 1.0138094,
+      "non_single_star": 0,
+      "ipd_gof_harmonic_amplitude": 0.09985823,
+      "radial_velocity": -21.499443,
+      "radial_velocity_error": 0.51644146,
+      "teff_gspphot": 6374.2354,
+      "logg_gspphot": 4.1268,
+      "distance_gspphot": 197.786,
+      "sep_arcsec": 0.5612997481211749
+    },
+    "gaia_n_neighbors_42as": 3,
+    "gaia_potential_blends": [],
+    "exofop_summary": {
+      "n_tois": 0,
+      "n_ctois": 0,
+      "n_tces": 0,
+      "tces": [],
+      "notes": []
+    },
+    "mast_sectors": [
+      "TESS Sector 42",
+      "TESS Sector 70",
+      "TESS Sector 92"
+    ],
+    "fits_analysis": {
+      "crowdsap": 0.99957067,
+      "flfrcsap": 0.88462776,
+      "t_min": 3803.7712719890364,
+      "t_max": 3828.497255276777,
+      "n_bad_q_near": 0,
+      "n_mom_dump_near": 0,
+      "min_gap_dist_hr": 82.74,
+      "edge_dist_hr": 54.87,
+      "n_in_tr": 67,
+      "n_oot": 750,
+      "pdc_depth_ppm": 6448.9,
+      "pdc_depth_sig": 54.69,
+      "sap_depth_ppm": 6561.8,
+      "sap_depth_sig": 55.85,
+      "bkg_shift": 409.97,
+      "bkg_sig": 56.58,
+      "mom_dx_px": -0.00068,
+      "mom_dy_px": 0.00159,
+      "mom_dr_px": 0.00173,
+      "mom_dr_sig": 9.07,
+      "pos_dx_px": 0.00024,
+      "pos_dy_px": -0.00019,
+      "oot_step_ppm": 76.0
+    },
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/exoplanet_TIC_251000423.png"
+  },
+  {
+    "tic": 440868439,
+    "sector": 91,
+    "ra": 224.324093925709,
+    "dec": -26.5525731722373,
+    "tmag": 9.9761,
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "gaia_primary": {
+      "source_id": 6225945254678505472,
+      "ra": 224.32401892852815,
+      "dec": -26.5526608207122,
+      "phot_g_mean_mag": 10.49269,
+      "bp_rp": 0.990119,
+      "parallax": 6.250610641355455,
+      "parallax_error": 0.01358117,
+      "ruwe": 0.8066415,
+      "non_single_star": 0,
+      "ipd_gof_harmonic_amplitude": 0.067527175,
+      "radial_velocity": -15.985385,
+      "radial_velocity_error": 3.626719,
+      "teff_gspphot": 5747.233,
+      "logg_gspphot": 4.1663,
+      "distance_gspphot": 159.1618,
+      "sep_arcsec": 0.3973541190508701
+    },
+    "gaia_n_neighbors_42as": 6,
+    "gaia_potential_blends": [
+      {
+        "sep_arcsec": 36.38,
+        "G": 16.25,
+        "dG": 5.76,
+        "max_blend_depth_ppm": 4979.0
+      }
+    ],
+    "exofop_summary": {
+      "n_tois": 0,
+      "n_ctois": 0,
+      "n_tces": 0,
+      "tces": [],
+      "notes": []
+    },
+    "mast_sectors": [
+      "TESS Sector 11",
+      "TESS Sector 91"
+    ],
+    "fits_analysis": {
+      "crowdsap": 0.99213791,
+      "flfrcsap": 0.88591343,
+      "t_min": 3775.296391513741,
+      "t_max": 3799.579075955569,
+      "n_bad_q_near": 34,
+      "n_mom_dump_near": 0,
+      "min_gap_dist_hr": 8.4,
+      "edge_dist_hr": 160.17,
+      "n_in_tr": 157,
+      "n_oot": 502,
+      "pdc_depth_ppm": 3107.9,
+      "pdc_depth_sig": 17.82,
+      "sap_depth_ppm": 1938.2,
+      "sap_depth_sig": 9.05,
+      "bkg_shift": -8.47,
+      "bkg_sig": -15.14,
+      "mom_dx_px": -2e-05,
+      "mom_dy_px": -5e-05,
+      "mom_dr_px": 5e-05,
+      "mom_dr_sig": 0.13,
+      "pos_dx_px": 6e-05,
+      "pos_dy_px": 0.00015,
+      "oot_step_ppm": -5073.0
+    },
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/exoplanet_TIC_440868439.png"
+  },
+  {
+    "tic": 289513804,
+    "sector": 91,
+    "ra": 180.11440322547,
+    "dec": -4.54880882942242,
+    "tmag": 7.5515,
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "gaia_primary": {
+      "source_id": 3600638179941831936,
+      "ra": 180.11391920410065,
+      "dec": -4.549459336176391,
+      "phot_g_mean_mag": 8.040191,
+      "bp_rp": 0.90858555,
+      "parallax": 23.835893157286765,
+      "parallax_error": 0.03020372,
+      "ruwe": 1.0582118,
+      "non_single_star": 0,
+      "ipd_gof_harmonic_amplitude": 0.036993746,
+      "radial_velocity": 42.87606,
+      "radial_velocity_error": 0.12283773,
+      "teff_gspphot": 5415.6245,
+      "logg_gspphot": 4.3786,
+      "distance_gspphot": 41.4307,
+      "sep_arcsec": 2.9156932218137084
+    },
+    "gaia_n_neighbors_42as": 3,
+    "gaia_potential_blends": [],
+    "exofop_summary": {
+      "n_tois": 0,
+      "n_ctois": 0,
+      "n_tces": 0,
+      "tces": [],
+      "notes": []
+    },
+    "mast_sectors": [
+      "TESS Sector 91"
+    ],
+    "fits_analysis": {
+      "crowdsap": 0.96660936,
+      "flfrcsap": 0.92192304,
+      "t_min": 3775.2969124278998,
+      "t_max": 3799.027721635154,
+      "n_bad_q_near": 190,
+      "n_mom_dump_near": 0,
+      "min_gap_dist_hr": 55.8,
+      "edge_dist_hr": 9.67,
+      "n_in_tr": 216,
+      "n_oot": 651,
+      "pdc_depth_ppm": 2818.0,
+      "pdc_depth_sig": 23.86,
+      "sap_depth_ppm": 52.0,
+      "sap_depth_sig": 1.53,
+      "bkg_shift": -463.55,
+      "bkg_sig": -27.95,
+      "mom_dx_px": -7e-05,
+      "mom_dy_px": 0.00022,
+      "mom_dr_px": 0.00023,
+      "mom_dr_sig": 2.27,
+      "pos_dx_px": -8e-05,
+      "pos_dy_px": 0.00047,
+      "oot_step_ppm": 8040.7
+    },
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/exoplanet_TIC_289513804.png"
+  },
+  {
+    "tic": 29545619,
+    "sector": 92,
+    "ra": 314.660528774314,
+    "dec": -25.0574293835501,
+    "tmag": 9.1132,
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "gaia_primary": {
+      "source_id": 6802650304721124992,
+      "ra": 314.6605281990019,
+      "dec": -25.057460999225572,
+      "phot_g_mean_mag": 10.494476,
+      "bp_rp": 3.7254295,
+      "parallax": 0.1614406971978472,
+      "parallax_error": 0.053253256,
+      "ruwe": 0.9804685,
+      "non_single_star": 0,
+      "ipd_gof_harmonic_amplitude": 0.023220655,
+      "radial_velocity": 93.88149,
+      "radial_velocity_error": 0.3684885,
+      "teff_gspphot": NaN,
+      "logg_gspphot": NaN,
+      "distance_gspphot": NaN,
+      "sep_arcsec": 0.1138318946488857
+    },
+    "gaia_n_neighbors_42as": 8,
+    "gaia_potential_blends": [],
+    "exofop_summary": {
+      "n_tois": 0,
+      "n_ctois": 0,
+      "n_tces": 0,
+      "tces": [],
+      "notes": []
+    },
+    "mast_sectors": [
+      "TESS Sector 28",
+      "TESS Sector 92",
+      "TESS Sector 95"
+    ],
+    "fits_analysis": {
+      "crowdsap": 0.99704355,
+      "flfrcsap": 0.94829571,
+      "t_min": 3803.389332918781,
+      "t_max": 3828.6110744723733,
+      "n_bad_q_near": 69,
+      "n_mom_dump_near": 0,
+      "min_gap_dist_hr": 13.67,
+      "edge_dist_hr": 267.12,
+      "n_in_tr": 216,
+      "n_oot": 770,
+      "pdc_depth_ppm": 2705.9,
+      "pdc_depth_sig": 24.55,
+      "sap_depth_ppm": 11.5,
+      "sap_depth_sig": 0.24,
+      "bkg_shift": -658.57,
+      "bkg_sig": -22.76,
+      "mom_dx_px": -0.00132,
+      "mom_dy_px": -0.00065,
+      "mom_dr_px": 0.00147,
+      "mom_dr_sig": 8.76,
+      "pos_dx_px": -0.00177,
+      "pos_dy_px": -0.00144,
+      "oot_step_ppm": -8640.7
+    },
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/exoplanet_TIC_29545619.png"
+  },
+  {
+    "tic": 187879681,
+    "sector": 92,
+    "ra": 262.250848307865,
+    "dec": -24.3364741079237,
+    "tmag": 7.839,
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "gaia_primary": {
+      "source_id": 4110493197968056192,
+      "ra": 262.2508041204943,
+      "dec": -24.336504765301576,
+      "phot_g_mean_mag": 8.265312,
+      "bp_rp": 0.7764964,
+      "parallax": 17.0005219992855,
+      "parallax_error": 0.07180563,
+      "ruwe": 2.2075083,
+      "non_single_star": 0,
+      "ipd_gof_harmonic_amplitude": 0.015047353,
+      "radial_velocity": -24.65066,
+      "radial_velocity_error": 0.18206099,
+      "teff_gspphot": 5956.3086,
+      "logg_gspphot": 4.2406,
+      "distance_gspphot": 60.885,
+      "sep_arcsec": 0.1821762548087152
+    },
+    "gaia_n_neighbors_42as": 29,
+    "gaia_potential_blends": [
+      {
+        "sep_arcsec": 16.47,
+        "G": 13.72,
+        "dG": 5.45,
+        "max_blend_depth_ppm": 6589.0
+      }
+    ],
+    "exofop_summary": {
+      "n_tois": 0,
+      "n_ctois": 0,
+      "n_tces": 0,
+      "tces": [],
+      "notes": []
+    },
+    "mast_sectors": [
+      "TESS Sector 91",
+      "TESS Sector 92"
+    ],
+    "fits_analysis": {
+      "crowdsap": 0.96253246,
+      "flfrcsap": 0.91374093,
+      "t_min": 3802.976668655492,
+      "t_max": 3828.6637985635034,
+      "n_bad_q_near": 195,
+      "n_mom_dump_near": 0,
+      "min_gap_dist_hr": 122.4,
+      "edge_dist_hr": 9.63,
+      "n_in_tr": 214,
+      "n_oot": 646,
+      "pdc_depth_ppm": 1640.5,
+      "pdc_depth_sig": 26.25,
+      "sap_depth_ppm": 730.6,
+      "sap_depth_sig": 17.61,
+      "bkg_shift": -3732.47,
+      "bkg_sig": -26.56,
+      "mom_dx_px": -0.00126,
+      "mom_dy_px": -0.00091,
+      "mom_dr_px": 0.00155,
+      "mom_dr_sig": 8.55,
+      "pos_dx_px": -8e-05,
+      "pos_dy_px": -0.00087,
+      "oot_step_ppm": -2959.6
+    },
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/exoplanet_TIC_187879681.png"
+  }
+]

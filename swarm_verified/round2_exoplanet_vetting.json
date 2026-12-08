@@ -1,0 +1,230 @@
+[
+  {
+    "tic": 140889464,
+    "name": "HD 313350",
+    "exofop": {
+      "n_tois": 0,
+      "tois": [],
+      "n_ctois": 0,
+      "ctois": [],
+      "n_tces": 0,
+      "tces": [],
+      "notes": [],
+      "stellar_params": [
+        {
+          "prov": "tic",
+          "prov_title": "TESS Input Catalog Stellar Parameters",
+          "prov_num": "1"
+        },
+        {
+          "tel": "",
+          "inst": "",
+          "teff": "5775",
+          "teff_e": "129.903",
+          "logg": "4.40738",
+          "logg_e": "0.078498",
+          "srad": "1.05138",
+          "srad_e": "0.0524824",
+          "logr": "",
+          "logr_e": "",
+          "sindex": "",
+          "sindex_e": "",
+          "halpha": "",
+          "halpha_e": "",
+          "vsini": "",
+          "vsini_e": "",
+          "rotper": "",
+          "rotper_e": "",
+          "met": null,
+          "met_e": null,
+          "mass": "1.03",
+          "mass_e": "0.129068",
+          "dens": 1.24961,
+          "dens_e": 0.272717,
+          "lum": "1.107704",
+          "lum_e": "0.03077345",
+          "otime": "",
+          "otime_e": "",
+          "rv": "",
+          "rv_e": "",
+          "dist": "91.9204",
+          "dist_e": "0.39515",
+          "age": "",
+          "age_e": "",
+          "snr": "",
+          "snr_e": "",
+          "fitq": "",
+          "snotes": "TIC v8.2",
+          "sdate": "2019-04-15",
+          "suser": "TESS project",
+          "sgroup": "",
+          "stag": ""
+        }
+      ]
+    },
+    "vsx_60as": {
+      "VSXObjects": {
+        "VSXObject": [
+          {
+            "Name": "Gaia DR3 4093079201581344640",
+            "RA2000": "277.18503",
+            "Declination2000": "-19.17831",
+            "ProperMotionRA": "3.8730",
+            "ProperMotionDec": "-3.8210",
+            "VariabilityType": "E",
+            "Period": "2.21966",
+            "MaxMag": "18.98 G",
+            "MinMag": "19.82 G",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "7001364",
+            "Constellation": "Sgr"
+          },
+          {
+            "Name": "GDS_J1828513-191025",
+            "RA2000": "277.21384",
+            "Declination2000": "-19.17390",
+            "VariabilityType": "M",
+            "Period": "222.6",
+            "MaxMag": "11.375 Ic",
+            "MinMag": "(2.258) Ic",
+            "Category": "Variable",
+            "OID": "548289",
+            "Constellation": "Sgr"
+          },
+          {
+            "Name": "GDS_J1828514-191050",
+            "RA2000": "277.21438",
+            "Declination2000": "-19.18065",
+            "VariabilityType": "VAR",
+            "MaxMag": "15.68 r",
+            "MinMag": "(0.70) r",
+            "Category": "Not checked",
+            "OID": "549366",
+            "Constellation": "Sgr"
+          }
+        ]
+      }
+    },
+    "gaia_source": "ERROR",
+    "gaia_primary": [
+      {
+        "error": "ESA+VizieR failed: HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Read timed out. (read timeout=25)"
+      }
+    ],
+    "gaia_n_neighbors_42as": null,
+    "gaia_potential_blends": [],
+    "extra_checks": {
+      "all_spoc_sectors": [
+        "TESS Sector 92 (120s)"
+      ],
+      "crowdsap_disc": 0.84299964,
+      "odd_depth_ppm": 889.7,
+      "odd_err_ppm": 63.3,
+      "even_depth_ppm": 671.7,
+      "even_err_ppm": 57.8,
+      "odd_even_diff_sig": 2.54,
+      "sec_depth_ppm": 139.4,
+      "sec_err_ppm": 44.7,
+      "sec_depth_sig": 3.12,
+      "multi_sector_depths": [
+        {
+          "sector": "TESS Sector 92 (120s)",
+          "depth_ppm": 784.3,
+          "err_ppm": 42.7,
+          "snr": 18.38
+        }
+      ]
+    },
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/r2_vet_TIC_140889464.png"
+  },
+  {
+    "tic": 32431480,
+    "name": "TYC 5600-377-1",
+    "exofop": {
+      "n_tois": 0,
+      "tois": [],
+      "n_ctois": 0,
+      "ctois": [],
+      "n_tces": 0,
+      "tces": [],
+      "notes": [],
+      "stellar_params": [
+        {
+          "prov": "tic",
+          "prov_title": "TESS Input Catalog Stellar Parameters",
+          "prov_num": "1"
+        },
+        {
+          "tel": "",
+          "inst": "",
+          "teff": "5825.8",
+          "teff_e": "121.146",
+          "logg": "4.15994",
+          "logg_e": "0.0753502",
+          "srad": "1.41075",
+          "srad_e": "0.0698066",
+          "logr": "",
+          "logr_e": "",
+          "sindex": "",
+          "sindex_e": "",
+          "halpha": "",
+          "halpha_e": "",
+          "vsini": "",
+          "vsini_e": "",
+          "rotper": "",
+          "rotper_e": "",
+          "met": "-0.37",
+          "met_e": "0.1",
+          "mass": "1.049",
+          "mass_e": "0.12625",
+          "dens": 0.526801,
+          "dens_e": 0.11524,
+          "lum": "2.065455",
+          "lum_e": "0.0870301",
+          "otime": "",
+          "otime_e": "",
+          "rv": "",
+          "rv_e": "",
+          "dist": "204.818",
+          "dist_e": "1.7795",
+          "age": "",
+          "age_e": "",
+          "snr": "",
+          "snr_e": "",
+          "fitq": "",
+          "snotes": "TIC v8.2",
+          "sdate": "2019-04-15",
+          "suser": "TESS project",
+          "sgroup": "",
+          "stag": ""
+        }
+      ]
+    },
+    "vsx_60as": {
+      "VSXObjects": []
+    },
+    "gaia_source": "ERROR",
+    "gaia_primary": [
+      {
+        "error": "ESA+VizieR failed: HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Read timed out. (read timeout=25)"
+      }
+    ],
+    "gaia_n_neighbors_42as": null,
+    "gaia_potential_blends": [],
+    "extra_checks": {
+      "all_spoc_sectors": [
+        "TESS Sector 91 (120s)"
+      ],
+      "crowdsap_disc": 0.97581583,
+      "all_sector_dips_gt_0p8pct": [
+        {
+          "sector": "TESS Sector 91 (120s)",
+          "btjd": 3790.892,
+          "max_depth_ppm": 26403.0
+        }
+      ]
+    },
+    "plot_path": "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/r2_vet_TIC_32431480.png"
+  }
+]
