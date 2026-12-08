@@ -1,0 +1,517 @@
+"""Eclipsing-binary and contamination guards shared by every transit hunter.
+
+These checks exist because the Wave 3 sweeps promoted false positives that
+NASA's own SPOC products already flagged:
+
+* TIC 365356389 (the "Warm Jupiter" RNAAS draft): SPOC lists TCE 1 at
+  P = 7.87416 d with a 137,779 ppm (13.8%) eclipse and TCE 2 at the same
+  period with 21,519 ppm, offset by 0.40 in phase.  The rescue script cut
+  TCE 1 for being too deep *before* grouping by star, kept TCE 2 (the
+  secondary eclipse) and the phase-0.5-only secondary check could not see
+  an eccentric binary's other eclipse at phase 0.40.
+* TIC 198366673: the kept 0.88 d signal is exactly half of SPOC's 1.76 d,
+  9.5%-deep primary TCE.
+* TIC 140889464: the TPF difference image sits ~24" off target on a
+  fainter Gaia neighbour, yet a fixed 0.5 px threshold with no noise model
+  or neighbour comparison was used to call it "on target".
+
+Every function here is pure numpy/pandas so it can be unit-tested offline.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+import pandas as pd
+
+# Period ratios (other / candidate) treated as "the same system".
+HARMONICS: tuple[float, ...] = (1.0 / 3.0, 0.5, 1.0, 2.0, 3.0)
+
+# A same-period signal shallower than this fraction of the candidate could
+# still be a planet's occultation; anything deeper is a stellar eclipse.
+OCCULTATION_MAX_RATIO = 0.10
+
+TESS_PIXEL_ARCSEC = 21.0
+
+
+# ---------------------------------------------------------------------------
+# 1. Catalog level: compare every TCE against all other TCEs on the same star
+# ---------------------------------------------------------------------------
+
+def _wrap_phase(x: np.ndarray | float) -> np.ndarray | float:
+    """Map a phase in cycles to [-0.5, 0.5)."""
+    return (np.asarray(x) + 0.5) % 1.0 - 0.5
+
+
+@dataclass
+class SiblingVerdict:
+    """Outcome of comparing one TCE against the other TCEs of its star."""
+
+    reject: bool = False
+    reason: str = ""
+    related: list[dict] = field(default_factory=list)
+
+
+def classify_against_siblings(
+    cand: dict,
+    others: pd.DataFrame,
+    period_tol: float = 0.003,
+    occultation_max_ratio: float = OCCULTATION_MAX_RATIO,
+    alias_depth_ratio: float = 1.3,
+) -> SiblingVerdict:
+    """Decide whether ``cand`` is really a piece of an eclipsing binary.
+
+    ``cand`` and ``others`` use the columns ``period``, ``epoch``,
+    ``duration_hr`` and ``depth_ppm`` (BTJD epochs, ppm depths).  ``others``
+    must already exclude ``cand`` itself, but may contain TCEs of the same
+    star from other sector spans (repeat detections are recognised and
+    ignored).
+
+    Rejection rules
+    ---------------
+    * Same period, different phase (two eclipses per orbit) and the other
+      dip is deeper than ``occultation_max_ratio`` x the candidate: the pair
+      is a primary + secondary eclipse.  It does not matter which one the
+      candidate is.
+    * Same period, same phase but much deeper (> 3x): the candidate is a
+      degraded re-detection of a deep eclipse.
+    * Period ratio 1/3, 1/2, 2 or 3, epochs aligned, and the related signal
+      more than ``alias_depth_ratio`` x deeper: the candidate is an alias
+      (e.g. both eclipses of an EB folded together).  Near-equal depths are a
+      planet re-detected at a multiple of its period (data gaps) and are kept.
+    """
+    verdict = SiblingVerdict()
+    p_c = float(cand["period"])
+    t_c = float(cand["epoch"])
+    dur_c_d = float(cand.get("duration_hr", np.nan)) / 24.0
+    dep_c = float(cand["depth_ppm"])
+    if not (np.isfinite(p_c) and p_c > 0 and np.isfinite(dep_c) and dep_c > 0):
+        return verdict
+    if not np.isfinite(dur_c_d) or dur_c_d <= 0:
+        dur_c_d = 0.02 * p_c
+    # Phase window inside which two detections are "the same event".
+    same_event_win = max(2.0 * dur_c_d / p_c, 0.02)
+
+    for _, o in others.iterrows():
+        p_o = float(o["period"])
+        dep_o = float(o["depth_ppm"])
+        if not (np.isfinite(p_o) and p_o > 0 and np.isfinite(dep_o) and dep_o > 0):
+            continue
+        ratio = p_o / p_c
+        k = next((h for h in HARMONICS if abs(ratio / h - 1.0) < period_tol), None)
+        if k is None:
+            continue
+        t_o = float(o["epoch"])
+        dphase = float(_wrap_phase((t_o - t_c) / p_c)) if np.isfinite(t_o) else np.nan
+        info = {
+            "plnt_num": o.get("plnt_num"),
+            "span": o.get("span"),
+            "harmonic": k,
+            "period": p_o,
+            "depth_ppm": dep_o,
+            "phase_offset": dphase,
+        }
+        verdict.related.append(info)
+
+        if k == 1.0:
+            if not np.isfinite(dphase):
+                continue
+            # Projecting an epoch many cycles away with slightly different periods
+            # smears the phase; skip comparisons whose phase is not trustworthy.
+            n_cyc = abs(t_o - t_c) / p_c
+            if n_cyc * abs(p_o - p_c) / p_c > 0.5 * same_event_win:
+                info["phase_unreliable"] = True
+                continue
+            if abs(dphase) > same_event_win:
+                # Two distinct dips per orbit at the same period.
+                if dep_o >= occultation_max_ratio * dep_c:
+                    verdict.reject = True
+                    role = "primary" if dep_o > dep_c else "secondary"
+                    verdict.reason = (
+                        f"EB_SIBLING: same-period {role} eclipse {dep_o:.0f} ppm at phase "
+                        f"{dphase:+.3f} (candidate {dep_c:.0f} ppm)"
+                    )
+            elif dep_o > 3.0 * dep_c:
+                verdict.reject = True
+                verdict.reason = (
+                    f"EB_SIBLING: same ephemeris re-detected at {dep_o:.0f} ppm "
+                    f"(> 3x candidate {dep_c:.0f} ppm)"
+                )
+        elif dep_o > alias_depth_ratio * dep_c and np.isfinite(t_o):
+            # An alias of the same eclipse train shares its transit times: with the
+            # shorter of the two periods, the epochs must line up to within the
+            # transit window.  Resonant planet pairs (e.g. TOI-1136 c/d, ratio
+            # 2.0002) have unrelated epochs and are kept.
+            p_short, p_long = min(p_o, p_c), max(p_o, p_c)
+            m = round(p_long / p_short)
+            win_short = max(2.0 * dur_c_d / p_short, 0.02)
+            align = abs(float(_wrap_phase((t_o - t_c) / p_short)))
+            drift = abs(t_o - t_c) / p_short * abs(p_long / m - p_short) / p_short
+            if drift > 0.5 * win_short:
+                info["phase_unreliable"] = True
+                continue
+            if align <= win_short:
+                verdict.reject = True
+                verdict.reason = (
+                    f"EB_ALIAS: deeper signal {dep_o:.0f} ppm at P x {k:.3g} = {p_o:.5f} d, epochs aligned "
+                    f"(candidate {dep_c:.0f} ppm)"
+                )
+        if verdict.reject:
+            break
+    return verdict
+
+
+def normalize_spoc_tce_table(df: pd.DataFrame, span: str = "") -> pd.DataFrame:
+    """Reduce a raw SPOC ``*_dvr-tcestats.csv`` table to the sibling-check columns."""
+    def col(name: str) -> pd.Series:
+        if name in df.columns:
+            return pd.to_numeric(df[name], errors="coerce")
+        return pd.Series(np.nan, index=df.index)
+
+    out = pd.DataFrame({
+        "tic": col("ticid"),
+        "plnt_num": col("tce_plnt_num"),
+        "period": col("tce_period"),
+        "epoch": col("tce_time0bt"),
+        "duration_hr": col("tce_duration"),
+        "depth_ppm": col("tce_depth"),
+        "wst_depth": col("wst_depth"),
+        "wst_robstat": col("wst_robstat"),
+        "span": span,
+    })
+    out = out.dropna(subset=["tic", "period", "depth_ppm"])
+    out["tic"] = out["tic"].astype(np.int64)
+    return out
+
+
+def flag_eb_siblings(all_tces: pd.DataFrame, **kwargs) -> pd.DataFrame:
+    """Run :func:`classify_against_siblings` for every TCE of every star.
+
+    ``all_tces`` must contain *every* TCE of the stars of interest, before any
+    depth/radius/SNR cut, with columns ``tic, plnt_num, span, period, epoch,
+    duration_hr, depth_ppm``.  Returns the frame with ``eb_reject`` (bool)
+    and ``eb_reason`` (str) columns added.
+    """
+    res = all_tces.copy()
+    res["eb_reject"] = False
+    res["eb_reason"] = ""
+    multi = res.groupby("tic")["tic"].transform("size") > 1
+    for _, grp in res[multi].groupby("tic"):
+        for idx, row in grp.iterrows():
+            v = classify_against_siblings(row.to_dict(), grp.drop(index=idx), **kwargs)
+            if v.reject:
+                res.at[idx, "eb_reject"] = True
+                res.at[idx, "eb_reason"] = v.reason
+    return res
+
+
+def sibling_reject_reasons(candidates: pd.DataFrame, raw: pd.DataFrame, **kwargs) -> pd.Series:
+    """Sibling check for a (cut) candidate list against the full, *uncut* TCE table.
+
+    ``candidates`` and ``raw`` both need ``tic, span, plnt_num, period, epoch,
+    duration_hr, depth_ppm``.  ``raw`` should hold every TCE of every span
+    that was loaded, so a candidate is compared with deep signals that the
+    planet-like cuts removed and with detections of the same star in other
+    sector spans.  Returns a Series of rejection reasons ("" = keep) aligned
+    with ``candidates.index``.
+    """
+    reasons = pd.Series("", index=candidates.index, dtype=object)
+    if candidates.empty or raw.empty:
+        return reasons
+    raw_sub = raw[raw["tic"].isin(set(candidates["tic"]))]
+    by_tic = {tic: grp for tic, grp in raw_sub.groupby("tic")}
+    for idx, row in candidates.iterrows():
+        grp = by_tic.get(row["tic"])
+        if grp is None or len(grp) < 2:
+            continue
+        others = grp[~((grp["span"] == row["span"]) & (grp["plnt_num"] == row["plnt_num"]))]
+        v = classify_against_siblings(row.to_dict(), others, **kwargs)
+        if v.reject:
+            reasons.at[idx] = v.reason
+    return reasons
+
+
+def weak_secondary_flag(
+    depth_ppm: float,
+    wst_depth_ppm: float,
+    wst_robstat: float,
+    min_robstat: float = 7.0,
+    max_ratio: float = OCCULTATION_MAX_RATIO,
+) -> str:
+    """Use SPOC DV's own weak-secondary test (anywhere in phase, not just 0.5).
+
+    Returns a rejection reason or an empty string.
+    """
+    if not all(np.isfinite(v) for v in (depth_ppm, wst_depth_ppm, wst_robstat)):
+        return ""
+    if depth_ppm <= 0 or wst_robstat < min_robstat:
+        return ""
+    if wst_depth_ppm >= max_ratio * depth_ppm:
+        return f"DV_WEAK_SECONDARY({wst_depth_ppm:.0f}ppm,robstat={wst_robstat:.1f})"
+    return ""
+
+
+def dv_centroid_flag(offset_arcsec: float, offset_err_arcsec: float, max_sigma: float = 3.0,
+                     max_arcsec: float = 12.0) -> str:
+    """Reject on DV difference-image centroid offset by *significance*, not only size.
+
+    SPOC writes ``-1`` for a missing error; such rows are treated as unmeasured.
+    """
+    if not np.isfinite(offset_arcsec) or offset_arcsec < 0:
+        return ""
+    if offset_arcsec >= max_arcsec:
+        return f"DV_CENTROID({offset_arcsec:.1f}\")"
+    if np.isfinite(offset_err_arcsec) and offset_err_arcsec > 0:
+        sig = offset_arcsec / offset_err_arcsec
+        if sig >= max_sigma:
+            return f"DV_CENTROID({offset_arcsec:.1f}\",{sig:.1f}sig)"
+    return ""
+
+
+# ---------------------------------------------------------------------------
+# 2. Light-curve level: search the whole orbit for a second eclipse
+# ---------------------------------------------------------------------------
+
+@dataclass
+class SecondaryScan:
+    phase: float = np.nan
+    depth: float = np.nan
+    snr: float = np.nan
+    n_points: int = 0
+    ratio: float = np.nan
+
+
+def scan_secondary_eclipse(
+    t: np.ndarray,
+    flux: np.ndarray,
+    period: float,
+    t0: float,
+    duration_d: float,
+    primary_depth: float,
+    good: np.ndarray | None = None,
+    min_points: int = 10,
+) -> SecondaryScan:
+    """Find the deepest box-shaped dip anywhere outside the primary transit.
+
+    Phase-folds normalised ``flux`` (median ~ 1), bins it at a quarter of the
+    transit duration, slides a duration-wide box across all phases that do
+    not overlap the primary, and returns the most significant dip.  Noise is
+    the robust (MAD) scatter of the out-of-primary points.
+
+    This catches eccentric eclipsing binaries whose secondary eclipse is far
+    from phase 0.5 (TIC 365356389's sits at phase 0.40).
+    """
+    out = SecondaryScan()
+    t = np.asarray(t, dtype=float)
+    flux = np.asarray(flux, dtype=float)
+    ok = np.isfinite(t) & np.isfinite(flux)
+    if good is not None:
+        ok &= np.asarray(good, dtype=bool)
+    if not (np.isfinite(period) and period > 0 and np.isfinite(duration_d) and duration_d > 0):
+        return out
+    t, flux = t[ok], flux[ok]
+    if t.size < 4 * min_points:
+        return out
+
+    phase = ((t - t0) / period) % 1.0
+    dur_ph = duration_d / period
+    away = np.abs(_wrap_phase(phase)) > 1.0 * dur_ph
+    if np.sum(away) < 4 * min_points:
+        return out
+    base = float(np.median(flux[away]))
+    sig = 1.4826 * float(np.median(np.abs(flux[away] - base)))
+    if not np.isfinite(sig) or sig <= 0:
+        return out
+
+    bin_w = max(dur_ph / 4.0, 1.0 / 20000.0)
+    nbins = max(int(np.ceil(1.0 / bin_w)), 8)
+    bin_w = 1.0 / nbins
+    idx = np.minimum((phase / bin_w).astype(int), nbins - 1)
+    resid = base - flux
+    s = np.bincount(idx[away], weights=resid[away], minlength=nbins)
+    n = np.bincount(idx[away], minlength=nbins).astype(float)
+    win = max(int(round(0.9 * dur_ph / bin_w)), 1)
+    # Circular running sums over ``win`` consecutive bins.
+    s_ext = np.concatenate([s, s[:win]])
+    n_ext = np.concatenate([n, n[:win]])
+    cs = np.concatenate([[0.0], np.cumsum(s_ext)])
+    cn = np.concatenate([[0.0], np.cumsum(n_ext)])
+    ws = cs[win:win + nbins] - cs[:nbins]
+    wn = cn[win:win + nbins] - cn[:nbins]
+    centers = ((np.arange(nbins) + 0.5 * win) * bin_w) % 1.0
+    # Exclude windows that overlap the primary transit.
+    clear = np.abs(_wrap_phase(centers)) > (1.5 * dur_ph + 0.5 * win * bin_w)
+    valid = clear & (wn >= min_points)
+    if not np.any(valid):
+        return out
+    depth = np.where(valid, ws / np.maximum(wn, 1.0), np.nan)
+    snr = depth / (sig / np.sqrt(np.maximum(wn, 1.0)))
+    j = int(np.nanargmax(snr))
+    out.phase = float(centers[j])
+    out.depth = float(depth[j])
+    out.snr = float(snr[j])
+    out.n_points = int(wn[j])
+    out.ratio = float(out.depth / primary_depth) if primary_depth and primary_depth > 0 else np.nan
+    return out
+
+
+def secondary_reject_reason(scan: SecondaryScan, min_snr: float = 5.0,
+                            min_ratio: float = OCCULTATION_MAX_RATIO) -> str:
+    """Reject when an off-primary dip is both significant and too deep for a planet.
+
+    ``min_snr`` is higher than a single-phase test because the scan looks at
+    hundreds of phases (look-elsewhere effect).
+    """
+    if np.isfinite(scan.snr) and np.isfinite(scan.ratio) and scan.snr >= min_snr and scan.ratio >= min_ratio:
+        return f"SECONDARY_ANY_PHASE(phase={scan.phase:.3f},snr={scan.snr:.1f},r={scan.ratio:.2f})"
+    return ""
+
+
+# ---------------------------------------------------------------------------
+# 3. Pixel level: difference-image centroid with a noise model
+# ---------------------------------------------------------------------------
+
+def diff_image_centroid(diff_img: np.ndarray) -> tuple[float, float]:
+    """Flux-weighted centroid (row, col) of the positive 3x3 core around the peak."""
+    d = np.asarray(diff_img, dtype=float)
+    clean = np.where(np.isfinite(d), d, -np.inf)
+    if not np.isfinite(clean).any():
+        return np.nan, np.nan
+    pr, pc = np.unravel_index(int(np.argmax(clean)), clean.shape)
+    r0, r1 = max(0, pr - 1), min(d.shape[0], pr + 2)
+    c0, c1 = max(0, pc - 1), min(d.shape[1], pc + 2)
+    sub = np.maximum(np.nan_to_num(d[r0:r1, c0:c1], nan=0.0), 0.0)
+    if sub.sum() <= 0:
+        return float(pr), float(pc)
+    rr, cc = np.mgrid[r0:r1, c0:c1]
+    return float((rr * sub).sum() / sub.sum()), float((cc * sub).sum() / sub.sum())
+
+
+@dataclass
+class CentroidResult:
+    cent_row: float = np.nan
+    cent_col: float = np.nan
+    sigma_row: float = np.nan
+    sigma_col: float = np.nan
+    offset_px: float = np.nan
+    offset_sigma: float = np.nan
+
+
+def centroid_with_uncertainty(
+    flux_cube: np.ndarray,
+    in_mask: np.ndarray,
+    oot_mask: np.ndarray,
+    transit_id: np.ndarray,
+    tgt_row: float,
+    tgt_col: float,
+    n_boot: int = 150,
+    sigma_floor_px: float = 0.03,
+    seed: int = 12345,
+) -> CentroidResult:
+    """Difference-image centroid plus a bootstrap error and offset significance.
+
+    In-transit frames are resampled by whole transits when there are at
+    least three (so the error includes transit-to-transit systematics);
+    otherwise by frame.
+    """
+    res = CentroidResult()
+    cube = np.asarray(flux_cube, dtype=float)
+    in_mask = np.asarray(in_mask, dtype=bool)
+    oot_mask = np.asarray(oot_mask, dtype=bool)
+    if in_mask.sum() < 3 or oot_mask.sum() < 3:
+        return res
+    oot_img = np.nanmedian(cube[oot_mask], axis=0)
+    res.cent_row, res.cent_col = diff_image_centroid(oot_img - np.nanmedian(cube[in_mask], axis=0))
+
+    rng = np.random.default_rng(seed)
+    in_idx = np.flatnonzero(in_mask)
+    tid = np.asarray(transit_id)[in_idx]
+    groups = [in_idx[tid == u] for u in np.unique(tid)]
+    rows, cols = [], []
+    for _ in range(n_boot):
+        if len(groups) >= 3:
+            pick = rng.integers(0, len(groups), len(groups))
+            sel = np.concatenate([groups[i] for i in pick])
+        else:
+            sel = rng.choice(in_idx, size=in_idx.size, replace=True)
+        r, c = diff_image_centroid(oot_img - np.nanmedian(cube[sel], axis=0))
+        rows.append(r)
+        cols.append(c)
+    res.sigma_row = max(float(np.nanstd(rows)), sigma_floor_px)
+    res.sigma_col = max(float(np.nanstd(cols)), sigma_floor_px)
+    dr, dc = res.cent_row - tgt_row, res.cent_col - tgt_col
+    res.offset_px = float(np.hypot(dr, dc))
+    res.offset_sigma = float(np.hypot(dr / res.sigma_row, dc / res.sigma_col))
+    return res
+
+
+def max_dilution_dmag(depth_ppm: float) -> float:
+    """Faintest neighbour (G mag difference) that could produce ``depth_ppm`` with a 100% eclipse."""
+    if not np.isfinite(depth_ppm) or depth_ppm <= 0:
+        return np.nan
+    return float(-2.5 * np.log10(depth_ppm * 1e-6))
+
+
+def localize_host(
+    cent_ra: float,
+    cent_dec: float,
+    target_ra: float,
+    target_dec: float,
+    target_gmag: float,
+    gaia_df: pd.DataFrame | None,
+    depth_ppm: float,
+    margin_arcsec: float = 0.25 * TESS_PIXEL_ARCSEC,
+) -> tuple[str, str]:
+    """Is the target the most likely host of the difference-image centroid?
+
+    Returns ``(flag, detail)`` with ``flag`` one of ``TARGET``,
+    ``NEIGHBOUR_CLOSER`` or ``NO_GAIA``.  Only neighbours bright enough to
+    produce ``depth_ppm`` with a total eclipse are considered.
+    """
+    if gaia_df is None or gaia_df.empty or not np.isfinite(cent_ra):
+        return "NO_GAIA", ""
+    cosd = np.cos(np.radians(target_dec))
+
+    def sep(ra, dec):
+        return np.hypot((np.asarray(ra) - cent_ra) * cosd, np.asarray(dec) - cent_dec) * 3600.0
+
+    sep_t = float(sep(target_ra, target_dec))
+    nb = gaia_df.copy()
+    nb["_sep_tgt"] = np.hypot((nb["ra"] - target_ra) * cosd, nb["dec"] - target_dec) * 3600.0
+    nb = nb[nb["_sep_tgt"] > 2.0]  # drop the target itself
+    if np.isfinite(target_gmag):
+        lim = max_dilution_dmag(depth_ppm)
+        nb = nb[(nb["phot_g_mean_mag"] - target_gmag) <= lim]
+    if nb.empty:
+        return "TARGET", f"centroid {sep_t:.1f}\" from target; no neighbour bright enough"
+    nb["_sep_c"] = sep(nb["ra"].to_numpy(), nb["dec"].to_numpy())
+    best_idx = nb["_sep_c"].idxmin()
+    best = nb.loc[best_idx]
+    src_id = gaia_df.loc[best_idx, "source_id"] if "source_id" in gaia_df.columns else "?"
+    if best["_sep_c"] + margin_arcsec < sep_t:
+        dg = best["phot_g_mean_mag"] - target_gmag if np.isfinite(target_gmag) else np.nan
+        return "NEIGHBOUR_CLOSER", (
+            f"centroid {sep_t:.1f}\" from target but {best['_sep_c']:.1f}\" from Gaia "
+            f"{src_id} (dG={dg:+.2f}, {best['_sep_tgt']:.1f}\" from target)"
+        )
+    return "TARGET", f"centroid {sep_t:.1f}\" from target; nearest viable neighbour {best['_sep_c']:.1f}\""
+
+
+def tpf_verdict(cres: CentroidResult, host_flag: str, max_px: float = 0.5,
+                max_sigma: float = 3.0, tiny_px: float = 0.15) -> str:
+    """Combine size, significance and neighbour tests into one TPF flag.
+
+    ``ON-TARGET`` needs the offset to be small (< ``max_px``), and either
+    insignificant (< ``max_sigma``) or negligible (< ``tiny_px``), and no
+    neighbour that fits the centroid better than the target.
+    """
+    if not np.isfinite(cres.offset_px):
+        return "NO_CENTROID"
+    if host_flag == "NEIGHBOUR_CLOSER":
+        return "NEB"
+    if cres.offset_px >= max_px:
+        return "NEB"
+    if cres.offset_px >= tiny_px and np.isfinite(cres.offset_sigma) and cres.offset_sigma >= max_sigma:
+        return "NEB"
+    return "ON-TARGET"

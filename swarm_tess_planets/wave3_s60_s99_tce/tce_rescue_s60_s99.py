@@ -18,6 +18,10 @@ Upgrades over Angle 3 (S100–S109):
    and requires SNR >= 4.0 & consistent depth (0.4x–2.2x) in at least 1 other independent sector!
 8. Mandatory inline TPF Out-minus-In difference-image centroid offset < 0.50 px (ON-TARGET).
 9. Strict socket.setdefaulttimeout(25), streaming download deadlines, and incremental CSV saving!
+
+2026-12 eclipsing-binary hardening (discovery_pipeline/common/eb_guards.py): per-star TCE sibling
+check before the depth/radius cuts, SPOC weak-secondary + centroid-significance gates, whole-orbit
+secondary search, and a TPF centroid with bootstrap errors plus a Gaia neighbour comparison.
 """
 
 import os
@@ -34,6 +38,8 @@ socket.setdefaulttimeout(25)
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/mplconfig_w3_s60_s99")
 warnings.filterwarnings("ignore")
 
+import sys
+
 import numpy as np
 import pandas as pd
 import requests
@@ -45,7 +51,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-OUT_DIR = "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_tess_planets/wave3_s60_s99_tce"
+OUT_DIR = os.environ.get("W3_S60_OUT_DIR", os.path.dirname(os.path.abspath(__file__)))
+_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from discovery_pipeline.common import eb_guards  # noqa: E402
+
+SHORTLIST_VERSION = "eb-guards-1"
 PLOT_DIR = os.path.join(OUT_DIR, "plots")
 CACHE_DIR = os.path.join(OUT_DIR, "tce_csv_cache")
 os.makedirs(PLOT_DIR, exist_ok=True)
@@ -171,6 +183,7 @@ def discover_s60_s99_tce_csvs(sess, min_sec=60, max_sec=99, max_sectors=20):
 def load_and_filter_tce_tables(sess, selected_csvs, known_tics):
     print(f"[3/6] Downloading & filtering {len(selected_csvs)} SPOC TCE CSVs...", flush=True)
     frames = []
+    raw_frames = []
     for sec, fname, url in selected_csvs:
         local_path = os.path.join(CACHE_DIR, fname)
         try:
@@ -204,6 +217,9 @@ def load_and_filter_tce_tables(sess, selected_csvs, known_tics):
         c_rob = pick_col(cols, ["tce_robstat", "robstat"])
         c_oe = pick_col(cols, ["tce_bin_oedp_stat", "oedp_stat"])
         c_dicco = pick_col(cols, ["tce_dicco_msky", "tce_dikco_msky"])
+        c_dicco_err = pick_col(cols, ["tce_dicco_msky_err", "tce_dikco_msky_err"])
+        c_wst_dep = pick_col(cols, ["wst_depth"])
+        c_wst_rob = pick_col(cols, ["wst_robstat"])
         c_imp = pick_col(cols, ["tce_impact", "impact"])
         c_fap = pick_col(cols, ["tce_boot_fap", "boot_fap"])
         c_alb = pick_col(cols, ["tce_albedo_stat", "albedo_stat"])
@@ -232,6 +248,9 @@ def load_and_filter_tce_tables(sess, selected_csvs, known_tics):
             "tce_robstat": _num(c_rob),
             "tce_oedp_stat": _num(c_oe),
             "tce_dicco_msky": _num(c_dicco),
+            "tce_dicco_msky_err": _num(c_dicco_err),
+            "wst_depth": _num(c_wst_dep),
+            "wst_robstat": _num(c_wst_rob),
             "tce_impact": _num(c_imp),
             "tce_boot_fap": _num(c_fap),
             "tce_albedo_stat": _num(c_alb),
@@ -251,6 +270,16 @@ def load_and_filter_tce_tables(sess, selected_csvs, known_tics):
 
         sub = sub.dropna(subset=["tic", "tce_period", "tce_time0bt", "tce_duration_hr", "tce_depth_ppm", "tce_model_snr"])
         sub["tic"] = sub["tic"].astype(int)
+        # Keep EVERY TCE (before any cut) for the per-star eclipsing-binary sibling check.
+        raw_frames.append(pd.DataFrame({
+            "tic": sub["tic"].to_numpy(),
+            "span": f"s{sec:04d}",
+            "plnt_num": sub["tce_plnt_num"].to_numpy(),
+            "period": sub["tce_period"].to_numpy(),
+            "epoch": sub["tce_time0bt"].to_numpy(),
+            "duration_hr": sub["tce_duration_hr"].to_numpy(),
+            "depth_ppm": sub["tce_depth_ppm"].to_numpy(),
+        }))
         sub = sub[~sub["tic"].isin(known_tics)]
 
         # Physical & DV-clean cuts per #142
@@ -266,12 +295,20 @@ def load_and_filter_tce_tables(sess, selected_csvs, known_tics):
             & (sub["tce_sradius"].isna() | ((sub["tce_sradius"] > 0.05) & (sub["tce_sradius"] < 1.4)))
             & (sub["tce_robstat"].isna() | (sub["tce_robstat"] >= 7.0))
             & (sub["tce_oedp_stat"].isna() | (sub["tce_oedp_stat"].abs() < 3.0))
-            & (sub["tce_dicco_msky"].isna() | (sub["tce_dicco_msky"] < 15.0))
             & (sub["tce_impact"].isna() | (sub["tce_impact"] < 0.90))
             & (sub["tce_boot_fap"].isna() | (sub["tce_boot_fap"] < 1e-4))
             & (sub["tce_albedo_stat"].isna() | (sub["tce_albedo_stat"] < 3.5))
         )
-        sub = sub[m]
+        # DV centroid by size OR significance, and SPOC's whole-orbit weak-secondary test.
+        cent_bad = np.array([
+            bool(eb_guards.dv_centroid_flag(o, e, max_arcsec=15.0))
+            for o, e in zip(sub["tce_dicco_msky"].to_numpy(), sub["tce_dicco_msky_err"].to_numpy())
+        ], dtype=bool)
+        wst_bad = np.array([
+            bool(eb_guards.weak_secondary_flag(d, w, r))
+            for d, w, r in zip(sub["tce_depth_ppm"].to_numpy(), sub["wst_depth"].to_numpy(), sub["wst_robstat"].to_numpy())
+        ], dtype=bool)
+        sub = sub[m & ~cent_bad & ~wst_bad]
         if not sub.empty:
             frames.append(sub)
 
@@ -279,6 +316,25 @@ def load_and_filter_tce_tables(sess, selected_csvs, known_tics):
         return pd.DataFrame()
 
     all_df = pd.concat(frames, ignore_index=True)
+
+    # Eclipsing-binary sibling check against the UNCUT TCE tables of every loaded sector.
+    raw_all = pd.concat(raw_frames, ignore_index=True)
+    cand_view = pd.DataFrame({
+        "tic": all_df["tic"], "span": all_df["sector"].map(lambda v: f"s{int(v):04d}"),
+        "plnt_num": all_df["tce_plnt_num"], "period": all_df["tce_period"], "epoch": all_df["tce_time0bt"],
+        "duration_hr": all_df["tce_duration_hr"], "depth_ppm": all_df["tce_depth_ppm"],
+    })
+    eb_reasons = eb_guards.sibling_reject_reasons(cand_view, raw_all)
+    eb_mask = eb_reasons != ""
+    all_df.loc[eb_mask].assign(eb_reason=eb_reasons[eb_mask]).to_csv(
+        os.path.join(OUT_DIR, "eb_sibling_rejects_s60_s99.csv"), index=False
+    )
+    bad_tics = set(all_df.loc[eb_mask, "tic"])
+    print(f"    EB sibling check: rejected {int(eb_mask.sum())} TCEs on {len(bad_tics)} stars", flush=True)
+    all_df = all_df[~all_df["tic"].isin(bad_tics)].reset_index(drop=True)
+    if all_df.empty:
+        return all_df
+
     # Count how many distinct S60-S99 sectors each TIC triggered a clean TCE in!
     sec_counts = all_df.groupby("tic")["sector"].nunique().rename("n_tce_sectors_s60_99")
     all_df = all_df.merge(sec_counts, on="tic", how="left")
@@ -288,6 +344,7 @@ def load_and_filter_tce_tables(sess, selected_csvs, known_tics):
         by=["n_tce_sectors_s60_99", "tce_model_snr"],
         ascending=[False, False],
     ).drop_duplicates(subset=["tic"]).reset_index(drop=True)
+    all_df["shortlist_version"] = SHORTLIST_VERSION
 
     print(
         f"    Total unique DV-clean unpromoted TCEs in S60–S99: {len(all_df)} "
@@ -390,6 +447,9 @@ def fold_and_measure_sector(t, pdc, sap, bkg, c1, c2, period_d, t0, dur_d, allow
     else:
         d_sec, sec_snr = np.nan, np.nan
 
+    # Whole-orbit secondary search (eccentric EBs put the second eclipse away from phase 0.5)
+    sec_scan = eb_guards.scan_secondary_eclipse(t, flux, period_d, best_t0, dur_d, depth)
+
     # SAP confirmation
     sap_med = float(np.median(sap_flux[oot_tr]))
     sap_sig = 1.4826 * float(np.median(np.abs(sap_flux[oot_tr] - sap_med)))
@@ -430,6 +490,9 @@ def fold_and_measure_sector(t, pdc, sap, bkg, c1, c2, period_d, t0, dur_d, allow
         "odd_even_sig": odd_even_sig,
         "sec_depth_ppm": d_sec * 1e6 if np.isfinite(d_sec) else np.nan,
         "sec_snr": sec_snr,
+        "sec_any_reason": eb_guards.secondary_reject_reason(sec_scan),
+        "sec_any_phase": sec_scan.phase,
+        "sec_any_snr": sec_scan.snr,
         "sap_depth_ppm": sap_depth * 1e6,
         "sap_snr": sap_snr,
         "sap_pdc_ratio": sap_ratio,
@@ -497,6 +560,8 @@ def vet_discovery_lc(sess, row, furl):
     if np.isfinite(m["odd_even_sig"]) and m["odd_even_sig"] > 3.0:
         return None
     if np.isfinite(m["sec_snr"]) and m["sec_snr"] > 3.5 and np.isfinite(m["sec_depth_ppm"]) and m["sec_depth_ppm"] > 0.25 * m["depth_ppm"]:
+        return None
+    if m["sec_any_reason"]:
         return None
     if not np.isfinite(m["bkg_sig"]) or abs(m["bkg_sig"]) >= 3.0:
         return None
@@ -708,25 +773,22 @@ def run_tpf_diff_image(sess, tp_url, cand, gaia_df, out_plot_path):
     oot_img = np.nanmedian(flux_cube[oot], axis=0)
     in_img = np.nanmedian(flux_cube[in_tr], axis=0)
     diff_img = oot_img - in_img
-    diff_clean = np.where(np.isfinite(diff_img), diff_img, -np.inf)
-    peak_r, peak_c = np.unravel_index(int(np.argmax(diff_clean)), diff_clean.shape)
-
-    r0, r1 = max(0, peak_r - 1), min(diff_img.shape[0], peak_r + 2)
-    c0, c1 = max(0, peak_c - 1), min(diff_img.shape[1], peak_c + 2)
-    sub = np.maximum(np.nan_to_num(diff_img[r0:r1, c0:c1], nan=0.0), 0.0)
-    if np.sum(sub) > 0:
-        rr, cc = np.mgrid[r0:r1, c0:c1]
-        cent_r = float(np.sum(rr * sub) / np.sum(sub))
-        cent_c = float(np.sum(cc * sub) / np.sum(sub))
-    else:
-        cent_r, cent_c = float(peak_r), float(peak_c)
 
     ra_tgt, dec_tgt = cand["ra"], cand["dec"]
     tgt_col, tgt_row = wcs.all_world2pix([[ra_tgt, dec_tgt]], 0)[0]
-    offset_px = float(np.hypot(cent_c - tgt_col, cent_r - tgt_row))
+    transit_id = np.round((t - t0) / p_d).astype(int)
+    cres = eb_guards.centroid_with_uncertainty(flux_cube, in_tr, oot, transit_id, float(tgt_row), float(tgt_col))
+    cent_r, cent_c, offset_px = cres.cent_row, cres.cent_col, cres.offset_px
     ra_diff, dec_diff = wcs.all_pix2world([[cent_c, cent_r]], 0)[0]
     offset_as = float(np.hypot((ra_diff - ra_tgt) * np.cos(np.radians(dec_tgt)), dec_diff - dec_tgt) * 3600.0)
-    flag = "ON-TARGET" if offset_px < 0.50 else "NEB"
+    host_flag, host_detail = eb_guards.localize_host(
+        float(ra_diff), float(dec_diff), ra_tgt, dec_tgt, _flt(cand.get("gaia_gmag")),
+        gaia_df, _flt(cand.get("depth_ppm", cand.get("s1_depth_ppm"))),
+    )
+    flag = eb_guards.tpf_verdict(cres, host_flag)
+    cand["tpf_offset_sigma"] = cres.offset_sigma
+    cand["tpf_host_flag"] = host_flag
+    cand["tpf_host_detail"] = host_detail
 
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 5.2))
     fig.suptitle(
@@ -856,10 +918,15 @@ def main():
     known_tics = fetch_known_exofop_tics(sess)
 
     shortlist_csv = os.path.join(OUT_DIR, "tce_shortlist_s60_s99.csv")
+    df_short = None
     if os.path.exists(shortlist_csv) and os.path.getsize(shortlist_csv) > 200:
         df_short = pd.read_csv(shortlist_csv)
-        print(f"[2-3/6] Loaded cached shortlist ({len(df_short)} TCEs) from {shortlist_csv}", flush=True)
-    else:
+        if "shortlist_version" not in df_short.columns or not (df_short["shortlist_version"].astype(str) == SHORTLIST_VERSION).all():
+            print("[2-3/6] Cached shortlist predates the EB sibling check; rebuilding.", flush=True)
+            df_short = None
+        else:
+            print(f"[2-3/6] Loaded cached shortlist ({len(df_short)} TCEs) from {shortlist_csv}", flush=True)
+    if df_short is None:
         sel_csvs = discover_s60_s99_tce_csvs(sess, min_sec=60, max_sec=99, max_sectors=args.max_sectors)
         df_short = load_and_filter_tce_tables(sess, sel_csvs, known_tics)
         df_short.to_csv(shortlist_csv, index=False)
@@ -939,8 +1006,9 @@ def main():
             c["exofop_status"] = exofop_str
 
             simbad_clean = not (any(bo.lower() == otype.lower() for bo in BAD_SIMBAD_OTYPES) or ("EB" in otype))
-            nea_clean = nea_str in ("NONE", "ERR")
-            exofop_clean = ("TOI=0,cTOI=0" in exofop_str) or ("ERR" in exofop_str)
+            # Fail closed: a check that errored is UNVERIFIED, never "clean".
+            nea_clean = nea_str == "NONE"
+            exofop_clean = ("TOI=0,cTOI=0" in exofop_str) and ("ERR" not in exofop_str) and ("HTTP_" not in exofop_str)
             if not (simbad_clean and nea_clean and exofop_clean):
                 row_r = {k: v for k, v in c.items() if k != "_s1_data"}
                 row_r["reject_reason"] = f"KNOWN(SIMBAD={otype},NEA={nea_str},ExoFOP={exofop_str})"
