@@ -1,0 +1,51 @@
+\documentclass[modern]{aastex631}
+
+\begin{document}
+
+\title{Twenty-Eight Visually Vetted White Dwarf Mid-Infrared Excess Candidates from Gaia DR3, AllWISE, and CatWISE2020}
+
+\author{Raidh Shaaz Waleed}
+\affiliation{Independent Citizen Scientist, Backyard Worlds \& NASA Disk Detective}
+\email{raidwaleed@gmail.com}
+
+\begin{abstract}
+We present 28 visually vetted Gaia DR3 white dwarfs exhibiting statistically significant mid-infrared (mid-IR) excesses in AllWISE and CatWISE2020 photometry, consistent with warm circumstellar planetary debris disks. Candidate selection enforces clean Gaia DR3 single-star astrometry ($\mathrm{RUWE} < 1.10$, $2 < \varpi < 20\,$mas, $|b| > 10^\circ$), $14''$ Gaia neighbor isolation, CatWISE2020 positional consistency, Harvard SIMBAD literature exclusion of known debris disks and cataclysmic variables, and visual inspection of DESI Legacy Survey DR10 / Pan-STARRS1 optical, DSS2 Red, and unWISE W1/W2 cutouts to reject background galaxy blends inside the $6''$ WISE PSF. Standout isolated discoveries include Gaia DR3 2230104696925290368 ($W1 - W2 = 1.10$, $15.4\sigma$; $\Delta(G - W2) = 2.84$, $40.2\sigma$; $d = 142.3\,$pc) and Gaia DR3 493804110990650240 ($W1 - W2 = 0.80$, $10.5\sigma$; $\Delta(G - W2) = 3.62$, $48.7\sigma$; $d = 217.5\,$pc). The full 28-object catalog and multi-band cutouts are publicly released for infrared spectroscopic follow-up.
+\end{abstract}
+
+\keywords{White dwarf stars (1799) --- Debris disks (363) --- Infrared excess (788) --- Planetary systems (1257)}
+
+\section{Sample Selection and Multi-Wavelength Vetting}
+Tidally disrupted rocky planetesimals orbiting white dwarfs produce warm ($T \sim 600\text{--}1500\,$K) dust disks detectable as mid-IR excesses at $3.4\,\mu$m ($W1$) and $4.6\,\mu$m ($W2$). Using our open-source \texttt{astro-hunter} pipeline (\url{https://github.com/raidwaleed/astro-hunter}), we queried ESA Gaia DR3 white dwarfs ($2 < \varpi < 20\,$mas, $G < 18.8$, $\mathrm{RUWE} < 1.10$, $|b| > 10^\circ$) cross-matched against AllWISE and CatWISE2020, requiring $W1 - W2 > 0.25$ at $\ge 3.5\sigma$, $\Delta(G - W2) > 1.8$ relative to the white dwarf cooling locus, clean photometric quality (\texttt{ph\_qual} in \texttt{AA/AB/BA/BB}, \texttt{cc\_flags = 00}, \texttt{ext\_flg = 0}), and no Gaia neighbors within $14''$.
+
+Every surviving source was checked against Harvard SIMBAD within $10''$ to remove cataclysmic variables, white dwarf--M-dwarf binaries, AGNs, and previously published debris disks. Finally, we generated and visually inspected four-panel optical (Legacy Survey DR10 \textit{grz} or Pan-STARRS1 \textit{gri}), DSS2 Red, and unWISE $W1$/$W2$ cutouts to eliminate background red galaxies falling inside the $6''$ WISE PSF. Across two all-sky search waves, 28 candidates (5 Wave 1 + 23 Wave 2) passed all automated and visual checks.
+
+\section{Top Isolated Debris Disk Candidates}
+Table~\ref{tab:top_wds} lists the eight highest-significance isolated white dwarf mid-IR excess candidates. All eight exhibit clean optical point-source morphologies with zero visible background contaminants inside the $6''$ WISE PSF and sub-arcsecond CatWISE2020--Gaia astrometric agreement.
+
+\begin{deluxetable*}{lcccccc}[ht!]
+\tablecaption{Top Eight Visually Vetted White Dwarf Mid-IR Excess Candidates\label{tab:top_wds}}
+\tablehead{
+\colhead{Gaia DR3 Source ID} & \colhead{RA, Dec (J2016)} & \colhead{$d$ (pc)} & \colhead{$G$} & \colhead{RUWE} & \colhead{$W1 - W2$ ($\sigma$)} & \colhead{$\Delta(G - W2)$ ($\sigma$)}
+}
+\startdata
+2230104696925290368 & 343.9409, $+$72.7270 & 142.3 & 17.76 & 1.042 & 1.10 (15.4$\sigma$) & 2.84 (40.2$\sigma$) \\
+3186241382826673280 &  70.0762, $-$07.7492 & 119.6 & 18.38 & 0.977 & 1.21 (11.6$\sigma$) & 2.80 (30.2$\sigma$) \\
+2266816879074358272 & 270.4996, $+$72.5443 & 186.6 & 17.66 & 0.956 & 0.71 (11.3$\sigma$) & 2.95 (43.9$\sigma$) \\
+493804110990650240  &  59.8368, $+$68.7365 & 217.5 & 17.74 & 1.026 & 0.80 (10.5$\sigma$) & 3.62 (48.7$\sigma$) \\
+1985025719755868032 & 342.4238, $+$47.5151 & 275.5 & 18.44 & 1.030 & 1.21 (8.6$\sigma$)  & 3.03 (26.2$\sigma$) \\
+3190698734246105344 &  62.3193, $-$10.3229 & 177.2 & 17.61 & 1.044 & 0.90 (8.2$\sigma$)  & 2.67 (27.1$\sigma$) \\
+3297624010960666624 &  63.3605, $+$07.3524 & 210.3 & 18.23 & 1.007 & 0.90 (8.0$\sigma$)  & 3.21 (31.2$\sigma$) \\
+1797494081674032512 & 323.4613, $+$24.4682 & 258.5 & 17.33 & 0.983 & 0.35 (5.0$\sigma$)  & 3.30 (45.7$\sigma$) \\
+\enddata
+\end{deluxetable*}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.95\textwidth]{../swarm_wd_debris/wave2/cutouts/WD_GaiaDR3_2230104696925290368_cutout.png}
+\caption{Four-panel vetting cutout for our highest-significance candidate, Gaia DR3 2230104696925290368 ($d = 142.3\,$pc, $W1 - W2 = 1.10$ at $15.4\sigma$, $\Delta(G - W2) = 2.84$ at $40.2\sigma$), showing an isolated white dwarf in Pan-STARRS1 \textit{gri} and DSS2 Red with bright, centered unWISE $W1$/$W2$ emission.}
+\label{fig:wd_top}
+\end{figure}
+
+Near-infrared spectroscopy (e.g., IRTF/SpeX, Gemini/GNIRS, or JWST) is needed to distinguish circumstellar silicate/metal-polluted debris disks from unresolved late-type substellar companions. The complete 28-object CSV tables, dossiers, and cutouts are archived at \url{https://github.com/raidwaleed/astro-hunter} and shared with Backyard Worlds and NASA Disk Detective.
+
+\end{document}

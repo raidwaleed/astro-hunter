@@ -1,0 +1,48 @@
+\documentclass[modern]{aastex631}
+
+\begin{document}
+
+\title{TIC 365356389: A Four-Sector-Confirmed Unpromoted Warm Jupiter Candidate Around an Isolated K3V Star}
+
+\author{Raidh Shaaz Waleed}
+\affiliation{Independent Citizen Scientist, Planet Hunters TESS \& AAVSO}
+\email{raidwaleed@gmail.com}
+
+\begin{abstract}
+We report the independent recovery and multi-sector vetting of TIC 365356389 (UCAC4 490-004465), an isolated K3V star ($T_{\rm mag} = 12.06$, $T_{\rm eff} = 4730\,$K, $R_\star = 0.813\,R_\odot$, Gaia DR3 $\mathrm{RUWE} = 1.15$, $\texttt{non\_single\_star} = 0$) exhibiting a high-significance ($105.7\sigma$) periodic transit signal at $P = 7.87413\,$days across four independent NASA TESS 2-minute SPOC sectors (Sectors 31, 42, 43, and 44; 11 transits). Target Pixel File (TPF) Out-minus-In difference imaging localizes the transit strictly on-target with a centroid offset of $0.09\,$px ($1.8''$) and $\mathrm{CROWDSAP} = 0.991$. The signal is absent from ExoFOP-TESS (0 TOIs, 0 cTOIs), the NASA Exoplanet Archive, and the Pr\v{s}a et al. (2022) TESS Eclipsing Binary Catalog, while AAVSO VSX lists only a rotational modulation at $P = 8.05\,$days. The stitched depth ($13{,}183\,$ppm mean; $\sim 2.0\%$ core) implies $R_p \approx 10.2\,R_\oplus$ ($\sim 0.91\text{--}1.15\,R_{\rm Jup}$ depending on impact parameter), warranting Community TOI promotion and radial-velocity follow-up.
+\end{abstract}
+
+\keywords{Exoplanets (498) --- Transit photometry (1709) --- Hot Jupiters (753) --- K dwarf stars (876)}
+
+\section{Discovery and Multi-Sector Photometry}
+During a systematic automated rescue of unpromoted multi-sector NASA TESS Science Processing Operations Center (SPOC) Threshold Crossing Events (TCEs) across 23 multi-sector catalogs (\texttt{astro-hunter}; \url{https://github.com/raidwaleed/astro-hunter}), we identified TIC 365356389 ($\alpha = 47.19299^\circ$, $\delta = +7.97862^\circ$, J2000) in the \texttt{s0001-s0046} multi-sector TCE release. Cross-checks against ExoFOP-TESS, the NASA Exoplanet Archive (\texttt{pscomppars} and Kepler \texttt{cumulative}), SIMBAD, and the Pr\v{s}a et al.\ (2022, ApJS, 258, 16) TESS Eclipsing Binary Catalog return zero planet or eclipsing-binary entries. AAVSO VSX catalogs the star solely as a rotational variable (ASASSN-V J030846.32+075843.0, type \texttt{ROT}, $P = 8.0503\,$days), indicating near-synchronization between stellar rotation and the $7.87413\,$day transit period.
+
+We downloaded all four available 2-minute SPOC light curves (Sectors 31, 42, 43, and 44, spanning a one-year baseline from October 2020 to October 2021). Detrending each sector independently and folding on $P = 7.87413\,$days and $T_0 = 2145.5800\,$BTJD recovers 11 consistent transits with duration $2.92\,$hr:
+\begin{itemize}
+    \item Sector 31: $13{,}071\,$ppm ($68.2\sigma$)
+    \item Sector 42: $14{,}405\,$ppm ($52.5\sigma$)
+    \item Sector 43: $12{,}887\,$ppm ($42.3\sigma$)
+    \item Sector 44: $12{,}741\,$ppm ($49.4\sigma$)
+\end{itemize}
+The stitched PDCSAP transit yields a mean depth of $13{,}183\,$ppm ($\mathrm{SNR} = 105.7$), matching SAP photometry ($\mathrm{SAP}/\mathrm{PDCSAP} = 1.04$, $114.2\sigma$).
+
+\section{False-Positive Vetting}
+Every standard TESS false-positive test supports an on-target planetary or substellar origin:
+\begin{enumerate}
+    \item \textbf{Astrometry \& Crowding:} Gaia DR3 lists $G = 12.70$, $\mathrm{RUWE} = 1.15$, and $\texttt{non\_single\_star} = 0$, consistent with a single K3V dwarf ($R_\star = 0.813\,R_\odot$). The field is exceptionally uncrowded ($\mathrm{CROWDSAP} = 0.991$), with no Gaia neighbor brighter than $\Delta G < 8.1$ within $29.5''$.
+    \item \textbf{TPF Difference Imaging:} Sector 31 TPF Out-minus-In difference imaging produces a clean PSF clone centered $0.09\,$px ($1.8''$) from TIC 365356389, ruling out background eclipsing binaries.
+    \item \textbf{Background, Centroids \& Secondary Eclipse:} Out-of-transit background flux shows no anomaly during transit ($\mathrm{SAP\_BKG} = -0.60\sigma$), moment centroid motion is minimal ($2.9\sigma$), and phase $0.5$ shows no secondary eclipse ($+0.40\sigma$).
+    \item \textbf{Transit Geometry:} The phase-folded profile shows a mildly high-impact-parameter shape ($V = 1.46$, core depth $\sim 2.0\%$, odd/even fractional difference $5.7\%$). While consistent with a mildly grazing Warm Jupiter ($R_p \approx 0.91\text{--}1.15\,R_{\rm Jup}$), a grazing brown dwarf or low-mass stellar companion cannot be excluded from photometry alone; precision radial-velocity measurements are strongly encouraged to determine the companion mass.
+\end{enumerate}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.95\textwidth]{../swarm_tess_planets/wave3_multisector_tce/plots/tic_365356389_ms_ctoi_4panel.png}
+\caption{Four-sector vetting summary for TIC 365356389 ($P = 7.87413\,$days, $T_0 = 2145.5800\,$BTJD): stitched 2-minute PDCSAP/SAP phase curve (top left), per-sector overlay across Sectors 31, 42, 43, and 44 (top right), phase-0.5 secondary eclipse check (bottom left), and Sector 31 TPF Out-minus-In difference image confirming an on-target centroid shift of $0.09\,$px ($1.8''$, bottom right).}
+\label{fig:tic365356389}
+\end{figure}
+
+\acknowledgments
+This note uses public data from NASA TESS (MAST), ESA Gaia DR3, ExoFOP-TESS, and SIMBAD. All code, vetted tables, and plots are openly archived at \url{https://github.com/raidwaleed/astro-hunter}.
+
+\end{document}
