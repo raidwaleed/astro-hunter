@@ -222,8 +222,27 @@ def discover_multisector_tce_csvs(sess, max_files=24):
     return selected
 
 
-def load_and_filter_multisector_tces(sess, selected_csvs, known_tics):
-    """Download multi-sector TCE CSVs, exclude TOIs/cTOIs, and apply strict planet DV filters."""
+def discover_single_sector_tce_csvs(sess, lo, hi):
+    """Return the newest single-sector SPOC TCE CSV for every sector in [lo, hi]."""
+    r = sess.get(TCE_INDEX_URL, timeout=(10, 20))
+    r.raise_for_status()
+    by_sec = {}
+    for fname in set(re.findall(r"(tess\d+-s\d{4}-s\d{4}_dvr-tcestats\.csv)", r.text)):
+        m = re.search(r"-s(\d{4})-s(\d{4})_", fname)
+        s1, s2 = int(m.group(1)), int(m.group(2))
+        if s1 == s2 and lo <= s1 <= hi and (s1 not in by_sec or fname > by_sec[s1][0]):
+            by_sec[s1] = (fname, TCE_INDEX_URL + fname, s1, s2)
+    selected = [by_sec[k] for k in sorted(by_sec, reverse=True)]
+    print(f"[2/6] Selected {len(selected)} single-sector SPOC TCE CSVs in S{lo}-S{hi}", flush=True)
+    return selected
+
+
+def load_and_filter_multisector_tces(sess, selected_csvs, known_tics, context_csvs=()):
+    """Download TCE CSVs, exclude TOIs/cTOIs, and apply strict planet DV filters.
+
+    ``context_csvs`` are loaded only into the uncut table used by the eclipsing-binary
+    sibling check (e.g. older multi-sector releases when hunting the newest sectors).
+    """
     print(f"[3/6] Downloading & filtering {len(selected_csvs)} multi-sector SPOC TCE CSVs...", flush=True)
     frames = []
     printed_cols = False
@@ -237,7 +256,8 @@ def load_and_filter_multisector_tces(sess, selected_csvs, known_tics):
     }
     raw_frames = []  # every TCE of every span, uncut, for the eclipsing-binary sibling check
 
-    for fname, url, s_start, s_end in selected_csvs:
+    jobs = [(c, False) for c in selected_csvs] + [(c, True) for c in context_csvs]
+    for (fname, url, s_start, s_end), context_only in jobs:
         local_path = os.path.join(CACHE_DIR, fname)
         try:
             if os.path.exists(local_path) and os.path.getsize(local_path) > 1000:
@@ -349,6 +369,8 @@ def load_and_filter_multisector_tces(sess, selected_csvs, known_tics):
             "duration_hr": sub["tce_duration_hr"].to_numpy(),
             "depth_ppm": sub["tce_depth_ppm"].to_numpy(),
         }))
+        if context_only:
+            continue
 
         n_raw = len(sub)
         stats["raw_tces"] += n_raw
@@ -1215,18 +1237,27 @@ def main():
     parser.add_argument("--max-candidates", type=int, default=200, help="Top N unpromoted multi-sector TCEs to prefilter & vet")
     parser.add_argument("--max-workers", type=int, default=MAX_WORKERS, help="Parallel threads for MAST/Gaia/SIMBAD")
     parser.add_argument("--refresh-catalog", action="store_true", help="Re-download multi-sector TCE CSVs & rebuild shortlist")
+    parser.add_argument(
+        "--single-sector-range", default="",
+        help="e.g. 100-109: hunt the newest SINGLE-sector TCE tables in this range instead, using the "
+             "multi-sector releases only as eclipsing-binary sibling context",
+    )
     args = parser.parse_args()
+    mode_tag = f"single{args.single_sector_range}" if args.single_sector_range else "multi"
+    version = f"{SHORTLIST_VERSION}:{mode_tag}"
 
     t_start = time.time()
     sess = make_session(pool_size=args.max_workers + 6)
 
-    shortlist_csv = os.path.join(OUT_DIR, "multisector_tce_shortlist.csv")
+    shortlist_csv = os.path.join(
+        OUT_DIR, "multisector_tce_shortlist.csv" if not args.single_sector_range else "single_sector_tce_shortlist.csv"
+    )
     cached_ok = False
     if (not args.refresh_catalog) and os.path.exists(shortlist_csv) and os.path.getsize(shortlist_csv) > 500:
         tce_df = pd.read_csv(shortlist_csv)
         cached_ok = (
             "shortlist_version" in tce_df.columns
-            and (tce_df["shortlist_version"].astype(str) == SHORTLIST_VERSION).all()
+            and (tce_df["shortlist_version"].astype(str) == version).all()
         )
         if not cached_ok:
             print("[1-3/6] Cached shortlist predates the EB sibling check; rebuilding.", flush=True)
@@ -1235,14 +1266,20 @@ def main():
         print(f"[1-3/6] Loaded {len(tce_df)} cached multi-sector DV-clean TCEs from {shortlist_csv}", flush=True)
     else:
         known_tics = fetch_known_exofop_tics(sess)
-        selected = discover_multisector_tce_csvs(sess, max_files=args.max_files)
+        multi = discover_multisector_tce_csvs(sess, max_files=args.max_files)
+        if args.single_sector_range:
+            lo, hi = (int(x) for x in args.single_sector_range.split("-"))
+            selected, context = discover_single_sector_tce_csvs(sess, lo, hi), multi
+        else:
+            selected, context = multi, []
         if not selected:
-            raise RuntimeError("No multi-sector SPOC TCE CSVs discovered at MAST!")
-        tce_df, stats = load_and_filter_multisector_tces(sess, selected, known_tics)
+            raise RuntimeError("No SPOC TCE CSVs discovered at MAST!")
+        tce_df, stats = load_and_filter_multisector_tces(sess, selected, known_tics, context_csvs=context)
         if tce_df.empty:
             print("[DONE] No unpromoted multi-sector DV-clean TCEs survived catalog filtering.", flush=True)
             pd.DataFrame().to_csv(os.path.join(OUT_DIR, "vetted_multisector_tce_planets.csv"), index=False)
             return
+        tce_df["shortlist_version"] = version
         tce_df.to_csv(shortlist_csv, index=False)
         stats["unique_dv_clean"] = len(tce_df)
 
