@@ -92,6 +92,9 @@ VIZIER_TAP = "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync"
 NEA_TAP = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 
 MAX_WORKERS = 8
+RUWE_CLEAN = 1.4
+RUWE_REJECT = 2.5
+USE_FFI = True  # confirm transits with TESS-SPOC / QLP full-frame-image light curves when 2-min data is missing
 
 BAD_SIMBAD_OTYPES = {
     "EB*", "Algol", "betaLyr", "WUMa", "V*", "RR*", "Cep", "PulsV*",
@@ -282,6 +285,7 @@ def load_and_filter_multisector_tces(sess, selected_csvs, known_tics, context_cs
         c_tic = pick_col(cols, ["ticid", "tic_id", "tic"])
         c_pnum = pick_col(cols, ["tce_plnt_num", "plnt_num"])
         c_per = pick_col(cols, ["tce_period", "period"])
+        c_perr = pick_col(cols, ["tce_period_err"])
         c_t0 = pick_col(cols, ["tce_time0bt", "tce_time0bk", "tce_time0"])
         c_dur = pick_col(cols, ["tce_duration", "duration"])
         c_dep = pick_col(cols, ["tce_depth", "depth"])
@@ -319,6 +323,7 @@ def load_and_filter_multisector_tces(sess, selected_csvs, known_tics, context_cs
             "ms_s_end": s_end,
             "tce_plnt_num": _num(c_pnum).fillna(1).astype(int),
             "tce_period": _num(c_per),
+            "tce_period_err": _num(c_perr),
             "tce_time0bt": _num(c_t0),
             "tce_duration_hr": _num(c_dur),
             "tce_depth_ppm": _num(c_dep),
@@ -476,6 +481,46 @@ def load_and_filter_multisector_tces(sess, selected_csvs, known_tics, context_cs
     all_tces["shortlist_version"] = SHORTLIST_VERSION
     print(f"    Total unique unpromoted DV-clean multi-sector TCE TICs: {len(all_tces)}", flush=True)
     return all_tces, stats
+
+
+def _mast_timeseries(sess, tic, collection, provenance):
+    payload = {
+        "service": "Mast.Caom.Filtered",
+        "format": "json",
+        "params": {
+            "columns": "obs_id,t_exptime,dataURL,s_ra,s_dec,sequence_number",
+            "filters": [
+                {"paramName": "obs_collection", "values": [collection]},
+                {"paramName": "provenance_name", "values": [provenance]},
+                {"paramName": "target_name", "values": [str(tic)]},
+            ],
+        },
+    }
+    r = sess.post(MAST_INVOKE_URL, data={"request": json.dumps(payload)}, timeout=(10, 25))
+    r.raise_for_status()
+    return r.json().get("data", [])
+
+
+def query_mast_ffi_sectors(sess, tic):
+    """FFI light curves: TESS-SPOC HLSP (preferred, SPOC format) then QLP HLSP, per sector.
+
+    Returns {sector: (uri, kind, cadence_s)} with kind "TESS-SPOC" or "QLP".
+    """
+    out = {}
+    for prov, pat in (("TESS-SPOC", r"-s(\d{4})_tess_v\d+_lc\.fits$"), ("QLP", r"_s(\d{4})-\d+_tess_v\d+_llc\.fits$")):
+        try:
+            rows = _mast_timeseries(sess, tic, "HLSP", prov)
+        except Exception:
+            continue
+        for row in rows:
+            uri = str(row.get("dataURL", "") or "")
+            m = re.search(pat, uri)
+            if not m:
+                continue
+            sec = int(m.group(1))
+            if sec not in out:
+                out[sec] = (uri, prov, _flt(row.get("t_exptime")))
+    return out
 
 
 def query_mast_spoc_sectors(sess, tic):
@@ -637,14 +682,21 @@ def query_nea_novelty(sess, ra, dec):
 
 
 def prefilter_one_candidate(sess, row):
-    """Fast Gate: MAST >=2 SPOC sectors + Gaia DR3 RUWE<1.25 & NSS==0 + SIMBAD clean."""
+    """Fast gate: >=1 SPOC 2-min sector and >=2 sectors incl. FFI; Gaia RUWE<2.5 (flag >1.4), NSS==0; SIMBAD clean."""
     tic = int(row["tic"])
     sectors, ra, dec, mstatus = query_mast_spoc_sectors(sess, tic)
-    if mstatus != "OK" or len(sectors) < 2 or not (np.isfinite(ra) and np.isfinite(dec)):
+    if mstatus != "OK" or len(sectors) < 1 or not (np.isfinite(ra) and np.isfinite(dec)):
         return None, f"MAST_SECTORS({len(sectors)},{mstatus})"
+    # Sectors with only full-frame-image data can still confirm the transit independently.
+    two_min = {sec for sec, _ in sectors}
+    ffi = {sec: v for sec, v in query_mast_ffi_sectors(sess, tic).items() if sec not in two_min} if USE_FFI else {}
+    if len(two_min) + len(ffi) < 2:
+        return None, f"MAST_SECTORS({len(two_min)}+{len(ffi)}ffi)"
 
     ruwe, nss, gaia_g, n_bright, nb_str, gaia_df = query_gaia_dr3(sess, ra, dec)
-    if not np.isfinite(ruwe) or ruwe >= 1.25:
+    # RUWE <= 1.4 is Gaia's usual single-star threshold; 1.4-2.5 may be a wide companion
+    # (planets in binaries are common), so it is flagged, not rejected. Above 2.5, reject.
+    if not np.isfinite(ruwe) or ruwe >= RUWE_REJECT:
         return None, f"GAIA_RUWE={ruwe:.2f}"
     if np.isfinite(nss) and nss != 0:
         return None, f"GAIA_NSS={int(nss)}"
@@ -665,7 +717,9 @@ def prefilter_one_candidate(sess, row):
         "dec": dec,
         "n_spoc_sectors": len(sectors),
         "spoc_sectors_list": sectors,  # list of (sec, uri) newest first
+        "ffi_sectors": ffi,  # {sec: (uri, kind, cadence_s)} for sectors without 2-min data
         "gaia_ruwe": ruwe,
+        "ruwe_flag": "ELEVATED_RUWE_POSSIBLE_COMPANION" if ruwe > RUWE_CLEAN else "",
         "gaia_nss": 0 if not np.isfinite(nss) else int(nss),
         "gaia_gmag": gaia_g,
         "gaia_bright_nb": n_bright,
@@ -677,14 +731,14 @@ def prefilter_one_candidate(sess, row):
     return rec, "PREFILTER_PASS"
 
 
-def detrend_transit_masked(t, f, period_d, t0_btjd, dur_d):
+def detrend_transit_masked(t, f, period_d, t0_btjd, dur_d, pts_per_day=720.0):
     f_norm = f / np.median(f)
     phase = ((t - t0_btjd + 0.5 * period_d) % period_d) - 0.5 * period_d
     in_mask = np.abs(phase) <= max(0.75 * dur_d, 0.04)
 
-    win_cad = int(round(min(1.5, max(0.5, 4.0 * dur_d)) * 720)) | 1
+    win_cad = int(round(min(1.5, max(0.5, 4.0 * dur_d)) * pts_per_day)) | 1
     win = min(win_cad, (len(f_norm) // 3) | 1)
-    if win >= 51 and np.sum(~in_mask) > win:
+    if win >= 7 and np.sum(~in_mask) > win:
         f_interp = np.interp(t, t[~in_mask], f_norm[~in_mask])
         trend = savgol_filter(f_interp, window_length=win, polyorder=2)
         flux = f_norm / trend
@@ -693,30 +747,61 @@ def detrend_transit_masked(t, f, period_d, t0_btjd, dur_d):
     return flux
 
 
-def download_and_measure_sector(sess, sec, uri, p_d, t0_btjd, dur_d):
-    """Download one 2-min SPOC LC and measure independent transit depth/SNR/diagnostics."""
-    url = MAST_DL_BASE + uri
+def _read_lc(sess, uri, kind, cache=None):
+    """Read a SPOC 2-min, TESS-SPOC FFI or QLP FFI light curve into common arrays."""
+    if cache is not None and uri in cache:
+        return cache[uri]
+    lc = _read_lc_uncached(sess, uri, kind)
+    if cache is not None:
+        cache[uri] = lc
+    return lc
+
+
+def _read_lc_uncached(sess, uri, kind):
+    raw_bytes = safe_get_bytes(sess, MAST_DL_BASE + uri, connect_timeout=10, read_timeout=20, max_total_sec=35)
+    with fits.open(BytesIO(raw_bytes)) as hdul:
+        hdr, hdr1, data = hdul[0].header, hdul[1].header, hdul[1].data
+        cols = data.columns.names
+
+        def col(*names):
+            for n in names:
+                if n in cols:
+                    return np.array(data[n], dtype=float)
+            return np.full(len(data), np.nan)
+
+        t = col("TIME")
+        if kind == "QLP":
+            # QLP: SAP_FLUX raw; KSPSAP_FLUX (S1-55) / DET_FLUX (S56+) already detrended.
+            pdc, sap = col("KSPSAP_FLUX", "DET_FLUX"), col("SAP_FLUX")
+            c1, c2 = col("SAP_X"), col("SAP_Y")
+        else:
+            pdc, sap = col("PDCSAP_FLUX"), col("SAP_FLUX")
+            c1, c2 = col("MOM_CENTR1"), col("MOM_CENTR2")
+        q = np.array(data["QUALITY"], dtype=int) if "QUALITY" in cols else np.zeros(len(t), int)
+        dt = np.nanmedian(np.diff(t)) if len(t) > 2 else np.nan
+        return {
+            "t": t, "pdc": pdc, "sap": sap, "bkg": col("SAP_BKG"), "q": q, "c1": c1, "c2": c2,
+            "tmag": _flt(hdr.get("TESSMAG")), "teff": _flt(hdr.get("TEFF")), "rad": _flt(hdr.get("RADIUS")),
+            "crowdsap": _flt(hdr1.get("CROWDSAP")),
+            "cadence_s": float(dt * 86400.0) if np.isfinite(dt) else 120.0,
+        }
+
+
+def download_and_measure_sector(sess, sec, uri, p_d, t0_btjd, dur_d, kind="SPOC", cache=None):
+    """Download one light curve (SPOC 2-min, TESS-SPOC FFI or QLP FFI) and measure the transit.
+
+    QLP has no PDCSAP (its detrended flux stands in), uses SAP_X/SAP_Y as centroids and
+    has no CROWDSAP, so the crowding gate is skipped for QLP only.
+    """
     try:
-        raw_bytes = safe_get_bytes(sess, url, connect_timeout=10, read_timeout=20, max_total_sec=30)
-        with fits.open(BytesIO(raw_bytes)) as hdul:
-            hdr = hdul[0].header
-            hdr1 = hdul[1].header
-            data = hdul[1].data
-            tmag = _flt(hdr.get("TESSMAG"))
-            teff = _flt(hdr.get("TEFF"))
-            rad = _flt(hdr.get("RADIUS"))
-            crowdsap = _flt(hdr1.get("CROWDSAP"))
-            cols = data.columns.names
-            t = np.array(data["TIME"], dtype=float)
-            pdc = np.array(data["PDCSAP_FLUX"], dtype=float)
-            sap = np.array(data["SAP_FLUX"], dtype=float) if "SAP_FLUX" in cols else np.full_like(t, np.nan)
-            bkg = np.array(data["SAP_BKG"], dtype=float) if "SAP_BKG" in cols else np.full_like(t, np.nan)
-            q = np.array(data["QUALITY"], dtype=int)
-            c1 = np.array(data["MOM_CENTR1"], dtype=float) if "MOM_CENTR1" in cols else np.full_like(t, np.nan)
-            c2 = np.array(data["MOM_CENTR2"], dtype=float) if "MOM_CENTR2" in cols else np.full_like(t, np.nan)
+        lc = _read_lc(sess, uri, kind, cache)
     except Exception as e:
         return None, f"DL_ERR:{str(e)[:20]}"
-
+    t, pdc, sap, bkg, q, c1, c2 = (lc[k] for k in ("t", "pdc", "sap", "bkg", "q", "c1", "c2"))
+    tmag, teff, rad, crowdsap, cadence_s = (lc[k] for k in ("tmag", "teff", "rad", "crowdsap", "cadence_s"))
+    pts_per_day = 86400.0 / max(cadence_s, 1.0)
+    if kind == "QLP" and not np.isfinite(crowdsap):
+        crowdsap = 1.0  # not provided by QLP; crowding is covered by the Gaia and TPF gates
     if not (np.isfinite(crowdsap) and crowdsap > 0.80):
         return None, f"CROWDSAP={crowdsap:.3f}"
     if np.isfinite(rad) and rad >= 1.5:
@@ -724,11 +809,11 @@ def download_and_measure_sector(sess, sec, uri, p_d, t0_btjd, dur_d):
 
     good = np.isfinite(t) & np.isfinite(pdc) & np.isfinite(sap) & (q == 0) & (pdc > 0) & (sap > 0)
     t, pdc, sap, bkg, c1, c2 = t[good], pdc[good], sap[good], bkg[good], c1[good], c2[good]
-    if len(t) < 1500:
+    if len(t) < 10.0 * pts_per_day:  # at least ~10 days of good data, any cadence
         return None, "SHORT_LC"
 
-    flux = detrend_transit_masked(t, pdc, p_d, t0_btjd, dur_d)
-    sap_flux = detrend_transit_masked(t, sap, p_d, t0_btjd, dur_d)
+    flux = detrend_transit_masked(t, pdc, p_d, t0_btjd, dur_d, pts_per_day)
+    sap_flux = detrend_transit_masked(t, sap, p_d, t0_btjd, dur_d, pts_per_day)
 
     dt = np.diff(t)
     gap_idx = np.where(dt > 0.15)[0]
@@ -742,7 +827,8 @@ def download_and_measure_sector(sess, sec, uri, p_d, t0_btjd, dur_d):
 
     n_in = int(np.sum(in_tr))
     n_oot = int(np.sum(oot))
-    if n_in < 8 or n_oot < 40:
+    min_in = max(4, int(0.5 * 0.9 * dur_d * pts_per_day))  # ~half of one transit's in-transit points
+    if n_in < min_in or n_oot < 10 * min_in:
         return None, "NO_TRANSIT_IN_SEC"
 
     oot_med = float(np.median(flux[oot]))
@@ -761,7 +847,7 @@ def download_and_measure_sector(sess, sec, uri, p_d, t0_btjd, dur_d):
     # Background check
     valid_b = np.isfinite(bkg)
     in_b, oot_b = in_tr & valid_b, oot & valid_b
-    if np.sum(in_b) >= 8 and np.sum(oot_b) >= 30:
+    if np.sum(in_b) >= min_in and np.sum(oot_b) >= 30:
         bkg_med = float(np.median(bkg[oot_b]))
         bkg_mad = 1.4826 * float(np.median(np.abs(bkg[oot_b] - bkg_med)))
         bkg_sig = float(np.median(bkg[in_b]) - bkg_med) / (bkg_mad / np.sqrt(np.sum(in_b))) if bkg_mad > 0 else 0.0
@@ -771,7 +857,7 @@ def download_and_measure_sector(sess, sec, uri, p_d, t0_btjd, dur_d):
     # Moment centroid check
     valid_c = np.isfinite(c1) & np.isfinite(c2)
     in_c, oot_c = in_tr & valid_c, oot & valid_c
-    if np.sum(in_c) >= 8 and np.sum(oot_c) >= 30:
+    if np.sum(in_c) >= min_in and np.sum(oot_c) >= 30:
         dc1 = float(np.median(c1[in_c]) - np.median(c1[oot_c]))
         dc2 = float(np.median(c2[in_c]) - np.median(c2[oot_c]))
         s1 = 1.4826 * float(np.median(np.abs(c1[oot_c] - np.median(c1[oot_c])))) / np.sqrt(np.sum(in_c))
@@ -786,6 +872,10 @@ def download_and_measure_sector(sess, sec, uri, p_d, t0_btjd, dur_d):
     return {
         "sector": sec,
         "uri": uri,
+        "kind": kind,
+        "cadence_s": cadence_s,
+        "t0_used": t0_btjd,
+        "n_cycle": int(np.round((float(np.median(t)) - t0_btjd) / p_d)),
         "tmag": tmag,
         "teff": teff,
         "rad": rad,
@@ -804,19 +894,43 @@ def download_and_measure_sector(sess, sec, uri, p_d, t0_btjd, dur_d):
     }, "OK"
 
 
-def vet_multisector_candidate(sess, rec, max_sectors_dl=4):
-    """Download up to 4 SPOC sectors and require >=2 independent confirming sectors (SNR>=4)."""
+def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
+    """Require >=2 independent confirming sectors (SNR>=4): up to 4 SPOC 2-min sectors plus
+    up to 4 full-frame-image sectors (TESS-SPOC, else QLP) for sectors without 2-min data."""
     p_d = float(rec["tce_period"])
     t0 = float(rec["tce_time0bt"])
     dur_hr = float(rec["tce_duration_hr"])
     dur_d = dur_hr / 24.0
 
-    sec_list = rec["spoc_sectors_list"][:max_sectors_dl]
+    sec_list = [(sec, uri, "SPOC") for sec, uri in rec["spoc_sectors_list"][:max_sectors_dl]]
+    ffi = rec.get("ffi_sectors") or {}
+    sec_list += [(sec, ffi[sec][0], ffi[sec][1]) for sec in sorted(ffi, reverse=True)[:max_ffi_dl]]
+    cache = {}
+    p_err = _flt(rec.get("tce_period_err"))
+    if not (np.isfinite(p_err) and p_err > 0):
+        p_err = 1e-4 * p_d  # typical single-sector SPOC precision
+    p_err = max(p_err, 1e-5 * p_d)
+
     sec_results = []
-    for sec, uri in sec_list:
-        sres, status = download_and_measure_sector(sess, sec, uri, p_d, t0, dur_d)
-        if sres is not None:
-            sec_results.append(sres)
+    for sec, uri, kind in sec_list:
+        sres, status = download_and_measure_sector(sess, sec, uri, p_d, t0, dur_d, kind=kind, cache=cache)
+        if sres is None:
+            continue
+        # Far from the TCE epoch the ephemeris error can exceed the transit duration:
+        # search a window bounded by 3x the period error, with a stricter SNR bar.
+        n_cyc = abs(sres["n_cycle"])
+        window = min(3.0 * n_cyc * p_err, 0.5 * p_d - 2.0 * dur_d)
+        if window > 0.25 * dur_d and not (sres["pdc_snr"] >= 4.0 and sres["pdc_depth_ppm"] >= 150.0):
+            step = max(dur_d / 6.0, 2.0 * window / 120.0)
+            best = None
+            for sh in np.arange(-window, window + 1e-12, step):
+                r2, _ = download_and_measure_sector(sess, sec, uri, p_d, t0 + sh, dur_d, kind=kind, cache=cache)
+                if r2 is not None and (best is None or r2["pdc_snr"] > best["pdc_snr"]):
+                    best = r2
+            if best is not None and best["pdc_snr"] >= 6.0:
+                best["shifted"] = True
+                sres = best
+        sec_results.append(sres)
 
     if len(sec_results) < 2:
         return None, f"FEW_CLEAN_SECTORS({len(sec_results)})"
@@ -832,6 +946,29 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4):
     depth_ratio_secs = max(c_deps) / max(min(c_deps), 1.0)
     if depth_ratio_secs > 2.5:
         return None, f"SEC_DEPTH_MISMATCH(r={depth_ratio_secs:.2f})"
+
+    # Refit a linear ephemeris from the per-sector transit times, then re-measure every
+    # confirming sector on it so the stitched light curve is aligned.
+    ephem_shifted = any(s.get("shifted") for s in confirming)
+    if ephem_shifted:
+        n = np.array([s["n_cycle"] for s in confirming], dtype=float)
+        tm = np.array([s["t0_used"] + s["n_cycle"] * p_d for s in confirming], dtype=float)
+        A = np.vstack([np.ones_like(n), n]).T
+        (t0_new, p_new), *_ = np.linalg.lstsq(A, tm, rcond=None)
+        resid = tm - (t0_new + p_new * n)
+        if len(confirming) >= 3 and np.max(np.abs(resid)) > 0.5 * dur_d:
+            return None, f"EPHEM_INCONSISTENT(max_resid={np.max(np.abs(resid)) * 24:.1f}h)"
+        if abs(p_new / p_d - 1.0) > 0.01:
+            return None, f"EPHEM_JUMP(P {p_d:.5f}->{p_new:.5f})"
+        p_d, t0 = float(p_new), float(t0_new)
+        remeasured = []
+        for s0 in confirming:
+            r2, _ = download_and_measure_sector(sess, s0["sector"], s0["uri"], p_d, t0, dur_d, kind=s0["kind"], cache=cache)
+            if r2 is not None and r2["pdc_snr"] >= 4.0:
+                remeasured.append(r2)
+        if len(remeasured) < 2:
+            return None, "EPHEM_REFIT_LOST"
+        confirming = remeasured
 
     # Combine all confirming sectors into stitched light curve
     t_all = np.concatenate([s["_data"][0] for s in confirming])
@@ -856,11 +993,16 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4):
 
     if not (200.0 <= pdc_depth_ppm <= 25000.0):
         return None, f"STITCH_DEPTH={pdc_depth_ppm:.0f}"
+    if len({s["cadence_s"] // 10 for s in confirming}) > 1:
+        # Mixed cadences: pooled point scatter is meaningless, combine per-sector SNRs instead.
+        pdc_snr = float(np.sqrt(np.sum([s["pdc_snr"] ** 2 for s in confirming])))
     if pdc_snr < 9.0:
         return None, f"STITCH_SNR={pdc_snr:.1f}"
 
     # Stellar parameters from best confirming sector FITS header (fallback TCE CSV)
-    best_s = max(confirming, key=lambda s: s["pdc_snr"])
+    # TPF difference imaging needs a 2-min SPOC sector; prefer the best of those.
+    spoc_conf = [s for s in confirming if s.get("kind") == "SPOC"]
+    best_s = max(spoc_conf or confirming, key=lambda s: s["pdc_snr"])
     tmag = best_s["tmag"]
     teff = best_s["teff"] if np.isfinite(best_s["teff"]) else _flt(rec.get("tce_steff"))
     rad = best_s["rad"] if np.isfinite(best_s["rad"]) else _flt(rec.get("tce_sradius"))
@@ -877,11 +1019,17 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4):
         return None, f"VSHAPE={v_ratio:.2f}"
 
     # Anti-flare / spot-bump guard immediately outside transit (kills V* MX Lup / L 415-204 artifacts!)
-    near_oot = (~bad_all) & (np.abs(phase) > 0.6 * dur_d) & (np.abs(phase) <= 2.5 * dur_d)
-    if np.sum(near_oot) >= 20:
-        up_p99 = float(np.percentile(f_all[near_oot] - oot_med, 99))
-        if up_p99 > 1.5 * pdc_depth and up_p99 > 0.003:
-            return None, f"FLARE_NEAR({up_p99*1e6:.0f}ppm)"
+    # Per sector, so noisy FFI sectors are judged against their own scatter (a 99th
+    # percentile is ~2.3 sigma, so without a noise floor ordinary scatter trips the guard).
+    for s_c in confirming:
+        t_s, f_s, _, _, bad_s = s_c["_data"]
+        ph_s = ((t_s - t0 + 0.5 * p_d) % p_d) - 0.5 * p_d
+        near_s = (~bad_s) & (np.abs(ph_s) > 0.6 * dur_d) & (np.abs(ph_s) <= 2.5 * dur_d)
+        if np.sum(near_s) >= 20:
+            base_s = float(np.median(f_s[(~bad_s) & (np.abs(ph_s) > 1.2 * dur_d)]))
+            up_p99 = float(np.percentile(f_s[near_s] - base_s, 99))
+            if up_p99 > max(1.5 * pdc_depth, 4.0 * s_c["oot_sig"], 0.003):
+                return None, f"FLARE_NEAR(S{s_c['sector']},{up_p99*1e6:.0f}ppm)"
 
     # SAP/PDC consistency
     sap_med = float(np.median(sap_all[oot]))
@@ -939,7 +1087,8 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4):
         return None, f"MOM_CENTR={med_mom_sig:.1f}s"
 
     sec_summary = "; ".join(
-        f"S{s['sector']}:{s['pdc_depth_ppm']:.0f}ppm({s['pdc_snr']:.1f}s)" for s in confirming
+        f"S{s['sector']}{'' if s.get('kind') == 'SPOC' else '/' + s.get('kind', '?')}:"
+        f"{s['pdc_depth_ppm']:.0f}ppm({s['pdc_snr']:.1f}s)" for s in confirming
     )
 
     cand = {
@@ -957,6 +1106,7 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4):
         "crowdsap": crowdsap,
         "period_d": p_d,
         "epoch_btjd": t0,
+        "ephemeris_refit": ephem_shifted,
         "duration_hr": dur_hr,
         "n_transits_stitched": n_transits_total,
         "tce_model_snr": float(rec["tce_model_snr"]),
@@ -977,6 +1127,7 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4):
         "bkg_sig": med_bkg_sig,
         "mom_dr_sig": med_mom_sig,
         "gaia_ruwe": rec["gaia_ruwe"],
+        "ruwe_flag": rec.get("ruwe_flag", ""),
         "gaia_nss": rec["gaia_nss"],
         "gaia_gmag": rec["gaia_gmag"],
         "gaia_bright_nb": rec["gaia_bright_nb"],
@@ -1242,7 +1393,10 @@ def main():
         help="e.g. 100-109: hunt the newest SINGLE-sector TCE tables in this range instead, using the "
              "multi-sector releases only as eclipsing-binary sibling context",
     )
+    parser.add_argument("--no-ffi", action="store_true", help="Only use 2-min SPOC light curves for confirmation")
     args = parser.parse_args()
+    global USE_FFI
+    USE_FFI = not args.no_ffi
     mode_tag = f"single{args.single_sector_range}" if args.single_sector_range else "multi"
     version = f"{SHORTLIST_VERSION}:{mode_tag}"
 
