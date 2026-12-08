@@ -18,6 +18,13 @@
 
 ---
 
+## ⚠️ Corrections (2026-12-08)
+
+Four exoplanet candidates previously listed as vetted are **withdrawn** as eclipsing-binary
+or neighbour-star false positives: **TIC 365356389** (the RNAAS "Warm Jupiter" draft and Zenodo
+citation), **TIC 198366673**, **TIC 146435300** and **TIC 140889464 / HD 313350**. Details, evidence and the pipeline
+fixes are in [`swarm_verified/RETRACTIONS.md`](swarm_verified/RETRACTIONS.md).
+
 ## 🌟 Highlights
 
 | Discovery Domain | Vetted Yield | Target Portal | Verification Standard |

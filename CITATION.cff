@@ -24,7 +24,9 @@ abstract: >-
   Open-source multi-survey astronomical discovery and automated false-positive vetting
   pipelines spanning NASA TESS (SPOC and QLP), ESA Gaia DR3, DESI Legacy Survey DR10,
   AllWISE/CatWISE2020, and Pan-STARRS1. Includes 135 verified astronomical candidates
-  and dossiers: TIC 365356389 (a 4-sector-confirmed Warm Jupiter cTOI candidate),
+  and dossiers (correction 2026-12-08: TIC 365356389, previously listed as a Warm Jupiter
+  cTOI candidate, is an eccentric eclipsing binary and is withdrawn; see
+  swarm_verified/RETRACTIONS.md),
   28 visually vetted White Dwarf mid-infrared excess planetary debris disk candidates,
   52 uncatalogued Legacy Survey DR10 strong gravitational lens candidates, 32 TESS
   eclipsing binaries and variable stars, and 20 hypervelocity star candidates.

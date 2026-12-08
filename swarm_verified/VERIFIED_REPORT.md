@@ -1,5 +1,10 @@
 # Final Consolidated Scientific Verification Report (Round 1 + Round 2)
 
+> **CORRECTION (2026-12-08): item 1 below is RETRACTED.** The 1.956 d eclipses attributed to
+> `TIC 140889464` (HD 313350) come from the neighbouring Gaia DR3 4093079235917853184, ~29" away,
+> which is itself an eclipsing binary at P = 1.95547 d. It is **not** an ExoFOP cTOI candidate.
+> See [`RETRACTIONS.md`](RETRACTIONS.md).
+
 **Consolidated CSV:** `/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/verified_discoveries.csv`  
 **Raw Vetting JSONs:** `round2_exoplanet_vetting.json`, `exoplanet_vetting_raw.json`, `variable_vetting_raw.json`  
 **Diagnostic Plots:** `/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/plots/`
@@ -8,7 +13,7 @@
 
 ## Executive Summary — Submission-Ready Discoveries (Across 5,200 TESS Stars & 3,560 sq deg CatWISE2020)
 
-1. **SUBMISSION-READY EXOFOP cTOI EXOPLANET CANDIDATE — `TIC 140889464` (`HD 313350`)**
+1. ~~**SUBMISSION-READY EXOFOP cTOI EXOPLANET CANDIDATE — `TIC 140889464` (`HD 313350`)**~~ **RETRACTED — eclipse is on a neighbour (see banner above)**
    - **Host Star:** Bright solar twin (`Tmag = 8.96`, `Teff = 5775 ± 130 K`, `R* = 1.051 ± 0.052 R☉`, `M* = 1.03 ± 0.13 M☉`, `log g = 4.41`, `d = 91.92 ± 0.40 pc`), `RA = 277.199445°`, `Dec = -19.177972°` (`18h 28m 47.87s`, `-19° 10' 40.7"`), SIMBAD `PM*`.
    - **Novelty:** **0 TOIs, 0 cTOIs, 0 TCEs, 0 notes on ExoFOP**; **0 on-target AAVSO VSX records**; **first-ever TESS SPOC observation (Sector 92, May–June 2025)**!
    - **Transit Parameters (9 transits in S92):**
