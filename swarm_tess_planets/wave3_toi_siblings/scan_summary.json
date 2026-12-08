@@ -1,0 +1,17 @@
+{
+  "target_multi_sector_hosts": 150,
+  "exofop_toi_rows": 8183,
+  "exofop_ctoi_tics": 4936,
+  "eligible_pool": 300,
+  "attempted": 160,
+  "scanned_multi_sector": 152,
+  "few_sectors": 4,
+  "few_clean_sectors": 4,
+  "no_sibling": 129,
+  "gaia_binary_fail": 3,
+  "simbad_eb_fail": 0,
+  "tpf_error": 1,
+  "tpf_centroid_fail": 16,
+  "vetted_count": 3,
+  "elapsed_total_s": 832.6
+}

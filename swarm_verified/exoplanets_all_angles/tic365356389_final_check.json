@@ -1,0 +1,17 @@
+{
+  "tic": 365356389,
+  "ra": 47.1929863630613,
+  "dec": 7.97861744954481,
+  "vsx_60as": {
+    "status": 403
+  },
+  "tess_eb_prsa2022": {
+    "error": "HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Read timed out. (read timeout=25)"
+  },
+  "all_spoc_sectors": [
+    "TESS Sector 31 (120s)",
+    "TESS Sector 42 (120s)",
+    "TESS Sector 43 (120s)",
+    "TESS Sector 44 (120s)"
+  ]
+}

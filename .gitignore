@@ -33,3 +33,5 @@ swarm_tess_planets/angle3_tce_rescue/tce_csv_cache/
 *.pem
 *.key
 credentials.json
+swarm_tess_planets/wave3_multisector_tce/tce_csv_cache/
+swarm_tess_planets/wave3_s60_s99_tce/tce_csv_cache/
