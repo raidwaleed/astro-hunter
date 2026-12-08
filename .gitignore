@@ -23,6 +23,9 @@ Thumbs.db
 *.tmp
 swarm_tess_planets/sector_91_92_index.json
 swarm_comets/soho_c3_diff.gif
+qlp_exoplanet_hunt/data/cache/
+qlp_exoplanet_hunt/data/tesscut/
+swarm_tess_planets/angle3_tce_rescue/tce_csv_cache/
 
 # Secrets / credentials (never commit)
 .env

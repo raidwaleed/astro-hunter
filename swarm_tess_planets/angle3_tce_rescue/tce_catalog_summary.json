@@ -1,0 +1,35 @@
+{
+  "sectors_loaded": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "raw_tces": 358,
+  "loaded_from_cache": true,
+  "lc_attempted": 358,
+  "lc_passed": 17,
+  "lc_reject_counts": {
+    "CROWDSAP": 110,
+    "VSHAPE": 10,
+    "SECONDARY": 5,
+    "BKG_PEAK": 16,
+    "BKG_SIG": 58,
+    "SNR": 23,
+    "ODD_EVEN": 50,
+    "DEPTH": 45,
+    "SAP_MISMATCH": 8,
+    "RP": 6,
+    "LC_ERR:Download exceeded 30s wal": 4,
+    "MOM_CENTR": 6
+  },
+  "vetted_final": 4,
+  "rejected_final": 13,
+  "elapsed_sec": 695.2
+}

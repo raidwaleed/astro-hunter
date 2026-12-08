@@ -1,0 +1,63 @@
+{
+  "sectors": [
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+  ],
+  "excluded_toi_ctoi_count": 11949,
+  "total_urls_found": 66115,
+  "total_downloaded": 6560,
+  "bright_scanned": 3709,
+  "faint_skipped": 2851,
+  "crowded_skipped": 216,
+  "dl_errors": 0,
+  "short_lc": 1,
+  "no_transit": 3490,
+  "too_large_rp": 0,
+  "simbad_eb": 0,
+  "tpf_error": 0,
+  "tpf_centroid_fail": 1,
+  "vetted_count": 1,
+  "per_sector": {
+    "75": {
+      "downloaded": 1200,
+      "bright_scanned": 600,
+      "vetted": 1,
+      "elapsed_s": 1352.1
+    },
+    "76": {
+      "downloaded": 1120,
+      "bright_scanned": 620,
+      "vetted": 0,
+      "elapsed_s": 982.7
+    },
+    "77": {
+      "downloaded": 1040,
+      "bright_scanned": 600,
+      "vetted": 0,
+      "elapsed_s": 894.8
+    },
+    "78": {
+      "downloaded": 1120,
+      "bright_scanned": 631,
+      "vetted": 0,
+      "elapsed_s": 780.1
+    },
+    "79": {
+      "downloaded": 1120,
+      "bright_scanned": 625,
+      "vetted": 0,
+      "elapsed_s": 925.3
+    },
+    "80": {
+      "downloaded": 960,
+      "bright_scanned": 633,
+      "vetted": 0,
+      "elapsed_s": 1085.3
+    }
+  },
+  "elapsed_total_s": 6052.2
+}

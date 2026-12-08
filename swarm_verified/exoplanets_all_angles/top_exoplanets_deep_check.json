@@ -1,0 +1,178 @@
+[
+  {
+    "target": {
+      "tic": 78893174,
+      "label": "Angle3_TIC78893174_BD-21_1638",
+      "ra": 103.418097123414,
+      "dec": -22.1271017941834,
+      "P0": 8.20797,
+      "T0": 4303.01797,
+      "dur_hr": 3.37
+    },
+    "nea": {
+      "pscomppars": {
+        "status": 403,
+        "text": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US"
+      },
+      "cumulative": {
+        "status": 403,
+        "text": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US"
+      }
+    },
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "gaia_primary": {
+      "source_id": 2925825219190680576,
+      "ra": 103.4181829764246,
+      "dec": -22.127326715839413,
+      "phot_g_mean_mag": 9.361684,
+      "bp_rp": 0.9681673,
+      "parallax": 17.83782634721575,
+      "ruwe": 1.0535047,
+      "non_single_star": 0,
+      "teff_gspphot": 5215.502,
+      "logg_gspphot": 4.5191,
+      "distance_gspphot": 56.0335,
+      "sep_as": 0.8588453217217993
+    },
+    "gaia_n_nb42": 14,
+    "exofop": {
+      "n_tois": 0,
+      "n_ctois": 0,
+      "n_tces": 0,
+      "notes": []
+    },
+    "vsx": {
+      "VSXObjects": []
+    },
+    "spoc_sectors": [
+      "TESS Sector 108",
+      "TESS Sector 109"
+    ],
+    "sector_checks": [
+      {
+        "sector": "TESS Sector 108",
+        "depth_ppm": 817.1,
+        "err_ppm": 41.4,
+        "snr": 19.72,
+        "n_in": 249
+      },
+      {
+        "sector": "TESS Sector 109",
+        "depth_ppm": -125.5,
+        "err_ppm": 33.1,
+        "snr": -3.8,
+        "n_in": 350
+      }
+    ]
+  },
+  {
+    "target": {
+      "tic": 63448792,
+      "label": "Angle2_TIC63448792_S75_Single",
+      "ra": 292.88399,
+      "dec": 44.06919,
+      "P0": null,
+      "T0": 3364.9065,
+      "dur_hr": 13.74
+    },
+    "nea": {
+      "pscomppars": {
+        "status": 403,
+        "text": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US"
+      },
+      "cumulative": {
+        "status": 403,
+        "text": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US"
+      }
+    },
+    "simbad": [
+      {
+        "error": "400 Client Error: 400 for url: https://simbad.harvard.edu/simbad/sim-tap/sync"
+      }
+    ],
+    "gaia_primary": {
+      "source_id": 2126296058934723456,
+      "ra": 292.88394492983764,
+      "dec": 44.069163486252734,
+      "phot_g_mean_mag": 12.199869,
+      "bp_rp": 0.69335365,
+      "parallax": 1.826269204487736,
+      "ruwe": 2.661139,
+      "non_single_star": 3,
+      "teff_gspphot": NaN,
+      "logg_gspphot": NaN,
+      "distance_gspphot": NaN,
+      "sep_as": 0.1506690720171161
+    },
+    "gaia_n_nb42": 14,
+    "exofop": {
+      "n_tois": 0,
+      "n_ctois": 0,
+      "n_tces": 0,
+      "notes": []
+    },
+    "vsx": {
+      "VSXObjects": {
+        "VSXObject": [
+          {
+            "Name": "Gaia DR3 2126296063235120256",
+            "RA2000": "292.87877",
+            "Declination2000": "44.07445",
+            "ProperMotionRA": "5.3120",
+            "ProperMotionDec": "4.1070",
+            "VariabilityType": "ROT",
+            "MaxMag": "16.28 G",
+            "MinMag": "16.32 G",
+            "SpectralType": "K",
+            "Discoverer": "Gaia collaboration",
+            "Category": "Variable",
+            "OID": "7464550",
+            "Constellation": "Cyg"
+          }
+        ]
+      }
+    },
+    "spoc_sectors": [
+      "TESS Sector 74",
+      "TESS Sector 75",
+      "TESS Sector 81",
+      "TESS Sector 82"
+    ],
+    "sector_checks": [
+      {
+        "sector": "TESS Sector 74",
+        "btjd": 3325.4855,
+        "dur_hr": 640.43,
+        "depth_ppm": 4475.0
+      },
+      {
+        "sector": "TESS Sector 75",
+        "btjd": 3354.4313,
+        "dur_hr": 664.57,
+        "depth_ppm": 4169.0
+      },
+      {
+        "sector": "TESS Sector 81",
+        "btjd": 3512.8843,
+        "dur_hr": 303.37,
+        "depth_ppm": 4085.0
+      },
+      {
+        "sector": "TESS Sector 81",
+        "btjd": 3526.901,
+        "dur_hr": 321.2,
+        "depth_ppm": 4083.0
+      },
+      {
+        "sector": "TESS Sector 82",
+        "btjd": 3546.2397,
+        "dur_hr": 620.22,
+        "depth_ppm": 3819.0
+      }
+    ]
+  }
+]
