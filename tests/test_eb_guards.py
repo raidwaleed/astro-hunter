@@ -20,6 +20,7 @@ if str(_REPO_ROOT) not in sys.path:
 from discovery_pipeline.common.eb_guards import (  # noqa: E402
     CentroidResult,
     centroid_from_stack,
+    max_transit_duration_hr,
     odd_even_test,
     centroid_with_uncertainty,
     btjd_to_year,
@@ -187,6 +188,17 @@ class TestOddEven(unittest.TestCase):
     def test_planet_with_red_noise_is_not_flagged(self) -> None:
         r = odd_even_test(*self._lc(0.0078, 0.0078, red=0.08))
         self.assertLess(r.sig, 3.0)
+
+
+class TestDuration(unittest.TestCase):
+    def test_m_dwarf_cannot_host_a_four_hour_transit_at_0p68_days(self) -> None:
+        self.assertLess(max_transit_duration_hr(0.679812, 0.275), 2.0)  # TIC 32068898 shows 4.0 h
+
+    def test_f_star_usp_candidate_duration_is_possible(self) -> None:
+        self.assertGreater(max_transit_duration_hr(0.691883, 1.449), 2.14 / 1.2)  # TIC 139694163
+
+    def test_sun_like_hot_jupiter(self) -> None:
+        self.assertAlmostEqual(max_transit_duration_hr(3.0, 1.0), 2.9, delta=0.4)
 
 
 class TestTpfCentroid(unittest.TestCase):

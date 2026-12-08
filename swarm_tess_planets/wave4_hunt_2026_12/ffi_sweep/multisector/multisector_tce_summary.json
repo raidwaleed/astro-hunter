@@ -1,0 +1,32 @@
+{
+  "loaded_from_cache": true,
+  "unique_dv_clean": 243,
+  "prefilter_attempted": 243,
+  "prefilter_passed": 151,
+  "prefilter_rejects": {
+    "SIMBAD": 30,
+    "GAIA_RUWE": 53,
+    "GAIA_NSS": 9
+  },
+  "multisec_lc_passed": 3,
+  "multisec_lc_rejects": {
+    "FEW_CLEAN_SECTORS": 34,
+    "ODD_EVEN": 2,
+    "CROWDED_FIELD": 25,
+    "DURATION_TOO_LONG": 7,
+    "SECONDARY_ANY_PHASE": 2,
+    "SEC_DEPTH_MISMATCH": 36,
+    "NOT_2SEC_CONFIRMED": 16,
+    "EPHEM_REFIT_LOST": 1,
+    "MOM_CENTR": 1,
+    "BKG_SIG": 2,
+    "EPHEM_INCONSISTENT": 12,
+    "FLARE_NEAR": 5,
+    "SAP_MISMATCH": 3,
+    "STITCH_SNR": 1,
+    "STITCH_DEPTH": 1
+  },
+  "vetted_final": 1,
+  "rejected_final": 2,
+  "elapsed_sec": 203.0
+}

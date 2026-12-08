@@ -1042,6 +1042,11 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
     teff = best_s["teff"] if np.isfinite(best_s["teff"]) else _flt(rec.get("tce_steff"))
     rad = best_s["rad"] if np.isfinite(best_s["rad"]) else _flt(rec.get("tce_sradius"))
     crowdsap = float(np.mean([s["crowdsap"] for s in confirming]))
+    # A transit cannot outlast a central crossing of its host; a much longer one is
+    # an eclipse of some larger star blended in.
+    t14_max = eb_guards.max_transit_duration_hr(p_d, rad)
+    if np.isfinite(t14_max) and dur_d * 24.0 > 2.0 * t14_max:
+        return None, f"DURATION_TOO_LONG({dur_d * 24.0:.2f}h vs max {t14_max:.2f}h for R*={rad:.2f})"
 
     rp_rearth = float(rad * np.sqrt(pdc_depth) * 109.076) if np.isfinite(rad) else _flt(rec.get("tce_prad"))
     if np.isfinite(rp_rearth) and not (0.5 < rp_rearth < 14.0):
@@ -1101,6 +1106,11 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
     oe = eb_guards.odd_even_test(t_all, f_all, p_d, t0, dur_d, good=~bad_all)
     if np.isfinite(oe.sig) and oe.sig >= 4.0 and oe.frac >= 0.05:
         return None, f"ODD_EVEN(sig={oe.sig:.1f},frac={oe.frac:.2f},per-transit)"
+    # The per-transit test has little power when single transits are faint; a large
+    # difference that the stitched statistic also finds strongly is rejected too (no
+    # confirmed planet among 61 has >= 5 sigma with a >= 25% difference).
+    if np.isfinite(odd_even_sig) and odd_even_sig >= 5.0 and odd_even_frac >= 0.25:
+        return None, f"ODD_EVEN(sig={odd_even_sig:.1f},frac={odd_even_frac:.2f})"
 
     # Phase-0.5 secondary eclipse (and strong negative sinusoidal anti-dip) check
     phase_sec = ((t_all - (t0 + 0.5 * p_d) + 0.5 * p_d) % p_d) - 0.5 * p_d

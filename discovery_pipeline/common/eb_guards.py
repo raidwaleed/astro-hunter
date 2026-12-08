@@ -430,6 +430,21 @@ def odd_even_test(t, flux, period, t0, duration_d, good=None) -> OddEvenResult:
     return res
 
 
+def max_transit_duration_hr(period_d: float, rstar_rsun: float, k: float = 0.1) -> float:
+    """Longest possible (central, circular) transit for a main-sequence host of radius ``rstar_rsun``.
+
+    Mass from M ~ R**1.25 (main sequence, valid below ~1.5 Rsun); NaN otherwise.
+    Observed / maximum is <= 1.18 for 61 confirmed planets; a blended binary on a
+    larger star can run far longer (TIC 32068898: 4.0 h where 0.8 h is possible).
+    """
+    if not (np.isfinite(period_d) and np.isfinite(rstar_rsun)) or period_d <= 0 or not (0.08 < rstar_rsun < 1.5):
+        return np.nan
+    m = rstar_rsun ** 1.25
+    a_rsun = (m * (period_d / 365.25) ** 2) ** (1.0 / 3.0) * 215.032
+    x = min(rstar_rsun * (1.0 + k) / a_rsun, 1.0)
+    return float(period_d / np.pi * np.arcsin(x) * 24.0)
+
+
 def diff_image_centroid(diff_img: np.ndarray, peak_img: np.ndarray | None = None,
                         window_sigma_px: float = 1.0, n_iter: int = 20) -> tuple[float, float]:
     """Sub-pixel centroid (row, col) of the difference-image source.

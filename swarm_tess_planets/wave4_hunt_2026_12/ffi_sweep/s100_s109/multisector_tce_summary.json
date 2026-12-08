@@ -1,0 +1,24 @@
+{
+  "loaded_from_cache": true,
+  "unique_dv_clean": 20,
+  "prefilter_attempted": 20,
+  "prefilter_passed": 10,
+  "prefilter_rejects": {
+    "MAST_SECTORS": 1,
+    "GAIA_RUWE": 2,
+    "SIMBAD": 5,
+    "GAIA_NSS": 2
+  },
+  "multisec_lc_passed": 0,
+  "multisec_lc_rejects": {
+    "NOT_2SEC_CONFIRMED": 1,
+    "FEW_CLEAN_SECTORS": 2,
+    "CROWDED_FIELD": 3,
+    "SEC_DEPTH_MISMATCH": 2,
+    "SECONDARY": 1,
+    "DURATION_TOO_LONG": 1
+  },
+  "vetted_final": 0,
+  "rejected_final": 0,
+  "elapsed_sec": 12.6
+}
