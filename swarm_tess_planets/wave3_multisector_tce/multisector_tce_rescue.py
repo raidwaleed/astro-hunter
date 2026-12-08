@@ -1439,10 +1439,10 @@ def main():
 
     to_check = tce_df.head(args.max_candidates).copy()
 
-    # Step 4: Fast pre-filter (MAST >=2 SPOC sectors + Gaia RUWE<1.25 & NSS==0 + SIMBAD clean)
+    # Step 4: Fast pre-filter (>=1 SPOC 2-min + >=2 sectors incl. FFI, Gaia RUWE<2.5 & NSS==0, SIMBAD clean)
     print(
         f"\n[4/6] Pre-filtering top {len(to_check)} multi-sector TCEs "
-        f"(MAST >=2 SPOC sectors + Gaia RUWE<1.25 & NSS==0 + SIMBAD clean, workers={args.max_workers})...",
+        f"(>=2 sectors incl. FFI + Gaia RUWE<2.5 & NSS==0 + SIMBAD clean, workers={args.max_workers})...",
         flush=True,
     )
     prefiltered = []
