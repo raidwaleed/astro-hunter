@@ -372,20 +372,45 @@ def secondary_reject_reason(scan: SecondaryScan, min_snr: float = 5.0,
 # 3. Pixel level: difference-image centroid with a noise model
 # ---------------------------------------------------------------------------
 
-def diff_image_centroid(diff_img: np.ndarray) -> tuple[float, float]:
-    """Flux-weighted centroid (row, col) of the positive 3x3 core around the peak."""
+def diff_image_centroid(diff_img: np.ndarray, peak_img: np.ndarray | None = None,
+                        window_sigma_px: float = 1.0, n_iter: int = 20) -> tuple[float, float]:
+    """Sub-pixel centroid (row, col) of the difference-image source.
+
+    The source is the peak of ``peak_img`` (default ``diff_img``); passing a
+    significance image keeps a bright neighbour whose flux wanders from capturing
+    the peak just because its absolute difference is large.  The position is an
+    iterated Gaussian-windowed first moment (SExtractor's "windowed" centroid)
+    over positive pixels within 3 px, which, unlike a plain 3x3 centre of mass, is
+    not dragged toward the centre of the brightest pixel.
+    """
     d = np.asarray(diff_img, dtype=float)
-    clean = np.where(np.isfinite(d), d, -np.inf)
+    sel = d if peak_img is None else np.asarray(peak_img, dtype=float)
+    clean = np.where(np.isfinite(sel), sel, -np.inf)
     if not np.isfinite(clean).any():
         return np.nan, np.nan
     pr, pc = np.unravel_index(int(np.argmax(clean)), clean.shape)
-    r0, r1 = max(0, pr - 1), min(d.shape[0], pr + 2)
-    c0, c1 = max(0, pc - 1), min(d.shape[1], pc + 2)
+    r0, r1 = max(0, pr - 3), min(d.shape[0], pr + 4)
+    c0, c1 = max(0, pc - 3), min(d.shape[1], pc + 4)
     sub = np.maximum(np.nan_to_num(d[r0:r1, c0:c1], nan=0.0), 0.0)
     if sub.sum() <= 0:
         return float(pr), float(pc)
     rr, cc = np.mgrid[r0:r1, c0:c1]
-    return float((rr * sub).sum() / sub.sum()), float((cc * sub).sum() / sub.sum())
+    y, x = float(pr), float(pc)
+    w2 = 2.0 * window_sigma_px ** 2
+    for _ in range(n_iter):
+        w = sub * np.exp(-((rr - y) ** 2 + (cc - x) ** 2) / w2)
+        if w.sum() <= 0:
+            break
+        y_new, x_new = float((rr * w).sum() / w.sum()), float((cc * w).sum() / w.sum())
+        # Windowed moments of a Gaussian converge to the centre; the factor 2 speeds that up.
+        y_new, x_new = y + 2.0 * (y_new - y), x + 2.0 * (x_new - x)
+        y_new = min(max(y_new, r0), r1 - 1)
+        x_new = min(max(x_new, c0), c1 - 1)
+        if abs(y_new - y) < 1e-4 and abs(x_new - x) < 1e-4:
+            y, x = y_new, x_new
+            break
+        y, x = y_new, x_new
+    return y, x
 
 
 @dataclass
@@ -396,6 +421,87 @@ class CentroidResult:
     sigma_col: float = np.nan
     offset_px: float = np.nan
     offset_sigma: float = np.nan
+    n_transits: int = 0
+    method: str = ""
+
+
+def transit_diff_stack(
+    flux_cube: np.ndarray,
+    t: np.ndarray,
+    period: float,
+    t0: float,
+    duration_d: float,
+    in_frac: float = 0.45,
+    oot_lo: float = 1.2,
+    oot_hi: float = 3.0,
+    min_in: int = 3,
+    min_oot: int = 6,
+) -> np.ndarray:
+    """One out-minus-in difference image per transit, each with a local baseline.
+
+    The baseline is the median of frames within ``oot_lo``-``oot_hi`` durations of
+    that transit only, so slow drifts and a neighbour's own variability largely
+    cancel instead of leaking into a phase-folded difference.
+    Returns an array of shape (n_transits, ny, nx); empty if none qualify.
+    """
+    cube = np.asarray(flux_cube, dtype=float)
+    t = np.asarray(t, dtype=float)
+    epoch = np.round((t - t0) / period)
+    dt = t - (t0 + epoch * period)
+    out = []
+    for e in np.unique(epoch):
+        m = epoch == e
+        a = np.abs(dt[m])
+        inn = a <= in_frac * duration_d
+        oot = (a > oot_lo * duration_d) & (a <= oot_hi * duration_d)
+        if inn.sum() < min_in or oot.sum() < min_oot:
+            continue
+        sub = cube[m]
+        out.append(np.nanmedian(sub[oot], axis=0) - np.nanmedian(sub[inn], axis=0))
+    if not out:
+        return np.empty((0,) + cube.shape[1:])
+    return np.stack(out)
+
+
+def centroid_from_stack(
+    stack: np.ndarray,
+    tgt_row: float,
+    tgt_col: float,
+    n_boot: int = 200,
+    sigma_floor_px: float = 0.1,
+    seed: int = 12345,
+) -> CentroidResult:
+    """Centroid of the mean per-transit difference image, peak chosen on significance.
+
+    The error comes from resampling whole transits, so it includes transit-to-transit
+    systematics.  Needs at least three transits.
+    """
+    res = CentroidResult(method="stack")
+    st = np.asarray(stack, dtype=float)
+    n = st.shape[0]
+    res.n_transits = int(n)
+    if n < 3:
+        return res
+
+    def _cent(s):
+        mean = np.nanmean(s, axis=0)
+        sd = np.nanstd(s, axis=0, ddof=1)
+        snr = mean / np.where(sd > 0, sd / np.sqrt(s.shape[0]), np.inf)
+        return diff_image_centroid(mean, snr)
+
+    res.cent_row, res.cent_col = _cent(st)
+    rng = np.random.default_rng(seed)
+    rows, cols = [], []
+    for _ in range(n_boot):
+        r, c = _cent(st[rng.integers(0, n, n)])
+        rows.append(r)
+        cols.append(c)
+    res.sigma_row = max(float(np.nanstd(rows)), sigma_floor_px)
+    res.sigma_col = max(float(np.nanstd(cols)), sigma_floor_px)
+    dr, dc = res.cent_row - tgt_row, res.cent_col - tgt_col
+    res.offset_px = float(np.hypot(dr, dc))
+    res.offset_sigma = float(np.hypot(dr / res.sigma_row, dc / res.sigma_col))
+    return res
 
 
 def centroid_with_uncertainty(
@@ -409,13 +515,14 @@ def centroid_with_uncertainty(
     sigma_floor_px: float = 0.03,
     seed: int = 12345,
 ) -> CentroidResult:
-    """Difference-image centroid plus a bootstrap error and offset significance.
+    """Phase-folded difference-image centroid plus a bootstrap error and offset significance.
 
+    Fallback for when there are too few transits for ``centroid_from_stack``.
     In-transit frames are resampled by whole transits when there are at
     least three (so the error includes transit-to-transit systematics);
     otherwise by frame.
     """
-    res = CentroidResult()
+    res = CentroidResult(method="folded")
     cube = np.asarray(flux_cube, dtype=float)
     in_mask = np.asarray(in_mask, dtype=bool)
     oot_mask = np.asarray(oot_mask, dtype=bool)
@@ -428,6 +535,7 @@ def centroid_with_uncertainty(
     in_idx = np.flatnonzero(in_mask)
     tid = np.asarray(transit_id)[in_idx]
     groups = [in_idx[tid == u] for u in np.unique(tid)]
+    res.n_transits = len(groups)
     rows, cols = [], []
     for _ in range(n_boot):
         if len(groups) >= 3:
@@ -444,6 +552,46 @@ def centroid_with_uncertainty(
     res.offset_px = float(np.hypot(dr, dc))
     res.offset_sigma = float(np.hypot(dr / res.sigma_row, dc / res.sigma_col))
     return res
+
+
+GAIA_DR3_EPOCH = 2016.0
+
+
+def btjd_to_year(btjd: float) -> float:
+    """Julian year of a TESS BJD-2457000 time (J2016.0 = JD 2457389.0)."""
+    return GAIA_DR3_EPOCH + (float(btjd) + 2457000.0 - 2457389.0) / 365.25
+
+
+def propagate_radec(ra: np.ndarray, dec: np.ndarray, pmra_masyr: np.ndarray, pmdec_masyr: np.ndarray,
+                    from_year: float, to_year: float) -> tuple[np.ndarray, np.ndarray]:
+    """Linear proper-motion propagation (pmra includes cos(dec), as in Gaia); NaN pm = no motion."""
+    ra = np.asarray(ra, dtype=float)
+    dec = np.asarray(dec, dtype=float)
+    dy = float(to_year) - float(from_year)
+    pa = np.nan_to_num(np.asarray(pmra_masyr, dtype=float), nan=0.0)
+    pd_ = np.nan_to_num(np.asarray(pmdec_masyr, dtype=float), nan=0.0)
+    dec_new = dec + pd_ * dy / 3.6e6
+    ra_new = ra + pa * dy / 3.6e6 / np.cos(np.radians(dec))
+    return ra_new, dec_new
+
+
+def gaia_at_epoch(gaia_df: pd.DataFrame | None, target_ra: float, target_dec: float,
+                  year: float, target_year: float = 2000.0) -> tuple[pd.DataFrame | None, int | None]:
+    """Gaia sources moved to ``year``, plus the row label of the target.
+
+    The target is the source whose position propagated to ``target_year`` (the epoch
+    of the input coordinates; TIC positions are J2000) lies closest to them, so a
+    high-proper-motion star is matched to itself, not to whatever now sits there.
+    """
+    if gaia_df is None or gaia_df.empty or "pmra" not in gaia_df.columns:
+        return gaia_df, None
+    g = gaia_df.copy()
+    ra_t, de_t = propagate_radec(g["ra"], g["dec"], g["pmra"], g["pmdec"], GAIA_DR3_EPOCH, target_year)
+    cosd = np.cos(np.radians(target_dec))
+    sep = np.hypot((ra_t - target_ra) * cosd, de_t - target_dec) * 3600.0
+    tgt_label = g.index[int(np.argmin(sep))] if np.min(sep) < 10.0 else None
+    g["ra"], g["dec"] = propagate_radec(g["ra"], g["dec"], g["pmra"], g["pmdec"], GAIA_DR3_EPOCH, year)
+    return g, tgt_label
 
 
 def max_dilution_dmag(depth_ppm: float) -> float:
@@ -499,19 +647,24 @@ def localize_host(
 
 
 def tpf_verdict(cres: CentroidResult, host_flag: str, max_px: float = 0.5,
-                max_sigma: float = 3.0, tiny_px: float = 0.15) -> str:
+                max_sigma: float = 3.0, tiny_px: float = 0.15, clear_sigma: float = 2.0) -> str:
     """Combine size, significance and neighbour tests into one TPF flag.
 
-    ``ON-TARGET`` needs the offset to be small (< ``max_px``), and either
-    insignificant (< ``max_sigma``) or negligible (< ``tiny_px``), and no
-    neighbour that fits the centroid better than the target.
+    ``NEB``: the offset is significant (>= ``max_sigma``) and not negligible, or a
+    neighbour that could host the signal fits the centroid better than the target
+    and the offset is at least marginal (>= ``clear_sigma``).
+    ``ON-TARGET``: the offset is small (< ``max_px``), not even marginal
+    (< ``clear_sigma``, or below ``tiny_px``), and no neighbour fits better.
+    ``INCONCLUSIVE``: anything else, e.g. a large offset measured too noisily to
+    mean anything.  It is not a pass.
     """
     if not np.isfinite(cres.offset_px):
         return "NO_CENTROID"
-    if host_flag == "NEIGHBOUR_CLOSER":
+    sig = cres.offset_sigma if np.isfinite(cres.offset_sigma) else np.inf
+    if cres.offset_px >= tiny_px and sig >= max_sigma:
         return "NEB"
-    if cres.offset_px >= max_px:
+    if host_flag == "NEIGHBOUR_CLOSER" and sig >= clear_sigma:
         return "NEB"
-    if cres.offset_px >= tiny_px and np.isfinite(cres.offset_sigma) and cres.offset_sigma >= max_sigma:
-        return "NEB"
-    return "ON-TARGET"
+    if host_flag != "NEIGHBOUR_CLOSER" and cres.offset_px < max_px and (sig < clear_sigma or cres.offset_px < tiny_px):
+        return "ON-TARGET"
+    return "INCONCLUSIVE"

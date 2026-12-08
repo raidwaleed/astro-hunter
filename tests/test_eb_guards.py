@@ -19,7 +19,11 @@ if str(_REPO_ROOT) not in sys.path:
 
 from discovery_pipeline.common.eb_guards import (  # noqa: E402
     CentroidResult,
+    centroid_from_stack,
     centroid_with_uncertainty,
+    btjd_to_year,
+    gaia_at_epoch,
+    transit_diff_stack,
     classify_against_siblings,
     dv_centroid_flag,
     flag_eb_siblings,
@@ -203,7 +207,54 @@ class TestTpfCentroid(unittest.TestCase):
         flag, detail = localize_host(ra0 + 24.0 / 3600.0 / cosd, dec0, ra0, dec0, 9.1, gaia, 800.0)
         self.assertEqual(flag, "NEIGHBOUR_CLOSER")
         self.assertIn("4093079235917853184", detail)
-        self.assertEqual(tpf_verdict(CentroidResult(offset_px=0.3, offset_sigma=1.0), flag), "NEB")
+        self.assertEqual(tpf_verdict(CentroidResult(offset_px=1.1, offset_sigma=2.5), flag), "NEB")
+        # The same geometry measured too noisily is not evidence either way.
+        self.assertEqual(tpf_verdict(CentroidResult(offset_px=1.1, offset_sigma=1.0), flag), "INCONCLUSIVE")
+
+    def test_large_but_insignificant_offset_is_inconclusive(self) -> None:
+        self.assertEqual(tpf_verdict(CentroidResult(offset_px=0.9, offset_sigma=0.9), "TARGET"), "INCONCLUSIVE")
+        self.assertEqual(tpf_verdict(CentroidResult(offset_px=0.3, offset_sigma=1.2), "TARGET"), "ON-TARGET")
+        self.assertEqual(tpf_verdict(CentroidResult(offset_px=0.3, offset_sigma=2.4), "TARGET"), "INCONCLUSIVE")
+
+    def test_variable_bright_neighbour_does_not_capture_the_centroid(self) -> None:
+        # HATS-4-like stamp: transit on the target, plus a 10x brighter star at the
+        # stamp edge whose flux jitters by 5% frame to frame (pointing jitter on a
+        # star cut by the edge).  Its absolute difference beats the transit's, but it
+        # is not repeatable transit to transit.
+        rng = np.random.default_rng(5)  # a realisation where the old estimator fails
+        n, rr, cc = 3000, *np.mgrid[0:11, 0:11]
+        star = lambda r, c, a: a * np.exp(-((rr - r) ** 2 + (cc - c) ** 2) / (2 * 0.8 ** 2))  # noqa: E731
+        tgt, nb = star(4.4, 4.8, 1e3), star(10.0, 7.0, 1e4)
+        t = np.arange(n) * (2.0 / 1440.0)
+        p, t0, dur = 0.5, 0.25, 0.1
+        ph = ((t - t0 + p / 2) % p) - p / 2
+        wander = rng.normal(0, 0.05, n)
+        cube = (tgt[None] * (1 - 0.0145 * (np.abs(ph) < dur / 2))[:, None, None]
+                + nb[None] * (1 + wander)[:, None, None] + rng.normal(0, 2.0, (n, 11, 11)))
+        inn = np.abs(ph) <= 0.45 * dur
+        oot = (np.abs(ph) > 1.2 * dur) & (np.abs(ph) <= 0.6)
+        old = centroid_with_uncertainty(cube, inn, oot, np.round((t - t0) / p), 4.4, 4.8, n_boot=40)
+        self.assertGreater(old.offset_px, 3.0)  # the folded estimator latches onto the neighbour
+        stack = transit_diff_stack(cube, t, p, t0, dur)
+        self.assertGreaterEqual(stack.shape[0], 3)
+        res = centroid_from_stack(stack, 4.4, 4.8, n_boot=80)
+        self.assertLess(res.offset_px, 0.3)
+        self.assertEqual(tpf_verdict(res, "TARGET"), "ON-TARGET")
+
+    def test_high_proper_motion_target_is_matched_and_moved(self) -> None:
+        # GJ 436-like: ~1.2"/yr, J2000 input coordinates, a field star 20" away at 2016.
+        ra0, dec0 = 175.55, 26.70
+        cosd = np.cos(np.radians(dec0))
+        pmra, pmdec = 896.0, -813.0
+        ra16 = ra0 + pmra * 16 / 3.6e6 / cosd
+        dec16 = dec0 + pmdec * 16 / 3.6e6
+        gaia = pd.DataFrame({"source_id": [1, 2], "ra": [ra0 + 3.0 / 3600 / cosd, ra16],
+                             "dec": [dec0 + 2.0 / 3600, dec16], "phot_g_mean_mag": [14.0, 9.6],
+                             "pmra": [0.0, pmra], "pmdec": [0.0, pmdec]})
+        g, lab = gaia_at_epoch(gaia, ra0, dec0, btjd_to_year(3700.0))
+        self.assertEqual(g.loc[lab, "source_id"], 2)
+        moved = np.hypot((g.loc[lab, "ra"] - ra0) * cosd, g.loc[lab, "dec"] - dec0) * 3600
+        self.assertGreater(moved, 25.0)  # >1 TESS pixel since J2000
 
 
 if __name__ == "__main__":

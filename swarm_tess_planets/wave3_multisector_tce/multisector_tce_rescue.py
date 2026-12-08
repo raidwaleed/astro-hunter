@@ -574,7 +574,7 @@ def query_mast_spoc_sectors(sess, tic):
 def query_gaia_dr3(sess, ra, dec, radius_arcsec=42.0):
     """Query ESA Gaia DR3 (with VizieR fallback) including RUWE & non_single_star."""
     adql_esa = (
-        f"SELECT source_id, ra, dec, phot_g_mean_mag, ruwe, non_single_star, "
+        f"SELECT source_id, ra, dec, pmra, pmdec, phot_g_mean_mag, ruwe, non_single_star, "
         f"DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', {ra:.6f}, {dec:.6f}))*3600.0 AS sep_arcsec "
         f"FROM gaiadr3.gaia_source "
         f"WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {radius_arcsec/3600.0:.6f})) "
@@ -587,7 +587,7 @@ def query_gaia_dr3(sess, ra, dec, radius_arcsec=42.0):
         df = pd.read_csv(StringIO(r.text))
     except Exception:
         adql_viz = (
-            f'SELECT Source AS source_id, RA_ICRS AS ra, DE_ICRS AS dec, Gmag AS phot_g_mean_mag, RUWE AS ruwe, NSS AS non_single_star, '
+            f'SELECT Source AS source_id, RA_ICRS AS ra, DE_ICRS AS dec, pmRA AS pmra, pmDE AS pmdec, Gmag AS phot_g_mean_mag, RUWE AS ruwe, NSS AS non_single_star, '
             f"DISTANCE(POINT('ICRS', RA_ICRS, DE_ICRS), POINT('ICRS', {ra:.6f}, {dec:.6f}))*3600.0 AS sep_arcsec "
             f'FROM "I/355/gaiadr3" '
             f"WHERE 1=CONTAINS(POINT('ICRS', RA_ICRS, DE_ICRS), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {radius_arcsec/3600.0:.6f})) "
@@ -662,7 +662,13 @@ def query_nea_novelty(sess, ra, dec):
         ("pscomppars", "pl_name, hostname, pl_orbper"),
         ("cumulative", "kepoi_name, koi_disposition, koi_period"),
     ]:
-        q = f"SELECT {cols} FROM {tbl} WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, 0.01))=1"
+        if tbl == "cumulative":
+            # This table has no spatial index (CONTAINS fails with HTTP 400): use a box.
+            dra = 0.01 / max(np.cos(np.radians(dec)), 1e-3)
+            q = (f"SELECT {cols} FROM {tbl} WHERE ra BETWEEN {ra - dra:.6f} AND {ra + dra:.6f} "
+                 f"AND dec BETWEEN {dec - 0.01:.6f} AND {dec + 0.01:.6f}")
+        else:
+            q = f"SELECT {cols} FROM {tbl} WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, 0.01))=1"
         try:
             r = sess.post(NEA_TAP, data={"query": q, "format": "json"}, timeout=(10, 20))
             if r.status_code == 200:
@@ -1179,10 +1185,24 @@ def compute_tpf_diff(sess, lc_uri, cand):
     in_img = np.nanmedian(flux_cube[in_tr], axis=0)
     diff_img = oot_img - in_img
 
-    ra_tgt, dec_tgt = cand["ra"], cand["dec"]
+    # Move Gaia positions to this sector's epoch: TIC coordinates are J2000, and a
+    # star moving ~1"/yr is a whole TESS pixel away from them 20+ years later.
+    gaia_now, tgt_label = eb_guards.gaia_at_epoch(
+        cand.get("_gaia_df"), cand["ra"], cand["dec"], eb_guards.btjd_to_year(float(np.nanmedian(t))))
+    if tgt_label is not None:
+        ra_tgt, dec_tgt = float(gaia_now.loc[tgt_label, "ra"]), float(gaia_now.loc[tgt_label, "dec"])
+    else:
+        ra_tgt, dec_tgt = cand["ra"], cand["dec"]
     tgt_col, tgt_row = wcs.all_world2pix([[ra_tgt, dec_tgt]], 0)[0]
-    transit_id = np.round((t - t0) / p_d).astype(int)
-    cres = eb_guards.centroid_with_uncertainty(flux_cube, in_tr, oot, transit_id, float(tgt_row), float(tgt_col))
+    # Per-transit differences with local baselines (robust to a wandering bright
+    # neighbour); fall back to the phase-folded estimate with fewer than 3 transits.
+    stack = eb_guards.transit_diff_stack(flux_cube, t, p_d, t0, dur_d)
+    if stack.shape[0] >= 3:
+        cres = eb_guards.centroid_from_stack(stack, float(tgt_row), float(tgt_col))
+        diff_img = np.nanmean(stack, axis=0)
+    else:
+        transit_id = np.round((t - t0) / p_d).astype(int)
+        cres = eb_guards.centroid_with_uncertainty(flux_cube, in_tr, oot, transit_id, float(tgt_row), float(tgt_col))
     cent_r, cent_c = cres.cent_row, cres.cent_col
     offset_px = cres.offset_px
 
@@ -1191,7 +1211,7 @@ def compute_tpf_diff(sess, lc_uri, cand):
     offset_arcsec = float(np.hypot((ra_diff - ra_tgt) * cosd, dec_diff - dec_tgt) * 3600.0)
     host_flag, host_detail = eb_guards.localize_host(
         float(ra_diff), float(dec_diff), ra_tgt, dec_tgt, _flt(cand.get("gaia_gmag")),
-        cand.get("_gaia_df"), _flt(cand.get("pdc_depth_ppm")),
+        gaia_now, _flt(cand.get("pdc_depth_ppm")),
     )
     flag = eb_guards.tpf_verdict(cres, host_flag)
 
@@ -1200,6 +1220,7 @@ def compute_tpf_diff(sess, lc_uri, cand):
         "offset_px": offset_px,
         "offset_arcsec": offset_arcsec,
         "offset_sigma": cres.offset_sigma,
+        "centroid_method": f"{cres.method}:{cres.n_transits}tr" + (":pm" if tgt_label is not None else ""),
         "host_flag": host_flag,
         "host_detail": host_detail,
         "oot_img": oot_img,
@@ -1523,6 +1544,7 @@ def main():
             c["tpf_offset_sigma"] = tpf_res.get("offset_sigma", np.nan)
             c["tpf_host_flag"] = tpf_res.get("host_flag", "")
             c["tpf_host_detail"] = tpf_res.get("host_detail", "")
+            c["tpf_centroid_method"] = tpf_res.get("centroid_method", "")
 
             passed_all = (tpf_res["flag"] == "ON-TARGET") and exofop_clean and nea_clean
             if passed_all:
@@ -1547,6 +1569,10 @@ def main():
                     f"TPF={tpf_res['flag']}({tpf_res['offset_px']:.2f}px);"
                     f"ExoFOP={exofop_status};NEA={nea_status}"
                 )
+                if tpf_res["flag"] == "INCONCLUSIVE" and exofop_clean and nea_clean:
+                    # Not vetted, but uncatalogued and not shown to be off target: worth a
+                    # closer look (another sector's TPF, or ground-based follow-up).
+                    row_out["reject_reason"] = "NEEDS_CENTROID_FOLLOWUP;" + row_out["reject_reason"]
                 rejected_rows.append(row_out)
                 print(f"    --- [REJECTED] TIC {tic}: {row_out['reject_reason']}", flush=True)
         except Exception as e:
