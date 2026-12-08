@@ -215,6 +215,11 @@ class TestTpfCentroid(unittest.TestCase):
         self.assertEqual(tpf_verdict(CentroidResult(offset_px=0.9, offset_sigma=0.9), "TARGET"), "INCONCLUSIVE")
         self.assertEqual(tpf_verdict(CentroidResult(offset_px=0.3, offset_sigma=1.2), "TARGET"), "ON-TARGET")
         self.assertEqual(tpf_verdict(CentroidResult(offset_px=0.3, offset_sigma=2.4), "TARGET"), "INCONCLUSIVE")
+        # No significant offset, but a 1.4 px error bar: that excludes nothing.
+        imprecise = CentroidResult(offset_px=0.26, offset_sigma=0.18, sigma_row=1.0, sigma_col=1.0)
+        self.assertEqual(tpf_verdict(imprecise, "TARGET"), "INCONCLUSIVE")
+        precise = CentroidResult(offset_px=0.26, offset_sigma=1.3, sigma_row=0.14, sigma_col=0.14)
+        self.assertEqual(tpf_verdict(precise, "TARGET"), "ON-TARGET")
 
     def test_variable_bright_neighbour_does_not_capture_the_centroid(self) -> None:
         # HATS-4-like stamp: transit on the target, plus a 10x brighter star at the

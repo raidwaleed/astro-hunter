@@ -463,12 +463,20 @@ def transit_diff_stack(
     return np.stack(out)
 
 
+def _robust_sigma(x) -> float:
+    x = np.asarray(x, dtype=float)
+    x = x[np.isfinite(x)]
+    if x.size < 3:
+        return np.nan
+    return float(1.4826 * np.median(np.abs(x - np.median(x))))
+
+
 def centroid_from_stack(
     stack: np.ndarray,
     tgt_row: float,
     tgt_col: float,
     n_boot: int = 200,
-    sigma_floor_px: float = 0.1,
+    sigma_floor_px: float = 0.15,
     seed: int = 12345,
 ) -> CentroidResult:
     """Centroid of the mean per-transit difference image, peak chosen on significance.
@@ -496,8 +504,12 @@ def centroid_from_stack(
         r, c = _cent(st[rng.integers(0, n, n)])
         rows.append(r)
         cols.append(c)
-    res.sigma_row = max(float(np.nanstd(rows)), sigma_floor_px)
-    res.sigma_col = max(float(np.nanstd(cols)), sigma_floor_px)
+    # Robust spread: with few transits an occasional resample's peak jumps to a noise
+    # pixel, which would blow up a plain standard deviation.
+    # Floor added in quadrature: calibrated on 61 confirmed planets re-detected by the
+    # sweeps (WCS and PSF-shape systematics of ~0.15 px per axis; 48 ON-TARGET, 3 NEB).
+    res.sigma_row = float(np.hypot(_robust_sigma(rows), sigma_floor_px))
+    res.sigma_col = float(np.hypot(_robust_sigma(cols), sigma_floor_px))
     dr, dc = res.cent_row - tgt_row, res.cent_col - tgt_col
     res.offset_px = float(np.hypot(dr, dc))
     res.offset_sigma = float(np.hypot(dr / res.sigma_row, dc / res.sigma_col))
@@ -647,24 +659,31 @@ def localize_host(
 
 
 def tpf_verdict(cres: CentroidResult, host_flag: str, max_px: float = 0.5,
-                max_sigma: float = 3.0, tiny_px: float = 0.15, clear_sigma: float = 2.0) -> str:
+                max_sigma: float = 3.0, tiny_px: float = 0.15, clear_sigma: float = 2.0,
+                max_err_px: float = 0.5) -> str:
     """Combine size, significance and neighbour tests into one TPF flag.
 
     ``NEB``: the offset is significant (>= ``max_sigma``) and not negligible, or a
     neighbour that could host the signal fits the centroid better than the target
     and the offset is at least marginal (>= ``clear_sigma``).
     ``ON-TARGET``: the offset is small (< ``max_px``), not even marginal
-    (< ``clear_sigma``, or below ``tiny_px``), and no neighbour fits better.
+    (< ``clear_sigma``, or below ``tiny_px``), measured to within ``max_err_px``
+    (when an error is available), and no neighbour fits better.
     ``INCONCLUSIVE``: anything else, e.g. a large offset measured too noisily to
     mean anything.  It is not a pass.
     """
     if not np.isfinite(cres.offset_px):
         return "NO_CENTROID"
     sig = cres.offset_sigma if np.isfinite(cres.offset_sigma) else np.inf
+    err = float(np.hypot(cres.sigma_row, cres.sigma_col))
     if cres.offset_px >= tiny_px and sig >= max_sigma:
         return "NEB"
     if host_flag == "NEIGHBOUR_CLOSER" and sig >= clear_sigma:
         return "NEB"
-    if host_flag != "NEIGHBOUR_CLOSER" and cres.offset_px < max_px and (sig < clear_sigma or cres.offset_px < tiny_px):
+    # A pass also needs a measurement precise enough to mean something: with a
+    # positional error of a pixel or more, "no significant offset" excludes nothing.
+    precise = not np.isfinite(err) or err <= max_err_px
+    if (host_flag != "NEIGHBOUR_CLOSER" and precise and cres.offset_px < max_px
+            and (sig < clear_sigma or cres.offset_px < tiny_px)):
         return "ON-TARGET"
     return "INCONCLUSIVE"

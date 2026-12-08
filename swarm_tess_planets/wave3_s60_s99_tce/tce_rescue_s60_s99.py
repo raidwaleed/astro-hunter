@@ -135,17 +135,25 @@ def fetch_known_exofop_tics(sess):
     print("[1/6] Fetching ExoFOP-TESS TOI & cTOI exclusion lists...", flush=True)
     known = set()
     for name, url in [("TOI", EXOFOP_TOI_URL), ("cTOI", EXOFOP_CTOI_URL)]:
-        try:
-            r = sess.get(url, timeout=(10, 25))
-            r.raise_for_status()
-            df = pd.read_csv(StringIO(r.text))
-            tic_col = next((c for c in df.columns if "TIC" in c.upper()), None)
-            if tic_col:
-                tics = set(pd.to_numeric(df[tic_col], errors="coerce").dropna().astype(int))
-                known.update(tics)
-                print(f"    Loaded {len(tics)} {name} TIC IDs.", flush=True)
-        except Exception as e:
-            print(f"    Warning: could not fetch {name} list ({e})", flush=True)
+        # Fail closed: running without a list lets known TOIs crowd the shortlist.
+        last_err, tics = None, None
+        for attempt in range(3):
+            try:
+                r = sess.get(url, timeout=(15, 120))
+                r.raise_for_status()
+                df = pd.read_csv(StringIO(r.text))
+                tic_col = next((c for c in df.columns if "TIC" in c.upper()), None)
+                tics = set(pd.to_numeric(df[tic_col], errors="coerce").dropna().astype(int)) if tic_col else set()
+                if len(tics) >= 1000:
+                    break
+                last_err, tics = f"only {len(tics)} TICs", None
+            except Exception as e:
+                last_err = e
+            time.sleep(5 * (attempt + 1))
+        if tics is None:
+            raise RuntimeError(f"could not load the ExoFOP {name} list ({last_err}); refusing to run without it")
+        known.update(tics)
+        print(f"    Loaded {len(tics)} {name} TIC IDs.", flush=True)
     print(f"    Total excluded ExoFOP TOI/cTOI TICs: {len(known)}", flush=True)
     return known
 

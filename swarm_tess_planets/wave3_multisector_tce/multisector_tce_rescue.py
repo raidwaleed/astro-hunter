@@ -156,32 +156,52 @@ def pick_col(columns, candidates):
     return None
 
 
-LOCAL_EXOFOP_TOI = "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/qlp_exoplanet_hunt/data/cache/exofop_toi.csv"
-LOCAL_EXOFOP_CTOI = "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/qlp_exoplanet_hunt/data/cache/exofop_ctoi.csv"
+LOCAL_EXOFOP_TOI = os.environ.get("EXOFOP_TOI_CSV", "")
+LOCAL_EXOFOP_CTOI = os.environ.get("EXOFOP_CTOI_CSV", "")
 
 
-def fetch_known_exofop_tics(sess):
-    print("[1/6] Loading ExoFOP-TESS TOI & cTOI exclusion lists (local cache first, network fallback)...", flush=True)
+def fetch_known_exofop_tics(sess, max_cache_age_days=7.0):
+    """TIC IDs of every TOI and cTOI. Fails closed: without both lists the run stops.
+
+    A missing TOI list once let ~130 known TOIs fill the top-N shortlist and crowd out
+    uncatalogued signals, so a download failure is an error, not a warning.
+    """
+    print("[1/6] Loading ExoFOP-TESS TOI & cTOI exclusion lists...", flush=True)
     known = set()
     for name, local_p, url in [
         ("TOI", LOCAL_EXOFOP_TOI, EXOFOP_TOI_URL),
         ("cTOI", LOCAL_EXOFOP_CTOI, EXOFOP_CTOI_URL),
     ]:
-        try:
-            if os.path.exists(local_p) and os.path.getsize(local_p) > 1000:
-                df = pd.read_csv(local_p)
-                src = "local cache"
-            else:
-                raw = safe_get_bytes(sess, url, connect_timeout=10, read_timeout=25, max_total_sec=40)
-                df = pd.read_csv(BytesIO(raw))
-                src = "network"
-            tic_col = next((c for c in df.columns if "TIC" in c.upper()), None)
-            if tic_col:
-                tics = set(pd.to_numeric(df[tic_col], errors="coerce").dropna().astype(int))
-                known.update(tics)
-                print(f"    Loaded {len(tics)} {name} TIC IDs ({src}).", flush=True)
-        except Exception as e:
-            print(f"    Warning: could not fetch {name} list ({e})", flush=True)
+        cache_p = os.path.join(OUT_DIR, f"exofop_{name.lower()}_cache.csv")
+        df, src = None, ""
+        for p_try in (local_p, cache_p):
+            if p_try and os.path.exists(p_try) and os.path.getsize(p_try) > 1000 and \
+                    (time.time() - os.path.getmtime(p_try)) < max_cache_age_days * 86400:
+                df, src = pd.read_csv(p_try), f"cache {p_try}"
+                break
+        if df is None:
+            last_err = None
+            for attempt in range(3):
+                try:
+                    raw = safe_get_bytes(sess, url, connect_timeout=15, read_timeout=60, max_total_sec=180)
+                    df = pd.read_csv(BytesIO(raw))
+                    os.makedirs(OUT_DIR, exist_ok=True)
+                    df.to_csv(cache_p, index=False)
+                    src = "network"
+                    break
+                except Exception as e:
+                    last_err = e
+                    time.sleep(5 * (attempt + 1))
+            if df is None:
+                raise RuntimeError(f"could not load the ExoFOP {name} list ({last_err}); refusing to run without it")
+        tic_col = next((c for c in df.columns if "TIC" in c.upper()), None)
+        if tic_col is None:
+            raise RuntimeError(f"ExoFOP {name} list has no TIC column")
+        tics = set(pd.to_numeric(df[tic_col], errors="coerce").dropna().astype(int))
+        if len(tics) < 1000:
+            raise RuntimeError(f"ExoFOP {name} list looks truncated ({len(tics)} TICs)")
+        known.update(tics)
+        print(f"    Loaded {len(tics)} {name} TIC IDs ({src}).", flush=True)
     print(f"    Total excluded ExoFOP TOI/cTOI TICs: {len(known)}", flush=True)
     return known
 
@@ -918,8 +938,11 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
     p_err = max(p_err, 1e-5 * p_d)
 
     sec_results = []
+    spoc_crowding = []
     for sec, uri, kind in sec_list:
         sres, status = download_and_measure_sector(sess, sec, uri, p_d, t0, dur_d, kind=kind, cache=cache)
+        if kind == "SPOC" and isinstance(status, str) and status.startswith("CROWDSAP="):
+            spoc_crowding.append(_flt(status.split("=", 1)[1]))
         if sres is None:
             continue
         # Far from the TCE epoch the ephemeris error can exceed the transit duration:
@@ -937,6 +960,12 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
                 best["shifted"] = True
                 sres = best
         sec_results.append(sres)
+
+    # QLP gives no crowding value. If SPOC's own 2-min data for this star say the
+    # aperture is crowded, a QLP confirmation is no better (TIC 388349729: QLP-only
+    # 0.8% "transits", SPOC CROWDSAP 0.49-0.61).
+    if spoc_crowding and any(s.get("kind") == "QLP" for s in sec_results):
+        return None, f"CROWDED_FIELD(SPOC CROWDSAP={min(spoc_crowding):.2f})"
 
     if len(sec_results) < 2:
         return None, f"FEW_CLEAN_SECTORS({len(sec_results)})"
@@ -1220,6 +1249,7 @@ def compute_tpf_diff(sess, lc_uri, cand):
         "offset_px": offset_px,
         "offset_arcsec": offset_arcsec,
         "offset_sigma": cres.offset_sigma,
+        "offset_err_px": float(np.hypot(cres.sigma_row, cres.sigma_col)),
         "centroid_method": f"{cres.method}:{cres.n_transits}tr" + (":pm" if tgt_label is not None else ""),
         "host_flag": host_flag,
         "host_detail": host_detail,
@@ -1542,6 +1572,7 @@ def main():
             c["tpf_offset_arcsec"] = tpf_res["offset_arcsec"]
             c["tpf_flag"] = tpf_res["flag"]
             c["tpf_offset_sigma"] = tpf_res.get("offset_sigma", np.nan)
+            c["tpf_offset_err_px"] = tpf_res.get("offset_err_px", np.nan)
             c["tpf_host_flag"] = tpf_res.get("host_flag", "")
             c["tpf_host_detail"] = tpf_res.get("host_detail", "")
             c["tpf_centroid_method"] = tpf_res.get("centroid_method", "")
