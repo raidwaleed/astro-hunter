@@ -3,6 +3,7 @@ message: "If you use this software or discovery catalog, please cite it as below
 type: software
 title: "Astro-Hunter: Multi-Survey Programmatic Astronomical Discovery & False-Positive Vetting Pipelines"
 version: 1.0.0
+doi: "10.5281/zenodo.24984305"
 date-released: 2026-12-09
 authors:
   - family-names: "Waleed"

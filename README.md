@@ -4,8 +4,9 @@
 
 ### Programmatic Multi-Survey Astronomical Discovery & False-Positive Vetting Pipeline
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24984305.svg)](https://doi.org/10.5281/zenodo.24984305)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Unit_Tests-58_Passing-2ea44f?style=flat-square)](tests/)
+[![Tests](https://img.shields.io/badge/Unit_Tests-106_Passing-2ea44f?style=flat-square)](tests/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![Data: NASA TESS](https://img.shields.io/badge/Data-NASA_TESS-0B3D91?style=flat-square)](https://archive.stsci.edu/missions-and-data/tess)
 [![Data: ESA Gaia DR3](https://img.shields.io/badge/Data-ESA_Gaia_DR3-003247?style=flat-square)](https://gea.esac.esa.int/archive/)
