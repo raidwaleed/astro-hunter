@@ -664,7 +664,7 @@ def query_nea_novelty(sess, ra, dec):
     ]:
         q = f"SELECT {cols} FROM {tbl} WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, 0.01))=1"
         try:
-            r = sess.get(NEA_TAP, params={"query": q, "format": "json"}, timeout=(10, 20))
+            r = sess.post(NEA_TAP, data={"query": q, "format": "json"}, timeout=(10, 20))
             if r.status_code == 200:
                 arr = r.json()
                 if arr:
@@ -1095,7 +1095,10 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
         "tic": int(rec["tic"]),
         "ms_span": rec["ms_span"],
         "best_sector": int(best_s["sector"]),
-        "best_lc_uri": best_s["uri"],
+        # TPF imaging needs a 2-min SPOC file; if only FFI sectors confirmed, image the
+        # newest SPOC sector (the prefilter guarantees one) on the refit ephemeris.
+        "best_lc_uri": best_s["uri"] if spoc_conf else rec["spoc_sectors_list"][0][1],
+        "tpf_sector_confirming": bool(spoc_conf),
         "n_confirming_sectors": len(confirming),
         "confirming_sectors": sec_summary,
         "ra": rec["ra"],

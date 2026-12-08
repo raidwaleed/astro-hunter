@@ -678,7 +678,7 @@ def query_nea_confirmed(sess, ra, dec, radius_arcsec=20.0):
         f"WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {radius_arcsec/3600.0:.6f}))"
     )
     try:
-        r = sess.get(NEA_TAP, params={"query": adql, "format": "csv"}, timeout=(10, 20))
+        r = sess.post(NEA_TAP, data={"query": adql, "format": "csv"}, timeout=(10, 20))
         r.raise_for_status()
         df = pd.read_csv(StringIO(r.text))
         if df.empty:
