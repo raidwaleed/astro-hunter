@@ -372,6 +372,64 @@ def secondary_reject_reason(scan: SecondaryScan, min_snr: float = 5.0,
 # 3. Pixel level: difference-image centroid with a noise model
 # ---------------------------------------------------------------------------
 
+@dataclass
+class OddEvenResult:
+    depth_odd: float = np.nan
+    depth_even: float = np.nan
+    sig: float = np.nan
+    frac: float = np.nan
+    n_odd: int = 0
+    n_even: int = 0
+
+
+def per_transit_depths(t: np.ndarray, flux: np.ndarray, period: float, t0: float, duration_d: float,
+                       good: np.ndarray | None = None, in_frac: float = 0.35, oot_lo: float = 1.0,
+                       oot_hi: float = 2.5, min_in: int = 3, min_oot: int = 6) -> tuple[np.ndarray, np.ndarray]:
+    """Depth of every individual transit against its own local baseline.
+
+    Returns ``(epoch, depth)``; epochs are integer cycle numbers from ``t0``.
+    """
+    t = np.asarray(t, dtype=float)
+    f = np.asarray(flux, dtype=float)
+    ok = np.isfinite(t) & np.isfinite(f)
+    if good is not None:
+        ok &= np.asarray(good, dtype=bool)
+    t, f = t[ok], f[ok]
+    ep = np.round((t - t0) / period)
+    dt = np.abs(t - (t0 + ep * period))
+    epochs, depths = [], []
+    for e in np.unique(ep):
+        m = ep == e
+        inn = m & (dt <= in_frac * duration_d)
+        oot = m & (dt > oot_lo * duration_d) & (dt <= oot_hi * duration_d)
+        if inn.sum() < min_in or oot.sum() < min_oot:
+            continue
+        epochs.append(int(e))
+        depths.append(float(np.median(f[oot]) - np.mean(f[inn])))
+    return np.asarray(epochs, dtype=int), np.asarray(depths, dtype=float)
+
+
+def odd_even_test(t, flux, period, t0, duration_d, good=None) -> OddEvenResult:
+    """Odd vs even transit depths, compared with their transit-to-transit scatter.
+
+    A white-noise error ignores red noise and depth offsets between sectors and
+    cadences, and called confirmed hot Jupiters 9-13 sigma "odd/even"; a Welch t
+    statistic over per-transit depths does not.
+    """
+    res = OddEvenResult()
+    ep, d = per_transit_depths(t, flux, period, t0, duration_d, good=good)
+    odd, even = d[ep % 2 == 1], d[ep % 2 == 0]
+    res.n_odd, res.n_even = int(odd.size), int(even.size)
+    if odd.size < 3 or even.size < 3:
+        return res
+    res.depth_odd, res.depth_even = float(np.mean(odd)), float(np.mean(even))
+    se = np.sqrt(np.var(odd, ddof=1) / odd.size + np.var(even, ddof=1) / even.size)
+    diff = abs(res.depth_odd - res.depth_even)
+    res.sig = float(diff / se) if se > 0 else np.inf
+    res.frac = float(diff / max(abs(res.depth_odd), abs(res.depth_even), 1e-12))
+    return res
+
+
 def diff_image_centroid(diff_img: np.ndarray, peak_img: np.ndarray | None = None,
                         window_sigma_px: float = 1.0, n_iter: int = 20) -> tuple[float, float]:
     """Sub-pixel centroid (row, col) of the difference-image source.

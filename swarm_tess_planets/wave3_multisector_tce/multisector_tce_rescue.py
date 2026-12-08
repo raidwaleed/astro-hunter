@@ -22,7 +22,7 @@ Mandatory Wave 3 Hardened Gates (Zero False Positives):
        - Harvard SIMBAD TAP exclusion (Pl, Planet, EB*, SB*, TT*, CV*, V*, RotV*, BY*, RS*, etc.)
   5. Mandatory >= 2-Sector SPOC 2-min LC Confirmation:
        - Independent transit measurement in >= 2 SPOC sectors (each SNR >= 4.0, consistent depth)
-       - CROWDSAP > 0.80, |bkg_sig| < 3.0, SAP/PDC match, odd/even < 3sig, no secondary,
+       - CROWDSAP > 0.80, |bkg_sig| < 3.0, SAP/PDC match, odd/even < 4sig (per-transit), no secondary,
          U-shaped (V <= 1.55), anti-flare/spot guard, MOM_CENTR < 4.5sig.
   6. Final Novelty + Inline TPF Out-minus-In Centroid (< 0.50 px):
        - ExoFOP-TESS JSON (TOI=0, cTOI=0) + NASA Exoplanet Archive (pscomppars + Kepler KOI)
@@ -1092,10 +1092,15 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
         se_oe = oot_sig * np.sqrt(1.0 / np.sum(in_odd) + 1.0 / np.sum(in_even))
         odd_even_sig = abs(d_odd - d_even) / se_oe if se_oe > 0 else 0.0
         odd_even_frac = abs(d_odd - d_even) / max(abs(d_odd), abs(d_even), 1e-9)
-        if odd_even_sig >= 3.0 and odd_even_frac >= 0.25:
-            return None, f"ODD_EVEN(sig={odd_even_sig:.1f},frac={odd_even_frac:.2f})"
     else:
         odd_even_sig, odd_even_frac = np.nan, np.nan
+
+    # The gate uses per-transit depths: the white-noise statistic above (kept for the
+    # record) both missed an EB (16% at SNR 300: TIC 232637327) and gave confirmed hot
+    # Jupiters 9-13 sigma. Per-transit: 9 confirmed planets 0.1-2.5 sigma, that EB 6.6.
+    oe = eb_guards.odd_even_test(t_all, f_all, p_d, t0, dur_d, good=~bad_all)
+    if np.isfinite(oe.sig) and oe.sig >= 4.0 and oe.frac >= 0.05:
+        return None, f"ODD_EVEN(sig={oe.sig:.1f},frac={oe.frac:.2f},per-transit)"
 
     # Phase-0.5 secondary eclipse (and strong negative sinusoidal anti-dip) check
     phase_sec = ((t_all - (t0 + 0.5 * p_d) + 0.5 * p_d) % p_d) - 0.5 * p_d
@@ -1157,6 +1162,9 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
         "v_ratio": v_ratio,
         "odd_even_sig": odd_even_sig,
         "odd_even_frac": odd_even_frac,
+        "oe_transit_sig": oe.sig,
+        "oe_transit_frac": oe.frac,
+        "oe_n_odd_even": f"{oe.n_odd}/{oe.n_even}",
         "sec_snr": sec_snr,
         "sec_ratio": sec_ratio,
         "sec_any_phase": scan.phase,

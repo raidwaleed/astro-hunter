@@ -20,6 +20,7 @@ if str(_REPO_ROOT) not in sys.path:
 from discovery_pipeline.common.eb_guards import (  # noqa: E402
     CentroidResult,
     centroid_from_stack,
+    odd_even_test,
     centroid_with_uncertainty,
     btjd_to_year,
     gaia_at_epoch,
@@ -163,6 +164,29 @@ class TestQlpCopyInSync(unittest.TestCase):
             b = eb_scan.scan_secondary_eclipse(t, f, p, t0, dur, primary_depth=0.02)
             self.assertEqual((a.phase, a.snr, a.n_points), (b.phase, b.snr, b.n_points))
             self.assertEqual(secondary_reject_reason(a), eb_scan.secondary_reject_reason(b))
+
+
+class TestOddEven(unittest.TestCase):
+    @staticmethod
+    def _lc(depth_odd, depth_even, red=0.0, seed=1):
+        rng = np.random.default_rng(seed)
+        t = np.arange(0, 54.0, 2.0 / 1440.0)
+        p, t0, dur = 0.5239, 0.2, 0.07
+        ep = np.round((t - t0) / p)
+        inn = np.abs(t - (t0 + ep * p)) < dur / 2
+        depth = np.where(ep % 2 == 1, depth_odd, depth_even)
+        # Red noise: a per-transit wander that a white-noise error bar does not see.
+        wander = rng.normal(0, red, int(ep.max()) + 2)[ep.astype(int)]
+        f = 1.0 - inn * depth * (1 + wander) + rng.normal(0, 1e-3, t.size)
+        return t, f, p, t0, dur
+
+    def test_eb_with_unequal_eclipses_is_caught(self) -> None:
+        r = odd_even_test(*self._lc(0.0078, 0.0066, red=0.05))
+        self.assertGreater(r.sig, 4.0)
+
+    def test_planet_with_red_noise_is_not_flagged(self) -> None:
+        r = odd_even_test(*self._lc(0.0078, 0.0078, red=0.08))
+        self.assertLess(r.sig, 3.0)
 
 
 class TestTpfCentroid(unittest.TestCase):
