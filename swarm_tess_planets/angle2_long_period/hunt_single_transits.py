@@ -117,24 +117,46 @@ def fetch_known_tics() -> set[int]:
     known: set[int] = set()
     sess = get_session()
     for label, url in [("TOI", EXOFOP_TOI_URL), ("cTOI", EXOFOP_CTOI_URL)]:
-        try:
-            r = sess.get(url, timeout=45)
-            r.raise_for_status()
-            df = pd.read_csv(io.StringIO(r.text), low_memory=False)
-            tic_col = None
-            for c in df.columns:
-                cl = c.strip().lower()
-                if cl in ("tic id", "tic_id", "tic", "ticid") or "tic" in cl:
-                    tic_col = c
-                    break
-            if tic_col is None:
-                print(f"[WARN] Could not find TIC column in {label} CSV: {list(df.columns)[:8]}", flush=True)
-                continue
-            vals = pd.to_numeric(df[tic_col], errors="coerce").dropna().astype(np.int64)
-            known.update(int(x) for x in vals)
-            print(f"[INFO] Loaded {len(vals):,} {label} rows (total unique excluded TICs: {len(known):,})", flush=True)
-        except Exception as e:
-            print(f"[WARN] Failed to fetch {label} list from {url}: {e}", flush=True)
+        # Fail closed: without this list, known TOIs crowd uncatalogued signals out of the shortlist.
+        cache_p = OUT_DIR / f"exofop_{label.lower()}_cache.csv"
+        vals, src, last_err = None, "", None
+        for attempt in range(4):
+            try:
+                if attempt == 0:
+                    if not (cache_p.exists() and (time.time() - cache_p.stat().st_mtime) < 7 * 86400):
+                        continue
+                    df, src = pd.read_csv(cache_p, low_memory=False), f"cache {cache_p}"
+                else:
+                    r = sess.get(url, timeout=(15, 120))
+                    r.raise_for_status()
+                    df, src = pd.read_csv(io.StringIO(r.text), low_memory=False), "network"
+                tic_col = None
+                for c in df.columns:
+                    cl = c.strip().lower()
+                    if cl in ("tic id", "tic_id", "tic", "ticid") or "tic" in cl:
+                        tic_col = c
+                        break
+                if tic_col is None:
+                    last_err = f"no TIC column in {list(df.columns)[:8]}"
+                else:
+                    got = pd.to_numeric(df[tic_col], errors="coerce").dropna().astype(np.int64)
+                    if got.nunique() >= 1000:
+                        vals = got
+                        if src == "network":
+                            try:
+                                df.to_csv(cache_p, index=False)
+                            except OSError:
+                                pass
+                        break
+                    last_err = f"only {got.nunique()} TICs (truncated?)"
+            except Exception as e:
+                last_err = e
+            if attempt > 0:
+                time.sleep(5 * attempt)
+        if vals is None:
+            raise RuntimeError(f"could not load the ExoFOP {label} list from {url} ({last_err}); refusing to run without it")
+        known.update(int(x) for x in vals)
+        print(f"[INFO] Loaded {len(vals):,} {label} rows from {src} (total unique excluded TICs: {len(known):,})", flush=True)
     return known
 
 

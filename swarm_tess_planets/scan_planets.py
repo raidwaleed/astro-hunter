@@ -52,17 +52,42 @@ def fetch_known_exofop_tics(sess):
         ("TOI", "https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv"),
         ("cTOI", "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=csv"),
     ]:
-        try:
-            r = sess.get(url, timeout=30)
-            r.raise_for_status()
-            df = pd.read_csv(StringIO(r.text))
-            tic_col = next((c for c in df.columns if "TIC" in c.upper()), None)
-            if tic_col:
-                tics = set(pd.to_numeric(df[tic_col], errors="coerce").dropna().astype(int))
-                known_tics.update(tics)
-                print(f"    Loaded {len(tics)} {name} TIC IDs.", flush=True)
-        except Exception as e:
-            print(f"    Warning: could not fetch {name} list ({e})", flush=True)
+        # Fail closed: without this list, known TOIs crowd uncatalogued signals out of the shortlist.
+        cache_p = os.path.join(OUT_DIR, f"exofop_{name.lower()}_cache.csv")
+        tics, src, last_err = None, "", None
+        if os.path.exists(cache_p) and (time.time() - os.path.getmtime(cache_p)) < 7 * 86400:
+            try:
+                df = pd.read_csv(cache_p)
+                tic_col = next((c for c in df.columns if "TIC" in c.upper()), None)
+                cached = set(pd.to_numeric(df[tic_col], errors="coerce").dropna().astype(int)) if tic_col else set()
+                if len(cached) >= 1000:
+                    tics, src = cached, f"cache {cache_p}"
+            except Exception as e:
+                last_err = e
+        if tics is None:
+            for attempt in range(3):
+                try:
+                    r = sess.get(url, timeout=(15, 120))
+                    r.raise_for_status()
+                    df = pd.read_csv(StringIO(r.text))
+                    tic_col = next((c for c in df.columns if "TIC" in c.upper()), None)
+                    got = set(pd.to_numeric(df[tic_col], errors="coerce").dropna().astype(int)) if tic_col else set()
+                    if len(got) >= 1000:
+                        tics, src = got, "network"
+                        try:
+                            os.makedirs(OUT_DIR, exist_ok=True)
+                            df.to_csv(cache_p, index=False)
+                        except OSError:
+                            pass
+                        break
+                    last_err = f"only {len(got)} TICs (truncated?)"
+                except Exception as e:
+                    last_err = e
+                time.sleep(5 * (attempt + 1))
+        if tics is None:
+            raise RuntimeError(f"could not load the ExoFOP {name} list ({last_err}); refusing to run without it")
+        known_tics.update(tics)
+        print(f"    Loaded {len(tics)} {name} TIC IDs ({src}).", flush=True)
     # Also exclude TIC 419729543 (already found in prior run)
     known_tics.add(419729543)
     print(f"    Total excluded TICs: {len(known_tics)}", flush=True)
