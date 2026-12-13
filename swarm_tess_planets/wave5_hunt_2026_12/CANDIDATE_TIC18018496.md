@@ -19,17 +19,17 @@ only from papers accepted in the refereed literature (help page read 2026-12-13)
 | Period | 6.250567 ± 0.000050 d |
 | Mid-transit | BTJD 2309.73940 ± 0.00287 (epoch 65 of T0 = 1903.45254) |
 | Duration | 2.2–2.3 h (box in the hunter 2.15 h; trapezoid fit 2.33 h, ingress 24% of it) |
-| Depth | 464 ppm (hunter, stitched), 490 ± 72 ppm (mean of 7 single transits), 548 ppm (trapezoid fit) |
+| Depth | 464 ppm (hunter, stitched), 486 ± 70 ppm (mean of 7 single transits), 548 ppm (trapezoid fit) |
 | Radius | ≈ 1.9–2.1 R⊕ |
 | Orbit | a/R* ≈ 17; equilibrium temperature ≈ 940 K (zero albedo) |
 | Detection | stitched S/N 8.4 (threshold 8); 7 transits in 2 sectors, 2020 and 2022 |
 
 | Sector | Transits | Depth (ppm) |
 |---|---|---|
-| S22 (2020) | 4 | 399 ± 102 |
-| S48 (2022) | 3 | 584 ± 103 |
+| S22 (2020) | 4 | 399 ± 96 |
+| S48 (2022) | 3 | 584 ± 102 |
 
-All 7 transits: 490 ± 72 ppm (6.8σ), χ² = 5.1 for 6 degrees of freedom against a constant
+All 7 transits: 486 ± 70 ppm (6.9σ), χ² = 5.6 for 6 degrees of freedom against a constant
 depth, 5 of 7 seen at more than 2σ on their own
 (`candidates/tic18018496_transits.csv`; made with `tools/transit_depth_check.py`).
 
@@ -38,7 +38,7 @@ depth, 5 of 7 seen at more than 2σ on their own
 | Check | Result |
 |---|---|
 | In every sector | yes, both |
-| Odd vs even transits | 476 ± 112 ppm (3) vs 500 ± 95 ppm (4): 0.2σ. Odd transits 19 min late against even ones: 1.2σ |
+| Odd vs even transits | 475 ± 108 ppm (3) vs 494 ± 92 ppm (4): 0.1σ. Odd transits 19 min late against even ones: 1.2σ |
 | Secondary eclipse at phase 0.5 / anywhere in the orbit | −25 ppm / nothing recurring |
 | Duration vs host density | 0.66 of a central transit |
 | Transit times | 6 of 7 timed, on a straight line, rms 8 min, χ² = 3.4 for 4 degrees of freedom |
@@ -58,7 +58,7 @@ depth, 5 of 7 seen at more than 2σ on their own
 
 ## Caveats (why this is only a candidate, and the weakest of the four)
 
-1. **Seven transits, S/N 8.4.** The two weakest (153 ± 203 and 301 ± 203 ppm) are both in S22.
+1. **Seven transits, S/N 8.4.** The two weakest (153 ± 193 and 301 ± 193 ppm) are both in S22.
 2. **Scattered light in S22.** The hunter warned about the background (BKG_SIG +3.7). Looked
    at transit by transit: one transit (BTJD 1915.95) falls in a scattered-light episode in
    which the background rises by 1% of the star's flux, and it is the weakest one. The other

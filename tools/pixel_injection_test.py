@@ -44,7 +44,8 @@ from discovery_pipeline.common import eb_guards  # noqa: E402
 
 PSF_RADIUS_PX = 2.5        # the star's image is taken from the pixels this close to it
 BASELINE_REACH = 3.0       # durations from mid-transit that the hunter's baseline reaches
-NEARBY_PERIODS = (0.953, 1.047, 0.907, 1.093, 0.861, 1.139, 0.815, 1.185)
+NEARBY_PERIODS = (0.953, 1.047, 0.907, 1.093, 0.861, 1.139, 0.815, 1.185,
+                  0.977, 1.023, 0.930, 1.070, 0.884, 1.116, 0.838, 1.162)
 TESS_MID_YEAR = 2022.5     # epoch at which neighbours are placed relative to the star
 VERDICTS = ("ON-TARGET", "INCONCLUSIVE", "NEB")
 
@@ -77,29 +78,41 @@ def inject_dip(cube, t, wcs, ra_star, dec_star, east, north, period, t0, dur_d, 
 
 
 def trial_ephemerides(period: float, t0: float, dur_d: float, n: int) -> list[tuple[float, float]]:
-    """``n`` (period, t0) pairs at which to look for a dip that is not there.
+    """Up to ``n`` (period, t0) pairs at which to look for a dip that is not there.
 
     First the candidate's own period at phases where the real transit is clear of the fake
     one and of its baseline; when those do not make ``n``, periods a few per cent away,
     where the real transits fall on every phase alike and cancel.  Mid-transit times of two
-    trials with one period are at least two durations apart, so their in-transit frames
-    are different frames.
+    trials with one period are at least two durations apart, around the end of the orbit
+    as well, so no frame is in transit for both.
+
+    When all of those are used up a second set follows, one duration away from the first.
+    Still no frame is in transit for two trials (in-transit frames reach 0.45 durations
+    from a mid-time), but neighbours share more of their baselines, so the trials of a long
+    list are less independent than those of a short one.  Fewer than ``n`` come back when
+    the orbit has no room for more.
     """
     out: list[tuple[float, float]] = []
     guard = (BASELINE_REACH + 1.0) * dur_d / period
     step = 2.0 * dur_d / period
-    if guard < 0.5:
-        phases = np.arange(guard, 1.0 - guard + 1e-9, step)
-        if len(phases) > n:
-            phases = phases[np.round(np.linspace(0, len(phases) - 1, n)).astype(int)]
-        out += [(period, t0 + ph * period) for ph in phases]
-    for factor in NEARBY_PERIODS:
+    for shift in (0.0, 0.5):                  # the second set sits half a step from the first
+        if guard < 0.5:
+            phases = np.arange(guard + shift * step, 1.0 - guard + 1e-9, step)
+            need = n - len(out)
+            if len(phases) > need:
+                phases = phases[np.round(np.linspace(0, len(phases) - 1, need)).astype(int)]
+            out += [(period, t0 + ph * period) for ph in phases]
+        for factor in NEARBY_PERIODS:
+            if len(out) >= n:
+                break
+            p2 = period * factor
+            if (2 * BASELINE_REACH + 1.0) * dur_d >= p2:
+                continue        # the baseline would not fit between two transits
+            step2 = 2.0 * dur_d / p2
+            whole = int(np.floor(1.0 / step2 + 1e-9))       # steps that fit in one orbit
+            out += [(p2, t0 + (i + shift) * step2 * p2) for i in range(whole)]
         if len(out) >= n:
             break
-        p2 = period * factor
-        if (2 * BASELINE_REACH + 1.0) * dur_d >= p2:
-            continue        # the baseline would not fit between two transits
-        out += [(p2, t0 + ph * p2) for ph in np.arange(0.0, 1.0 - 1e-9, 2.0 * dur_d / p2)]
     return out[:n]
 
 

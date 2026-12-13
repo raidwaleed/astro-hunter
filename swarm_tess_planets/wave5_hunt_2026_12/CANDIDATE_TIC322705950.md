@@ -23,27 +23,32 @@ only from papers accepted in the refereed literature (help page read 2026-12-13)
 | Period | 10.866540 ± 0.000080 d |
 | Mid-transit | BTJD 2878.92898 ± 0.00329 (epoch 44 of T0 = 2400.80124) |
 | Duration | 2.8–3.1 h (box in the hunter 2.78 h; trapezoid fit 3.12 h, ingress 29% of it) |
-| Depth | 1,063 ppm (hunter, stitched), 928 ± 99 ppm (mean of 8 single transits), 1,094 ppm (trapezoid fit) |
+| Depth | 1,063 ppm (hunter, stitched), 1,027 ± 115 ppm (mean of 6 single transits), 1,094 ppm (trapezoid fit) |
 | Radius | ≈ 2.1–2.2 R⊕ |
-| Detection | stitched S/N 12.4; 8 transits in 4 sectors, 2021–2024 |
+| Detection | stitched S/N 12.4; 8 transits in 4 sectors, 2021–2024 (6 of them measured one by one, below) |
 
 | Sector | Transits | Depth (ppm) |
 |---|---|---|
-| S40 | 2 | 1,194 ± 188 |
-| S54 | 3 | 776 ± 158 |
+| S40 | 2 | 1,194 ± 185 |
+| S54 | 1 of 3 | 976 ± 282 |
 | S74 | 2 | 783 ± 203 |
-| S80 | 1 | 1,194 ± 351 |
+| S80 | 1 | 1,194 ± 321 |
 
-All 8 transits: 928 ± 99 ppm (9.3σ), χ² = 9.5 for 7 degrees of freedom against a constant
-depth, 7 of 8 seen at more than 2σ on their own
+The 6 transits with data on both sides: 1,027 ± 115 ppm (8.9σ), χ² = 2.8 for 5 degrees of
+freedom against a constant depth, all 6 seen at more than 2σ on their own
 (`candidates/tic322705950_transits.csv`; made with `tools/transit_depth_check.py`).
+
+Two transits of S54 lie at the edge of a gap in the data and can only be compared with the
+flux on one side; measured that way they read 267 ± 273 and 1,084 ± 273 ppm. Since the
+afternoon of 2026-12-13 the tool does not measure such transits (`VETTING_ROADMAP.md` 4.4,
+lesson 15). With them the mean was 928 ± 99 ppm and χ² 9.5 for 7.
 
 ## Checks passed
 
 | Check | Result |
 |---|---|
 | In every sector | yes: all four 2-min sectors (S54 confirms at 3.9σ, just under the hunter's 4σ bar, with the same depth) |
-| Odd vs even transits | 795 ± 145 ppm (4) vs 1,048 ± 137 ppm (4): 1.3σ |
+| Odd vs even transits | 1,012 ± 166 ppm (3) vs 1,040 ± 160 ppm (3): 0.1σ; 1.3σ if the two S54 transits at the edge of a gap are counted |
 | Secondary eclipse at phase 0.5 / anywhere in the orbit | 139 ppm at 1.8σ / nothing recurring |
 | Duration vs host density | 0.83 of a central transit |
 | Transit times | 8 of 8 on a straight line, rms 14 min, χ² = 8.3 for 6 degrees of freedom |

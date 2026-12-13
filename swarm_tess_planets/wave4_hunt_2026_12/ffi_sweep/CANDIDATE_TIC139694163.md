@@ -52,6 +52,7 @@ S35, S36, S61, S62 (SNR 8.3–17.4); QLP FFI S88, S89 (SNR 7.9–9.7). See
 | All-sector check (`tools/transit_depth_check.py --scan-period`) | The dip is in every sector at full depth: 395 ± 12 ppm (31.7σ) over 291 transits, against 397 ppm in the sectors that confirmed it; χ² = 376 for 290 degrees of freedom. Whatever makes it does not come and go |
 | Gaia DR3 radial velocities | No sign of a stellar companion: amplitude 4.2 km/s, variability p-value 0.67 |
 | ExoFOP (2026-12-13) | Still no TOI, no CTOI, no follow-up observations |
+| Neighbour margin of the pixel test (`wave5_hunt_2026_12/final_stage_ffi/`, 2026-12-13) | ON-TARGET, with the warning `NEIGHBOUR_NOT_EXCLUDED(G=17.5 at 4.9": 0.1s)`: the measured centre of the dip (143 transits, 4 sectors) is 0.1 errors from the faint star 5″ away. The pixels do not separate the two (caveat 1) |
 | **ExoMiner++ 2.0** (Zenodo 17707413) | **Scores of 0.003, 0.011, 0.029 and 0.104 for its four TCEs (S62, S1–65, S61, S88): "false positive" each time.** Version 1.0 gave 0.016–0.060. For scale: of 51 confirmed planets that pass this repository's catalog cuts and have a score, none is below 0.1 and 45 are above 0.5; of 47 false positives, 12 are below 0.1 |
 | TESS-ExoClass triage (tev.mit.edu) | Tier 1 (passed every test) in S89. Tier 2 in S88 with the flag "matches another TCE" |
 

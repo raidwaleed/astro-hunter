@@ -76,6 +76,40 @@ def test_no_trial_period_when_the_baseline_does_not_fit():
     assert pit.trial_ephemerides(0.3, 0.0, 0.1, 10) == []
 
 
+def _closest_pair_in_durations(trials, dur):
+    """Smallest distance between mid-times of two trials with one period, around the orbit too."""
+    closest = np.inf
+    for p in {p for p, _ in trials}:
+        phase = np.sort([(t / p) % 1.0 for q, t in trials if q == p])
+        if len(phase) > 1:
+            gaps = np.diff(np.concatenate([phase, [phase[0] + 1.0]]))
+            closest = min(closest, float(gaps.min() * p / dur))
+    return closest
+
+
+def test_trials_of_one_period_do_not_meet_around_the_end_of_the_orbit():
+    # 0.7177 d * 1.185: eight steps of two durations overshoot one orbit by 0.2 durations.
+    # Before 2026-12-13 the eighth trial was kept and shared most of its frames with the first.
+    period, dur = 0.7177107, 0.059939
+    trials = pit.trial_ephemerides(period, 1597.128, dur, 50)
+    assert len(trials) == 50
+    assert _closest_pair_in_durations(trials, dur) >= 2.0 - 1e-6
+
+
+def test_a_long_list_adds_a_second_set_one_duration_from_the_first():
+    period, dur = 0.7177107, 0.059939
+    short = pit.trial_ephemerides(period, 1597.128, dur, 90)
+    full = pit.trial_ephemerides(period, 1597.128, dur, 10_000)
+    assert len(short) == 90 and full[:90] == short            # a longer list starts with the shorter one
+    assert 150 < len(full) < 10_000                            # the orbit has room for so many and no more
+    assert len(set(full)) == len(full)
+    assert _closest_pair_in_durations(short, dur) >= 2.0 - 1e-6
+    assert 1.0 - 1e-6 <= _closest_pair_in_durations(full, dur) < 2.0
+    # the real transit stays clear of every trial at the candidate's own period
+    own = np.array([((t - 1597.128) / period) % 1.0 for p, t in full if p == period])
+    assert (np.minimum(own, 1 - own) * period >= (pit.BASELINE_REACH + 1.0) * dur - 1e-9).all()
+
+
 def test_summary_counts_verdicts_and_passes_without_warning():
     rows = [
         {"place": "nothing", "flag": "INCONCLUSIVE", "offset_arcsec": 80.0, "miss_arcsec": np.nan, "warning": ""},
@@ -134,3 +168,11 @@ def test_neighbours_to_try_are_the_near_ones_that_could_make_the_dip():
     assert [round(v) for v in nb["sep"]] == [12, 30]            # the G 20.5 star is too faint, the 60" one too far
     assert np.allclose(nb[["east", "north"]].to_numpy(), [[0.0, -12.0], [30.0, 0.0]], atol=1e-6)
     assert len(pit.neighbours_to_try(gaia, 150.0, 0.0, 11.0, 300.0, radius=42.0, limit=1)) == 1
+
+
+def test_plot_titles_say_when_the_verdict_comes_from_several_sectors():
+    assert m.describe_centroid_method("multi:297tr:9sec:6ffi:pm") == "297 transits in 9 sectors"
+    assert m.describe_centroid_method("multi:8tr:4sec") == "8 transits in 4 sectors"
+    for single in ("stack:5tr:pm", "folded:1tr:pm", "", None, float("nan"), "multi:pm"):
+        assert m.describe_centroid_method(single) == ""
+

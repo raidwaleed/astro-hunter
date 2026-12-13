@@ -19,7 +19,7 @@ only from papers accepted in the refereed literature (help page read 2026-12-13)
 | Period | 11.066765 ± 0.000055 d |
 | Mid-transit | BTJD 2522.34545 ± 0.00331 (epoch 75 of T0 = 1692.33807) |
 | Duration | 2.6–3.0 h (box in the hunter 2.64 h; trapezoid fit 3.04 h, ingress 26% of it) |
-| Depth | 1,036 ppm (hunter, stitched, 5 confirming sectors), 845 ± 67 ppm (mean of 20 single transits), 1,045 ppm (trapezoid fit) |
+| Depth | 1,036 ppm (hunter, stitched, 5 confirming sectors), 846 ± 66 ppm (mean of 20 single transits), 1,045 ppm (trapezoid fit) |
 | Radius | ≈ 2.4–2.6 R⊕ (SPOC's own fit: 2.96 R⊕ at impact parameter 0.86) |
 | Detection | stitched S/N 17.0; 20 transits in 11 sectors, 2019–2024 |
 
@@ -27,22 +27,22 @@ Per sector (`candidates/tic459928783_transits.csv`, made with `tools/transit_dep
 
 | Sector | Transits | Depth (ppm) | | Sector | Transits | Depth (ppm) |
 |---|---|---|---|---|---|---|
-| S14 | 2 | 502 ± 363 | | S59 | 2 | 759 ± 217 |
-| S20 | 2 | 1,365 ± 679 | | S60 | 1 | 803 ± 223 |
-| S26 | 2 | 1,118 ± 255 | | S73 | 2 | 831 ± 208 |
-| S40 | 2 | 892 ± 161 | | S74 | 1 | 715 ± 219 |
-| S47 | 2 | 894 ± 173 | | S79 | 2 | 877 ± 261 |
+| S14 | 2 | 502 ± 361 | | S59 | 2 | 759 ± 208 |
+| S20 | 2 | 1,365 ± 665 | | S60 | 1 | 803 ± 224 |
+| S26 | 2 | 1,118 ± 243 | | S73 | 2 | 831 ± 195 |
+| S40 | 2 | 892 ± 159 | | S74 | 1 | 715 ± 213 |
+| S47 | 2 | 894 ± 173 | | S79 | 2 | 877 ± 255 |
 | S53 | 2 | 805 ± 205 | | | | |
 
-All 20 transits: 845 ± 67 ppm (12.6σ), χ² = 16.2 for 19 degrees of freedom against a constant
-depth, 15 seen at more than 2σ on their own, none more than 3σ shallower than the mean.
+All 20 transits: 846 ± 66 ppm (12.8σ), χ² = 17.0 for 19 degrees of freedom against a constant
+depth, 16 seen at more than 2σ on their own, none more than 3σ shallower than the mean.
 
 ## Checks passed
 
 | Check | Result |
 |---|---|
 | In every sector, not only the ones that found it | yes (table above). The hunter's two-sector rule counted five sectors; the others hold the same depth below its 4σ bar |
-| Odd vs even transits | 868 ± 87 ppm (11) vs 812 ± 105 ppm (9): 0.4σ. Odd transits 13 min late against even ones: 1.0σ |
+| Odd vs even transits | 872 ± 86 ppm (11) vs 808 ± 103 ppm (9): 0.5σ. Odd transits 13 min late against even ones: 1.0σ |
 | Secondary eclipse at phase 0.5 | −6 ppm |
 | Duration vs host density | 0.70 of a central transit |
 | Raw (SAP) flux, 8 transits in the 2-min sectors | 913 ± 70 ppm |

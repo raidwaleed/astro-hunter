@@ -1,0 +1,16 @@
+{
+  "loaded_from_cache": true,
+  "unique_dv_clean": 3245,
+  "cuts": "default",
+  "prefilter_attempted": 67,
+  "prefilter_bulk_matched": 67,
+  "prefilter_passed": 67,
+  "prefilter_rejects": {},
+  "multisec_lc_passed": 67,
+  "multisec_lc_rejects": {},
+  "service_errors": {},
+  "static_fallback_stars": 67,
+  "vetted_final": 21,
+  "rejected_final": 46,
+  "elapsed_sec": 832.7
+}

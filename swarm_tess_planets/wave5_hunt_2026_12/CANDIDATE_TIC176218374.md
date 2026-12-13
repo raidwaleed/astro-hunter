@@ -22,31 +22,37 @@ Interest" help page, read 2026-12-13).
 | Period | 6.639931 ± 0.000028 d |
 | Mid-transit | BTJD 3162.47848 ± 0.00207 (BJD − 2,457,000; epoch 161 of T0 = 2093.44951) |
 | Duration | 2.6–2.9 h (box in the hunter 2.59 h; trapezoid fit 2.91 h, ingress 32% of it) |
-| Depth | 284 ppm (hunter, stitched box), 328 ± 28 ppm (mean of 16 single transits), 361 ppm (trapezoid fit) |
+| Depth | 284 ppm (hunter, stitched box), 306 ± 29 ppm (mean of 15 single transits), 361 ppm (trapezoid fit) |
 | Radius | ≈ 2.0–2.3 R⊕ |
 | Orbit | a/R* ≈ 13; equilibrium temperature ≈ 1,090 K (zero albedo); transit probability ≈ 8% |
-| Detection | stitched S/N 16.6; 16 transits in 5 sectors, 2020–2025 |
+| Detection | stitched S/N 16.6; 16 transits in 5 sectors, 2020–2025 (15 of them measured one by one, below) |
 
 TESS observed the star in five sectors. The dip is in all of them:
 
 | Sector | Data | Transits | Depth (ppm), error from the star's own light curve |
 |---|---|---|---|
-| S29 (2020) | SPOC 2-min | 2 | 207 ± 90 |
-| S42 (2021) | SPOC 2-min | 2 | 337 ± 72 |
-| S69 (2023) | TESS-SPOC full-frame | 4 | 373 ± 54 |
+| S29 (2020) | SPOC 2-min | 2 | 207 ± 88 |
+| S42 (2021) | SPOC 2-min | 2 | 337 ± 70 |
+| S69 (2023) | TESS-SPOC full-frame | 3 of 4 | 289 ± 62 |
 | S70 (2023) | TESS-SPOC full-frame | 4 | 335 ± 54 |
-| S92 (2025) | SPOC 2-min | 4 | 311 ± 65 |
+| S92 (2025) | SPOC 2-min | 4 | 311 ± 63 |
 
-All 16 transits: 328 ± 28 ppm (11.6σ), χ² = 17.2 for 15 degrees of freedom against a constant
-depth, 13 of 16 seen at more than 2σ on their own, none more than 3σ shallower than the mean
-(`candidates/tic176218374_transits.csv`; made with `tools/transit_depth_check.py`).
+The 15 transits with data on both sides: 306 ± 29 ppm (10.5σ), χ² = 9.0 for 14 degrees of
+freedom against a constant depth, 12 of 15 seen at more than 2σ on their own, none more than
+3σ shallower than the mean (`candidates/tic176218374_transits.csv`; made with
+`tools/transit_depth_check.py`).
+
+The sixteenth is the first transit of S69. The sector's data begin just before it, so it can
+only be compared with the flux that follows; measured that way it read 626 ± 108 ppm, the
+deepest of all. Since the afternoon of 2026-12-13 the tool does not measure such a transit
+(`VETTING_ROADMAP.md` 4.4, lesson 15). With it the mean was 328 ± 28 ppm and χ² 17.2 for 15.
 
 ## Checks passed
 
 | Check | Result |
 |---|---|
 | In every sector, not only the ones that found it | yes: there is no examined sector without the dip (table above) |
-| Odd vs even transits | 251 ± 46 ppm (6) vs 374 ± 36 ppm (10): 2.1σ. Odd transits arrive 2.7 min early against even ones: 0.6σ |
+| Odd vs even transits | 252 ± 46 ppm (6) vs 342 ± 37 ppm (9): 1.5σ; 2.1σ if the first transit of S69 is counted (see above). Odd transits arrive 2.7 min early against even ones: 0.6σ |
 | Secondary eclipse at phase 0.5 / anywhere in the orbit | −7 ppm / nothing recurring |
 | Duration vs host density | 0.65 of a central transit (impact parameter about 0.7) |
 | Raw (SAP) flux, 8 transits in the 2-min sectors | 367 ± 26 ppm: the dip is not made by the PDC systematics correction |
@@ -87,8 +93,10 @@ local baseline around each transit they vanish (rows 5 to 7 above).
    from 1954, when the star stood 12.5″ from where it is now, show no bright source at its
    present position, but that spot lies inside the star's own blackened image on those plates
    and a faint one would not show.
-4. **Odd and even transits differ by 2.1σ.** Two transits at the start of a sector, where the
-   detrending has least to hold on to, carry most of it. More transits will tell.
+4. **Odd and even transits differ by 1.5σ, or by 2.1σ with the first transit of S69.** That
+   transit has no data before it. The rule that leaves it out was written the same day, after
+   an outlier of the same kind on another star, and it happens to help this one: read the
+   2.1σ as the cautious figure. More transits will tell.
 5. **The radius depends on which depth is used** (2.0 to 2.3 R⊕), and on the host radius.
 
 ## What would settle it

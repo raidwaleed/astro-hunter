@@ -1968,6 +1968,23 @@ def compute_tpf_diff(sess, lc_uri, cand):
     }
 
 
+def describe_centroid_method(method) -> str:
+    """'multi:297tr:9sec:6ffi:pm' -> '297 transits in 9 sectors'; '' for anything but a multi-sector stack.
+
+    The plots show the difference image of one sector.  When the verdict comes from a stack
+    of several sectors their titles have to say so: for a shallow signal the single image
+    cannot carry the verdict printed above it (VETTING_ROADMAP.md 4.4, lesson 17).
+    """
+    parts = str(method or "").split(":")
+    if parts[0] != "multi":
+        return ""
+    n = next((x[:-2] for x in parts if x.endswith("tr") and x[:-2].isdigit()), None)
+    k = next((x[:-3] for x in parts if x.endswith("sec") and x[:-3].isdigit()), None)
+    if n is None or k is None:
+        return ""
+    return f"{n} transits in {k} sectors"
+
+
 def make_multisector_4panel_plot(cand, tpf_res, gaia_df, out_path):
     """4-panel Multi-Sector cTOI plot: Stitched Phase-Fold, Per-Sector Overlay, BKG/Secondary, TPF Diff."""
     t_all, f_all, sap_all, bkg_all, bad_all = cand["_stitched"]
@@ -1998,7 +2015,8 @@ def make_multisector_4panel_plot(cand, tpf_res, gaia_df, out_path):
         f"TIC {tic} ({cand['n_confirming_sectors']}-Sector Confirmed, {cand['ms_span']}) | "
         f"P={p_d:.5f} d, T0={t0:.4f} BTJD, Dur={dur_hr:.2f} hr | "
         f"T={cand['tmag']:.2f}, Teff={cand['teff']:.0f}K, R*={cand['radius_rsun']:.2f}Rs, Rp={cand['rp_rearth']:.2f}Re\n"
-        f"TPF(S{cand['best_sector']}): {flag} ({cand.get('tpf_offset_px', np.nan):.2f}px / {cand.get('tpf_offset_arcsec', np.nan):.1f}\") | "
+        f"TPF({describe_centroid_method(cand.get('tpf_centroid_method')) or 'S' + str(cand['best_sector'])}): "
+        f"{flag} ({cand.get('tpf_offset_px', np.nan):.2f}px / {cand.get('tpf_offset_arcsec', np.nan):.1f}\") | "
         f"RUWE={cand['gaia_ruwe']:.2f} (NSS={cand['gaia_nss']}) | CROWDSAP={cand['crowdsap']:.3f} | "
         f"SIMBAD: {cand['simbad']} | ExoFOP: {cand.get('exofop_status', 'N/A')}",
         fontsize=8.8,
@@ -2083,8 +2101,11 @@ def make_multisector_4panel_plot(cand, tpf_res, gaia_df, out_path):
                 ax.scatter(g_pix[:, 0], g_pix[:, 1], s=25, facecolors="none", edgecolors="white", lw=1.0, label="Gaia G<17")
         ax.scatter([tpf_res["tgt_col"]], [tpf_res["tgt_row"]], marker="*", s=160, c="lime", edgecolors="black", lw=0.8, label="Target TIC")
         ax.scatter([tpf_res["cent_c"]], [tpf_res["cent_r"]], marker="x", s=110, c="red", lw=2.0, label=f"Diff Peak ({tpf_res['offset_px']:.2f} px)")
+        stacked = describe_centroid_method(tpf_res.get("centroid_method"))
+        verdict = f"Offset={tpf_res['offset_px']:.2f} px ({tpf_res['offset_arcsec']:.1f}\") => {tpf_res['flag']}"
         ax.set_title(
-            f"S{cand['best_sector']} TPF Out-In Diff | Offset={tpf_res['offset_px']:.2f} px ({tpf_res['offset_arcsec']:.1f}\") => {tpf_res['flag']}",
+            f"S{cand['best_sector']} TPF Out-In Diff (one sector)\nFrom {stacked}: {verdict}" if stacked
+            else f"S{cand['best_sector']} TPF Out-In Diff | {verdict}",
             fontsize=8.5,
         )
         ax.set_xlabel("TPF Column (px)", fontsize=8.5)
@@ -2104,9 +2125,11 @@ def make_standalone_tpf_plot(cand, tpf_res, gaia_df, out_path):
         return ""
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 5.2))
     flag = tpf_res["flag"]
+    stacked = describe_centroid_method(tpf_res.get("centroid_method"))
     fig.suptitle(
         f"TIC {cand['tic']} (S{cand['best_sector']}) TPF Difference-Image | "
-        f"Offset = {tpf_res['offset_px']:.2f} px ({tpf_res['offset_arcsec']:.1f}\") => {flag}",
+        + (f"From {stacked}: " if stacked else "")
+        + f"Offset = {tpf_res['offset_px']:.2f} px ({tpf_res['offset_arcsec']:.1f}\") => {flag}",
         fontsize=10.5,
         fontweight="bold",
         color="darkgreen" if flag == "ON-TARGET" else "crimson",
