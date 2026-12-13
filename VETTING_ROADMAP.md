@@ -11,7 +11,7 @@
 | 3 | SPOC DV products already flagged the binary (`wst_depth`, `wst_robstat` = 68) but were not read | TIC 365356389 | **Fixed** |
 | 4 | DV centroid cut by size only, and `-1` "no measurement" errors passed as 0" offsets | — | **Fixed** (significance + missing-value handling) |
 | 5 | TPF centroid: fixed 0.5 px threshold, no noise estimate, no check of which Gaia star fits best | TIC 140889464 | **Fixed** (bootstrap sigma + Gaia neighbour test) |
-| 6 | External checks **fail open**: a timed-out ExoFOP/NEA/Prša/VSX query was treated as "clean" | RNAAS draft says "absent from Prša EB catalog" — the query had timed out | **Fixed** in both TCE rescues; other scripts still open (see 3.1) |
+| 6 | External checks **fail open**: a timed-out ExoFOP/NEA/Prša/VSX query was treated as "clean" | RNAAS draft says "absent from Prša EB catalog" — the query had timed out | **Fixed** in both TCE rescues; the TOI/cTOI lists fail closed everywhere; other checks still open (see 3.1) |
 | 7 | Status language over-claims ("VERIFIED", "SUBMISSION_READY", "Zero False Positives", "105.7σ") for automated output nobody independently checked | All of the above | Open (see 3.2) |
 
 ## 2. Measured effect of the fixes
@@ -41,9 +41,13 @@ binary siblings/aliases), 106 pass Gaia/SIMBAD, 1 passes two-sector light-curve 
 Any query that errors, times out or returns HTTP ≠ 200 must yield `UNVERIFIED`, never `clean`.
 Fixed in `wave3_multisector_tce` and `wave3_s60_s99_tce`, and (2026-12-13) for the TOI/cTOI
 exclusion lists of the ten older hunt scripts (rounds 2–5, wave 2, wave 2b, angles 1–3,
-`scan_planets.py`), which now stop instead of continuing without a list. Still to do: the
-`swarm_verified/*` verifiers, `wave3_toi_siblings` (continues without the cTOI list) and the
-other bare `except Exception:` handlers under `swarm_tess_planets/` and `qlp_exoplanet_hunt/`. Cache the Prša et al. (2022) TESS EB
+`scan_planets.py`), which now stop instead of continuing without a list. The rest share one
+loader, `discovery_pipeline/common/exofop_lists.py` (cache under a week old, else three
+downloads, else `RuntimeError`; also for a list with no TIC column or under 1,000 stars):
+`tess_exoplanet_hunter.py`, `tess_exoplanet_hunter_v2.py`, the five `swarm_variables`
+scans and `wave3_toi_siblings`, which now needs the cTOI list too. Still to do: the
+`swarm_verified/*` verifiers and the other bare `except Exception:` handlers under
+`swarm_tess_planets/` and `qlp_exoplanet_hunt/`. Cache the Prša et al. (2022) TESS EB
 catalog and Gaia DR3 `vari_eclipsing_binary` locally so they never depend on a live TAP call.
 
 ### 3.2 Honest status tiers

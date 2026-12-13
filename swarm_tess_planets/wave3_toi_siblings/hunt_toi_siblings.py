@@ -57,6 +57,7 @@ _REPO_ROOT = str(OUT_DIR.parents[1])
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 from discovery_pipeline.common import eb_guards  # noqa: E402
+from discovery_pipeline.common.exofop_lists import load_exofop_table  # noqa: E402
 PLOTS_DIR = OUT_DIR / "plots"
 PLOTS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -84,8 +85,9 @@ GAIA_RUWE_MAX = 1.25
 TPF_CENTROID_MAX_PX = 0.50
 GAP_THRESH_DAYS = 0.25
 
-EXOFOP_TOI_CACHE = Path("/Users/a2251/.gemini/antigravity/scratch/astro-hunter/qlp_exoplanet_hunt/data/cache/exofop_toi.csv")
-EXOFOP_CTOI_CACHE = Path("/Users/a2251/.gemini/antigravity/scratch/astro-hunter/qlp_exoplanet_hunt/data/cache/exofop_ctoi.csv")
+# Cached next to the outputs (git-ignored); refreshed when older than a week.
+EXOFOP_TOI_CACHE = OUT_DIR / "exofop_toi_cache.csv"
+EXOFOP_CTOI_CACHE = OUT_DIR / "exofop_ctoi_cache.csv"
 EXOFOP_TOI_URL = "https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=id&output=csv"
 EXOFOP_CTOI_URL = "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=id&output=csv"
 MAST_INVOKE_URL = "https://mast.stsci.edu/api/v0/invoke"
@@ -163,27 +165,13 @@ def build_toi_target_list(max_pool: int = 300) -> tuple[pd.DataFrame, int, int]:
     and select bright, clean, single-TOI hosts (CP/KP/PC, Tmag < 11.5,
     R* < 1.3 Rsun, >=2 sectors, no cTOIs, no multi-TOIs).
     """
-    if EXOFOP_TOI_CACHE.exists():
-        df_toi = pd.read_csv(EXOFOP_TOI_CACHE, low_memory=False)
-    else:
-        raw_toi = safe_get_bytes(EXOFOP_TOI_URL, deadline_s=45.0)
-        if raw_toi is None:
-            raise RuntimeError("Failed to download ExoFOP TOI CSV")
-        df_toi = pd.read_csv(io.BytesIO(raw_toi), low_memory=False)
+    # Fail closed: both lists are required (exofop_lists.load_exofop_table raises if either
+    # cannot be loaded or comes back truncated).
+    df_toi, _, src = load_exofop_table("TOI", EXOFOP_TOI_URL, str(EXOFOP_TOI_CACHE), session=get_session())
+    print(f"    ExoFOP TOI table: {len(df_toi)} rows ({src})", flush=True)
     n_toi_raw = len(df_toi)
-
-    ctoi_tics: set[int] = set()
-    df_ctoi = None
-    if EXOFOP_CTOI_CACHE.exists():
-        df_ctoi = pd.read_csv(EXOFOP_CTOI_CACHE, low_memory=False)
-    else:
-        raw_ctoi = safe_get_bytes(EXOFOP_CTOI_URL, deadline_s=45.0)
-        if raw_ctoi is not None:
-            df_ctoi = pd.read_csv(io.BytesIO(raw_ctoi), low_memory=False)
-    if df_ctoi is not None:
-        c_tic = find_col(df_ctoi, ["tic id", "tic_id", "tic"])
-        if c_tic:
-            ctoi_tics = set(pd.to_numeric(df_ctoi[c_tic], errors="coerce").dropna().astype(np.int64).tolist())
+    _, ctoi_tics, src = load_exofop_table("cTOI", EXOFOP_CTOI_URL, str(EXOFOP_CTOI_CACHE), session=get_session())
+    print(f"    ExoFOP cTOI table: {len(ctoi_tics)} TICs ({src})", flush=True)
 
     c_tic = find_col(df_toi, ["tic id", "tic_id", "tic"])
     c_toi = find_col(df_toi, ["toi"])
