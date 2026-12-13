@@ -22,6 +22,9 @@ from discovery_pipeline.common.eb_guards import (  # noqa: E402
     centroid_from_stack,
     max_transit_duration_hr,
     odd_even_test,
+    odd_even_timing_test,
+    cmd_excess,
+    per_transit_times,
     centroid_with_uncertainty,
     btjd_to_year,
     gaia_at_epoch,
@@ -34,6 +37,16 @@ from discovery_pipeline.common.eb_guards import (  # noqa: E402
     secondary_reject_reason,
     tpf_verdict,
     weak_secondary_flag,
+    central_transit_duration_hr,
+    duration_ratio,
+    duration_reject_reason,
+    gaia_rv_binary_flag,
+    max_occultation_ppm,
+    secondary_recurrence,
+    secondary_verdict,
+    lone_event_verdict,
+    SecondaryScan,
+    SecondaryRecurrence,
 )
 
 
@@ -155,6 +168,118 @@ class TestSecondaryScan(unittest.TestCase):
         self.assertEqual(secondary_reject_reason(scan), "")
 
 
+class TestSecondaryRecurrence(unittest.TestCase):
+    """The whole-orbit dip must come back every orbit before it counts as a secondary eclipse."""
+
+    @staticmethod
+    def _judge(t, f, p, t0, dur, **kwargs):
+        scan = scan_secondary_eclipse(t, f, p, t0, dur, primary_depth=0.02)
+        rec = secondary_recurrence(t, f, p, t0, dur, scan)
+        return scan, rec, secondary_verdict(scan, rec, **kwargs)
+
+    def test_eccentric_binary_secondary_recurs_and_is_rejected(self) -> None:
+        scan, rec, reason = self._judge(*_synthetic_eb(0.40, 0.006))
+        self.assertTrue(rec.recurs)
+        self.assertGreaterEqual(rec.n_orbits_dip, rec.n_orbits - 1)
+        self.assertTrue(reason.startswith("SECONDARY_ANY_PHASE"), reason)
+
+    def test_clean_planet_passes(self) -> None:
+        self.assertEqual(self._judge(*_synthetic_eb(0.5, 0.0))[2], "")
+
+    def test_dip_in_a_single_orbit_is_not_a_secondary(self) -> None:
+        # One transit of another planet (or a momentum dump) at phase 0.3 of orbit 5: the
+        # stacked dip is 20% of the primary's depth at high significance, in one orbit only.
+        t, f, p, t0, dur = _synthetic_eb(0.5, 0.0)
+        f[np.abs(t - (t0 + 5.3 * p)) < dur / 2] -= 0.06
+        scan, rec, reason = self._judge(t, f, p, t0, dur)
+        self.assertGreater(scan.snr, 5.0)
+        self.assertGreater(scan.ratio, 0.10)
+        self.assertFalse(rec.recurs)
+        self.assertEqual(reason, "")
+
+    def test_dip_in_every_other_orbit_is_another_planet_not_a_secondary(self) -> None:
+        # A planet in a 2:1 resonance transits at a fixed phase of every second orbit.
+        t, f, p, t0, dur = _synthetic_eb(0.5, 0.0)
+        for k in range(0, 14, 2):
+            f[np.abs(t - (t0 + (k + 0.3) * p)) < dur / 2] -= 0.008
+        scan, rec, reason = self._judge(t, f, p, t0, dur)
+        self.assertGreater(scan.snr, 5.0)
+        self.assertFalse(rec.recurs)
+        self.assertEqual(reason, "")
+
+    def test_shallow_recurring_dip_is_rejected_only_when_no_planet_could_cause_it(self) -> None:
+        # 600 ppm at phase 0.5: 3% of the primary, under the 10% ratio.  A hot Jupiter could
+        # show it; a planet whose occultation cannot exceed 80 ppm could not.
+        t, f, p, t0, dur = _synthetic_eb(0.5, 0.0006)
+        scan, rec, reason = self._judge(t, f, p, t0, dur)
+        self.assertTrue(rec.recurs)
+        self.assertEqual(reason, "")
+        self.assertEqual(self._judge(t, f, p, t0, dur, max_planet_ppm=1500.0)[2], "")
+        self.assertTrue(self._judge(t, f, p, t0, dur, max_planet_ppm=80.0)[2].startswith("SECONDARY_TOO_DEEP"))
+
+
+class TestLoneEvent(unittest.TestCase):
+    """One isolated event as deep as the transit means the transits are not unique."""
+
+    @staticmethod
+    def _two_transit_signal(extra_depth: float, seed: int = 3):
+        # 25 days of data, P = 11 d: two transits of 0.4%, plus one event at phase 0.37.
+        rng = np.random.default_rng(seed)
+        t = np.arange(0.0, 25.0, 2.0 / 1440.0)
+        p, t0, dur = 11.0, 2.0, 3.0 / 24.0
+        f = 1.0 + rng.normal(0, 8e-4, t.size)
+        f[np.abs(((t - t0) / p + 0.5) % 1.0 - 0.5) * p < dur / 2] -= 0.004
+        f[np.abs(t - (t0 + 0.37 * p)) < dur / 2] -= extra_depth
+        scan = scan_secondary_eclipse(t, f, p, t0, dur, primary_depth=0.004)
+        return scan, secondary_recurrence(t, f, p, t0, dur, scan)
+
+    def test_lone_event_as_deep_as_the_transit_is_rejected(self) -> None:
+        scan, rec = self._two_transit_signal(0.006)
+        self.assertEqual(rec.n_orbits_dip, 1)
+        self.assertEqual(secondary_verdict(scan, rec), "")  # not a recurring secondary
+        self.assertTrue(lone_event_verdict(scan, rec).startswith("NOT_UNIQUE"), lone_event_verdict(scan, rec))
+
+    def test_clean_signal_passes(self) -> None:
+        scan, rec = self._two_transit_signal(0.0)
+        self.assertEqual(lone_event_verdict(scan, rec), "")
+
+    def test_recurring_secondary_is_left_to_the_secondary_test(self) -> None:
+        t, f, p, t0, dur = _synthetic_eb(0.40, 0.012)
+        scan = scan_secondary_eclipse(t, f, p, t0, dur, primary_depth=0.02)
+        rec = secondary_recurrence(t, f, p, t0, dur, scan)
+        self.assertGreaterEqual(scan.ratio, 0.5)
+        self.assertGreater(rec.n_orbits_dip, 1)
+        self.assertEqual(lone_event_verdict(scan, rec), "")
+        self.assertTrue(secondary_verdict(scan, rec).startswith("SECONDARY_ANY_PHASE"))
+
+    def test_thresholds(self) -> None:
+        one = SecondaryRecurrence(n_orbits=3, n_orbits_dip=1, snr_without_deepest=0.2)
+        self.assertTrue(lone_event_verdict(SecondaryScan(phase=0.3, depth=2e-3, snr=8.0, n_points=40, ratio=0.8), one))
+        # too shallow against the transit, or not significant
+        self.assertEqual(lone_event_verdict(SecondaryScan(phase=0.3, depth=2e-3, snr=8.0, n_points=40, ratio=0.3), one), "")
+        self.assertEqual(lone_event_verdict(SecondaryScan(phase=0.3, depth=2e-3, snr=4.0, n_points=40, ratio=0.8), one), "")
+        # spread over several orbits: correlated noise in a faint star's light curve, not a lone event
+        many = SecondaryRecurrence(n_orbits=43, n_orbits_dip=12, snr_without_deepest=2.5)
+        self.assertEqual(lone_event_verdict(SecondaryScan(phase=0.68, depth=2e-3, snr=14.2, n_points=400, ratio=1.17), many), "")
+        # nothing measured
+        self.assertEqual(lone_event_verdict(SecondaryScan(), SecondaryRecurrence()), "")
+
+
+class TestMaxOccultation(unittest.TestCase):
+    def test_bound_is_above_what_the_hottest_planets_show(self) -> None:
+        # WASP-18 b: 0.94 d, 9,400 ppm transit, F6 host; observed TESS occultation ~340 ppm.
+        bound = max_occultation_ppm(9400.0, 0.9415, 1.26, 6400.0)
+        self.assertGreater(bound, 340.0)
+        self.assertLess(bound, 3000.0)
+
+    def test_small_temperate_planet_shows_next_to_nothing(self) -> None:
+        self.assertLess(max_occultation_ppm(300.0, 10.0, 1.0, 5700.0), 5.0)
+
+    def test_unknown_host_gives_no_bound(self) -> None:
+        self.assertTrue(np.isnan(max_occultation_ppm(1000.0, 3.0, float("nan"), 5700.0)))
+        self.assertTrue(np.isnan(max_occultation_ppm(1000.0, 3.0, 1.0, float("nan"))))
+
+
 class TestQlpCopyInSync(unittest.TestCase):
     def test_qlp_eb_scan_matches_shared_module(self) -> None:
         from qlp_exoplanet_hunt import eb_scan
@@ -190,6 +315,85 @@ class TestOddEven(unittest.TestCase):
         self.assertLess(r.sig, 3.0)
 
 
+class TestOddEvenTiming(unittest.TestCase):
+    """Twin stars found at half their period: equal depths, mid-times that alternate."""
+
+    @staticmethod
+    def _lc(shift_min: float, n_days: float = 54.0, noise: float = 4e-3, seed: int = 2):
+        # V-shaped 2% dips of 2 h every 3.25 d (2-min cadence); the odd ones arrive shift_min late.
+        rng = np.random.default_rng(seed)
+        t = np.arange(0.0, n_days, 2.0 / 1440.0)
+        p, t0, dur = 3.25, 1.1, 2.0 / 24.0
+        ep = np.round((t - t0) / p)
+        x = t - (t0 + ep * p) - np.where(ep % 2 == 1, shift_min / 1440.0, 0.0)
+        f = 1.0 - 0.02 * np.clip(1.0 - np.abs(x) / (dur / 2), 0.0, None) + rng.normal(0, noise, t.size)
+        return t, f, p, t0, dur
+
+    def test_alternating_mid_times_are_caught(self) -> None:
+        t, f, p, t0, dur = self._lc(9.0)
+        r = odd_even_timing_test(t, f, p, t0, dur)
+        self.assertGreater(r.sig, 4.0)
+        self.assertAlmostEqual(r.offset_min, 9.0, delta=2.0)
+        self.assertGreaterEqual(min(r.n_odd, r.n_even), 6)
+        # equal depths: the depth test sees nothing
+        self.assertLess(odd_even_test(t, f, p, t0, dur).sig, 4.0)
+
+    def test_strictly_periodic_transits_are_not_flagged(self) -> None:
+        for seed in range(6):
+            r = odd_even_timing_test(*self._lc(0.0, seed=seed))
+            self.assertLess(r.sig, 3.0, (seed, r))
+            self.assertLess(abs(r.offset_min), 3.0, (seed, r))
+
+    def test_timing_wander_shared_by_both_parities_is_not_flagged(self) -> None:
+        # Transit-timing variations move odd and even transits alike.
+        t, f, p, t0, dur = self._lc(0.0)
+        ep = np.round((t - t0) / p)
+        f2 = np.interp(t - 10.0 / 1440.0 * np.sin(ep / 3.0), t, f)
+        self.assertLess(odd_even_timing_test(t, f2, p, t0, dur).sig, 3.0)
+
+    def test_too_few_transits_gives_no_verdict(self) -> None:
+        r = odd_even_timing_test(*self._lc(9.0, n_days=10.0))   # 3 transits, one of them odd
+        self.assertTrue(np.isnan(r.sig))
+        self.assertTrue(np.isnan(odd_even_timing_test(np.array([]), np.array([]), 3.25, 1.1, 0.08).sig))
+
+    def test_transit_cut_by_a_gap_is_left_out(self) -> None:
+        t, f, p, t0, dur = self._lc(0.0)
+        keep = ~((t > t0 + 2 * p) & (t < t0 + 2 * p + 0.5))   # egress and everything after it missing
+        ep, off = per_transit_times(t[keep], f[keep], p, t0, dur)
+        self.assertNotIn(2, ep.tolist())
+        self.assertIn(3, ep.tolist())
+        self.assertLess(np.max(np.abs(off)) * 1440.0, 6.0)
+
+
+class TestCmdExcess(unittest.TestCase):
+    """Brightness above the main sequence at a dwarf's Gaia colour."""
+
+    def test_star_on_the_main_sequence_has_no_excess(self) -> None:
+        # absolute G 8.342 at BP-RP 1.95 is the median sequence; at 100 pc that is G = 13.342
+        r = cmd_excess(13.342, 1.95, 10.0)
+        self.assertAlmostEqual(r.mag, 0.0, places=3)
+        self.assertAlmostEqual(r.dist_pc, 100.0, places=6)
+
+    def test_two_equal_stars_are_three_quarters_of_a_magnitude_too_bright(self) -> None:
+        r = cmd_excess(13.342 - 2.5 * np.log10(2.0), 1.95, 10.0)
+        self.assertAlmostEqual(r.mag, 0.753, places=3)
+        self.assertGreater(r.sigma, 3.0)     # K dwarfs: the sequence is narrow
+        wide = cmd_excess(9.790 + 5.0 - 2.5 * np.log10(2.0), 2.35, 10.0)
+        self.assertAlmostEqual(wide.mag, 0.753, places=3)
+        self.assertLess(wide.sigma, 2.0)     # mid-M dwarfs: it is not
+
+    def test_colour_between_bins_is_interpolated(self) -> None:
+        self.assertAlmostEqual(cmd_excess(5.0 + 0.5 * (8.342 + 8.626), 2.00, 10.0).mag, 0.0, places=3)
+
+    def test_no_verdict_outside_the_calibrated_range(self) -> None:
+        self.assertTrue(np.isnan(cmd_excess(10.0, 0.80, 10.0).mag))    # too hot: evolution, not binarity
+        self.assertTrue(np.isnan(cmd_excess(15.0, 3.60, 10.0).mag))
+        self.assertTrue(np.isnan(cmd_excess(10.0, 1.95, -0.2).mag))    # no usable parallax
+        self.assertTrue(np.isnan(cmd_excess(None, 1.95, 10.0).mag))
+        self.assertTrue(np.isnan(cmd_excess(10.0, float("nan"), 10.0).mag))
+        self.assertAlmostEqual(cmd_excess(10.0, 0.80, 10.0).dist_pc, 100.0, places=6)
+
+
 class TestDuration(unittest.TestCase):
     def test_m_dwarf_cannot_host_a_four_hour_transit_at_0p68_days(self) -> None:
         self.assertLess(max_transit_duration_hr(0.679812, 0.275), 2.0)  # TIC 32068898 shows 4.0 h
@@ -199,6 +403,60 @@ class TestDuration(unittest.TestCase):
 
     def test_sun_like_hot_jupiter(self) -> None:
         self.assertAlmostEqual(max_transit_duration_hr(3.0, 1.0), 2.9, delta=0.4)
+
+
+class TestDurationRatio(unittest.TestCase):
+    def test_grazing_binary_is_too_short(self) -> None:
+        # TIC 189349514: 0.70 h where a central transit of the 1.33 Rsun host lasts 3.2 h.
+        self.assertLess(duration_ratio(0.695, 2.51451, 1.328), 0.30)
+        self.assertTrue(duration_reject_reason(0.695, 2.51451, 1.328).startswith("DURATION_TOO_SHORT"))
+
+    def test_eclipse_of_a_larger_blended_star_is_too_long(self) -> None:
+        # TIC 32068898: 4.0 h on a 0.275 Rsun M dwarf at 0.68 d.
+        self.assertTrue(duration_reject_reason(4.0, 0.679812, 0.275).startswith("DURATION_TOO_LONG"))
+
+    def test_plausible_durations_pass(self) -> None:
+        self.assertEqual(duration_reject_reason(2.14, 0.691883, 1.449), "")  # TIC 139694163
+        self.assertEqual(duration_reject_reason(2.5, 5.0, 1.0), "")
+
+    def test_unknown_or_giant_host_is_not_judged(self) -> None:
+        self.assertEqual(duration_reject_reason(2.0, 3.0, float("nan")), "")
+        self.assertEqual(duration_reject_reason(2.0, 3.0, 6.0), "")
+
+    def test_array_version_matches_the_scalar_one(self) -> None:
+        periods = np.array([0.7, 3.0, 20.0, np.nan, 5.0])
+        radii = np.array([0.3, 1.0, 2.2, 1.0, 9.0])
+        out = central_transit_duration_hr(periods, radii)
+        for i in range(3):
+            self.assertAlmostEqual(out[i], max_transit_duration_hr(periods[i], radii[i]), places=9)
+        self.assertTrue(np.isnan(out[3]) and np.isnan(out[4]))
+
+
+class TestGaiaRV(unittest.TestCase):
+    def test_large_amplitude_variable_is_a_spectroscopic_binary(self) -> None:
+        # Amplitude and goodness of fit of TIC 189349514 in Gaia DR3.
+        verdict = gaia_rv_binary_flag(123.5, 0.0, 91.4, 20, 6250.0)
+        self.assertEqual(verdict.status, "SB")
+        self.assertTrue(verdict.reject)
+
+    def test_quiet_star_passes(self) -> None:
+        verdict = gaia_rv_binary_flag(4.2, 0.67, 0.4, 25, 7500.0)  # as TIC 139694163
+        self.assertEqual(verdict.status, "OK")
+        self.assertFalse(verdict.reject)
+
+    def test_missing_statistics_are_not_a_pass(self) -> None:
+        self.assertEqual(gaia_rv_binary_flag(np.nan, np.nan, np.nan, np.nan).status, "NO_DATA")
+        self.assertEqual(gaia_rv_binary_flag(60.0, 0.0, 30.0, 6, 5800.0).status, "NO_DATA")  # too few visits
+        self.assertEqual(gaia_rv_binary_flag(None, "", None, None).status, "NO_DATA")
+
+    def test_variable_below_stellar_amplitudes_is_flagged_not_rejected(self) -> None:
+        verdict = gaia_rv_binary_flag(8.0, 1e-5, 6.0, 20, 5500.0)
+        self.assertEqual(verdict.status, "RV_VARIABLE")
+        self.assertFalse(verdict.reject)
+
+    def test_amplitude_is_not_trusted_outside_the_validated_templates(self) -> None:
+        self.assertEqual(gaia_rv_binary_flag(60.0, 0.0, 30.0, 15, 9500.0).status, "RV_VARIABLE")
+        self.assertEqual(gaia_rv_binary_flag(60.0, 0.0, 30.0, 15, np.nan).status, "RV_VARIABLE")
 
 
 class TestTpfCentroid(unittest.TestCase):

@@ -39,6 +39,35 @@ Mandatory Wave 3 Hardened Gates (Zero False Positives):
   - Light-curve secondary search covers the whole orbit, not only phase 0.5.
   - TPF difference-image centroid gets a bootstrap error, an offset significance and a
     Gaia neighbour comparison instead of a bare 0.5 px threshold.
+
+2026-12-13 gates measured against known answers (VETTING_ROADMAP.md section 4).  This
+section supersedes the thresholds quoted in steps 3-5 above:
+  - Catalog cuts live in discovery_pipeline/common/tce_cuts.py (DEFAULT_CUTS) and are
+    decided by a vote over every TCE of the same signal.  --all-tables reads every
+    single- and multi-sector table instead of the newest few.
+  - Star gates: Gaia RUWE < 2.5, non_single_star == 0, and no spectroscopic-binary scatter
+    in Gaia's epoch radial velocities (eb_guards.gaia_rv_binary_flag).  One bulk TIC + Gaia
+    query replaces the per-star lookups.
+  - SIMBAD types EB*, EB?, V* and BY* are reported as a warning, not rejected
+    (SIMBAD_FLAG_ONLY_OTYPES): confirmed-planet hosts carry them as often as
+    false-positive hosts do.
+  - The light-curve stage evaluates every test and writes all of them to
+    lightcurve_results.csv.  Background flux, flux-weighted centroid, sector-to-sector
+    depth ratio and the stitched odd/even test are warnings only (WARN_ONLY_TESTS): they
+    fire on confirmed planets as often as on false positives.  CROWDSAP rejects a sector
+    only below 0.80 as before (a star is dropped when fewer than two sectors remain).
+  - Four guards reject at values confirmed planets do not reach (EXTREME_GUARDS_NOTE):
+    ODD_EVEN_ALIAS, SEC_DEPTH_EXTREME, BKG_EXTREME and NOT_UNIQUE.  They exist for the
+    instrumental false alarms that a benchmark built from TOIs does not contain.
+  - ODD_EVEN_TIMING rejects a signal whose odd transits arrive early or late against the
+    even ones (eb_guards.odd_even_timing_test): twin stars found at half their period.
+  - A signal already published as a candidate outside ExoFOP is reported as
+    ALREADY_PUBLISHED (discovery_pipeline/common/published_candidates.csv).
+  - A secondary found anywhere in the orbit must recur (leave-one-out and odd/even
+    orbits) and is compared with the deepest occultation a planet of that size could show.
+  - Sectors outside the TCE's own time span are re-centred before they are measured.
+  - Benchmarks: tools/benchmark_catalog_cuts.py and tools/benchmark_lightcurve_stage.py.
+  - Second opinions for the survivors: tools/crossmatch_candidates.py.
 """
 
 import os
@@ -47,6 +76,7 @@ import json
 import time
 import socket
 import argparse
+import threading
 import warnings
 from io import BytesIO, StringIO
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -62,8 +92,8 @@ import pandas as pd
 import requests
 from requests.adapters import HTTPAdapter
 from astropy.io import fits
+from astropy.table import Table
 from astropy.wcs import WCS
-from scipy.signal import savgol_filter
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -72,12 +102,14 @@ OUT_DIR = os.environ.get("W3_MSTCE_OUT_DIR", os.path.dirname(os.path.abspath(__f
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
-from discovery_pipeline.common import eb_guards  # noqa: E402
+from discovery_pipeline.common import eb_guards, lc_detrend, tce_cuts  # noqa: E402
+from discovery_pipeline.common import published_candidates
 
 # Bump when catalog-stage logic changes so cached shortlists are rebuilt.
-SHORTLIST_VERSION = "eb-guards-1"
+SHORTLIST_VERSION = "cuts-3"
 PLOT_DIR = os.path.join(OUT_DIR, "plots")
-CACHE_DIR = os.path.join(OUT_DIR, "tce_csv_cache")
+# The SPOC TCE tables never change once released; TCE_CSV_CACHE lets every run share one copy.
+CACHE_DIR = os.environ.get("TCE_CSV_CACHE", os.path.join(OUT_DIR, "tce_csv_cache"))
 os.makedirs(PLOT_DIR, exist_ok=True)
 os.makedirs(CACHE_DIR, exist_ok=True)
 
@@ -92,8 +124,75 @@ VIZIER_TAP = "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync"
 NEA_TAP = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 
 MAX_WORKERS = 8
+# Catalog-stage cuts (see discovery_pipeline/common/tce_cuts.py and tools/benchmark_catalog_cuts.py).
+CATALOG_CUTS = tce_cuts.DEFAULT_CUTS
+# The cuts of the current run; the light-curve stage takes its depth, radius and duration
+# limits from them so that it cannot silently undo a loosened catalog cut.
+ACTIVE_CUTS = CATALOG_CUTS
 RUWE_CLEAN = 1.4
 RUWE_REJECT = 2.5
+# Light-curve tests that are measured and reported as warnings but do not reject.
+# tools/benchmark_lightcurve_stage.py (2026-12-13: 115 confirmed planets and 46 TFOPWG
+# false positives that had passed the catalog, Gaia and crowding gates) found that they
+# do not tell the two apart.  Share flagged, planets vs false positives:
+#   BKG_SIG             background in transit differs by >= 3 sigma          21% vs 11%
+#   MOM_CENTR           flux-weighted centroid moves by >= 4.5 sigma         25% vs 26%
+#   SEC_DEPTH_MISMATCH  deepest sector > 2.5x the shallowest                  7% vs  2%
+#   ODD_EVEN_STITCHED   odd/even depths differ by >= 5 sigma and 25%         10% vs  9%
+# As gates they removed half of the planets that reached them and half of the false
+# positives.  (Real causes in planets: transit-timing variations and second planets in
+# multi-planet systems, red noise in the centroid and background series, high SNR.)
+# Move a name out of this set only with benchmark numbers that justify it.
+WARN_ONLY_TESTS = frozenset({"BKG_SIG", "MOM_CENTR", "SEC_DEPTH_MISMATCH", "ODD_EVEN_STITCHED"})
+SEC_DEPTH_MAX_RATIO = 2.5   # deepest / shallowest confirming sector
+BKG_MAX_SIGMA = 3.0         # |background in transit - out of transit|
+# EXTREME_GUARDS_NOTE.  The benchmark above is built from TOIs, and every TOI is a real
+# astrophysical signal that somebody has looked at.  It holds no instrumental false alarms
+# (momentum dumps, scattered light, single glitches that a period search strings together),
+# and those are most of what an uncatalogued TCE is.  The first all-tables hunt
+# (2026-12-13) showed the cost: of 219 signals that passed every light-curve test,
+# independent classifiers reject 155 (ExoMiner++ 2.0 score < 0.1, an ExoMiner++ 1.0
+# "not a transit" label or TESS-ExoClass tier 3; tools/crossmatch_candidates.py) and
+# accept 11.  Four guards therefore reject at values confirmed planets do not reach:
+#   ODD_EVEN_ALIAS     stitched odd/even depths differ by >= 60% at >= 5 sigma
+#   SEC_DEPTH_EXTREME  deepest confirming sector >= 4x the shallowest, at >= 5 sigma
+#   BKG_EXTREME        background in transit differs by >= 20 sigma
+#   NOT_UNIQUE         one isolated event elsewhere in the light curve, >= 5 sigma and at
+#                      least half the transit depth (eb_guards.lone_event_verdict)
+# The first three thresholds sit just above the planets' 99th percentiles (odd/even
+# fraction 0.58, sector depth ratio 3.5, |background| 18.5 sigma).  Cost on the benchmark:
+# 4 of 150 confirmed planets (112 -> 108 pass) and 2 of 128 false positives.  On the
+# hunt's 219 they remove 114: the classifiers reject 88 of those, accept 2, are undecided
+# on 3 and have no opinion on 21.
+SEC_DEPTH_EXTREME_RATIO = 4.0   # with a >= 5 sigma difference between the two sectors
+BKG_EXTREME_SIGMA = 20.0
+ODD_EVEN_ALIAS_FRAC = 0.60      # with >= 5 sigma: the dip sits in every other transit
+# Odd transits early or late against the even ones (eb_guards.odd_even_timing_test): two
+# near-identical stars on a slightly eccentric orbit, found at half their period, have
+# equal depths and nothing at phase 0.5, so they pass the depth and secondary tests.
+# Benchmark 2026-12-13: among the 97 confirmed planets and 45 false positives with at
+# least 3 timed transits of either parity, the largest value is 2.1 sigma (planets) and
+# 1.7 (false positives); the gate costs no planet there.  The case it was written for is
+# TIC 350021134 (2.3% dips every 3.25 d on an M dwarf, ExoMiner++ score 0.57): odd
+# transits 9.4 min late at 5.2 sigma, true period 6.50 d.
+ODD_EVEN_TIMING_SIGMA = 4.0
+ODD_EVEN_TIMING_MIN_FRAC = 0.02   # of the transit duration, and at least one minute
+MOM_MIN_SIGMA = 4.5         # moment-centroid shift in transit
+# Reject reasons that mean "a service did not answer", not "this star failed a test".
+SERVICE_ERROR_KEYS = ("MAST_ERR", "MAST_SECTORS_ERR", "GAIA_UNAVAILABLE", "SIMBAD_UNAVAILABLE",
+                      "LC_DOWNLOAD_FAILED", "WORKER_ERR")
+# Gaia DR3 columns read for every star; the rv_* ones feed eb_guards.gaia_rv_binary_flag.
+GAIA_SELECT = (
+    "source_id, ra, dec, pmra, pmdec, phot_g_mean_mag, ruwe, non_single_star, radial_velocity_error, "
+    "rv_nb_transits, rv_amplitude_robust, rv_chisq_pvalue, rv_renormalised_gof, rv_template_teff, grvs_mag, "
+    "parallax, bp_rp"
+)
+# A K or M dwarf this far above the main sequence for its colour is flagged CMD_TOO_BRIGHT
+# (eb_guards.cmd_excess): probably two or more stars, or a young one.  A flag, not a gate.
+# Benchmark numbers are in VETTING_ROADMAP.md section 4.4.
+CMD_FLAG_MAG = 0.6        # two equal stars are 0.75 mag too bright
+CMD_FLAG_SIGMA = 2.0      # ... and at least twice the main sequence's own bright-side spread
+CMD_MAX_DIST_PC = 300.0   # beyond this, uncorrected reddening imitates the excess
 USE_FFI = True  # confirm transits with TESS-SPOC / QLP full-frame-image light curves when 2-min data is missing
 
 BAD_SIMBAD_OTYPES = {
@@ -102,6 +201,15 @@ BAD_SIMBAD_OTYPES = {
     "EclBin", "SpectroscopicBinary", "Nova", "WD*", "BY*", "RS*", "RotV*",
     "TT*", "T*", "Y*O", "Y*?", "Or*", "Ae*", "Be*", "Ir*", "Fl*", "Flare*",
 }
+# SIMBAD types that are reported as a warning but do not reject the star.  Measured on the
+# host stars of the ExoFOP TOI list (1,128 with a confirmed planet, 1,314 with a
+# false-positive disposition; 2026-12-13): "EB*" sits on 25 planet hosts and 12
+# false-positive hosts and "V*" on 16 and 7, because SIMBAD files transiting planets under
+# both, while "SB*" sits on 9 and 92 and keeps rejecting.  "BY*" (spotted dwarfs) describes
+# the star rather than the signal and is too rare among TOI hosts to measure (0 and 1).
+# The young-star, giant and white-dwarf types are just as rare there (7 hosts in all) and
+# stay rejected, unmeasured.
+SIMBAD_FLAG_ONLY_OTYPES = frozenset({"eb*", "eb?", "v*", "by*"})
 
 
 def make_session(pool_size=14):
@@ -135,25 +243,17 @@ def _flt(val):
         return np.nan
 
 
-def pick_col(columns, candidates):
-    """Find first matching column name (case-insensitive exact, then token/substring)."""
-    lower_map = {c.lower().strip(): c for c in columns}
-    for cand in candidates:
-        cl = cand.lower()
-        if cl in lower_map:
-            return lower_map[cl]
-    for cand in candidates:
-        cl = cand.lower()
-        if len(cl) <= 3:
-            pat = rf"(?:^|_){re.escape(cl)}(?:$|_)"
-            for col_l, orig in lower_map.items():
-                if re.search(pat, col_l):
-                    return orig
-        else:
-            for col_l, orig in lower_map.items():
-                if cl in col_l:
-                    return orig
-    return None
+def _with_retries(fn, attempts=3, wait=2.0):
+    """Call ``fn()``; after an exception wait (longer each time) and try again."""
+    last_err = None
+    for i in range(attempts):
+        try:
+            return fn()
+        except Exception as e:  # network services: any failure is worth one more try
+            last_err = e
+            if i + 1 < attempts:
+                time.sleep(wait * (i + 1))
+    raise last_err
 
 
 LOCAL_EXOFOP_TOI = os.environ.get("EXOFOP_TOI_CSV", "")
@@ -206,275 +306,167 @@ def fetch_known_exofop_tics(sess, max_cache_age_days=7.0):
     return known
 
 
-def discover_multisector_tce_csvs(sess, max_files=24):
-    """Parse MAST TCE directory listing and return the REAL multi-sector TCE CSVs (-sXXXX-sYYYY_ with XXXX != YYYY)."""
+def discover_tce_tables(sess):
+    """Newest SPOC ``*_dvr-tcestats.csv`` per sector span at MAST.
+
+    Returns ``(single, multi)``: lists of ``(file name, url, first sector, last sector)``,
+    single-sector tables newest first, multi-sector tables by end sector then width.
+    """
     print(f"[2/6] Fetching MAST SPOC TCE directory listing: {TCE_INDEX_URL}", flush=True)
-    r = sess.get(TCE_INDEX_URL, timeout=(10, 20))
-    r.raise_for_status()
-    hrefs = re.findall(r'href=["\']([^"\']+\.csv)["\']', r.text, flags=re.IGNORECASE)
-    if not hrefs:
-        hrefs = re.findall(r'(tess\S+\.csv)', r.text, flags=re.IGNORECASE)
-
-    multi_by_span = {}
-    for h in hrefs:
-        fname = h.split("/")[-1]
-        if "tce" not in fname.lower():
-            continue
-        m = re.search(r"-s(\d{4})-s(\d{4})_", fname, flags=re.IGNORECASE)
-        if not m:
-            continue
-        s1, s2 = int(m.group(1)), int(m.group(2))
-        if s1 == s2:
-            continue
-        s_start, s_end = min(s1, s2), max(s1, s2)
-        url = h if h.startswith("http") else (TCE_INDEX_URL.rstrip("/") + "/" + fname.lstrip("/"))
-        key = (s_start, s_end)
-        if key not in multi_by_span or fname > multi_by_span[key][0]:
-            multi_by_span[key] = (fname, url, s_start, s_end)
-
-    # Sort by end sector descending, then span width descending
-    entries = sorted(
-        multi_by_span.values(),
-        key=lambda x: (x[3], x[3] - x[2], x[0]),
-        reverse=True,
-    )
-    print(f"    Found {len(entries)} REAL multi-sector SPOC TCE CSVs (s1 != s2).", flush=True)
-    selected = entries[:max_files]
-    for fname, _, s0, s1 in selected:
-        print(f"    -> Selected s{s0:04d}-s{s1:04d} (span={s1-s0+1:3d}): {fname}", flush=True)
-    return selected
-
-
-def discover_single_sector_tce_csvs(sess, lo, hi):
-    """Return the newest single-sector SPOC TCE CSV for every sector in [lo, hi]."""
-    r = sess.get(TCE_INDEX_URL, timeout=(10, 20))
-    r.raise_for_status()
-    by_sec = {}
+    last_err = None
+    for attempt in range(3):
+        try:
+            r = sess.get(TCE_INDEX_URL, timeout=(15, 60))
+            r.raise_for_status()
+            break
+        except Exception as e:
+            last_err = e
+            time.sleep(3 * (attempt + 1))
+    else:
+        raise RuntimeError(f"could not list the SPOC TCE tables at MAST ({last_err})")
+    best = {}
     for fname in set(re.findall(r"(tess\d+-s\d{4}-s\d{4}_dvr-tcestats\.csv)", r.text)):
         m = re.search(r"-s(\d{4})-s(\d{4})_", fname)
-        s1, s2 = int(m.group(1)), int(m.group(2))
-        if s1 == s2 and lo <= s1 <= hi and (s1 not in by_sec or fname > by_sec[s1][0]):
-            by_sec[s1] = (fname, TCE_INDEX_URL + fname, s1, s2)
-    selected = [by_sec[k] for k in sorted(by_sec, reverse=True)]
-    print(f"[2/6] Selected {len(selected)} single-sector SPOC TCE CSVs in S{lo}-S{hi}", flush=True)
-    return selected
+        key = (int(m.group(1)), int(m.group(2)))
+        if key not in best or fname > best[key]:  # newest delivery of a span
+            best[key] = fname
+    entries = [(f, TCE_INDEX_URL + f, a_, b_) for (a_, b_), f in best.items()]
+    single = sorted((e for e in entries if e[2] == e[3]), key=lambda e: e[2], reverse=True)
+    multi = sorted((e for e in entries if e[2] != e[3]), key=lambda e: (e[3], e[3] - e[2], e[0]), reverse=True)
+    if not single or not multi:
+        raise RuntimeError(f"MAST listing has {len(single)} single- and {len(multi)} multi-sector TCE tables; expected both")
+    print(f"    Found {len(single)} single-sector (S{single[-1][2]}-S{single[0][2]}) and {len(multi)} multi-sector TCE tables.",
+          flush=True)
+    return single, multi
 
 
-def load_and_filter_multisector_tces(sess, selected_csvs, known_tics, context_csvs=()):
-    """Download TCE CSVs, exclude TOIs/cTOIs, and apply strict planet DV filters.
+def _try_load(sess, fname, url):
+    try:
+        return load_tce_table(sess, fname, url), ""
+    except Exception as e:
+        return None, str(e)
+
+
+def load_tce_table(sess, fname, url, attempts=3):
+    """Read one SPOC TCE table from the cache, else download it (atomically, with retries).
+
+    Raises when the table cannot be loaded: a missing table removes its sector from the
+    hunt and, worse, removes its TCEs from the eclipsing-binary sibling check.
+    """
+    local_path = os.path.join(CACHE_DIR, fname)
+    if os.path.exists(local_path) and os.path.getsize(local_path) > 1000:
+        return pd.read_csv(local_path, comment="#", low_memory=False)
+    last_err = None
+    for attempt in range(attempts):
+        try:
+            raw = safe_get_bytes(sess, url, connect_timeout=15, read_timeout=60, max_total_sec=300)
+            df = pd.read_csv(BytesIO(raw), comment="#", low_memory=False)
+            if "ticid" not in df.columns or df.empty:
+                raise ValueError(f"unexpected content ({len(df)} rows, columns {list(df.columns)[:4]})")
+            tmp_path = f"{local_path}.part{os.getpid()}"
+            with open(tmp_path, "wb") as fh:
+                fh.write(raw)
+            os.replace(tmp_path, local_path)
+            return df
+        except Exception as e:
+            last_err = e
+            time.sleep(3 * (attempt + 1))
+    raise RuntimeError(f"could not load SPOC TCE table {fname}: {last_err}")
+
+
+def load_and_filter_multisector_tces(sess, selected_csvs, known_tics, context_csvs=(), cuts=None,
+                                     allow_missing_tables=False):
+    """Download TCE CSVs, exclude TOIs/cTOIs, and apply the planet-like and DV cuts.
 
     ``context_csvs`` are loaded only into the uncut table used by the eclipsing-binary
     sibling check (e.g. older multi-sector releases when hunting the newest sectors).
+    Fails closed: a table that cannot be loaded stops the run unless
+    ``allow_missing_tables`` is set, in which case it is listed in ``stats["files_failed"]``.
     """
-    print(f"[3/6] Downloading & filtering {len(selected_csvs)} multi-sector SPOC TCE CSVs...", flush=True)
-    frames = []
-    printed_cols = False
+    cuts = cuts or CATALOG_CUTS
+    print(f"[3/6] Loading & filtering {len(selected_csvs)} SPOC TCE tables "
+          f"(+{len(context_csvs)} as eclipsing-binary context)...", flush=True)
     stats = {
         "files_loaded": [],
+        "files_failed": [],
+        "context_files": 0,
         "raw_tces": 0,
         "after_exofop": 0,
         "after_physical": 0,
         "after_dv_clean": 0,
         "eb_sibling_rejects": 0,
     }
-    raw_frames = []  # every TCE of every span, uncut, for the eclipsing-binary sibling check
+    failed = stats["files_failed"]
 
-    jobs = [(c, False) for c in selected_csvs] + [(c, True) for c in context_csvs]
-    for (fname, url, s_start, s_end), context_only in jobs:
-        local_path = os.path.join(CACHE_DIR, fname)
-        try:
-            if os.path.exists(local_path) and os.path.getsize(local_path) > 1000:
-                df = pd.read_csv(local_path, comment="#", low_memory=False)
-            else:
-                raw = safe_get_bytes(sess, url, connect_timeout=10, read_timeout=25, max_total_sec=50)
-                with open(local_path, "wb") as fh:
-                    fh.write(raw)
-                df = pd.read_csv(BytesIO(raw), comment="#", low_memory=False)
-        except Exception as e:
-            print(f"    Warning: failed loading {fname}: {e}", flush=True)
+    seen = set()
+    jobs = []
+    for c, context_only in [(c, False) for c in selected_csvs] + [(c, True) for c in context_csvs]:
+        if c[0] not in seen:  # a table that is hunted is not loaded again as context
+            seen.add(c[0])
+            jobs.append((c, context_only))
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        loaded = list(ex.map(lambda j: _try_load(sess, j[0][0], j[0][1]), jobs))
+    tables = []
+    for ((fname, url, s_start, s_end), context_only), (df, err) in zip(jobs, loaded):
+        if df is None:
+            failed.append([fname, err])
+            print(f"    ERROR: {err}", flush=True)
             continue
-
-        if df.empty:
+        sub = tce_cuts.normalize_tce_table(df, s_start, s_end)
+        if sub is None:
+            failed.append([fname, "missing core columns"])
+            print(f"    ERROR: {fname} is missing core columns", flush=True)
             continue
+        sub["_hunted"] = not context_only
+        tables.append(sub)
+        stats["context_files"] += int(context_only)
+        if not context_only:
+            stats["files_loaded"].append(fname)
 
-        if not printed_cols:
-            print(f"    Sample multi-sector CSV columns ({len(df.columns)}): {list(df.columns)[:25]} ...", flush=True)
-            printed_cols = True
-
-        cols = list(df.columns)
-        c_tic = pick_col(cols, ["ticid", "tic_id", "tic"])
-        c_pnum = pick_col(cols, ["tce_plnt_num", "plnt_num"])
-        c_per = pick_col(cols, ["tce_period", "period"])
-        c_perr = pick_col(cols, ["tce_period_err"])
-        c_t0 = pick_col(cols, ["tce_time0bt", "tce_time0bk", "tce_time0"])
-        c_dur = pick_col(cols, ["tce_duration", "duration"])
-        c_dep = pick_col(cols, ["tce_depth", "depth"])
-        c_snr = pick_col(cols, ["tce_model_snr", "tce_max_mult_ev"])
-        c_prad = pick_col(cols, ["tce_prad", "prad"])
-        c_srad = pick_col(cols, ["tce_sradius", "sradius"])
-        c_steff = pick_col(cols, ["tce_steff", "steff"])
-        c_rob = pick_col(cols, ["tce_robstat", "robstat"])
-        c_oe = pick_col(cols, ["tce_bin_oedp_stat", "oedp_stat"])
-        c_dicco = pick_col(cols, ["tce_dicco_msky"])
-        c_ditco = pick_col(cols, ["tce_ditco_msky", "tce_dikco_msky"])
-        c_dicco_err = pick_col(cols, ["tce_dicco_msky_err"])
-        c_ditco_err = pick_col(cols, ["tce_ditco_msky_err", "tce_dikco_msky_err"])
-        c_wst_dep = pick_col(cols, ["wst_depth"])
-        c_wst_rob = pick_col(cols, ["wst_robstat"])
-        c_imp = pick_col(cols, ["tce_impact", "impact"])
-        c_fap = pick_col(cols, ["boot_fap", "tce_boot_fap"])
-        c_alb = pick_col(cols, ["tce_albedo_stat", "albedo_stat"])
-        c_ntran = pick_col(cols, ["tce_num_transits", "num_transits"])
-        c_secstr = pick_col(cols, ["tce_sectors"])
-
-        if not (c_tic and c_per and c_t0 and c_dur and c_dep and c_snr):
-            print(f"    Warning: {fname} missing core columns, skipping.", flush=True)
-            continue
-
-        def _num(col_name):
-            if col_name and col_name in df.columns:
-                return pd.to_numeric(df[col_name], errors="coerce")
-            return pd.Series(np.nan, index=df.index)
-
-        sub = pd.DataFrame({
-            "tic": pd.to_numeric(df[c_tic], errors="coerce"),
-            "ms_span": f"s{s_start:04d}-s{s_end:04d}",
-            "ms_s_start": s_start,
-            "ms_s_end": s_end,
-            "tce_plnt_num": _num(c_pnum).fillna(1).astype(int),
-            "tce_period": _num(c_per),
-            "tce_period_err": _num(c_perr),
-            "tce_time0bt": _num(c_t0),
-            "tce_duration_hr": _num(c_dur),
-            "tce_depth_ppm": _num(c_dep),
-            "tce_model_snr": _num(c_snr),
-            "tce_prad": _num(c_prad),
-            "tce_sradius": _num(c_srad),
-            "tce_steff": _num(c_steff),
-            "tce_robstat": _num(c_rob),
-            "tce_oedp_stat": _num(c_oe),
-            "tce_dicco_msky": _num(c_dicco),
-            "tce_ditco_msky": _num(c_ditco),
-            "tce_dicco_msky_err": _num(c_dicco_err),
-            "tce_ditco_msky_err": _num(c_ditco_err),
-            "wst_depth": _num(c_wst_dep),
-            "wst_robstat": _num(c_wst_rob),
-            "tce_impact": _num(c_imp),
-            "boot_fap": _num(c_fap),
-            "tce_albedo_stat": _num(c_alb),
-            "tce_num_transits": _num(c_ntran),
-            "tce_sectors_mask": df[c_secstr].astype(str) if (c_secstr and c_secstr in df.columns) else "",
-        })
-
-        # Unit normalization safeguards
-        med_dep = sub["tce_depth_ppm"].median()
-        if np.isfinite(med_dep) and 0 < med_dep < 1.0:
-            sub["tce_depth_ppm"] = sub["tce_depth_ppm"] * 1e6
-        med_t0 = sub["tce_time0bt"].median()
-        if np.isfinite(med_t0) and med_t0 > 2400000.0:
-            sub["tce_time0bt"] = sub["tce_time0bt"] - 2457000.0
-
-        need_prad = sub["tce_prad"].isna() & sub["tce_sradius"].notna() & (sub["tce_depth_ppm"] > 0)
-        sub.loc[need_prad, "tce_prad"] = (
-            sub.loc[need_prad, "tce_sradius"]
-            * np.sqrt(sub.loc[need_prad, "tce_depth_ppm"] * 1e-6)
-            * 109.076
+    if failed and not allow_missing_tables:
+        raise RuntimeError(
+            f"{len(failed)} SPOC TCE table(s) could not be loaded ({failed[0][1]}); refusing to hunt with a "
+            "partial catalogue (the eclipsing-binary sibling check needs every table). "
+            "Pass --allow-missing-tables to go on anyway."
         )
-
-        sub = sub.dropna(subset=["tic", "tce_period", "tce_time0bt", "tce_duration_hr", "tce_depth_ppm", "tce_model_snr"])
-        sub["tic"] = sub["tic"].astype(int)
-
-        # Keep EVERY TCE (before any cut) for the per-star eclipsing-binary sibling check.
-        raw_frames.append(pd.DataFrame({
-            "tic": sub["tic"].to_numpy(),
-            "span": sub["ms_span"].to_numpy(),
-            "plnt_num": sub["tce_plnt_num"].to_numpy(),
-            "period": sub["tce_period"].to_numpy(),
-            "epoch": sub["tce_time0bt"].to_numpy(),
-            "duration_hr": sub["tce_duration_hr"].to_numpy(),
-            "depth_ppm": sub["tce_depth_ppm"].to_numpy(),
-        }))
-        if context_only:
-            continue
-
-        n_raw = len(sub)
-        stats["raw_tces"] += n_raw
-        stats["files_loaded"].append(fname)
-
-        sub = sub[~sub["tic"].isin(known_tics)]
-        n_novel = len(sub)
-        stats["after_exofop"] += n_novel
-
-        # Core Wave 3 planet-like physical & SNR cuts
-        m_phys = (
-            (sub["tce_model_snr"] >= 10.0)
-            & (sub["tce_depth_ppm"] >= 200.0)
-            & (sub["tce_depth_ppm"] <= 25000.0)
-            & (sub["tce_period"] >= 0.5)
-            & (sub["tce_period"] <= 50.0)
-            & (sub["tce_duration_hr"] >= 0.5)
-            & (sub["tce_duration_hr"] <= 14.0)
-            & (sub["tce_prad"].isna() | ((sub["tce_prad"] > 0.5) & (sub["tce_prad"] < 14.0)))
-            & (sub["tce_sradius"].isna() | ((sub["tce_sradius"] > 0.05) & (sub["tce_sradius"] < 1.5)))
-            & (sub["tce_num_transits"].isna() | (sub["tce_num_transits"] >= 3))
-        )
-        sub = sub[m_phys]
-        n_phys = len(sub)
-        stats["after_physical"] += n_phys
-
-        # Tight SPOC DV vetting cuts (gracefully skipped when NaN or sentinel -1)
-        m_dv = pd.Series(True, index=sub.index)
-        has_rob = sub["tce_robstat"].notna() & (sub["tce_robstat"] > 0)
-        m_dv &= (~has_rob) | (sub["tce_robstat"] >= 8.0)
-        has_oe = sub["tce_oedp_stat"].notna() & (sub["tce_oedp_stat"] > -900)
-        m_dv &= (~has_oe) | (sub["tce_oedp_stat"].abs() < 3.0)
-        # DV difference-image centroids: reject by size (>= 12") OR significance (>= 3 sigma).
-        for c_off, c_err in (("tce_dicco_msky", "tce_dicco_msky_err"), ("tce_ditco_msky", "tce_ditco_msky_err")):
-            cent_bad = np.array([
-                bool(eb_guards.dv_centroid_flag(o, e)) for o, e in zip(sub[c_off].to_numpy(), sub[c_err].to_numpy())
-            ], dtype=bool)
-            m_dv &= ~cent_bad
-        # SPOC DV weak-secondary test searches the whole orbit for a second eclipse.
-        wst_bad = np.array([
-            bool(eb_guards.weak_secondary_flag(d, w, r))
-            for d, w, r in zip(sub["tce_depth_ppm"].to_numpy(), sub["wst_depth"].to_numpy(), sub["wst_robstat"].to_numpy())
-        ], dtype=bool)
-        m_dv &= ~wst_bad
-        has_imp = sub["tce_impact"].notna() & (sub["tce_impact"] >= 0)
-        m_dv &= (~has_imp) | (sub["tce_impact"] < 0.90)
-        has_fap = sub["boot_fap"].notna() & (sub["boot_fap"] >= 0)
-        m_dv &= (~has_fap) | (sub["boot_fap"] < 1e-4)
-        has_alb = sub["tce_albedo_stat"].notna() & (sub["tce_albedo_stat"] > -900) & (sub["tce_albedo_stat"] != -1)
-        m_dv &= (~has_alb) | (sub["tce_albedo_stat"] < 3.0)
-
-        sub = sub[m_dv]
-        n_dv = len(sub)
-        stats["after_dv_clean"] += n_dv
-        print(
-            f"    s{s_start:04d}-s{s_end:04d}: {n_raw:6d} raw -> {n_novel:6d} non-TOI/cTOI -> "
-            f"{n_phys:4d} planet-like -> {n_dv:4d} DV-clean",
-            flush=True,
-        )
-        if not sub.empty:
-            frames.append(sub)
-
-    if not frames:
+    if not tables:
         return pd.DataFrame(), stats
 
-    all_tces = pd.concat(frames, ignore_index=True)
+    # Every TCE of every table, hunted or context, TOI or not: the eclipsing-binary
+    # sibling check and the per-signal votes need them all.
+    every = pd.concat(tables, ignore_index=True)
+    raw_all = tce_cuts.sibling_view(every)
+
+    # Planet-like physical & SNR cuts and SPOC DV vetting cuts.  They are defined once in
+    # discovery_pipeline/common/tce_cuts.py and measured against confirmed planets and
+    # known false positives by tools/benchmark_catalog_cuts.py.
+    ct = tce_cuts.evaluate(every, cuts)
+    hunted = every["_hunted"].to_numpy()
+    novel = hunted & ~every["tic"].isin(known_tics).to_numpy()
+    phys = ct[list(tce_cuts.PHYSICAL)].all(axis=1).to_numpy()
+    dv = ct[list(tce_cuts.DV)].all(axis=1).to_numpy()
+    stats["raw_tces"] = int(hunted.sum())
+    stats["after_exofop"] = int(novel.sum())
+    stats["after_physical"] = int((novel & phys).sum())
+    stats["after_dv_clean"] = int((novel & phys & dv).sum())
+    # TCEs (hunted, not a TOI/cTOI) failing each cut on its own, not cumulatively.
+    stats["cut_failures"] = {name: int((novel & ~ct[name].to_numpy()).sum()) for name in ct.columns}
+    print(
+        f"    {stats['raw_tces']} TCEs in the hunted tables -> {stats['after_exofop']} not on a TOI/cTOI star -> "
+        f"{stats['after_physical']} planet-like -> {stats['after_dv_clean']} DV-clean",
+        flush=True,
+    )
+    all_tces = every[novel & phys & dv].drop(columns=["_hunted"]).reset_index(drop=True)
+    if all_tces.empty:
+        return all_tces, stats
 
     # Eclipsing-binary sibling check against the UNCUT TCE table of every loaded span.
-    raw_all = pd.concat(raw_frames, ignore_index=True)
-    cand_view = all_tces.rename(columns={
-        "ms_span": "span", "tce_plnt_num": "plnt_num", "tce_period": "period",
-        "tce_time0bt": "epoch", "tce_duration_hr": "duration_hr", "tce_depth_ppm": "depth_ppm",
-    })
-    eb_reasons = eb_guards.sibling_reject_reasons(cand_view, raw_all)
-    eb_mask = eb_reasons != ""
+    eb_reasons = eb_guards.sibling_reject_reasons(tce_cuts.sibling_view(all_tces), raw_all)
+    eb_mask = (eb_reasons != "").to_numpy()
     stats["eb_sibling_rejects"] = int(eb_mask.sum())
     stats["eb_sibling_rejected_tics"] = int(all_tces.loc[eb_mask, "tic"].nunique())
     rej_path = os.path.join(OUT_DIR, "eb_sibling_rejects.csv")
-    all_tces.loc[eb_mask].assign(eb_reason=eb_reasons[eb_mask]).to_csv(rej_path, index=False)
+    all_tces.loc[eb_mask].assign(eb_reason=eb_reasons[eb_mask].to_numpy()).to_csv(rej_path, index=False)
     print(
         f"    EB sibling check: rejected {int(eb_mask.sum())} TCEs on {stats['eb_sibling_rejected_tics']} stars "
         f"(details: {rej_path})",
@@ -490,7 +482,7 @@ def load_and_filter_multisector_tces(sess, selected_csvs, known_tics, context_cs
     snr_term = np.clip(all_tces["tce_model_snr"].fillna(10.0), 10.0, 45.0) / 45.0
     prad_fill = all_tces["tce_prad"].fillna(7.0)
     prad_term = np.where(prad_fill <= 4.0, 1.4, np.where(prad_fill <= 8.0, 1.15, 0.85))
-    cent_fill = all_tces["tce_dicco_msky"].fillna(all_tces["tce_ditco_msky"]).fillna(6.0)
+    cent_fill = all_tces["tce_ditco_msky"].where(all_tces["tce_ditco_msky"] >= 0).fillna(6.0)
     cent_term = np.clip((12.0 - cent_fill) / 12.0, 0.1, 1.0)
     recency_term = np.clip((all_tces["ms_s_end"] - 20.0) / 80.0, 0.3, 1.2)
     all_tces["rescue_score"] = snr_term * prad_term * (0.5 + 0.5 * cent_term) * (0.7 + 0.3 * recency_term)
@@ -516,22 +508,24 @@ def _mast_timeseries(sess, tic, collection, provenance):
             ],
         },
     }
-    r = sess.post(MAST_INVOKE_URL, data={"request": json.dumps(payload)}, timeout=(10, 25))
-    r.raise_for_status()
-    return r.json().get("data", [])
+    def call():
+        r = sess.post(MAST_INVOKE_URL, data={"request": json.dumps(payload)}, timeout=(10, 25))
+        r.raise_for_status()
+        return r.json().get("data", [])
+
+    return _with_retries(call)
 
 
 def query_mast_ffi_sectors(sess, tic):
     """FFI light curves: TESS-SPOC HLSP (preferred, SPOC format) then QLP HLSP, per sector.
 
-    Returns {sector: (uri, kind, cadence_s)} with kind "TESS-SPOC" or "QLP".
+    Returns {sector: (uri, kind, cadence_s)} with kind "TESS-SPOC" or "QLP".  Raises when
+    MAST does not answer: a silently empty answer would look like "no FFI data" and cost
+    the star its confirming sectors.
     """
     out = {}
     for prov, pat in (("TESS-SPOC", r"-s(\d{4})_tess_v\d+_lc\.fits$"), ("QLP", r"_s(\d{4})-\d+_tess_v\d+_llc\.fits$")):
-        try:
-            rows = _mast_timeseries(sess, tic, "HLSP", prov)
-        except Exception:
-            continue
+        rows = _mast_timeseries(sess, tic, "HLSP", prov)
         for row in rows:
             uri = str(row.get("dataURL", "") or "")
             m = re.search(pat, uri)
@@ -558,11 +552,13 @@ def query_mast_spoc_sectors(sess, tic):
             ],
         },
     }
-    try:
+    def call():
         r = sess.post(MAST_INVOKE_URL, data={"request": json.dumps(payload)}, timeout=(10, 20))
         r.raise_for_status()
-        d = r.json()
-        rows = d.get("data", [])
+        return r.json().get("data", [])
+
+    try:
+        rows = _with_retries(call)
     except Exception as e:
         return [], np.nan, np.nan, f"MAST_ERR:{str(e)[:25]}"
 
@@ -592,25 +588,37 @@ def query_mast_spoc_sectors(sess, tic):
 
 
 def query_gaia_dr3(sess, ra, dec, radius_arcsec=42.0):
-    """Query ESA Gaia DR3 (with VizieR fallback) including RUWE & non_single_star."""
+    """Gaia DR3 sources around a J2000 position: ESA archive, VizieR copy as fallback.
+
+    Returns ``(ruwe, non_single_star, G, n bright neighbours, neighbour text, table)``; the
+    table has the target in its first row.  The target is the source that stood at the
+    input position in 2000, so a fast-moving star is matched to itself.  Only the ESA
+    archive is asked for the epoch-RV statistics; ``table.attrs["rv_columns"]`` says
+    whether they are present.
+    """
+    cone = (f"CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {radius_arcsec/3600.0:.6f})")
     adql_esa = (
-        f"SELECT source_id, ra, dec, pmra, pmdec, phot_g_mean_mag, ruwe, non_single_star, "
+        f"SELECT {GAIA_SELECT}, "
         f"DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', {ra:.6f}, {dec:.6f}))*3600.0 AS sep_arcsec "
-        f"FROM gaiadr3.gaia_source "
-        f"WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {radius_arcsec/3600.0:.6f})) "
-        f"ORDER BY sep_arcsec ASC"
+        f"FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS', ra, dec), {cone}) ORDER BY sep_arcsec ASC"
     )
-    df = None
-    try:
-        r = sess.post(GAIA_ESA_TAP, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": adql_esa}, timeout=(10, 20))
+
+    def esa():
+        r = sess.post(GAIA_ESA_TAP, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": adql_esa},
+                      timeout=(10, 30))
         r.raise_for_status()
-        df = pd.read_csv(StringIO(r.text))
+        return pd.read_csv(StringIO(r.text))
+
+    rv_columns = True
+    try:
+        df = _with_retries(esa, attempts=3, wait=3.0)
     except Exception:
+        rv_columns = False
         adql_viz = (
             f'SELECT Source AS source_id, RA_ICRS AS ra, DE_ICRS AS dec, pmRA AS pmra, pmDE AS pmdec, Gmag AS phot_g_mean_mag, RUWE AS ruwe, NSS AS non_single_star, '
             f"DISTANCE(POINT('ICRS', RA_ICRS, DE_ICRS), POINT('ICRS', {ra:.6f}, {dec:.6f}))*3600.0 AS sep_arcsec "
             f'FROM "I/355/gaiadr3" '
-            f"WHERE 1=CONTAINS(POINT('ICRS', RA_ICRS, DE_ICRS), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {radius_arcsec/3600.0:.6f})) "
+            f"WHERE 1=CONTAINS(POINT('ICRS', RA_ICRS, DE_ICRS), {cone}) "
             f"ORDER BY sep_arcsec ASC"
         )
         try:
@@ -622,6 +630,10 @@ def query_gaia_dr3(sess, ra, dec, radius_arcsec=42.0):
 
     if df is None or df.empty:
         return np.nan, np.nan, np.nan, 0, "NONE", pd.DataFrame()
+    _, tgt = eb_guards.gaia_at_epoch(df, ra, dec, eb_guards.GAIA_DR3_EPOCH)
+    if tgt is not None and tgt != df.index[0]:
+        df = pd.concat([df.loc[[tgt]], df.drop(index=tgt)]).reset_index(drop=True)
+    df.attrs["rv_columns"] = rv_columns
     prim = df.iloc[0]
     g_prim = _flt(prim.get("phot_g_mean_mag"))
     ruwe = _flt(prim.get("ruwe"))
@@ -639,17 +651,157 @@ def query_gaia_dr3(sess, ra, dec, radius_arcsec=42.0):
     return ruwe, nss, g_prim, len(bright), nb_str, df
 
 
+def gaia_single_star_gate(gaia_row, rv_columns=True):
+    """Gaia DR3 single-star gates on the target's own row.
+
+    Returns ``(reject reason or "", fields for the candidate record)``.  RUWE <= 1.4 is
+    Gaia's usual single-star threshold; 1.4-2.5 may be a wide companion (planets in
+    binaries are common), so it is flagged, not rejected.  ``gaia_rv_status`` is
+    ``UNVERIFIED`` when the row comes from a source without the epoch-RV statistics.
+    """
+    ruwe = _flt(gaia_row.get("ruwe"))
+    nss = _flt(gaia_row.get("non_single_star"))
+    if rv_columns:
+        rv = eb_guards.gaia_rv_binary_flag(
+            gaia_row.get("rv_amplitude_robust"), gaia_row.get("rv_chisq_pvalue"), gaia_row.get("rv_renormalised_gof"),
+            gaia_row.get("rv_nb_transits"), gaia_row.get("rv_template_teff"))
+    else:
+        rv = eb_guards.GaiaRVVerdict("UNVERIFIED", "Gaia RV statistics not retrieved")
+    src = gaia_row.get("source_id")
+    cmd = eb_guards.cmd_excess(gaia_row.get("phot_g_mean_mag"), gaia_row.get("bp_rp"), gaia_row.get("parallax"))
+    cmd_bright = (np.isfinite(cmd.mag) and cmd.mag >= CMD_FLAG_MAG and cmd.sigma >= CMD_FLAG_SIGMA
+                  and cmd.dist_pc <= CMD_MAX_DIST_PC)
+    fields = {
+        "gaia_source_id": "" if src is None or pd.isna(src) else str(int(src)),
+        "gaia_ruwe": ruwe,
+        "ruwe_flag": "ELEVATED_RUWE_POSSIBLE_COMPANION" if (np.isfinite(ruwe) and ruwe > RUWE_CLEAN) else "",
+        "gaia_nss": 0 if not np.isfinite(nss) else int(nss),
+        "gaia_gmag": _flt(gaia_row.get("phot_g_mean_mag")),
+        "gaia_rv_status": rv.status,
+        "gaia_rv_detail": rv.detail,
+        "gaia_dist_pc": cmd.dist_pc,
+        "gaia_bp_rp": _flt(gaia_row.get("bp_rp")),
+        "cmd_excess_mag": cmd.mag,
+        "cmd_excess_sigma": cmd.sigma,
+        "cmd_flag": f"CMD_TOO_BRIGHT(+{cmd.mag:.2f}mag,{cmd.sigma:.1f}sig)" if cmd_bright else "",
+    }
+    if not np.isfinite(ruwe) or ruwe >= RUWE_REJECT:
+        return f"GAIA_RUWE={ruwe:.2f}", fields
+    if np.isfinite(nss) and nss != 0:
+        return f"GAIA_NSS={int(nss)}", fields
+    if rv.reject:
+        return f"GAIA_RV_SB({rv.detail})", fields
+    return "", fields
+
+
+def fetch_tic_rows(sess, tics, chunk=400):
+    """TIC-8 rows for many stars in a few MAST requests (J2000 position, proper motion, Tmag...)."""
+    keep = ("ID", "ra", "dec", "pmRA", "pmDEC", "Tmag", "Teff", "rad", "lumclass", "contratio", "disposition")
+    tics = sorted({int(t) for t in tics})
+    rows = []
+    for i in range(0, len(tics), chunk):
+        payload = {
+            "service": "Mast.Catalogs.Filtered.Tic", "format": "json", "pagesize": 2 * chunk, "page": 1,
+            "params": {"columns": "*", "filters": [{"paramName": "ID", "values": [str(t) for t in tics[i:i + chunk]]}]},
+        }
+
+        def call():
+            r = sess.post(MAST_INVOKE_URL, data={"request": json.dumps(payload)}, timeout=(10, 90))
+            r.raise_for_status()
+            d = r.json()
+            if d.get("status") != "COMPLETE":
+                raise RuntimeError(f"MAST TIC query status {d.get('status')}")
+            return d.get("data", [])
+
+        try:
+            rows += [{k: row.get(k) for k in keep} for row in _with_retries(call, attempts=4, wait=3.0)]
+        except Exception as e:
+            print(f"    TIC bulk query failed for {len(tics[i:i + chunk])} stars ({str(e)[:60]}); "
+                  "they will be looked up one by one.", flush=True)
+    out = pd.DataFrame(rows, columns=keep).rename(columns={"ID": "tic"})
+    for c in ("ra", "dec", "pmRA", "pmDEC", "Tmag", "Teff", "rad", "contratio"):
+        out[c] = pd.to_numeric(out[c], errors="coerce")
+    return out.dropna(subset=["tic", "ra", "dec"]).astype({"tic": np.int64}).drop_duplicates("tic")
+
+
+def bulk_gaia_match(sess, stars, radius_arcsec=2.5, chunk=400):
+    """Gaia DR3 counterparts of many stars in a few requests (table upload to the ESA archive).
+
+    ``stars`` has ``tic, ra, dec`` (J2000, epoch 2000), ``pmRA, pmDEC`` (mas/yr) and
+    ``Tmag``.  Positions are moved to Gaia's epoch first.  Per star the nearest source
+    whose G magnitude fits the TESS magnitude (-0.5 < G - T < 3.5) is kept; a star with no
+    such source is left out and is looked up on its own later.
+    """
+    ra16, dec16 = eb_guards.propagate_radec(stars["ra"], stars["dec"], stars["pmRA"], stars["pmDEC"],
+                                            2000.0, eb_guards.GAIA_DR3_EPOCH)
+    up = pd.DataFrame({"tic": stars["tic"].to_numpy(), "ra": ra16, "dec": dec16})
+    cols = ", ".join("g." + c.strip() for c in GAIA_SELECT.split(","))
+    query = (
+        f"SELECT u.tic, DISTANCE(POINT(g.ra, g.dec), POINT(u.ra, u.dec))*3600.0 AS sep_arcsec, {cols} "
+        f"FROM tap_upload.t AS u JOIN gaiadr3.gaia_source AS g "
+        f"ON DISTANCE(POINT(u.ra, u.dec), POINT(g.ra, g.dec)) < {radius_arcsec / 3600.0:.8f}"
+    )
+    parts = []
+    for i in range(0, len(up), chunk):
+        buf = BytesIO()
+        Table.from_pandas(up.iloc[i:i + chunk]).write(buf, format="votable")
+
+        def call():
+            r = sess.post(GAIA_ESA_TAP,
+                          data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": query, "UPLOAD": "t,param:t"},
+                          files={"t": ("t.xml", buf.getvalue(), "application/x-votable+xml")}, timeout=(20, 240))
+            r.raise_for_status()
+            return pd.read_csv(StringIO(r.text))
+
+        try:
+            parts.append(_with_retries(call, attempts=4, wait=5.0))
+        except Exception as e:
+            print(f"    Gaia bulk match failed for {len(up.iloc[i:i + chunk])} stars ({str(e)[:60]}); "
+                  "they will be looked up one by one.", flush=True)
+    if not parts:
+        return pd.DataFrame()
+    g = pd.concat(parts, ignore_index=True).merge(stars[["tic", "Tmag"]], on="tic", how="left")
+    dmag = g["phot_g_mean_mag"] - g["Tmag"]
+    g = g[dmag.between(-0.5, 3.5) | g["Tmag"].isna()]
+    return g.sort_values(["tic", "sep_arcsec"]).drop_duplicates("tic").reset_index(drop=True)
+
+
+def bulk_star_prescreen(sess, tics):
+    """``{tic: {"tic_row": ..., "gaia_row": ...}}`` from bulk TIC and Gaia requests.
+
+    One Gaia cone search per star takes 3-9 s; this takes seconds for thousands of stars.
+    A star missing from the result is not rejected: the pre-filter looks it up on its own.
+    """
+    tic_rows = fetch_tic_rows(sess, tics)
+    if tic_rows.empty:
+        return {}
+    gaia = bulk_gaia_match(sess, tic_rows)
+    if gaia.empty:
+        return {}
+    tic_by = tic_rows.set_index("tic")
+    out = {}
+    for _, grow in gaia.iterrows():
+        tic = int(grow["tic"])
+        out[tic] = {"tic_row": tic_by.loc[tic].to_dict(), "gaia_row": grow.to_dict()}
+    return out
+
+
 def query_simbad(sess, ra, dec, radius_arcsec=15.0):
+    """Nearest SIMBAD object within ``radius_arcsec``: ``(text, otype)``; text starts with ``ERR:`` on failure."""
     adql = (
         f"SELECT main_id, otype, "
         f"DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', {ra:.6f}, {dec:.6f}))*3600.0 AS sep_arcsec "
         f"FROM basic WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {radius_arcsec/3600.0:.6f})) = 1 "
         f"ORDER BY sep_arcsec ASC"
     )
-    try:
+
+    def call():
         r = sess.post(SIMBAD_TAP, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": adql}, timeout=(10, 20))
         r.raise_for_status()
-        df = pd.read_csv(StringIO(r.text))
+        return pd.read_csv(StringIO(r.text))
+
+    try:
+        df = _with_retries(call)
         if df.empty:
             return "NOT_IN_SIMBAD", ""
         row = df.iloc[0]
@@ -658,13 +810,22 @@ def query_simbad(sess, ra, dec, radius_arcsec=15.0):
         return f"ERR:{str(e)[:25]}", ""
 
 
+_EXOFOP_LOCK = threading.Lock()
+
+
 def query_exofop_json(sess, tic):
     """Structured ExoFOP-TESS JSON novelty check (TOI=0, cTOI=0)."""
     url = f"https://exofop.ipac.caltech.edu/tess/target.php?id={tic}&json"
-    try:
-        r = sess.get(url, timeout=(10, 20))
+
+    def fetch():
+        # One request at a time: simultaneous ones come back as an HTML error page.
+        with _EXOFOP_LOCK:
+            r = sess.get(url, timeout=(10, 30))
         r.raise_for_status()
-        d = r.json()
+        return r.json()
+
+    try:
+        d = _with_retries(fetch, attempts=3, wait=3.0)
         n_toi = len(d.get("tois", []) or [])
         n_ctoi = len(d.get("ctois", []) or [])
         n_tce = len(d.get("tces", []) or [])
@@ -707,70 +868,96 @@ def query_nea_novelty(sess, ra, dec):
     return "CLEAN", True
 
 
-def prefilter_one_candidate(sess, row):
-    """Fast gate: >=1 SPOC 2-min sector and >=2 sectors incl. FFI; Gaia RUWE<2.5 (flag >1.4), NSS==0; SIMBAD clean."""
-    tic = int(row["tic"])
-    sectors, ra, dec, mstatus = query_mast_spoc_sectors(sess, tic)
-    if mstatus != "OK" or len(sectors) < 1 or not (np.isfinite(ra) and np.isfinite(dec)):
-        return None, f"MAST_SECTORS({len(sectors)},{mstatus})"
-    # Sectors with only full-frame-image data can still confirm the transit independently.
-    two_min = {sec for sec, _ in sectors}
-    ffi = {sec: v for sec, v in query_mast_ffi_sectors(sess, tic).items() if sec not in two_min} if USE_FFI else {}
-    if len(two_min) + len(ffi) < 2:
-        return None, f"MAST_SECTORS({len(two_min)}+{len(ffi)}ffi)"
+def prefilter_one_candidate(sess, row, bulk=None):
+    """Fast gate before any light curve is downloaded.
 
-    ruwe, nss, gaia_g, n_bright, nb_str, gaia_df = query_gaia_dr3(sess, ra, dec)
-    # RUWE <= 1.4 is Gaia's usual single-star threshold; 1.4-2.5 may be a wide companion
-    # (planets in binaries are common), so it is flagged, not rejected. Above 2.5, reject.
-    if not np.isfinite(ruwe) or ruwe >= RUWE_REJECT:
-        return None, f"GAIA_RUWE={ruwe:.2f}"
-    if np.isfinite(nss) and nss != 0:
-        return None, f"GAIA_NSS={int(nss)}"
+    Gaia DR3 (RUWE < 2.5, non_single_star == 0, no spectroscopic-binary RV scatter), at
+    least one 2-min SPOC sector and two sectors in all, SIMBAD clean.  ``bulk`` is the
+    output of :func:`bulk_star_prescreen`; with it the Gaia gates cost no request and the
+    42-arcsec neighbour table is fetched only for stars that reach the final stage.
+    A service that does not answer rejects the star under a ``SERVICE_ERROR_KEYS`` reason,
+    which the run reports separately: nothing is treated as clean by default.
+    """
+    tic = int(row["tic"])
+    pre = (bulk or {}).get(tic)
+    gaia_fields, gaia_df, n_bright, nb_str = None, None, np.nan, ""
+    if pre is not None:
+        reason, gaia_fields = gaia_single_star_gate(pre["gaia_row"])
+        if reason:
+            return None, reason
+
+    sectors, ra, dec, mstatus = query_mast_spoc_sectors(sess, tic)
+    if mstatus != "OK":
+        return None, f"MAST_ERR({mstatus})"
+    if len(sectors) < 1 or not (np.isfinite(ra) and np.isfinite(dec)):
+        return None, f"MAST_SECTORS({len(sectors)})"
 
     simbad_str, otype = query_simbad(sess, ra, dec)
+    if simbad_str.startswith("ERR:"):
+        return None, f"SIMBAD_UNAVAILABLE({simbad_str})"
     simbad_clean = not (
         any(bo.lower() == otype.lower() for bo in BAD_SIMBAD_OTYPES)
         or ("EB" in otype)
         or ("SB" in otype)
         or ("TT" in otype)
     )
-    if not simbad_clean:
+    simbad_flag = ""
+    if otype.lower() in SIMBAD_FLAG_ONLY_OTYPES:
+        simbad_flag = f"SIMBAD_TYPE={otype}"
+    elif not simbad_clean:
         return None, f"SIMBAD={otype}"
 
+    if gaia_fields is None:
+        _, _, _, n_bright, nb_str, gaia_df = query_gaia_dr3(sess, ra, dec)
+        if n_bright == -1:
+            return None, f"GAIA_UNAVAILABLE({nb_str})"
+        if gaia_df.empty:
+            return None, "GAIA_RUWE=nan"  # no Gaia DR3 source at all
+        reason, gaia_fields = gaia_single_star_gate(gaia_df.iloc[0], rv_columns=gaia_df.attrs.get("rv_columns", False))
+        if reason:
+            return None, reason
+
+    # Sectors with only full-frame-image data can still confirm the transit independently.
+    two_min = {sec for sec, _ in sectors}
+    ffi = {}
+    if USE_FFI:
+        try:
+            ffi = {sec: v for sec, v in query_mast_ffi_sectors(sess, tic).items() if sec not in two_min}
+        except Exception as e:
+            return None, f"MAST_ERR(ffi:{str(e)[:25]})"
+    if len(two_min) + len(ffi) < 2:
+        return None, f"MAST_SECTORS({len(two_min)}+{len(ffi)}ffi)"
+
     rec = row.to_dict()
+    rec.update(gaia_fields)
+    tic_row = pre["tic_row"] if pre is not None else {}
     rec.update({
         "ra": ra,
         "dec": dec,
         "n_spoc_sectors": len(sectors),
         "spoc_sectors_list": sectors,  # list of (sec, uri) newest first
         "ffi_sectors": ffi,  # {sec: (uri, kind, cadence_s)} for sectors without 2-min data
-        "gaia_ruwe": ruwe,
-        "ruwe_flag": "ELEVATED_RUWE_POSSIBLE_COMPANION" if ruwe > RUWE_CLEAN else "",
-        "gaia_nss": 0 if not np.isfinite(nss) else int(nss),
-        "gaia_gmag": gaia_g,
         "gaia_bright_nb": n_bright,
         "gaia_worst_nb": nb_str,
         "simbad": simbad_str,
         "simbad_otype": otype,
-        "_gaia_df": gaia_df,
+        "simbad_flag": simbad_flag,
+        "tic_contratio": _flt(tic_row.get("contratio")),
+        "tic_lumclass": str(tic_row.get("lumclass") or ""),
+        "_gaia_df": gaia_df,  # None: fetched in the final stage
     })
     return rec, "PREFILTER_PASS"
 
 
 def detrend_transit_masked(t, f, period_d, t0_btjd, dur_d, pts_per_day=720.0):
-    f_norm = f / np.median(f)
-    phase = ((t - t0_btjd + 0.5 * period_d) % period_d) - 0.5 * period_d
-    in_mask = np.abs(phase) <= max(0.75 * dur_d, 0.04)
+    """Normalised flux with the slow trend removed and the transits left in.
 
-    win_cad = int(round(min(1.5, max(0.5, 4.0 * dur_d)) * pts_per_day)) | 1
-    win = min(win_cad, (len(f_norm) // 3) | 1)
-    if win >= 7 and np.sum(~in_mask) > win:
-        f_interp = np.interp(t, t[~in_mask], f_norm[~in_mask])
-        trend = savgol_filter(f_interp, window_length=win, polyorder=2)
-        flux = f_norm / trend
-    else:
-        flux = f_norm
-    return flux
+    The work is done in discovery_pipeline/common/lc_detrend.py.  Same mask and filter as
+    before 2026-12-13; what changed is the bridge across each masked transit, which was a
+    line between two single noisy samples and gave every transit depth a random error of
+    several times the photon noise (numbers in that module).
+    """
+    return lc_detrend.detrend_transit_masked(t, f, period_d, t0_btjd, dur_d, pts_per_day)
 
 
 def _read_lc(sess, uri, kind, cache=None):
@@ -784,7 +971,9 @@ def _read_lc(sess, uri, kind, cache=None):
 
 
 def _read_lc_uncached(sess, uri, kind):
-    raw_bytes = safe_get_bytes(sess, MAST_DL_BASE + uri, connect_timeout=10, read_timeout=20, max_total_sec=35)
+    raw_bytes = _with_retries(
+        lambda: safe_get_bytes(sess, MAST_DL_BASE + uri, connect_timeout=10, read_timeout=20, max_total_sec=35),
+        attempts=2, wait=2.0)
     with fits.open(BytesIO(raw_bytes)) as hdul:
         hdr, hdr1, data = hdul[0].header, hdul[1].header, hdul[1].data
         cols = data.columns.names
@@ -830,7 +1019,8 @@ def download_and_measure_sector(sess, sec, uri, p_d, t0_btjd, dur_d, kind="SPOC"
         crowdsap = 1.0  # not provided by QLP; crowding is covered by the Gaia and TPF gates
     if not (np.isfinite(crowdsap) and crowdsap > 0.80):
         return None, f"CROWDSAP={crowdsap:.3f}"
-    if np.isfinite(rad) and rad >= 1.5:
+    max_rstar = ACTIVE_CUTS.max_sradius if ACTIVE_CUTS.max_sradius is not None else np.inf
+    if np.isfinite(rad) and rad >= max_rstar:
         return None, f"RSTAR={rad:.2f}"
 
     good = np.isfinite(t) & np.isfinite(pdc) & np.isfinite(sap) & (q == 0) & (pdc > 0) & (sap > 0)
@@ -889,8 +1079,9 @@ def download_and_measure_sector(sess, sec, uri, p_d, t0_btjd, dur_d, kind="SPOC"
         s1 = 1.4826 * float(np.median(np.abs(c1[oot_c] - np.median(c1[oot_c])))) / np.sqrt(np.sum(in_c))
         s2 = 1.4826 * float(np.median(np.abs(c2[oot_c] - np.median(c2[oot_c])))) / np.sqrt(np.sum(in_c))
         mom_dr_sig = float(np.hypot(dc1 / s1, dc2 / s2)) if (s1 > 0 and s2 > 0) else np.nan
+        mom_shift_px = float(np.hypot(dc1, dc2))
     else:
-        mom_dr_sig = np.nan
+        mom_dr_sig, mom_shift_px = np.nan, np.nan
 
     tr_idx = np.round((t - t0_btjd) / p_d).astype(int)
     n_transits = len(np.unique(tr_idx[in_tr]))
@@ -916,19 +1107,33 @@ def download_and_measure_sector(sess, sec, uri, p_d, t0_btjd, dur_d, kind="SPOC"
         "sap_snr": sap_snr,
         "bkg_sig": bkg_sig,
         "mom_dr_sig": mom_dr_sig,
+        "mom_shift_px": mom_shift_px,
         "_data": (t, flux, sap_flux, bkg, bad),
     }, "OK"
 
 
-def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
-    """Require >=2 independent confirming sectors (SNR>=4): up to 4 SPOC 2-min sectors plus
-    up to 4 full-frame-image sectors (TESS-SPOC, else QLP) for sectors without 2-min data."""
+def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4, return_failed=False):
+    """Confirm the signal in >= 2 independent sectors and run the light-curve tests.
+
+    Uses up to 4 SPOC 2-min sectors plus up to 4 full-frame-image sectors (TESS-SPOC,
+    else QLP) for sectors without 2-min data.  Returns ``(candidate, "MULTISEC_PASS")`` or
+    ``(None, first failed test)``.  Every test is evaluated even after one has failed and
+    the candidate's ``fail_reasons`` lists them all; with ``return_failed`` a failing
+    candidate is returned too, which is how ``tools/benchmark_lightcurve_stage.py``
+    measures each test against confirmed planets and known false positives.
+    """
     p_d = float(rec["tce_period"])
     t0 = float(rec["tce_time0bt"])
     dur_hr = float(rec["tce_duration_hr"])
     dur_d = dur_hr / 24.0
 
-    sec_list = [(sec, uri, "SPOC") for sec, uri in rec["spoc_sectors_list"][:max_sectors_dl]]
+    # The TCE's own sectors pin the ephemeris, so up to two of them are always used; the
+    # rest are the newest ones, which give the longest baseline.
+    spoc = list(rec["spoc_sectors_list"])
+    s_lo, s_hi = _flt(rec.get("ms_s_start")), _flt(rec.get("ms_s_end"))
+    anchors = [x for x in spoc if np.isfinite(s_lo) and np.isfinite(s_hi) and s_lo <= x[0] <= s_hi][:2]
+    others = [x for x in spoc if x not in anchors][:max(max_sectors_dl - len(anchors), 0)]
+    sec_list = [(sec, uri, "SPOC") for sec, uri in sorted(anchors + others, key=lambda x: x[0], reverse=True)]
     ffi = rec.get("ffi_sectors") or {}
     sec_list += [(sec, ffi[sec][0], ffi[sec][1]) for sec in sorted(ffi, reverse=True)[:max_ffi_dl]]
     cache = {}
@@ -936,27 +1141,51 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
     if not (np.isfinite(p_err) and p_err > 0):
         p_err = 1e-4 * p_d  # typical single-sector SPOC precision
     p_err = max(p_err, 1e-5 * p_d)
+    # A sector confirms the signal with SNR >= 4 and at least half the catalogued depth
+    # (150 ppm is enough for deeper signals).
+    tce_depth = _flt(rec.get("tce_depth_ppm"))
+    min_sec_depth = min(150.0, 0.5 * tce_depth) if np.isfinite(tce_depth) and tce_depth > 0 else 150.0
 
     sec_results = []
-    spoc_crowding = []
+    crowding, spoc_crowding = [], []
+    n_dl_err = 0
     for sec, uri, kind in sec_list:
         sres, status = download_and_measure_sector(sess, sec, uri, p_d, t0, dur_d, kind=kind, cache=cache)
-        if kind == "SPOC" and isinstance(status, str) and status.startswith("CROWDSAP="):
-            spoc_crowding.append(_flt(status.split("=", 1)[1]))
+        if isinstance(status, str) and status.startswith("CROWDSAP="):
+            crowding.append(_flt(status.split("=", 1)[1]))
+            if kind == "SPOC":
+                spoc_crowding.append(crowding[-1])
+        if isinstance(status, str) and status.startswith("DL_ERR"):
+            n_dl_err += 1
         if sres is None:
             continue
-        # Far from the TCE epoch the ephemeris error can exceed the transit duration:
-        # search a window bounded by 3x the period error, with a stricter SNR bar.
+        # The catalogued ephemeris drifts off the transit with every orbit away from the
+        # sectors it was fitted to.  Outside those sectors, look for the transit near the
+        # predicted time:
+        #  * a sector that does not confirm is searched over 3x the period error (at least
+        #    one duration), with a stricter SNR bar;
+        #  * a sector that does confirm is usually still a little off, which makes the
+        #    transit look shallower there (most "depth differs between sectors" and
+        #    "odd and even transits differ" verdicts on confirmed planets were this), so
+        #    it is re-centred within one duration when that gains at least 1 in SNR.
+        # The refit below then puts all sectors on one linear ephemeris.
         n_cyc = abs(sres["n_cycle"])
-        window = min(3.0 * n_cyc * p_err, 0.5 * p_d - 2.0 * dur_d)
-        if window > 0.25 * dur_d and not (sres["pdc_snr"] >= 4.0 and sres["pdc_depth_ppm"] >= 150.0):
+        confirms = sres["pdc_snr"] >= 4.0 and sres["pdc_depth_ppm"] >= min_sec_depth
+        in_tce_span = bool(np.isfinite(s_lo) and np.isfinite(s_hi) and s_lo <= sec <= s_hi)
+        room = 0.5 * p_d - 2.0 * dur_d
+        if confirms:
+            window = 0.0 if in_tce_span else min(dur_d, room)
+            step = dur_d / 8.0
+        else:
+            window = min(3.0 * n_cyc * p_err if in_tce_span else max(3.0 * n_cyc * p_err, dur_d), room)
             step = max(dur_d / 6.0, 2.0 * window / 120.0)
+        if window > 0.25 * dur_d:
             best = None
             for sh in np.arange(-window, window + 1e-12, step):
                 r2, _ = download_and_measure_sector(sess, sec, uri, p_d, t0 + sh, dur_d, kind=kind, cache=cache)
                 if r2 is not None and (best is None or r2["pdc_snr"] > best["pdc_snr"]):
                     best = r2
-            if best is not None and best["pdc_snr"] >= 6.0:
+            if best is not None and best["pdc_snr"] >= (sres["pdc_snr"] + 1.0 if confirms else 6.0):
                 best["shifted"] = True
                 sres = best
         sec_results.append(sres)
@@ -966,44 +1195,57 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
     # 0.8% "transits", SPOC CROWDSAP 0.49-0.61).
     if spoc_crowding and any(s.get("kind") == "QLP" for s in sec_results):
         return None, f"CROWDED_FIELD(SPOC CROWDSAP={min(spoc_crowding):.2f})"
-
-    if len(sec_results) < 2:
-        return None, f"FEW_CLEAN_SECTORS({len(sec_results)})"
+    # Too few sectors left because the aperture is crowded: say so.
+    if len(sec_results) < 2 and crowding and len(sec_results) + len(crowding) >= 2:
+        return None, f"CROWDED_FIELD(CROWDSAP={min(crowding):.2f} in {len(crowding)} sectors)"
 
     # Confirming sectors: SNR >= 4.0 and positive depth
-    confirming = [s for s in sec_results if s["pdc_snr"] >= 4.0 and s["pdc_depth_ppm"] >= 150.0]
+    confirming = [s for s in sec_results if s["pdc_snr"] >= 4.0 and s["pdc_depth_ppm"] >= min_sec_depth]
+    if len(confirming) < 2 and n_dl_err:
+        # Not a verdict on the star: light curves that could have confirmed it never arrived.
+        return None, f"LC_DOWNLOAD_FAILED({n_dl_err} of {len(sec_list)} light curves)"
+    if len(sec_results) < 2:
+        return None, f"FEW_CLEAN_SECTORS({len(sec_results)})"
     if len(confirming) < 2:
         snrs = ",".join(f"S{s['sector']}:{s['pdc_snr']:.1f}" for s in sec_results)
         return None, f"NOT_2SEC_CONFIRMED({snrs})"
 
-    # Depth consistency across confirming sectors (ratio max/min < 2.5)
-    c_deps = [s["pdc_depth_ppm"] for s in confirming]
-    depth_ratio_secs = max(c_deps) / max(min(c_deps), 1.0)
-    if depth_ratio_secs > 2.5:
-        return None, f"SEC_DEPTH_MISMATCH(r={depth_ratio_secs:.2f})"
-
     # Refit a linear ephemeris from the per-sector transit times, then re-measure every
-    # confirming sector on it so the stitched light curve is aligned.
+    # confirming sector on it so the stitched light curve is aligned.  A sector whose
+    # searched epoch does not fit one period with the others was a noise peak, not the
+    # transit: it is dropped (it no longer confirms) instead of condemning the star.
     ephem_shifted = any(s.get("shifted") for s in confirming)
+    n_ephem_dropped = 0
     if ephem_shifted:
-        n = np.array([s["n_cycle"] for s in confirming], dtype=float)
-        tm = np.array([s["t0_used"] + s["n_cycle"] * p_d for s in confirming], dtype=float)
-        A = np.vstack([np.ones_like(n), n]).T
-        (t0_new, p_new), *_ = np.linalg.lstsq(A, tm, rcond=None)
-        resid = tm - (t0_new + p_new * n)
-        if len(confirming) >= 3 and np.max(np.abs(resid)) > 0.5 * dur_d:
-            return None, f"EPHEM_INCONSISTENT(max_resid={np.max(np.abs(resid)) * 24:.1f}h)"
+        while True:
+            n = np.array([s["n_cycle"] for s in confirming], dtype=float)
+            tm = np.array([s["t0_used"] + s["n_cycle"] * p_d for s in confirming], dtype=float)
+            A = np.vstack([np.ones_like(n), n]).T
+            (t0_new, p_new), *_ = np.linalg.lstsq(A, tm, rcond=None)
+            resid = np.abs(tm - (t0_new + p_new * n))
+            shifted_idx = [i for i, s_ in enumerate(confirming) if s_.get("shifted")]
+            if len(confirming) >= 3 and np.max(resid) > 0.5 * dur_d and shifted_idx:
+                worst = max(shifted_idx, key=lambda i: resid[i])
+                confirming = confirming[:worst] + confirming[worst + 1:]
+                n_ephem_dropped += 1
+                continue
+            break
+        if len(confirming) < 2:
+            return None, f"EPHEM_INCONSISTENT({n_ephem_dropped} sectors dropped)"
         if abs(p_new / p_d - 1.0) > 0.01:
             return None, f"EPHEM_JUMP(P {p_d:.5f}->{p_new:.5f})"
-        p_d, t0 = float(p_new), float(t0_new)
-        remeasured = []
-        for s0 in confirming:
-            r2, _ = download_and_measure_sector(sess, s0["sector"], s0["uri"], p_d, t0, dur_d, kind=s0["kind"], cache=cache)
-            if r2 is not None and r2["pdc_snr"] >= 4.0:
-                remeasured.append(r2)
-        if len(remeasured) < 2:
-            return None, "EPHEM_REFIT_LOST"
-        confirming = remeasured
+        if any(s_.get("shifted") for s_ in confirming):
+            p_d, t0 = float(p_new), float(t0_new)
+            remeasured = []
+            for s0 in confirming:
+                r2, _ = download_and_measure_sector(sess, s0["sector"], s0["uri"], p_d, t0, dur_d, kind=s0["kind"], cache=cache)
+                if r2 is not None and r2["pdc_snr"] >= 4.0:
+                    remeasured.append(r2)
+            if len(remeasured) < 2:
+                return None, "EPHEM_REFIT_LOST"
+            confirming = remeasured
+        else:
+            ephem_shifted = False
 
     # Combine all confirming sectors into stitched light curve
     t_all = np.concatenate([s["_data"][0] for s in confirming])
@@ -1020,19 +1262,42 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
     if n_in < 15 or np.sum(oot) < 80:
         return None, "STITCH_FEW_PTS"
 
+    # From here on every test is evaluated; the failures are collected, not returned at
+    # once.  Tests in WARN_ONLY_TESTS are reported but do not reject.
+    fails, warns = [], []
+    if rec.get("simbad_flag"):
+        warns.append(rec["simbad_flag"])
+
+    def verdict(name, text):
+        (warns if name in WARN_ONLY_TESTS else fails).append(text)
+
     oot_med = float(np.median(f_all[oot]))
     oot_sig = 1.4826 * float(np.median(np.abs(f_all[oot] - oot_med)))
     pdc_depth = float(oot_med - np.mean(f_all[in_tr]))
     pdc_depth_ppm = pdc_depth * 1e6
     pdc_snr = pdc_depth / (oot_sig / np.sqrt(n_in)) if oot_sig > 0 else 0.0
 
-    if not (200.0 <= pdc_depth_ppm <= 25000.0):
-        return None, f"STITCH_DEPTH={pdc_depth_ppm:.0f}"
+    min_depth = ACTIVE_CUTS.min_depth_ppm if ACTIVE_CUTS.min_depth_ppm is not None else 0.0
+    max_depth = ACTIVE_CUTS.max_depth_ppm if ACTIVE_CUTS.max_depth_ppm is not None else np.inf
+    if not (min_depth <= pdc_depth_ppm <= max_depth):
+        fails.append(f"STITCH_DEPTH={pdc_depth_ppm:.0f}")
     if len({s["cadence_s"] // 10 for s in confirming}) > 1:
         # Mixed cadences: pooled point scatter is meaningless, combine per-sector SNRs instead.
         pdc_snr = float(np.sqrt(np.sum([s["pdc_snr"] ** 2 for s in confirming])))
-    if pdc_snr < 9.0:
-        return None, f"STITCH_SNR={pdc_snr:.1f}"
+    min_stitch_snr = min(9.0, ACTIVE_CUTS.min_snr) if ACTIVE_CUTS.min_snr is not None else 9.0
+    if pdc_snr < min_stitch_snr:
+        fails.append(f"STITCH_SNR={pdc_snr:.1f}")
+
+    # Depth consistency across confirming sectors (deepest against shallowest)
+    deps = np.array([s["pdc_depth_ppm"] for s in confirming], dtype=float)
+    errs = np.array([s["pdc_depth_ppm"] / max(s["pdc_snr"], 1e-9) for s in confirming], dtype=float)
+    i_hi, i_lo = int(np.argmax(deps)), int(np.argmin(deps))
+    depth_ratio_secs = float(deps[i_hi] / max(deps[i_lo], 1.0))
+    depth_diff_sig = float((deps[i_hi] - deps[i_lo]) / max(np.hypot(errs[i_hi], errs[i_lo]), 1e-9))
+    if depth_ratio_secs >= SEC_DEPTH_EXTREME_RATIO and depth_diff_sig >= 5.0:
+        fails.append(f"SEC_DEPTH_EXTREME(r={depth_ratio_secs:.2f},{depth_diff_sig:.1f}sig)")
+    elif depth_ratio_secs > SEC_DEPTH_MAX_RATIO:
+        verdict("SEC_DEPTH_MISMATCH", f"SEC_DEPTH_MISMATCH(r={depth_ratio_secs:.2f},{depth_diff_sig:.1f}sig)")
 
     # Stellar parameters from best confirming sector FITS header (fallback TCE CSV)
     # TPF difference imaging needs a 2-min SPOC sector; prefer the best of those.
@@ -1041,22 +1306,35 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
     tmag = best_s["tmag"]
     teff = best_s["teff"] if np.isfinite(best_s["teff"]) else _flt(rec.get("tce_steff"))
     rad = best_s["rad"] if np.isfinite(best_s["rad"]) else _flt(rec.get("tce_sradius"))
+    # SPOC falls back to the Sun's temperature and radius when the TIC has none.  The planet
+    # radius and the duration test then rest on a guess.  (TIC 30733969: a "16 Re" dip on a
+    # star 1.7 kpc away, which at its brightness is larger than the Sun, so the companion is
+    # the size of a small star.)
+    if teff == 5780.0 and rad == 1.0:
+        warns.append("STAR_PARAMS_ASSUMED(solar)")
     crowdsap = float(np.mean([s["crowdsap"] for s in confirming]))
-    # A transit cannot outlast a central crossing of its host; a much longer one is
-    # an eclipse of some larger star blended in.
-    t14_max = eb_guards.max_transit_duration_hr(p_d, rad)
-    if np.isfinite(t14_max) and dur_d * 24.0 > 2.0 * t14_max:
-        return None, f"DURATION_TOO_LONG({dur_d * 24.0:.2f}h vs max {t14_max:.2f}h for R*={rad:.2f})"
+    # A transit cannot outlast a central crossing of its host (a much longer one is an
+    # eclipse of some larger star blended in), and one far shorter is a grazing eclipse.
+    # Without duration limits in the cuts, only 2x the central duration is rejected.
+    dur_reason = eb_guards.duration_reject_reason(
+        dur_d * 24.0, p_d, rad,
+        lo=ACTIVE_CUTS.min_duration_ratio if ACTIVE_CUTS.min_duration_ratio is not None else 0.0,
+        hi=ACTIVE_CUTS.max_duration_ratio if ACTIVE_CUTS.max_duration_ratio is not None else 2.0)
+    if dur_reason:
+        fails.append(dur_reason)
+    dur_ratio = eb_guards.duration_ratio(dur_d * 24.0, p_d, rad)
 
-    rp_rearth = float(rad * np.sqrt(pdc_depth) * 109.076) if np.isfinite(rad) else _flt(rec.get("tce_prad"))
-    if np.isfinite(rp_rearth) and not (0.5 < rp_rearth < 14.0):
-        return None, f"RP={rp_rearth:.1f}Re"
+    rp_rearth = float(rad * np.sqrt(max(pdc_depth, 0.0)) * 109.076) if np.isfinite(rad) else _flt(rec.get("tce_prad"))
+    min_rp = ACTIVE_CUTS.min_prad if ACTIVE_CUTS.min_prad is not None else 0.0
+    max_rp = ACTIVE_CUTS.max_prad if ACTIVE_CUTS.max_prad is not None else np.inf
+    if np.isfinite(rp_rearth) and not (min_rp < rp_rearth < max_rp):
+        fails.append(f"RP={rp_rearth:.1f}Re")
 
     # V-shape check
     core_tr = (~bad_all) & (np.abs(phase) <= 0.18 * dur_d)
     v_ratio = float(oot_med - np.mean(f_all[core_tr])) / pdc_depth if (np.sum(core_tr) >= 5 and pdc_depth > 0) else 1.0
     if v_ratio > 1.55:
-        return None, f"VSHAPE={v_ratio:.2f}"
+        fails.append(f"VSHAPE={v_ratio:.2f}")
 
     # Anti-flare / spot-bump guard immediately outside transit (kills V* MX Lup / L 415-204 artifacts!)
     # Per sector, so noisy FFI sectors are judged against their own scatter (a 99th
@@ -1069,7 +1347,8 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
             base_s = float(np.median(f_s[(~bad_s) & (np.abs(ph_s) > 1.2 * dur_d)]))
             up_p99 = float(np.percentile(f_s[near_s] - base_s, 99))
             if up_p99 > max(1.5 * pdc_depth, 4.0 * s_c["oot_sig"], 0.003):
-                return None, f"FLARE_NEAR(S{s_c['sector']},{up_p99*1e6:.0f}ppm)"
+                fails.append(f"FLARE_NEAR(S{s_c['sector']},{up_p99*1e6:.0f}ppm)")
+                break
 
     # SAP/PDC consistency
     sap_med = float(np.median(sap_all[oot]))
@@ -1078,19 +1357,22 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
     sap_depth_sig = sap_depth / (sap_sig / np.sqrt(n_in)) if sap_sig > 0 else 0.0
     sap_pdc_ratio = sap_depth / pdc_depth if pdc_depth > 0 else 0.0
     if sap_depth_sig < 4.0 or not (0.45 <= sap_pdc_ratio <= 1.85):
-        return None, f"SAP_MISMATCH(sig={sap_depth_sig:.1f},r={sap_pdc_ratio:.2f})"
+        fails.append(f"SAP_MISMATCH(sig={sap_depth_sig:.1f},r={sap_pdc_ratio:.2f})")
 
-    # Background check (require |bkg_sig| < 3.0 in confirming sectors)
+    # Background level in transit against out of transit (median over the sectors)
     bkg_sigs = [s["bkg_sig"] for s in confirming if np.isfinite(s["bkg_sig"])]
     med_bkg_sig = float(np.median(bkg_sigs)) if bkg_sigs else np.nan
-    if not np.isfinite(med_bkg_sig) or abs(med_bkg_sig) >= 3.0:
-        return None, f"BKG_SIG={med_bkg_sig:+.2f}"
+    if np.isfinite(med_bkg_sig) and abs(med_bkg_sig) >= BKG_EXTREME_SIGMA:
+        fails.append(f"BKG_EXTREME={med_bkg_sig:+.1f}")
+    elif not np.isfinite(med_bkg_sig) or abs(med_bkg_sig) >= BKG_MAX_SIGMA:
+        verdict("BKG_SIG", f"BKG_SIG={med_bkg_sig:+.2f}")
 
     # Odd vs Even across stitched sectors
     tr_idx = np.round((t_all - t0) / p_d).astype(int)
     in_odd = in_tr & ((tr_idx % 2) != 0)
     in_even = in_tr & ((tr_idx % 2) == 0)
     n_transits_total = len(np.unique(tr_idx[in_tr]))
+    n_odd_tr, n_even_tr = len(np.unique(tr_idx[in_odd])), len(np.unique(tr_idx[in_even]))
     if np.sum(in_odd) >= 6 and np.sum(in_even) >= 6:
         d_odd = float(oot_med - np.mean(f_all[in_odd]))
         d_even = float(oot_med - np.mean(f_all[in_even]))
@@ -1105,36 +1387,60 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
     # Jupiters 9-13 sigma. Per-transit: 9 confirmed planets 0.1-2.5 sigma, that EB 6.6.
     oe = eb_guards.odd_even_test(t_all, f_all, p_d, t0, dur_d, good=~bad_all)
     if np.isfinite(oe.sig) and oe.sig >= 4.0 and oe.frac >= 0.05:
-        return None, f"ODD_EVEN(sig={oe.sig:.1f},frac={oe.frac:.2f},per-transit)"
-    # The per-transit test has little power when single transits are faint; a large
-    # difference that the stitched statistic also finds strongly is rejected too (no
-    # confirmed planet among 61 has >= 5 sigma with a >= 25% difference).
-    if np.isfinite(odd_even_sig) and odd_even_sig >= 5.0 and odd_even_frac >= 0.25:
-        return None, f"ODD_EVEN(sig={odd_even_sig:.1f},frac={odd_even_frac:.2f})"
+        fails.append(f"ODD_EVEN(sig={oe.sig:.1f},frac={oe.frac:.2f},per-transit)")
+    # Odd/even timing: twin stars on a slightly eccentric orbit, found at half their period,
+    # have equal depths and an empty phase-0.5 window; only their mid-times alternate.
+    oet = eb_guards.odd_even_timing_test(t_all, f_all, p_d, t0, dur_d, good=~bad_all)
+    if (np.isfinite(oet.sig) and oet.sig >= ODD_EVEN_TIMING_SIGMA
+            and abs(oet.offset_min) >= max(1.0, ODD_EVEN_TIMING_MIN_FRAC * dur_d * 1440.0)):
+        fails.append(f"ODD_EVEN_TIMING(dt={oet.offset_min:+.1f}min,sig={oet.sig:.1f},"
+                     f"{oet.n_odd}/{oet.n_even} transits)")
+    # The per-transit test has little power when single transits are faint, so a large
+    # difference in the stitched statistic is reported as well.
+    if np.isfinite(odd_even_sig) and odd_even_sig >= 5.0 and odd_even_frac >= ODD_EVEN_ALIAS_FRAC:
+        # One parity carries (almost) the whole dip: the true period is 2 P, or the "transits"
+        # are unrelated single events.
+        fails.append(f"ODD_EVEN_ALIAS(sig={odd_even_sig:.1f},frac={odd_even_frac:.2f},{n_odd_tr}/{n_even_tr} transits)")
+    elif np.isfinite(odd_even_sig) and odd_even_sig >= 5.0 and odd_even_frac >= 0.25:
+        verdict("ODD_EVEN_STITCHED",
+                f"ODD_EVEN_STITCHED(sig={odd_even_sig:.1f},frac={odd_even_frac:.2f},{n_odd_tr}/{n_even_tr} transits)")
 
     # Phase-0.5 secondary eclipse (and strong negative sinusoidal anti-dip) check
     phase_sec = ((t_all - (t0 + 0.5 * p_d) + 0.5 * p_d) % p_d) - 0.5 * p_d
     in_sec = (~bad_all) & (np.abs(phase_sec) <= 0.45 * dur_d)
+    sec_depth = np.nan
     if np.sum(in_sec) >= 10:
         sec_depth = float(oot_med - np.mean(f_all[in_sec]))
         sec_snr = sec_depth / (oot_sig / np.sqrt(np.sum(in_sec)))
         sec_ratio = sec_depth / pdc_depth if pdc_depth > 0 else 0.0
         if (sec_snr >= 3.5 and sec_ratio >= 0.25) or sec_snr <= -5.0:
-            return None, f"SECONDARY(snr={sec_snr:.1f},r={sec_ratio:.2f})"
+            fails.append(f"SECONDARY(snr={sec_snr:.1f},r={sec_ratio:.2f})")
     else:
         sec_snr, sec_ratio = np.nan, np.nan
 
-    # Whole-orbit secondary search (eccentric EBs put the second eclipse away from phase 0.5)
+    # Whole-orbit secondary search (eccentric EBs put the second eclipse away from phase
+    # 0.5).  The dip must recur from orbit to orbit, and it counts against the signal when
+    # it is 10% of the primary or deeper than any occultation the planet could produce.
     scan = eb_guards.scan_secondary_eclipse(t_all, f_all, p_d, t0, dur_d, pdc_depth, good=~bad_all)
-    scan_reason = eb_guards.secondary_reject_reason(scan)
+    recur = eb_guards.secondary_recurrence(t_all, f_all, p_d, t0, dur_d, scan, good=~bad_all)
+    max_occ_ppm = eb_guards.max_occultation_ppm(pdc_depth_ppm, p_d, rad, teff)
+    scan_reason = eb_guards.secondary_verdict(scan, recur, max_occ_ppm)
     if scan_reason:
-        return None, scan_reason
+        fails.append(scan_reason)
+    # Uniqueness: one isolated event elsewhere that rivals the transit (see EXTREME_GUARDS_NOTE).
+    lone_reason = eb_guards.lone_event_verdict(scan, recur)
+    if lone_reason:
+        fails.append(lone_reason)
 
-    # Moment centroid check
+    # Moment centroid: how far the flux-weighted centroid moves in transit, in sigma and
+    # as the distance of the varying source from the photocentre (shift / depth).
     mom_sigs = [s["mom_dr_sig"] for s in confirming if np.isfinite(s["mom_dr_sig"])]
     med_mom_sig = float(np.median(mom_sigs)) if mom_sigs else np.nan
-    if np.isfinite(med_mom_sig) and med_mom_sig >= 4.5:
-        return None, f"MOM_CENTR={med_mom_sig:.1f}s"
+    mom_offs = [s["mom_shift_px"] / (s["pdc_depth_ppm"] * 1e-6) for s in confirming
+                if np.isfinite(s.get("mom_shift_px", np.nan)) and s["pdc_depth_ppm"] > 0]
+    mom_offset_px = float(np.median(mom_offs)) if mom_offs else np.nan
+    if np.isfinite(med_mom_sig) and med_mom_sig >= MOM_MIN_SIGMA:
+        verdict("MOM_CENTR", f"MOM_CENTR={med_mom_sig:.1f}s({mom_offset_px:.2f}px from photocentre)")
 
     sec_summary = "; ".join(
         f"S{s['sector']}{'' if s.get('kind') == 'SPOC' else '/' + s.get('kind', '?')}:"
@@ -1151,6 +1457,8 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
         "tpf_sector_confirming": bool(spoc_conf),
         "n_confirming_sectors": len(confirming),
         "confirming_sectors": sec_summary,
+        "fail_reasons": " | ".join(fails),
+        "warnings": " | ".join(warns),
         "ra": rec["ra"],
         "dec": rec["dec"],
         "tmag": tmag,
@@ -1160,11 +1468,19 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
         "period_d": p_d,
         "epoch_btjd": t0,
         "ephemeris_refit": ephem_shifted,
+        "ephem_sectors_dropped": n_ephem_dropped,
         "duration_hr": dur_hr,
+        "duration_ratio": dur_ratio,
         "n_transits_stitched": n_transits_total,
+        "n_odd_even_transits": f"{n_odd_tr}/{n_even_tr}",
         "tce_model_snr": float(rec["tce_model_snr"]),
+        "tce_depth_ppm": tce_depth,
+        "tce_prad": _flt(rec.get("tce_prad")),
+        "tce_impact": _flt(rec.get("tce_impact")),
         "pdc_depth_ppm": pdc_depth_ppm,
         "pdc_snr": pdc_snr,
+        "sec_depth_ratio": depth_ratio_secs,
+        "sec_depth_diff_sig": depth_diff_sig,
         "sap_depth_ppm": sap_depth * 1e6,
         "sap_depth_sig": sap_depth_sig,
         "sap_pdc_ratio": sap_pdc_ratio,
@@ -1175,17 +1491,37 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
         "oe_transit_sig": oe.sig,
         "oe_transit_frac": oe.frac,
         "oe_n_odd_even": f"{oe.n_odd}/{oe.n_even}",
+        "oe_timing_min": oet.offset_min,
+        "oe_timing_sig": oet.sig,
+        "oe_timing_n": f"{oet.n_odd}/{oet.n_even}",
         "sec_snr": sec_snr,
         "sec_ratio": sec_ratio,
+        "sec_depth_ppm": sec_depth * 1e6,
         "sec_any_phase": scan.phase,
         "sec_any_snr": scan.snr,
         "sec_any_ratio": scan.ratio,
+        "sec_any_depth_ppm": scan.depth * 1e6,
+        "sec_any_orbits": f"{recur.n_orbits_dip}/{recur.n_orbits}",
+        "sec_any_recurs": recur.recurs,
+        "sec_any_snr_loo": recur.snr_without_deepest,
+        "max_occultation_ppm": max_occ_ppm,
         "bkg_sig": med_bkg_sig,
         "mom_dr_sig": med_mom_sig,
+        "mom_offset_px": mom_offset_px,
+        "gaia_source_id": rec.get("gaia_source_id", ""),
         "gaia_ruwe": rec["gaia_ruwe"],
         "ruwe_flag": rec.get("ruwe_flag", ""),
         "gaia_nss": rec["gaia_nss"],
         "gaia_gmag": rec["gaia_gmag"],
+        "gaia_rv_status": rec.get("gaia_rv_status", "UNVERIFIED"),
+        "gaia_rv_detail": rec.get("gaia_rv_detail", ""),
+        "gaia_dist_pc": rec.get("gaia_dist_pc", np.nan),
+        "gaia_bp_rp": rec.get("gaia_bp_rp", np.nan),
+        "cmd_excess_mag": rec.get("cmd_excess_mag", np.nan),
+        "cmd_excess_sigma": rec.get("cmd_excess_sigma", np.nan),
+        "cmd_flag": rec.get("cmd_flag", ""),
+        "tic_contratio": rec.get("tic_contratio", np.nan),
+        "tic_lumclass": rec.get("tic_lumclass", ""),
         "gaia_bright_nb": rec["gaia_bright_nb"],
         "gaia_worst_nb": rec["gaia_worst_nb"],
         "simbad": rec["simbad"],
@@ -1195,7 +1531,25 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4):
         "_confirming": confirming,
         "_gaia_df": rec["_gaia_df"],
     }
-    return cand, "MULTISEC_PASS"
+    if not fails:
+        return cand, "MULTISEC_PASS"
+    return (cand if return_failed else None), fails[0]
+
+
+def vet_with_log(sess, rec):
+    """Light-curve vetting of one star, plus its row for lightcurve_results.csv.
+
+    The row holds every measurement and the full list of failed tests, so a threshold can
+    be re-examined afterwards without downloading the light curves again.  The candidate
+    (with its arrays) is returned only when it passed.
+    """
+    cand, reason = vet_multisector_candidate(sess, rec, return_failed=True)
+    row = {"tic": int(rec["tic"]), "result": reason}
+    if cand is not None:
+        row.update({k: v for k, v in cand.items() if not k.startswith("_")})
+        if cand["fail_reasons"]:
+            cand = None
+    return cand, reason, row
 
 
 def compute_tpf_diff(sess, lc_uri, cand):
@@ -1203,7 +1557,9 @@ def compute_tpf_diff(sess, lc_uri, cand):
     tp_uri = lc_uri.replace("_lc.fits", "_tp.fits")
     tp_url = MAST_DL_BASE + tp_uri
     try:
-        raw_bytes = safe_get_bytes(sess, tp_url, connect_timeout=10, read_timeout=20, max_total_sec=40)
+        raw_bytes = _with_retries(
+            lambda: safe_get_bytes(sess, tp_url, connect_timeout=10, read_timeout=20, max_total_sec=40),
+            attempts=2, wait=3.0)
         with fits.open(BytesIO(raw_bytes)) as hdul:
             data = hdul[1].data
             t = np.array(data["TIME"], dtype=float)
@@ -1456,7 +1812,12 @@ def make_standalone_tpf_plot(cand, tpf_res, gaia_df, out_path):
 
 def main():
     parser = argparse.ArgumentParser(description="Wave 3 Angle A: Multi-Sector SPOC TCE Rescue")
-    parser.add_argument("--max-files", type=int, default=24, help="Newest/widest multi-sector SPOC TCE CSVs to load")
+    parser.add_argument("--max-files", type=int, default=0,
+                        help="Hunt only the N newest/widest multi-sector tables (0 = all); the rest stay as context")
+    parser.add_argument("--legacy-cuts", action="store_true",
+                        help="Use the catalog cuts of the sweeps up to 2026-12-08 (keeps 53%% of confirmed planets)")
+    parser.add_argument("--allow-missing-tables", action="store_true",
+                        help="Go on when a SPOC TCE table cannot be downloaded (default: stop)")
     parser.add_argument("--max-candidates", type=int, default=200, help="Top N unpromoted multi-sector TCEs to prefilter & vet")
     parser.add_argument("--max-workers", type=int, default=MAX_WORKERS, help="Parallel threads for MAST/Gaia/SIMBAD")
     parser.add_argument("--refresh-catalog", action="store_true", help="Re-download multi-sector TCE CSVs & rebuild shortlist")
@@ -1465,18 +1826,29 @@ def main():
         help="e.g. 100-109: hunt the newest SINGLE-sector TCE tables in this range instead, using the "
              "multi-sector releases only as eclipsing-binary sibling context",
     )
+    parser.add_argument("--all-tables", action="store_true",
+                        help="Hunt every single- and multi-sector table in one run (each star is vetted once)")
+    parser.add_argument("--catalog-only", action="store_true", help="Stop after writing the shortlist")
+    parser.add_argument("--only-tics", default="",
+                        help="Comma-separated TIC IDs, or a file with one per line: vet only these shortlisted stars")
     parser.add_argument("--no-ffi", action="store_true", help="Only use 2-min SPOC light curves for confirmation")
     args = parser.parse_args()
-    global USE_FFI
+    global USE_FFI, ACTIVE_CUTS
     USE_FFI = not args.no_ffi
-    mode_tag = f"single{args.single_sector_range}" if args.single_sector_range else "multi"
-    version = f"{SHORTLIST_VERSION}:{mode_tag}"
+    if args.all_tables and args.single_sector_range:
+        parser.error("--all-tables and --single-sector-range exclude each other")
+    mode_tag = "all" if args.all_tables else (
+        f"single{args.single_sector_range}" if args.single_sector_range else f"multi{args.max_files}")
+    cuts = tce_cuts.LEGACY_CUTS if args.legacy_cuts else CATALOG_CUTS
+    ACTIVE_CUTS = cuts
+    version = f"{SHORTLIST_VERSION}:{mode_tag}:{'legacy' if args.legacy_cuts else 'default'}"
 
     t_start = time.time()
     sess = make_session(pool_size=args.max_workers + 6)
 
     shortlist_csv = os.path.join(
-        OUT_DIR, "multisector_tce_shortlist.csv" if not args.single_sector_range else "single_sector_tce_shortlist.csv"
+        OUT_DIR, "all_tables_tce_shortlist.csv" if args.all_tables else (
+            "multisector_tce_shortlist.csv" if not args.single_sector_range else "single_sector_tce_shortlist.csv")
     )
     cached_ok = False
     if (not args.refresh_catalog) and os.path.exists(shortlist_csv) and os.path.getsize(shortlist_csv) > 500:
@@ -1492,15 +1864,24 @@ def main():
         print(f"[1-3/6] Loaded {len(tce_df)} cached multi-sector DV-clean TCEs from {shortlist_csv}", flush=True)
     else:
         known_tics = fetch_known_exofop_tics(sess)
-        multi = discover_multisector_tce_csvs(sess, max_files=args.max_files)
-        if args.single_sector_range:
+        single, multi = discover_tce_tables(sess)
+        if args.all_tables:
+            selected = single + multi
+        elif args.single_sector_range:
             lo, hi = (int(x) for x in args.single_sector_range.split("-"))
-            selected, context = discover_single_sector_tce_csvs(sess, lo, hi), multi
+            selected = [e for e in single if lo <= e[2] <= hi]
         else:
-            selected, context = multi, []
+            selected = multi[:args.max_files] if args.max_files > 0 else multi
         if not selected:
-            raise RuntimeError("No SPOC TCE CSVs discovered at MAST!")
-        tce_df, stats = load_and_filter_multisector_tces(sess, selected, known_tics, context_csvs=context)
+            raise RuntimeError("No SPOC TCE tables match the requested sectors!")
+        # Every other table is context: a deep eclipse or an off-target centroid seen in
+        # any sector counts against a signal, whichever table it is hunted in.
+        context = [e for e in single + multi if e not in selected]
+        print(f"    Hunting {len(selected)} tables; {len(context)} more loaded as context.", flush=True)
+        tce_df, stats = load_and_filter_multisector_tces(
+            sess, selected, known_tics, context_csvs=context, cuts=cuts,
+            allow_missing_tables=args.allow_missing_tables,
+        )
         if tce_df.empty:
             print("[DONE] No unpromoted multi-sector DV-clean TCEs survived catalog filtering.", flush=True)
             pd.DataFrame().to_csv(os.path.join(OUT_DIR, "vetted_multisector_tce_planets.csv"), index=False)
@@ -1509,45 +1890,73 @@ def main():
         tce_df.to_csv(shortlist_csv, index=False)
         stats["unique_dv_clean"] = len(tce_df)
 
+    if args.only_tics:
+        if os.path.exists(args.only_tics):
+            with open(args.only_tics) as fh:
+                wanted = {int(x) for x in re.findall(r"\d+", fh.read())}
+        else:
+            wanted = {int(x) for x in re.findall(r"\d+", args.only_tics)}
+        tce_df = tce_df[tce_df["tic"].isin(wanted)]
+        print(f"    --only-tics: {len(tce_df)} of {len(wanted)} requested stars are on the shortlist.", flush=True)
+    if args.catalog_only:
+        print(f"[DONE] --catalog-only: {len(tce_df)} stars on the shortlist ({shortlist_csv}).", flush=True)
+        return
     to_check = tce_df.head(args.max_candidates).copy()
 
-    # Step 4: Fast pre-filter (>=1 SPOC 2-min + >=2 sectors incl. FFI, Gaia RUWE<2.5 & NSS==0, SIMBAD clean)
+    def reject_key(reason):
+        return reason.split("(")[0].split("=")[0]
+
+    # Step 4: Fast pre-filter (Gaia single-star gates, >=1 SPOC 2-min + >=2 sectors incl. FFI, SIMBAD clean)
     print(
-        f"\n[4/6] Pre-filtering top {len(to_check)} multi-sector TCEs "
-        f"(>=2 sectors incl. FFI + Gaia RUWE<2.5 & NSS==0 + SIMBAD clean, workers={args.max_workers})...",
+        f"\n[4/6] Pre-filtering top {len(to_check)} TCE stars "
+        f"(Gaia RUWE<2.5, NSS==0, no RV binary; >=2 sectors incl. FFI; SIMBAD clean; workers={args.max_workers})...",
         flush=True,
     )
+    bulk = bulk_star_prescreen(sess, to_check["tic"])
+    print(f"    Bulk TIC + Gaia DR3 match: {len(bulk)} of {len(to_check)} stars "
+          f"({len(to_check) - len(bulk)} will be looked up one by one).", flush=True)
     prefiltered = []
     pre_rej = {}
+    pre_log = []
     with ThreadPoolExecutor(max_workers=args.max_workers) as ex:
-        futs = {ex.submit(prefilter_one_candidate, sess, row): int(row["tic"]) for _, row in to_check.iterrows()}
+        futs = {ex.submit(prefilter_one_candidate, sess, row, bulk): int(row["tic"]) for _, row in to_check.iterrows()}
         done = 0
         for fut in as_completed(futs):
             done += 1
-            rec, reason = fut.result()
+            try:
+                rec, reason = fut.result()
+            except Exception as e:
+                rec, reason = None, f"WORKER_ERR({type(e).__name__}: {str(e)[:60]})"
+            pre_log.append({"tic": futs[fut], "result": reason})
             if rec is not None:
                 prefiltered.append(rec)
             else:
-                k = reason.split("(")[0].split("=")[0]
-                pre_rej[k] = pre_rej.get(k, 0) + 1
-            if done % 25 == 0 or done == len(to_check):
+                pre_rej[reject_key(reason)] = pre_rej.get(reject_key(reason), 0) + 1
+            if done % 100 == 0 or done == len(to_check):
                 print(f"    ...Pre-filter progress: {done}/{len(to_check)} ({len(prefiltered)} passed)", flush=True)
+    pd.DataFrame(pre_log).to_csv(os.path.join(OUT_DIR, "prefilter_results.csv"), index=False)
     print(f"    Pre-filter complete: {len(prefiltered)}/{len(to_check)} passed. Rejections: {pre_rej}", flush=True)
 
-    # Step 5: Mandatory >= 2-Sector SPOC 2-min LC Confirmation
+    # Step 5: Mandatory >= 2-sector light-curve confirmation
     print(
-        f"\n[5/6] Running >=2-sector SPOC 2-min LC confirmation on {len(prefiltered)} single-star candidates "
+        f"\n[5/6] Running >=2-sector light-curve confirmation on {len(prefiltered)} single-star candidates "
         f"(workers={args.max_workers})...",
         flush=True,
     )
     ms_passed = []
     ms_rej = {}
+    lc_log = []
     with ThreadPoolExecutor(max_workers=args.max_workers) as ex:
-        futs = {ex.submit(vet_multisector_candidate, sess, rec): int(rec["tic"]) for rec in prefiltered}
+        futs = {ex.submit(vet_with_log, sess, rec): int(rec["tic"]) for rec in prefiltered}
         done = 0
         for fut in as_completed(futs):
             done += 1
-            cand, reason = fut.result()
+            try:
+                cand, reason, log_row = fut.result()
+            except Exception as e:
+                cand, reason = None, f"WORKER_ERR({type(e).__name__}: {str(e)[:60]})"
+                log_row = {"tic": futs[fut], "result": reason}
+            lc_log.append(log_row)
             if cand is not None:
                 ms_passed.append(cand)
                 print(
@@ -1557,10 +1966,11 @@ def main():
                     flush=True,
                 )
             else:
-                k = reason.split("(")[0].split("=")[0]
-                ms_rej[k] = ms_rej.get(k, 0) + 1
-            if done % 15 == 0 or done == len(prefiltered):
+                ms_rej[reject_key(reason)] = ms_rej.get(reject_key(reason), 0) + 1
+            if done % 50 == 0 or done == len(prefiltered):
                 print(f"    ...Multi-sector LC progress: {done}/{len(prefiltered)} ({len(ms_passed)} passed)", flush=True)
+                pd.DataFrame(lc_log).to_csv(os.path.join(OUT_DIR, "lightcurve_results.csv"), index=False)
+    pd.DataFrame(lc_log).to_csv(os.path.join(OUT_DIR, "lightcurve_results.csv"), index=False)
     print(f"    Multi-sector LC complete: {len(ms_passed)} passed. Rejections: {ms_rej}", flush=True)
 
     # Step 6: ExoFOP JSON + NASA Exoplanet Archive + TPF Out-minus-In Centroid (<0.50 px)
@@ -1571,7 +1981,44 @@ def main():
     rej_csv = os.path.join(OUT_DIR, "rejected_multisector_tce.csv")
 
     ms_passed.sort(key=lambda c: c["pdc_snr"], reverse=True)
-    for idx_c, c in enumerate(ms_passed, 1):
+
+    def final_checks(c):
+        """Catalogue look-ups and pixel imaging for one candidate (no plotting: thread-safe)."""
+        out = {"gaia_reason": "", "error": ""}
+        try:
+            # The Gaia neighbour table (and, if still missing, the RV statistics) is
+            # fetched here for the stars that got this far.
+            if c.get("_gaia_df") is None or c.get("gaia_rv_status") == "UNVERIFIED":
+                _, _, _, n_bright, nb_str, gdf = query_gaia_dr3(sess, c["ra"], c["dec"])
+                if gdf.empty:
+                    out["gaia_reason"] = f"GAIA_UNAVAILABLE({nb_str})"
+                    return out
+                c["_gaia_df"], c["gaia_bright_nb"], c["gaia_worst_nb"] = gdf, n_bright, nb_str
+                reason, fields = gaia_single_star_gate(gdf.iloc[0], rv_columns=gdf.attrs.get("rv_columns", False))
+                c.update(fields)
+                if not reason and c["gaia_rv_status"] == "UNVERIFIED":
+                    reason = "GAIA_RV_UNVERIFIED(ESA archive unreachable)"
+                if reason:
+                    out["gaia_reason"] = reason
+                    return out
+            out["exofop"] = query_exofop_json(sess, c["tic"])
+            out["nea"] = query_nea_novelty(sess, c["ra"], c["dec"])
+            out["tpf"] = compute_tpf_diff(sess, c["best_lc_uri"], c)
+        except Exception as e:
+            out["error"] = f"STEP6_ERR:{type(e).__name__}: {str(e)[:40]}"
+        return out
+
+    # The look-ups run in parallel (a few at a time: the Gaia archive is shared); the
+    # verdicts and plots follow in order of SNR.
+    checks = [None] * len(ms_passed)
+    with ThreadPoolExecutor(max_workers=max(1, min(args.max_workers, 4))) as ex:
+        futs = {ex.submit(final_checks, c): i for i, c in enumerate(ms_passed)}
+        for n_done, fut in enumerate(as_completed(futs), 1):
+            checks[futs[fut]] = fut.result()
+            if n_done % 25 == 0 or n_done == len(ms_passed):
+                print(f"    ...final look-ups: {n_done}/{len(ms_passed)}", flush=True)
+
+    for idx_c, (c, chk) in enumerate(zip(ms_passed, checks), 1):
         tic = c["tic"]
         sec = c["best_sector"]
         print(
@@ -1580,9 +2027,18 @@ def main():
             flush=True,
         )
         try:
-            exofop_status, exofop_clean = query_exofop_json(sess, tic)
-            nea_status, nea_clean = query_nea_novelty(sess, c["ra"], c["dec"])
-            tpf_res = compute_tpf_diff(sess, c["best_lc_uri"], c)
+            if chk["error"]:
+                raise RuntimeError(chk["error"])
+            if chk["gaia_reason"]:
+                row_out = {k: v for k, v in c.items() if not k.startswith("_")}
+                row_out["reject_reason"] = chk["gaia_reason"]
+                rejected_rows.append(row_out)
+                print(f"    --- [REJECTED] TIC {tic}: {chk['gaia_reason']}", flush=True)
+                continue
+
+            exofop_status, exofop_clean = chk["exofop"]
+            nea_status, nea_clean = chk["nea"]
+            tpf_res = chk["tpf"]
 
             c["exofop_status"] = exofop_status
             c["nea_status"] = nea_status
@@ -1595,7 +2051,10 @@ def main():
             c["tpf_host_detail"] = tpf_res.get("host_detail", "")
             c["tpf_centroid_method"] = tpf_res.get("centroid_method", "")
 
-            passed_all = (tpf_res["flag"] == "ON-TARGET") and exofop_clean and nea_clean
+            # Candidates announced outside ExoFOP (data deposits, preprints) are on no TOI/CTOI list.
+            published, is_published = published_candidates.lookup(tic, c["period_d"])
+            c["published_elsewhere"] = published
+            passed_all = (tpf_res["flag"] == "ON-TARGET") and exofop_clean and nea_clean and not is_published
             if passed_all:
                 plot_4p = os.path.join(PLOT_DIR, f"tic_{tic}_ms_ctoi_4panel.png")
                 plot_tpf = os.path.join(PLOT_DIR, f"tic_{tic}_s{sec}_tpf.png")
@@ -1618,7 +2077,9 @@ def main():
                     f"TPF={tpf_res['flag']}({tpf_res['offset_px']:.2f}px);"
                     f"ExoFOP={exofop_status};NEA={nea_status}"
                 )
-                if tpf_res["flag"] == "INCONCLUSIVE" and exofop_clean and nea_clean:
+                if is_published:
+                    row_out["reject_reason"] = f"ALREADY_PUBLISHED[{published}];" + row_out["reject_reason"]
+                elif tpf_res["flag"] == "INCONCLUSIVE" and exofop_clean and nea_clean:
                     # Not vetted, but uncatalogued and not shown to be off target: worth a
                     # closer look (another sector's TPF, or ground-based follow-up).
                     row_out["reject_reason"] = "NEEDS_CENTROID_FOLLOWUP;" + row_out["reject_reason"]
@@ -1626,24 +2087,39 @@ def main():
                 print(f"    --- [REJECTED] TIC {tic}: {row_out['reject_reason']}", flush=True)
         except Exception as e:
             row_out = {k: v for k, v in c.items() if not k.startswith("_")}
-            row_out["reject_reason"] = f"STEP6_ERR:{str(e)[:40]}"
+            msg = str(e)
+            row_out["reject_reason"] = msg if msg.startswith("STEP6_ERR") else f"STEP6_ERR:{msg[:40]}"
             rejected_rows.append(row_out)
             print(f"    --- [STEP6 ERR] TIC {tic}: {e}", flush=True)
         finally:
-            pd.DataFrame(vetted_rows).to_csv(vetted_csv, index=False)
-            if rejected_rows:
-                pd.DataFrame(rejected_rows).to_csv(rej_csv, index=False)
+            if idx_c % 25 == 0:
+                pd.DataFrame(vetted_rows).to_csv(vetted_csv, index=False)
+                if rejected_rows:
+                    pd.DataFrame(rejected_rows).to_csv(rej_csv, index=False)
 
     pd.DataFrame(vetted_rows).to_csv(vetted_csv, index=False)
     if rejected_rows:
         pd.DataFrame(rejected_rows).to_csv(rej_csv, index=False)
 
+    service_errors = {k: v for d in (pre_rej, ms_rej) for k, v in d.items() if k in SERVICE_ERROR_KEYS}
+    service_errors["FINAL_STAGE"] = sum(
+        1 for r in rejected_rows
+        if any(tag in str(r.get("reject_reason", "")) for tag in ("GAIA_UNAVAILABLE", "GAIA_RV_UNVERIFIED", "STEP6_ERR",
+                                                                  "TPF_ERR", "ERR:", "UNVERIFIED(")))
+    service_errors = {k: v for k, v in service_errors.items() if v}
+    if service_errors:
+        print(f"\n    WARNING: {sum(service_errors.values())} stars were not judged because a service did not answer: "
+              f"{service_errors}. They are listed in prefilter_results.csv / lightcurve_results.csv / "
+              f"rejected_multisector_tce.csv; re-run them with --only-tics.", flush=True)
     stats.update({
+        "cuts": "legacy" if args.legacy_cuts else "default",
         "prefilter_attempted": len(to_check),
+        "prefilter_bulk_matched": len(bulk),
         "prefilter_passed": len(prefiltered),
         "prefilter_rejects": pre_rej,
         "multisec_lc_passed": len(ms_passed),
         "multisec_lc_rejects": ms_rej,
+        "service_errors": service_errors,
         "vetted_final": len(vetted_rows),
         "rejected_final": len(rejected_rows),
         "elapsed_sec": round(time.time() - t_start, 1),
