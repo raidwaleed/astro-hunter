@@ -53,6 +53,10 @@ from scipy.ndimage import binary_dilation, median_filter
 # Configuration
 # ---------------------------------------------------------------------------
 OUT_DIR = Path(__file__).resolve().parent
+_REPO_ROOT = str(OUT_DIR.parents[1])
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from discovery_pipeline.common import eb_guards  # noqa: E402
 PLOTS_DIR = OUT_DIR / "plots"
 PLOTS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -632,6 +636,10 @@ def search_and_vet_sibling(
         else:
             sec_snr = 0.0
         if sec_snr >= SECONDARY_MAX_SIG:
+            continue
+        # Whole-orbit secondary search: eccentric EBs put the second eclipse away from phase 0.5.
+        sec_any = eb_guards.scan_secondary_eclipse(t_all, f_all, p_sib, t0_sib, dur_d, depth)
+        if eb_guards.secondary_reject_reason(sec_any):
             continue
 
         # Background check (|bkg_sig| < 3.0)
