@@ -83,8 +83,8 @@ lesson 15). With them the mean was 928 ± 99 ppm and χ² 9.5 for 7.
    light in the aperture is from other stars. The depth is corrected for that, so an error in
    the crowding model changes the radius.
 3. **The field is dense** (Galactic latitude +14°): 530 Gaia stars bright enough to matter
-   within 5′, so 0.02 are expected by chance within 2″ of the star, ten times more than for
-   this hunt's other leads.
+   within 5′, so 0.02 are expected by chance within 2″ of the star: ten to twenty times more
+   than for HD 224762, TIC 459928783 and TIC 18018496, and the same as for TIC 394278368.
 4. **No ground-based observation yet.**
 
 ## What would settle it

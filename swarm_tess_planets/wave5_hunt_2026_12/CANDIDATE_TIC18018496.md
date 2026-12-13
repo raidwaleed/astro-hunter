@@ -1,6 +1,6 @@
 # TIC 18018496 (TYC 3013-2379-1) — a small-planet candidate around a K0 dwarf, from two sectors
 
-**Status (2026-12-13): planet *candidate*, the weakest of this hunt's four small-planet leads.
+**Status (2026-12-13): planet *candidate*, the weakest of this hunt's five small-planet leads.
 Not a discovery.** SPOC detected the signal (a Threshold Crossing Event); it is not a TESS
 Object of Interest and I found no paper or catalogue that lists it. It passes every check this
 repository has and an independent machine-learning vetter scores it 0.97. But TESS has only
@@ -56,7 +56,7 @@ depth, 5 of 7 seen at more than 2σ on their own
 | SPOC multi-sector search S14–S50 | TCE at 6.2505 d, 544 ppm, S/N 8.2, 1.95 R⊕, impact parameter 0.50 |
 | ExoMiner++ 2.0 (Zenodo 17707413) | 0.97: planet candidate |
 
-## Caveats (why this is only a candidate, and the weakest of the four)
+## Caveats (why this is only a candidate, and the weakest of the five)
 
 1. **Seven transits, S/N 8.4.** The two weakest (153 ± 193 and 301 ± 193 ppm) are both in S22.
 2. **Scattered light in S22.** The hunter warned about the background (BKG_SIG +3.7). Looked
@@ -65,7 +65,7 @@ depth, 5 of 7 seen at more than 2σ on their own
    six have a quiet background and are what the depth rests on. The raw-to-corrected depth
    ratio is 1.28, higher than for the other leads.
 3. **Gaia has too few radial-velocity visits (7) for its variability test**, so a stellar
-   companion in a wide orbit is less well excluded than for the other leads.
+   companion in a wide orbit is less well excluded than for the other small-planet leads.
 4. **No ground-based observation yet**, and at 0.5 mmag the transit needs a 1 m class
    telescope or exceptional small-telescope photometry.
 5. **A companion within about 1″ is not excluded.** Chance alignment is unlikely: Gaia lists
