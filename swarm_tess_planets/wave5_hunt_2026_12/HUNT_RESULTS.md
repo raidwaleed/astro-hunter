@@ -2,7 +2,8 @@
 
 **No confirmed planet.** 21 signals pass every automated gate. Read one by one and set
 against independent vetters, six of them are leads worth a telescope's time. Each is a
-*candidate*: none is on the TOI or CTOI list or in any paper I could find, none can be called
+*candidate*: none is on the TOI or CTOI list, but four were already published as candidates
+(see "Online check" below), none can be called
 a planet from TESS data alone, and none can be sent to ExoFOP as a community TOI (ExoFOP-TESS
 takes those only from refereed papers; help page read 2026-12-13).
 
@@ -20,6 +21,33 @@ has none: P = 7.139281 d, mid-transit BTJD 2363.2038, duration 1.4 h).
 
 The order is by how much stands behind each, and it is a judgement. None of the six has been
 looked at with anything but TESS.
+
+## Online check (2026-12-13): most of these are not new
+
+Checked after the hunt: ExoFOP (target pages, full TOI list, CTOI list of 2026-10-21), NASA
+Exoplanet Archive, SIMBAD, VizieR (VSX, WDS, ASAS-SN, Prša 2022 and Kostov 2025 eclipsing
+binaries, DIAmante, Olmschenk, Kunimoto, Triple-9, SOAR speckle), Gaia DR3, ESO archive,
+APOGEE DR17, the T16 candidate table (Harvard Dataverse doi:10.7910/DVN/CWEUGW), RAVEN,
+Zenodo and arXiv full text. ADS and exoplanet.eu could not be reached.
+
+| Star | Already public | Other findings |
+|---|---|---|
+| TIC 176218374 (HD 224762) | **Zenodo 10.5281/zenodo.25085579 (2026-12-11)**: the same 6.64 d sub-Neptune candidate, same period fix; also ExoMiner++ (arXiv 2502.09790) Table 16 at 13.28 d | none: no binary or variability flag, no spectra at ESO or in APOGEE |
+| TIC 292547242 | ExoMiner++ Table 16 (7.14 d, 7.1 R⊕, score 0.98) | dwarf nova ASASSN-26bz 13.5″ away (VSX; g 16.5–23.2, too faint in quiescence to make the dip); Gaia DR4 radial-velocity scatter (p ≈ 3e-7) hints at a spectroscopic binary* |
+| TIC 459928783 | ExoMiner++ Table 16 (11.07 d, score 0.94) | rotating spotted star (VSX ROT; Gaia DR3 SOLAR_LIKE) |
+| TIC 18018496 | ExoMiner++ Table 16 (6.25 d, score 0.91) | none |
+| TIC 322705950 | ExoMiner++ catalogue only (scores 0.13–0.26 on 2-min data; 0.57 PC on FFI in ExoMiner++ 2.0) | none |
+| TIC 394278368 | ExoMiner++ catalogue only (score 0.62), no paper | Gaia DR4 variability class SOLARLIKE* |
+| TIC 139694163 (separate FFI lead) | ExoMiner++ and ExoMiner++ 2.0 call it a false positive (scores ≤ 0.09) | Gaia DR4 astrometric acceleration solution (significance 11), i.e. likely a companion* |
+
+\* Gaia DR4 values come from the literature-search pass; the Gaia archive was overloaded when
+re-checked and they are not independently confirmed here.
+
+Verified directly: the Zenodo record (title, date) and the four ExoMiner++ Table 16 rows.
+The Table 16 stars were listed as "new CTOIs" in that paper but never reached ExoFOP.
+
+What is left as ours: no star here is a first detection. TIC 394278368 and TIC 322705950 have
+no published claim beyond a catalogue score. TIC 139694163 now leans false positive.
 
 ## How the list was made
 
