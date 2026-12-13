@@ -65,9 +65,24 @@ section supersedes the thresholds quoted in steps 3-5 above:
     ALREADY_PUBLISHED (discovery_pipeline/common/published_candidates.csv).
   - A secondary found anywhere in the orbit must recur (leave-one-out and odd/even
     orbits) and is compared with the deepest occultation a planet of that size could show.
+    It needs 5 sigma, and 4 sigma within 0.02 of phase 0.5 (eb_guards.HALF_PHASE_MIN_SNR).
+  - NOT_PERSISTENT rejects a signal that the examined sectors which did not confirm it rule
+    out: together they fall 8 of their own errors short of half the confirmed depth
+    (eb_guards.persistence_verdict).  Only sectors near the confirming ones are judged
+    (OTHER_SECTOR_REACH); the rest are listed in "far_sectors" for
+    tools/transit_depth_check.py --scan-period.
   - Sectors outside the TCE's own time span are re-centred before they are measured.
+  - Transits are masked and bridged before the trend is removed
+    (discovery_pipeline/common/lc_detrend.py); the earlier two-point bridge distorted
+    every transit longer than about three hours.
+  - The pixel-level centroid stacks the transits of all 2-min sectors on a common sky
+    grid when the best sector holds fewer than three or cannot settle the question on
+    its own, needs a detected source in the difference image, and states its offset as
+    a significance that holds for few transits (eb_guards.offset_significance,
+    eb_guards.tpf_verdict; measured in VETTING_ROADMAP.md section 4.4).
   - Benchmarks: tools/benchmark_catalog_cuts.py and tools/benchmark_lightcurve_stage.py.
   - Second opinions for the survivors: tools/crossmatch_candidates.py.
+  - Per-transit depths with honest errors for one signal: tools/transit_depth_check.py.
 """
 
 import os
@@ -78,6 +93,7 @@ import socket
 import argparse
 import threading
 import warnings
+import zipfile
 from io import BytesIO, StringIO
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -102,7 +118,7 @@ OUT_DIR = os.environ.get("W3_MSTCE_OUT_DIR", os.path.dirname(os.path.abspath(__f
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
-from discovery_pipeline.common import eb_guards, lc_detrend, tce_cuts  # noqa: E402
+from discovery_pipeline.common import eb_guards, lc_detrend, mast_static, tce_cuts  # noqa: E402
 from discovery_pipeline.common import published_candidates
 
 # Bump when catalog-stage logic changes so cached shortlists are rebuilt.
@@ -132,16 +148,18 @@ ACTIVE_CUTS = CATALOG_CUTS
 RUWE_CLEAN = 1.4
 RUWE_REJECT = 2.5
 # Light-curve tests that are measured and reported as warnings but do not reject.
-# tools/benchmark_lightcurve_stage.py (2026-12-13: 115 confirmed planets and 46 TFOPWG
+# tools/benchmark_lightcurve_stage.py (2026-12-13: 117 confirmed planets and 46 TFOPWG
 # false positives that had passed the catalog, Gaia and crowding gates) found that they
 # do not tell the two apart.  Share flagged, planets vs false positives:
 #   BKG_SIG             background in transit differs by >= 3 sigma          21% vs 11%
-#   MOM_CENTR           flux-weighted centroid moves by >= 4.5 sigma         25% vs 26%
-#   SEC_DEPTH_MISMATCH  deepest sector > 2.5x the shallowest                  7% vs  2%
-#   ODD_EVEN_STITCHED   odd/even depths differ by >= 5 sigma and 25%         10% vs  9%
-# As gates they removed half of the planets that reached them and half of the false
-# positives.  (Real causes in planets: transit-timing variations and second planets in
-# multi-planet systems, red noise in the centroid and background series, high SNR.)
+#   MOM_CENTR           flux-weighted centroid moves by >= 4.5 sigma         26% vs 22%
+#   SEC_DEPTH_MISMATCH  deepest sector > 2.5x the shallowest                  2% vs  2%
+#   ODD_EVEN_STITCHED   odd/even depths differ by >= 5 sigma and 25%          1% vs  4%
+# As gates they would remove 44 of the 115 planets that pass every gate and 15 of the 41
+# false positives.  (Real causes in planets: red noise in the centroid and background
+# series, high SNR.)  The last two fired on 7% and 10% of the planets until the transit
+# detrending was fixed (lc_detrend.bridge_masked): the old filter bent the baseline
+# around long transits by a different amount in every sector and for every transit.
 # Move a name out of this set only with benchmark numbers that justify it.
 WARN_ONLY_TESTS = frozenset({"BKG_SIG", "MOM_CENTR", "SEC_DEPTH_MISMATCH", "ODD_EVEN_STITCHED"})
 SEC_DEPTH_MAX_RATIO = 2.5   # deepest / shallowest confirming sector
@@ -159,25 +177,55 @@ BKG_MAX_SIGMA = 3.0         # |background in transit - out of transit|
 #   BKG_EXTREME        background in transit differs by >= 20 sigma
 #   NOT_UNIQUE         one isolated event elsewhere in the light curve, >= 5 sigma and at
 #                      least half the transit depth (eb_guards.lone_event_verdict)
-# The first three thresholds sit just above the planets' 99th percentiles (odd/even
-# fraction 0.58, sector depth ratio 3.5, |background| 18.5 sigma).  Cost on the benchmark:
-# 4 of 150 confirmed planets (112 -> 108 pass) and 2 of 128 false positives.  On the
-# hunt's 219 they remove 114: the classifiers reject 88 of those, accept 2, are undecided
-# on 3 and have no opinion on 21.
+# Benchmark with the corrected detrending (150 confirmed planets, 128 false positives):
+# the planets' largest values are an odd/even fraction of 0.48 (0.25 among those that
+# differ by >= 5 sigma), a sector depth ratio of 3.95 and a background of 16.8 sigma, all
+# below the thresholds.  The four guards cost 1 planet (NOT_UNIQUE) and remove 1 false
+# positive.  In the second all-tables run (1,746 stars at this stage) they are the only
+# reason for 52 rejections: the classifiers reject 42 of those and cover none of the
+# other 10.  (With the old detrending the planets reached 0.58, 3.5 and 18.5 sigma and
+# the guards cost 4 planets: the filter itself was producing odd/even and sector
+# differences.)
 SEC_DEPTH_EXTREME_RATIO = 4.0   # with a >= 5 sigma difference between the two sectors
 BKG_EXTREME_SIGMA = 20.0
 ODD_EVEN_ALIAS_FRAC = 0.60      # with >= 5 sigma: the dip sits in every other transit
 # Odd transits early or late against the even ones (eb_guards.odd_even_timing_test): two
 # near-identical stars on a slightly eccentric orbit, found at half their period, have
 # equal depths and nothing at phase 0.5, so they pass the depth and secondary tests.
-# Benchmark 2026-12-13: among the 97 confirmed planets and 45 false positives with at
+# Benchmark 2026-12-13: among the 98 confirmed planets and 45 false positives with at
 # least 3 timed transits of either parity, the largest value is 2.1 sigma (planets) and
-# 1.7 (false positives); the gate costs no planet there.  The case it was written for is
+# 1.6 (false positives); the gate costs no planet there.  The case it was written for is
 # TIC 350021134 (2.3% dips every 3.25 d on an M dwarf, ExoMiner++ score 0.57): odd
 # transits 9.4 min late at 5.2 sigma, true period 6.50 d.
 ODD_EVEN_TIMING_SIGMA = 4.0
 ODD_EVEN_TIMING_MIN_FRAC = 0.02   # of the transit duration, and at least one minute
 MOM_MIN_SIGMA = 4.5         # moment-centroid shift in transit
+# Pixel-level centroid (compute_tpf_diff): the stack of per-transit difference images needs
+# three transits for its error.  A sector that holds fewer, or whose own stack is too weak
+# for a verdict (_stack_is_weak), is joined by the star's other 2-min sectors on a common
+# sky grid of (2 * TPF_GRID_HALF + 1)^2 TESS pixels.
+TPF_MIN_STACK_TRANSITS = 3
+TPF_MAX_SECTORS = 6
+# Most stars have 2-minute pixels in a few sectors and full-frame images in all of them.  With
+# --ffi-pixels (or TPF_USE_FFI=1) a stack that the 2-minute sectors leave too weak for a
+# verdict is joined by cutouts of the full-frame images (TESSCut) of the sectors that have no
+# 2-minute data, unless the 2-minute stack already gives a verdict.  Opt-in.  On the pixel
+# benchmark it moved 3 of 115 confirmed planets from INCONCLUSIVE to ON-TARGET and none to
+# NEB (VETTING_ROADMAP.md 4.4, lesson 14).
+USE_FFI_PIXELS = os.environ.get("TPF_USE_FFI", "0") == "1"
+TPF_MAX_FFI_SECTORS = 8
+TPF_FFI_CUTOUT_PX = 13
+TESSCUT_URL = "https://mast.stsci.edu/tesscut/api/v0.1/astrocut"
+# A sector that does not confirm counts against a signal only where the ephemeris is known:
+# inside the time span of the confirming sectors, or no further outside it than this many
+# spans.  Further out a period fitted to the confirming sectors is extrapolated and the
+# transit can sit hours from the prediction (NGTS-14 A b: three confirming sectors within
+# 300 days, period off by 0.0003 d, transit 1.6-5.7 h away in sectors 2-7 years earlier).
+# Sectors beyond the reach are written to "far_sectors" and left to
+# tools/transit_depth_check.py --scan-period, which tries every period the data allow.
+OTHER_SECTOR_REACH = 1.5
+TPF_GRID_HALF = 5
+TPF_WEAK_ERR_PX = 0.5     # eb_guards.tpf_verdict passes nothing measured more loosely than this
 # Reject reasons that mean "a service did not answer", not "this star failed a test".
 SERVICE_ERROR_KEYS = ("MAST_ERR", "MAST_SECTORS_ERR", "GAIA_UNAVAILABLE", "SIMBAD_UNAVAILABLE",
                       "LC_DOWNLOAD_FAILED", "WORKER_ERR")
@@ -495,6 +543,40 @@ def load_and_filter_multisector_tces(sess, selected_csvs, known_tics, context_cs
     return all_tces, stats
 
 
+# The MAST search service (CAOM) fails under load while the files stay reachable.  When it
+# does not answer, a star's files are looked up on the static archive instead
+# (discovery_pipeline/common/mast_static.py) and the search service is left alone for a while.
+# MAST_STATIC_FALLBACK=0 switches this off.
+USE_STATIC_FALLBACK = os.environ.get("MAST_STATIC_FALLBACK", "1") != "0"
+CAOM_RETRY_AFTER_SEC = 600.0
+_caom_down_until = [0.0]
+STATIC_FALLBACK_TICS = set()   # stars whose files were found on the static archive (run summary)
+_static_cache = {}             # tic -> (sectors, ra, dec): the two look-ups of a star share it
+
+
+def _skip_caom():
+    return USE_STATIC_FALLBACK and time.time() < _caom_down_until[0]
+
+
+def _caom_failed(exc):
+    if time.time() >= _caom_down_until[0]:
+        print(f"    MAST search service did not answer ({str(exc)[:60]}); using the static archive "
+              f"for the next {CAOM_RETRY_AFTER_SEC / 60:.0f} min.", flush=True)
+    _caom_down_until[0] = time.time() + CAOM_RETRY_AFTER_SEC
+
+
+def _static_sectors(sess, tic):
+    """(sectors whose images hold the star, ra, dec), from the TIC and the TESSCut sector look-up."""
+    tic = int(tic)
+    if tic not in _static_cache:
+        rows = fetch_tic_rows(sess, [tic])
+        if rows.empty:
+            raise RuntimeError(f"no TIC position for {tic}")
+        ra, dec = float(rows.iloc[0]["ra"]), float(rows.iloc[0]["dec"])
+        _static_cache[tic] = (mast_static.observed_sectors(sess, ra, dec), ra, dec)
+    return _static_cache[tic]
+
+
 def _mast_timeseries(sess, tic, collection, provenance):
     payload = {
         "service": "Mast.Caom.Filtered",
@@ -521,19 +603,29 @@ def query_mast_ffi_sectors(sess, tic):
 
     Returns {sector: (uri, kind, cadence_s)} with kind "TESS-SPOC" or "QLP".  Raises when
     MAST does not answer: a silently empty answer would look like "no FFI data" and cost
-    the star its confirming sectors.
+    the star its confirming sectors.  When only the search service fails, the static archive
+    is asked for the same files.
     """
-    out = {}
-    for prov, pat in (("TESS-SPOC", r"-s(\d{4})_tess_v\d+_lc\.fits$"), ("QLP", r"_s(\d{4})-\d+_tess_v\d+_llc\.fits$")):
-        rows = _mast_timeseries(sess, tic, "HLSP", prov)
-        for row in rows:
-            uri = str(row.get("dataURL", "") or "")
-            m = re.search(pat, uri)
-            if not m:
-                continue
-            sec = int(m.group(1))
-            if sec not in out:
-                out[sec] = (uri, prov, _flt(row.get("t_exptime")))
+    if not _skip_caom():
+        try:
+            out = {}
+            for prov, pat in (("TESS-SPOC", r"-s(\d{4})_tess_v\d+_lc\.fits$"), ("QLP", r"_s(\d{4})-\d+_tess_v\d+_llc\.fits$")):
+                rows = _mast_timeseries(sess, tic, "HLSP", prov)
+                for row in rows:
+                    uri = str(row.get("dataURL", "") or "")
+                    m = re.search(pat, uri)
+                    if not m:
+                        continue
+                    sec = int(m.group(1))
+                    if sec not in out:
+                        out[sec] = (uri, prov, _flt(row.get("t_exptime")))
+            return out
+        except Exception as e:
+            if not USE_STATIC_FALLBACK:
+                raise
+            _caom_failed(e)
+    out = mast_static.ffi_sectors(sess, tic, _static_sectors(sess, tic)[0])
+    STATIC_FALLBACK_TICS.add(int(tic))
     return out
 
 
@@ -557,10 +649,23 @@ def query_mast_spoc_sectors(sess, tic):
         r.raise_for_status()
         return r.json().get("data", [])
 
-    try:
-        rows = _with_retries(call)
-    except Exception as e:
-        return [], np.nan, np.nan, f"MAST_ERR:{str(e)[:25]}"
+    rows = None
+    if not _skip_caom():
+        try:
+            rows = _with_retries(call)
+        except Exception as e:
+            if not USE_STATIC_FALLBACK:
+                return [], np.nan, np.nan, f"MAST_ERR:{str(e)[:25]}"
+            _caom_failed(e)
+    if rows is None:
+        # the search service is down: the same files from the static archive
+        try:
+            in_sectors, ra, dec = _static_sectors(sess, tic)
+            found = mast_static.spoc_sectors(sess, tic, in_sectors)
+        except Exception as e:
+            return [], np.nan, np.nan, f"MAST_ERR:static:{str(e)[:25]}"
+        STATIC_FALLBACK_TICS.add(int(tic))
+        return found, ra, dec, "OK"
 
     sec_map = {}
     ra, dec = np.nan, np.nan
@@ -1421,6 +1526,7 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4, return_
     # Whole-orbit secondary search (eccentric EBs put the second eclipse away from phase
     # 0.5).  The dip must recur from orbit to orbit, and it counts against the signal when
     # it is 10% of the primary or deeper than any occultation the planet could produce.
+    # It needs 5 sigma anywhere in the orbit and 4 sigma at phase 0.5 (eb_guards.secondary_verdict).
     scan = eb_guards.scan_secondary_eclipse(t_all, f_all, p_d, t0, dur_d, pdc_depth, good=~bad_all)
     recur = eb_guards.secondary_recurrence(t_all, f_all, p_d, t0, dur_d, scan, good=~bad_all)
     max_occ_ppm = eb_guards.max_occultation_ppm(pdc_depth_ppm, p_d, rad, teff)
@@ -1442,10 +1548,38 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4, return_
     if np.isfinite(med_mom_sig) and med_mom_sig >= MOM_MIN_SIGMA:
         verdict("MOM_CENTR", f"MOM_CENTR={med_mom_sig:.1f}s({mom_offset_px:.2f}px from photocentre)")
 
-    sec_summary = "; ".join(
-        f"S{s['sector']}{'' if s.get('kind') == 'SPOC' else '/' + s.get('kind', '?')}:"
-        f"{s['pdc_depth_ppm']:.0f}ppm({s['pdc_snr']:.1f}s)" for s in confirming
-    )
+    def sector_text(secs):
+        return "; ".join(
+            f"S{s['sector']}{'' if s.get('kind') == 'SPOC' else '/' + s.get('kind', '?')}:"
+            f"{s['pdc_depth_ppm']:.0f}ppm({s['pdc_snr']:.1f}s)" for s in secs)
+
+    sec_summary = sector_text(confirming)
+    # The examined sectors that do not confirm.  Nobody picked them for showing the dip, so
+    # together they say whether the signal is there outside the sectors that were
+    # (eb_guards.other_sectors_depth, eb_guards.persistence_verdict).  Each is measured
+    # exactly where the final ephemeris puts the transit.  No search around that time: the
+    # sector search above already adopts a transit found within its window at 6 sigma, and
+    # a variable star offers a dip within one duration of any time (TIC 26545738: a
+    # brightening of 388 ppm at the predicted time, a 419 ppm "dip" 20 sigma deep nearby).
+    conf_keys = {(s["sector"], s.get("kind")) for s in confirming}
+    n_lo, n_hi = min(s["n_cycle"] for s in confirming), max(s["n_cycle"] for s in confirming)
+    reach = OTHER_SECTOR_REACH * max(n_hi - n_lo, 1)
+    rest, far = [], []
+    for s0 in sec_results:
+        if (s0["sector"], s0.get("kind")) in conf_keys:
+            continue
+        r2, _ = download_and_measure_sector(sess, s0["sector"], s0["uri"], p_d, t0, dur_d,
+                                            kind=s0["kind"], cache=cache)
+        if r2 is None or not (r2["oot_sig"] > 0 and r2["n_in"] > 0):
+            continue
+        # too far from the confirming sectors for the ephemeris to hold: recorded, not judged
+        (far if max(n_lo - s0["n_cycle"], s0["n_cycle"] - n_hi) > reach else rest).append(r2)
+    others = eb_guards.other_sectors_depth(
+        [s["pdc_depth_ppm"] for s in rest],
+        [1e6 * s["oot_sig"] / np.sqrt(s["n_in"]) for s in rest], pdc_depth_ppm)
+    persist_reason = eb_guards.persistence_verdict(others)
+    if persist_reason:
+        fails.append(persist_reason)
 
     cand = {
         "tic": int(rec["tic"]),
@@ -1457,6 +1591,13 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4, return_
         "tpf_sector_confirming": bool(spoc_conf),
         "n_confirming_sectors": len(confirming),
         "confirming_sectors": sec_summary,
+        "n_other_sectors": others.n,
+        "n_far_sectors": len(far),
+        "far_sectors": sector_text(far),
+        "other_sectors": sector_text(rest),
+        "other_depth_ppm": others.depth_ppm,
+        "other_err_ppm": others.err_ppm,
+        "other_missing_sig": others.missing_sig,
         "fail_reasons": " | ".join(fails),
         "warnings": " | ".join(warns),
         "ra": rec["ra"],
@@ -1529,6 +1670,8 @@ def vet_multisector_candidate(sess, rec, max_sectors_dl=4, max_ffi_dl=4, return_
         "exofop_url": f"https://exofop.ipac.caltech.edu/tess/target.php?id={int(rec['tic'])}",
         "_stitched": (t_all, f_all, sap_all, bkg_all, bad_all),
         "_confirming": confirming,
+        "_spoc_sectors": list(rec["spoc_sectors_list"]),
+        "_ffi_sectors": sorted(rec.get("ffi_sectors") or {}),
         "_gaia_df": rec["_gaia_df"],
     }
     if not fails:
@@ -1552,27 +1695,170 @@ def vet_with_log(sess, rec):
     return cand, reason, row
 
 
-def compute_tpf_diff(sess, lc_uri, cand):
-    """Download 2-min SPOC TPF for best confirming sector and compute Out-minus-In centroid."""
-    tp_uri = lc_uri.replace("_lc.fits", "_tp.fits")
-    tp_url = MAST_DL_BASE + tp_uri
-    try:
-        raw_bytes = _with_retries(
-            lambda: safe_get_bytes(sess, tp_url, connect_timeout=10, read_timeout=20, max_total_sec=40),
-            attempts=2, wait=3.0)
-        with fits.open(BytesIO(raw_bytes)) as hdul:
+def _read_tpf(sess, lc_uri):
+    """(time, flux cube, aperture, WCS) of the 2-min TPF that goes with a SPOC light curve; quality-zero frames."""
+    tp_url = MAST_DL_BASE + lc_uri.replace("_lc.fits", "_tp.fits")
+    raw_bytes = _with_retries(
+        lambda: safe_get_bytes(sess, tp_url, connect_timeout=10, read_timeout=20, max_total_sec=40),
+        attempts=2, wait=3.0)
+    with fits.open(BytesIO(raw_bytes)) as hdul:
+        data = hdul[1].data
+        t = np.array(data["TIME"], dtype=float)
+        flux_cube = np.array(data["FLUX"], dtype=float)
+        q = np.array(data["QUALITY"], dtype=int)
+        aperture = np.array(hdul[2].data, dtype=int)
+        wcs = WCS(hdul[2].header)
+    valid = np.isfinite(t) & (q == 0)
+    return t[valid], flux_cube[valid], aperture, wcs
+
+
+def _read_ffi_cutout(sess, ra, dec, sector, size=TPF_FFI_CUTOUT_PX):
+    """(time, flux cube, WCS) of a full-frame-image cutout around a position (TESSCut); quality-zero frames.
+
+    The cutout is calibrated but its sky is not subtracted: difference images come from
+    eb_guards.ffi_transit_diff_stack, never from eb_guards.transit_diff_stack directly.
+    """
+    url = f"{TESSCUT_URL}?ra={ra:.6f}&dec={dec:.6f}&y={int(size)}&x={int(size)}&units=px&sector={int(sector)}"
+    raw_bytes = _with_retries(
+        lambda: safe_get_bytes(sess, url, connect_timeout=10, read_timeout=60, max_total_sec=240),
+        attempts=2, wait=3.0)
+    with zipfile.ZipFile(BytesIO(raw_bytes)) as zf:
+        name = next(n for n in zf.namelist() if n.endswith(".fits"))
+        with fits.open(BytesIO(zf.read(name))) as hdul:
             data = hdul[1].data
             t = np.array(data["TIME"], dtype=float)
             flux_cube = np.array(data["FLUX"], dtype=float)
             q = np.array(data["QUALITY"], dtype=int)
-            aperture = np.array(hdul[2].data, dtype=int)
             wcs = WCS(hdul[2].header)
+    valid = np.isfinite(t) & (q == 0) & np.isfinite(flux_cube).any(axis=(1, 2))
+    return t[valid], flux_cube[valid], wcs
+
+
+def _sky_stack(stack, wcs, ra_tgt, dec_tgt):
+    """Per-transit difference images of one sector on the common, star-centred sky grid."""
+    def world2pix(ra, dec):
+        return wcs.all_world2pix(np.column_stack([ra, dec]), 0).T
+
+    return np.stack([eb_guards.resample_to_sky_grid(img, world2pix, ra_tgt, dec_tgt, TPF_GRID_HALF) for img in stack])
+
+
+def _multi_sector_centroid(sess, lc_uri, cand, first_stack, first_wcs, ra_tgt, dec_tgt, decided=None):
+    """Centroid from the transits of every 2-min sector, stacked on a common sky grid.
+
+    With ``USE_FFI_PIXELS``, a stack that is still too weak for a verdict is joined by
+    full-frame-image cutouts of the sectors in ``cand["_ffi_sectors"]`` -- unless
+    ``decided(centroid)`` says the 2-min stack already gives one.  Cutouts are noisier than
+    2-min pixels and every transit counts the same in the stack, so they can settle an
+    open case but must not undo a settled one (they turned two clear off-target sources
+    of the December 2026 hunt into INCONCLUSIVE before this rule).
+
+    Returns ``(CentroidResult, n_sectors, n_failed_downloads, n_ffi_sectors)``, or None when
+    all the sectors together hold fewer than ``TPF_MIN_STACK_TRANSITS`` transits.
+    """
+    p_d, t0, dur_d = cand["period_d"], cand["epoch_btjd"], cand["duration_hr"] / 24.0
+    parts = [_sky_stack(first_stack, first_wcs, ra_tgt, dec_tgt)] if first_stack.shape[0] else []
+    n_failed = 0
+    others = [uri for _, uri in cand.get("_spoc_sectors", []) if uri != lc_uri][:TPF_MAX_SECTORS - 1]
+    for uri in others:
+        try:
+            t2, cube2, _, wcs2 = _read_tpf(sess, uri)
+        except Exception:
+            n_failed += 1       # reported in the method string; the other sectors still count
+            continue
+        stack2 = eb_guards.transit_diff_stack(cube2, t2, p_d, t0, dur_d)
+        if not stack2.shape[0]:
+            continue
+        gaia2, label2 = eb_guards.gaia_at_epoch(
+            cand.get("_gaia_df"), cand["ra"], cand["dec"], eb_guards.btjd_to_year(float(np.nanmedian(t2))))
+        if label2 is not None:
+            ra2, dec2 = float(gaia2.loc[label2, "ra"]), float(gaia2.loc[label2, "dec"])
+        else:
+            ra2, dec2 = cand["ra"], cand["dec"]
+        parts.append(_sky_stack(stack2, wcs2, ra2, dec2))
+
+    def stacked():
+        if sum(part.shape[0] for part in parts) < TPF_MIN_STACK_TRANSITS:
+            return None
+        return eb_guards.centroid_from_stack(np.concatenate(parts), float(TPF_GRID_HALF), float(TPF_GRID_HALF))
+
+    cres = stacked()
+    n_ffi = 0
+    if USE_FFI_PIXELS and (cres is None or (_stack_is_weak(cres) and not (decided is not None and decided(cres)))):
+        ffi_parts, ffi_noise = [], []
+        for sec in sorted(cand.get("_ffi_sectors", []), reverse=True)[:TPF_MAX_FFI_SECTORS]:
+            try:
+                t2, cube2, wcs2 = _read_ffi_cutout(sess, cand["ra"], cand["dec"], sec)
+            except Exception:
+                n_failed += 1
+                continue
+            stack2, noise2 = eb_guards.ffi_transit_diff_stack(cube2, t2, p_d, t0, dur_d)
+            if not stack2.shape[0]:
+                continue
+            gaia2, label2 = eb_guards.gaia_at_epoch(
+                cand.get("_gaia_df"), cand["ra"], cand["dec"], eb_guards.btjd_to_year(float(np.nanmedian(t2))))
+            if label2 is not None:
+                ra2, dec2 = float(gaia2.loc[label2, "ra"]), float(gaia2.loc[label2, "dec"])
+            else:
+                ra2, dec2 = cand["ra"], cand["dec"]
+            ffi_parts.append(_sky_stack(stack2, wcs2, ra2, dec2))
+            ffi_noise.append(noise2)
+        for part, keep in zip(ffi_parts, eb_guards.quiet_transits(ffi_noise)):
+            if keep.any():
+                parts.append(part[keep])
+                n_ffi += 1
+        if n_ffi:
+            cres = stacked()
+    if cres is None:
+        return None
+    cres.method = "multi"
+    return cres, len(parts), n_failed, n_ffi
+
+
+def neighbour_warning(tpf_res):
+    """Warning text for an ON-TARGET verdict whose position does not rule out a neighbour.
+
+    The verdict stands: on the benchmark it is right for confirmed planets.  The warning
+    says that the same position would be likely for a dip on the star next door, so
+    the pixel data alone do not tell the two apart (eb_guards.least_excluded_neighbour).
+    """
+    if tpf_res.get("flag") != "ON-TARGET" or not tpf_res.get("has_viable_neighbour"):
+        return ""
+    sigma = tpf_res.get("neighbour_sigma", np.nan)
+    if np.isfinite(sigma) and sigma >= eb_guards.NEIGHBOUR_EXCLUDED_SIGMA:
+        return ""
+    how = f"{sigma:.1f}s" if np.isfinite(sigma) else "no usable error"
+    return (f"NEIGHBOUR_NOT_EXCLUDED(G={tpf_res.get('neighbour_gmag', np.nan):.1f} at "
+            f"{tpf_res.get('neighbour_sep_arcsec', np.nan):.1f}\":{how})")
+
+
+def _stack_is_weak(cres):
+    """True when one sector's stack cannot settle where the dip comes from.
+
+    Its peak is too faint for a rejection (eb_guards.STACK_MIN_PEAK_SNR) or its position
+    too loose for a pass (TPF_WEAK_ERR_PX): the usual state of a shallow signal with three
+    or four transits in the sector.
+    """
+    err = float(np.hypot(cres.sigma_row, cres.sigma_col))
+    return not (cres.peak_snr >= eb_guards.STACK_MIN_PEAK_SNR) or not (err <= TPF_WEAK_ERR_PX)
+
+
+def compute_tpf_diff(sess, lc_uri, cand):
+    """Difference-image centroid of one candidate from its 2-min target pixel files.
+
+    The best confirming sector is imaged first.  With three or more transits there, the
+    per-transit difference images are stacked on that sector's own pixels.  With fewer
+    (every signal longer than about nine days), or when that stack is too weak for a
+    verdict, the other 2-min sectors listed in ``cand["_spoc_sectors"]`` are added: each
+    transit's difference image is resampled onto a common sky grid centred on the star
+    and the stack is made there, so the error still comes from resampling whole transits.
+    Only when all sectors together hold fewer than three transits does the phase-folded
+    estimate of the best sector remain; its error comes from resampling single frames
+    and is too small.
+    """
+    try:
+        t, flux_cube, aperture, wcs = _read_tpf(sess, lc_uri)
     except Exception as e:
         return {"flag": f"TPF_ERR:{str(e)[:20]}", "offset_px": np.nan, "offset_arcsec": np.nan}
-
-    valid = np.isfinite(t) & (q == 0)
-    t = t[valid]
-    flux_cube = flux_cube[valid]
 
     p_d = cand["period_d"]
     t0 = cand["epoch_btjd"]
@@ -1598,25 +1884,61 @@ def compute_tpf_diff(sess, lc_uri, cand):
         ra_tgt, dec_tgt = cand["ra"], cand["dec"]
     tgt_col, tgt_row = wcs.all_world2pix([[ra_tgt, dec_tgt]], 0)[0]
     # Per-transit differences with local baselines (robust to a wandering bright
-    # neighbour); fall back to the phase-folded estimate with fewer than 3 transits.
+    # neighbour).  With fewer than three transits here, or a stack too weak to decide, the
+    # other sectors join on a common sky grid; the phase-folded estimate is the last resort.
     stack = eb_guards.transit_diff_stack(flux_cube, t, p_d, t0, dur_d)
-    if stack.shape[0] >= 3:
-        cres = eb_guards.centroid_from_stack(stack, float(tgt_row), float(tgt_col))
+    cosd = np.cos(np.radians(dec_tgt))
+    single = None
+    if stack.shape[0] >= TPF_MIN_STACK_TRANSITS:
+        single = eb_guards.centroid_from_stack(stack, float(tgt_row), float(tgt_col))
+    def decided(sky_cres):
+        """True when a centroid on the sky grid already gives a verdict: cutouts then stay out."""
+        east, north = eb_guards.sky_grid_offset_arcsec(sky_cres.cent_row, sky_cres.cent_col, TPF_GRID_HALF)
+        host, _ = eb_guards.localize_host(
+            ra_tgt + east / 3600.0 / cosd, dec_tgt + north / 3600.0, ra_tgt, dec_tgt,
+            _flt(cand.get("gaia_gmag")), gaia_now, _flt(cand.get("pdc_depth_ppm")))
+        return eb_guards.tpf_verdict(sky_cres, host) in ("ON-TARGET", "NEB")
+
+    multi = None
+    if single is None or _stack_is_weak(single):
+        multi = _multi_sector_centroid(sess, lc_uri, cand, stack, wcs, ra_tgt, dec_tgt, decided)
+        # Nothing gained when no other sector held a transit: keep this sector's own pixels.
+        if multi is not None and single is not None and multi[0].n_transits <= single.n_transits:
+            multi = None
+    method_detail = ""
+    if multi is None and single is not None:
+        cres = single
         diff_img = np.nanmean(stack, axis=0)
+        cent_r, cent_c = cres.cent_row, cres.cent_col
+        ra_diff, dec_diff = wcs.all_pix2world([[cent_c, cent_r]], 0)[0]
+    elif multi is not None:
+        cres, n_sec, n_failed, n_ffi = multi
+        method_detail = f":{n_sec}sec" + (f":{n_ffi}ffi" if n_ffi else "") + (f":{n_failed}missing" if n_failed else "")
+        east, north = eb_guards.sky_grid_offset_arcsec(cres.cent_row, cres.cent_col, TPF_GRID_HALF)
+        ra_diff, dec_diff = ra_tgt + east / 3600.0 / cosd, dec_tgt + north / 3600.0
+        # Where that sky position falls on the plotted sector (the image shown is this sector's).
+        cent_c, cent_r = (float(v) for v in wcs.all_world2pix([[ra_diff, dec_diff]], 0)[0])
     else:
         transit_id = np.round((t - t0) / p_d).astype(int)
         cres = eb_guards.centroid_with_uncertainty(flux_cube, in_tr, oot, transit_id, float(tgt_row), float(tgt_col))
-    cent_r, cent_c = cres.cent_row, cres.cent_col
+        cent_r, cent_c = cres.cent_row, cres.cent_col
+        ra_diff, dec_diff = wcs.all_pix2world([[cent_c, cent_r]], 0)[0]
     offset_px = cres.offset_px
 
-    ra_diff, dec_diff = wcs.all_pix2world([[cent_c, cent_r]], 0)[0]
-    cosd = np.cos(np.radians(dec_tgt))
     offset_arcsec = float(np.hypot((ra_diff - ra_tgt) * cosd, dec_diff - dec_tgt) * 3600.0)
     host_flag, host_detail = eb_guards.localize_host(
         float(ra_diff), float(dec_diff), ra_tgt, dec_tgt, _flt(cand.get("gaia_gmag")),
         gaia_now, _flt(cand.get("pdc_depth_ppm")),
     )
     flag = eb_guards.tpf_verdict(cres, host_flag)
+    # How firmly the position rules out the neighbours that could make the dip.  The error
+    # of a folded estimate from one or two transits is too small to be used for that.
+    frame_errors = cres.method == "folded" and cres.n_transits < 3
+    err_axis = np.nan if frame_errors else (
+        float(np.hypot(cres.sigma_row, cres.sigma_col)) / np.sqrt(2.0) * eb_guards.TESS_PIXEL_ARCSEC)
+    neighbour = eb_guards.least_excluded_neighbour(
+        float(ra_diff), float(dec_diff), err_axis, ra_tgt, dec_tgt, _flt(cand.get("gaia_gmag")),
+        gaia_now, _flt(cand.get("pdc_depth_ppm")))
 
     return {
         "flag": flag,
@@ -1624,9 +1946,17 @@ def compute_tpf_diff(sess, lc_uri, cand):
         "offset_arcsec": offset_arcsec,
         "offset_sigma": cres.offset_sigma,
         "offset_err_px": float(np.hypot(cres.sigma_row, cres.sigma_col)),
-        "centroid_method": f"{cres.method}:{cres.n_transits}tr" + (":pm" if tgt_label is not None else ""),
+        "peak_snr": cres.peak_snr,
+        "centroid_method": f"{cres.method}:{cres.n_transits}tr{method_detail}" + (":pm" if tgt_label is not None else ""),
         "host_flag": host_flag,
         "host_detail": host_detail,
+        "has_viable_neighbour": bool(neighbour),
+        "neighbour_sigma": neighbour.get("sigma", np.nan),
+        "neighbour_sep_arcsec": neighbour.get("sep_arcsec", np.nan),
+        "neighbour_gmag": neighbour.get("gmag", np.nan),
+        # where the dip was found, east and north of the star (tools/pixel_injection_test.py)
+        "cent_east_arcsec": float((ra_diff - ra_tgt) * cosd * 3600.0),
+        "cent_north_arcsec": float((dec_diff - dec_tgt) * 3600.0),
         "oot_img": oot_img,
         "diff_img": diff_img,
         "aperture": aperture,
@@ -1832,9 +2162,12 @@ def main():
     parser.add_argument("--only-tics", default="",
                         help="Comma-separated TIC IDs, or a file with one per line: vet only these shortlisted stars")
     parser.add_argument("--no-ffi", action="store_true", help="Only use 2-min SPOC light curves for confirmation")
+    parser.add_argument("--ffi-pixels", action="store_true",
+                        help="Pixel test: add full-frame-image cutouts when the 2-minute pixels cannot decide (not yet benchmarked)")
     args = parser.parse_args()
-    global USE_FFI, ACTIVE_CUTS
+    global USE_FFI, USE_FFI_PIXELS, ACTIVE_CUTS
     USE_FFI = not args.no_ffi
+    USE_FFI_PIXELS = USE_FFI_PIXELS or args.ffi_pixels
     if args.all_tables and args.single_sector_range:
         parser.error("--all-tables and --single-sector-range exclude each other")
     mode_tag = "all" if args.all_tables else (
@@ -2047,9 +2380,16 @@ def main():
             c["tpf_flag"] = tpf_res["flag"]
             c["tpf_offset_sigma"] = tpf_res.get("offset_sigma", np.nan)
             c["tpf_offset_err_px"] = tpf_res.get("offset_err_px", np.nan)
+            c["tpf_peak_snr"] = tpf_res.get("peak_snr", np.nan)
             c["tpf_host_flag"] = tpf_res.get("host_flag", "")
             c["tpf_host_detail"] = tpf_res.get("host_detail", "")
             c["tpf_centroid_method"] = tpf_res.get("centroid_method", "")
+            c["tpf_neighbour_sep_arcsec"] = tpf_res.get("neighbour_sep_arcsec", np.nan)
+            c["tpf_neighbour_gmag"] = tpf_res.get("neighbour_gmag", np.nan)
+            c["tpf_neighbour_sigma"] = tpf_res.get("neighbour_sigma", np.nan)
+            note = neighbour_warning(tpf_res)
+            if note:
+                c["warnings"] = " | ".join(w for w in (c.get("warnings", ""), note) if w)
 
             # Candidates announced outside ExoFOP (data deposits, preprints) are on no TOI/CTOI list.
             published, is_published = published_candidates.lookup(tic, c["period_d"])
@@ -2120,6 +2460,7 @@ def main():
         "multisec_lc_passed": len(ms_passed),
         "multisec_lc_rejects": ms_rej,
         "service_errors": service_errors,
+        "static_fallback_stars": len(STATIC_FALLBACK_TICS),
         "vetted_final": len(vetted_rows),
         "rejected_final": len(rejected_rows),
         "elapsed_sec": round(time.time() - t_start, 1),

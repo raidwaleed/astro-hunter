@@ -1,9 +1,15 @@
 # TIC 139694163 — an uncatalogued ultra-short-period transit candidate
 
-**Status: planet *candidate*, not a confirmed planet.** It passes every automated check this
-repository has. It has not been followed up from the ground, and its host is a hot star where
-a planet of this size would be surprising. Treat it as a candidate worth reporting to ExoFOP as a
-community TOI (CTOI) with the caveats below, not as a discovery.
+**Status (updated 2026-12-13): a weak planet *candidate*.** It passes every automated check
+this repository has, and the improved hunt of 2026-12-13 found it again. But an independent
+machine-learning vetter (ExoMiner++) scores it as a likely false positive (see "Second
+opinions" below), it has not been followed up from the ground, and its host is a hot star where
+a planet of this size would be surprising. It is not a discovery.
+
+It cannot be reported to ExoFOP as a community TOI (CTOI) as first planned: ExoFOP-TESS now
+accepts community candidates only from papers accepted in the refereed literature, and RNAAS no
+longer takes notes that report transit candidates found in open data with standard tools
+(ExoFOP "Community TESS Objects of Interest" help page, read 2026-12-13).
 
 ## The signal
 
@@ -38,6 +44,29 @@ S35, S36, S61, S62 (SNR 8.3–17.4); QLP FFI S88, S89 (SNR 7.9–9.7). See
 | Gaia DR3 | RUWE 0.93, non_single_star = 0 |
 | Recovered by two independent sweeps | multi-sector rescue and S60–S99 single-sector rescue |
 
+## Second opinions (added 2026-12-13)
+
+| Source | What it says |
+|---|---|
+| Improved hunt of 2026-12-13 (`wave5_hunt_2026_12/`) | Found again from all 134 SPOC TCE tables: 8 confirming sectors (S9, S34, S35, S36 from full-frame images; S61, S62, S88, S89 at 2-min cadence), P = 0.69188 d, 334 ppm, SNR 33.5, no warning from any test, TPF centroid 0.04 px (0.9″) from the star |
+| All-sector check (`tools/transit_depth_check.py --scan-period`) | The dip is in every sector at full depth: 395 ± 12 ppm (31.7σ) over 291 transits, against 397 ppm in the sectors that confirmed it; χ² = 376 for 290 degrees of freedom. Whatever makes it does not come and go |
+| Gaia DR3 radial velocities | No sign of a stellar companion: amplitude 4.2 km/s, variability p-value 0.67 |
+| ExoFOP (2026-12-13) | Still no TOI, no CTOI, no follow-up observations |
+| **ExoMiner++ 2.0** (Zenodo 17707413) | **Scores of 0.003, 0.011, 0.029 and 0.104 for its four TCEs (S62, S1–65, S61, S88): "false positive" each time.** Version 1.0 gave 0.016–0.060. For scale: of 51 confirmed planets that pass this repository's catalog cuts and have a score, none is below 0.1 and 45 are above 0.5; of 47 false positives, 12 are below 0.1 |
+| TESS-ExoClass triage (tev.mit.edu) | Tier 1 (passed every test) in S89. Tier 2 in S88 with the flag "matches another TCE" |
+
+The "matches another TCE" flag was checked and is a coincidence: the other star is a 6th-magnitude
+eclipsing binary 14.7° away (TIC 22937402, P = 1.38399 d, i.e. 2 × 0.69200 d). The candidate's
+period from six years of data is 0.691883 d. The two drift apart by 0.36 d over that time, and the
+candidate is detected in sectors where that star has no TCE.
+
+ExoMiner++ is the stronger objection. It was trained on TOI dispositions and has seen few signals
+like this one (a small planet in a 17-hour orbit around an A/F star), so a low score is not
+proof. But it is an independent verdict against, from software that does better than this
+repository's tests on known cases (on the 98 benchmark stars with a score it keeps 88% of the
+confirmed planets and 36% of the false positives; this repository's stages keep 78% and 43%),
+and it lowers this candidate from "credible" to "weak".
+
 ## Caveats (why this is only a candidate)
 
 1. **Faint neighbours inside the centroid error.** Two Gaia DR3 sources lie 5.3–5.4″ away:
@@ -58,7 +87,13 @@ S35, S36, S61, S62 (SNR 8.3–17.4); QLP FFI S88, S89 (SNR 7.9–9.7). See
 
 ## Reproduce
 
+    python swarm_tess_planets/wave3_multisector_tce/multisector_tce_rescue.py --all-tables --max-candidates 4000
+    python tools/transit_depth_check.py 139694163 0.691883 2963.45 2.14 --scan-period
+
+The first command is the hunt of 2026-12-13 (`swarm_tess_planets/wave5_hunt_2026_12/`); the
+second prints every transit with its error and checks that the dip is in all sectors. The
+commands of the 2026-12-08 runs, whose outputs are in `multisector/`, `s60_s99/` and
+`s100_s109/` here, were:
+
     python swarm_tess_planets/wave3_multisector_tce/multisector_tce_rescue.py --max-candidates 400 --refresh-catalog
     python swarm_tess_planets/wave3_multisector_tce/multisector_tce_rescue.py --single-sector-range 60-99 --max-candidates 600 --refresh-catalog
-
-Outputs of the 2026-12-08 run are in `multisector/`, `s60_s99/` and `s100_s109/` here.

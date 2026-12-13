@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from discovery_pipeline.common import lc_detrend  # noqa: E402
 from discovery_pipeline.common.lc_detrend import (  # noqa: E402
     bridge_masked,
     detrend_transit_masked,
@@ -149,6 +150,86 @@ class TestBridgeMasked(unittest.TestCase):
         before = f.copy()
         bridge_masked(self.t, f, mask, 0.25)
         np.testing.assert_array_equal(f, before)
+
+
+class TestNullDepths(unittest.TestCase):
+    """The error of one transit's depth, measured at epochs without a transit."""
+
+    @classmethod
+    def setUpClass(cls):
+        rng = np.random.default_rng(5)
+        cls.recovered, cls.null_sigma, cls.shortcut_sigma = [], [], []
+        for _ in range(12):
+            t, f = synthetic_sector(rng)
+            _, _, depths = lc_detrend.transit_depths(t, f, PERIOD, T0, DUR)
+            cls.recovered += list(depths)
+            cls.null_sigma.append(lc_detrend.robust_sigma(lc_detrend.null_depths(t, f, PERIOD, T0, DUR)))
+            # The shortcut: fake boxes on the already detrended curve, where the filter ran through them.
+            flat = detrend_transit_masked(t, f, PERIOD, T0, DUR)
+            phase = ((t - T0 + 0.5 * PERIOD) % PERIOD) - 0.5 * PERIOD
+            fake = [lc_detrend.box_depth(t, flat, tc, DUR, exclude=np.abs(phase) <= 0.6 * DUR)
+                    for tc in np.arange(t.min() + 4 * DUR, t.max() - 4 * DUR, DUR / 2)
+                    if abs(((tc - T0 + 0.5 * PERIOD) % PERIOD) - 0.5 * PERIOD) > 3 * DUR]
+            cls.shortcut_sigma.append(lc_detrend.robust_sigma(fake))
+
+    def test_null_scatter_matches_the_scatter_of_real_transit_depths(self):
+        true_scatter = float(np.std(np.array(self.recovered) - DEPTH))
+        ratio = float(np.mean(self.null_sigma)) / true_scatter
+        self.assertGreater(ratio, 0.75, ratio)
+        self.assertLess(ratio, 1.35, ratio)
+
+    def test_fake_boxes_on_a_detrended_curve_underestimate_it(self):
+        self.assertLess(float(np.mean(self.shortcut_sigma)), 0.7 * float(np.mean(self.null_sigma)))
+
+    def test_recovered_depths_are_unbiased(self):
+        self.assertAlmostEqual(float(np.mean(self.recovered)), DEPTH, delta=150e-6)
+
+    def test_no_room_between_transits_gives_no_null_epochs(self):
+        t, f = synthetic_sector(np.random.default_rng(1))
+        self.assertEqual(len(lc_detrend.null_depths(t, f, 0.3, 0.1, 0.1)), 0)
+
+    def test_robust_sigma_needs_a_sample(self):
+        self.assertTrue(np.isnan(lc_detrend.robust_sigma([1.0, 2.0, 3.0])))
+        self.assertAlmostEqual(lc_detrend.robust_sigma(np.arange(101.0)), 1.4826 * 25.0, places=6)
+
+
+class TestBoxDepth(unittest.TestCase):
+    def setUp(self):
+        self.t = np.arange(0.0, 6.0, 120.0 / 86400.0)
+        self.f = np.ones(len(self.t))
+        self.f[np.abs(self.t - 3.0) <= 0.5 * DUR] -= 1e-3
+
+    def test_measures_a_box(self):
+        self.assertAlmostEqual(lc_detrend.box_depth(self.t, self.f, 3.0, DUR), 1e-3, places=9)
+
+    def test_uncovered_transit_is_nan(self):
+        gap = np.abs(self.t - 3.0) > 0.3 * DUR          # most of the transit missing
+        self.assertTrue(np.isnan(lc_detrend.box_depth(self.t[gap], self.f[gap], 3.0, DUR)))
+        self.assertTrue(np.isnan(lc_detrend.box_depth(self.t, self.f, 30.0, DUR)))
+
+    def test_excluded_points_are_not_used_as_reference(self):
+        f = self.f.copy()
+        # Another signal's dip over most of the reference window: the median follows it.
+        other = (self.t > 3.0 + 2.0 * DUR) | (self.t < 2.64)
+        f[other] -= 0.05
+        self.assertGreater(abs(lc_detrend.box_depth(self.t, f, 3.0, DUR) - 1e-3), 1e-5)
+        self.assertAlmostEqual(lc_detrend.box_depth(self.t, f, 3.0, DUR, exclude=other), 1e-3, places=9)
+
+    def test_transit_with_reference_points_on_one_side_only_is_nan(self):
+        # The data begin just before the transit (start of a sector, or the end of a gap).
+        late = self.t >= 3.0 - 0.8 * DUR
+        self.assertTrue(np.isnan(lc_detrend.box_depth(self.t[late], self.f[late], 3.0, DUR)))
+        early = self.t <= 3.0 + 0.8 * DUR
+        self.assertTrue(np.isnan(lc_detrend.box_depth(self.t[early], self.f[early], 3.0, DUR)))
+        # A gap that swallows one side's nearby points counts the same, however much data lies beyond it.
+        gap = (self.t < 3.0 - 3.6 * DUR) | (self.t > 3.0 - 0.8 * DUR)
+        self.assertTrue(np.isnan(lc_detrend.box_depth(self.t[gap], self.f[gap], 3.0, DUR)))
+        # ... and so does a side whose points may not serve as reference.
+        after = self.t > 3.0 + 1.2 * DUR
+        self.assertTrue(np.isnan(lc_detrend.box_depth(self.t, self.f, 3.0, DUR, exclude=after)))
+        # Half of one side missing is still enough.
+        part = (self.t < 3.0 + 2.3 * DUR) | (self.t > 3.0 + 3.5 * DUR)
+        self.assertAlmostEqual(lc_detrend.box_depth(self.t[part], self.f[part], 3.0, DUR), 1e-3, places=9)
 
 
 if __name__ == "__main__":

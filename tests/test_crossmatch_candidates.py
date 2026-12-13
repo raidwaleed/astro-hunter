@@ -34,7 +34,8 @@ def cache(tmp_path):
         "11-1-S1,11,1,1,2.000,20,,0.90\n"
         "11-1-S2,11,1,2,2.001,22,,0.70\n"
         "11-2-S2,11,2,2,4.000,9,,0.05\n"
-        "22-1-S5,22,1,5,7.500,30,,0.02\n")
+        "22-1-S5,22,1,5,7.500,30,,0.02\n"
+        "55-1-S1,55,1,1,13.280,9,,0.74\n")
     (tmp_path / "exominer1_labeled.csv").write_text(
         "uid,target_id,tce_plnt_num,label,tce_period\n22-1-S5,22,1,EB,7.5\n22-2-S5,22,2,NTP,1.234\n")
     (tmp_path / "tess_ebs.csv").write_text("tess_id,signal_id,period,morph_coeff\n22,1,15.0,0.25\n")
@@ -53,7 +54,7 @@ def cache(tmp_path):
 
 class TestAnnotate:
     def run(self, cache):
-        cand = pd.DataFrame({"tic": [11, 22, 33, 44], "period_d": [2.0, 7.5, 1.5, 5.0]})
+        cand = pd.DataFrame({"tic": [11, 22, 33, 44, 55], "period_d": [2.0, 7.5, 1.5, 5.0, 6.640]})
         return xm.annotate(cand, xm.load_catalogs(cache)).set_index("tic")
 
     def test_exominer_score_is_the_median_over_same_period_tces(self, cache):
@@ -94,6 +95,24 @@ class TestAnnotate:
         assert r.loc[22, "second_opinion"] == "against"    # score 0.02, EB label, tier 3
         assert r.loc[33, "second_opinion"] == "none"       # an EB-catalogue entry alone is reported, not counted
         assert r.loc[44, "second_opinion"] == "none"       # covered by nothing: not a clean bill of health
+
+    def test_score_at_twice_the_period_is_an_alias_not_no_coverage(self, cache):
+        # HD 224762: found at 6.64 d, scored by ExoMiner++ only as a 13.28 d TCE.
+        r = self.run(cache)
+        assert np.isnan(r.loc[55, "em2_score"])
+        assert r.loc[55, "em2_alias"] == "2x"
+        assert r.loc[55, "em2_alias_score"] == pytest.approx(0.74)
+        assert r.loc[55, "second_opinion"] == "alias"
+        # A score at the candidate's own period decides, whatever its aliases say.
+        assert r.loc[11, "em2_alias"] == "2x" and r.loc[11, "em2_alias_score"] == pytest.approx(0.05)
+        assert r.loc[11, "second_opinion"] == "agrees"
+        assert r.loc[44, "em2_alias"] == "" and np.isnan(r.loc[44, "em2_alias_score"])
+
+    def test_alias_never_overrides_evidence_against(self):
+        row = pd.Series({"em2_score": np.nan, "em2_alias_score": 0.9, "em1_label": "EB(same)", "tec_best_tier": ""})
+        assert xm.second_opinion(row) == "against"
+        row = pd.Series({"em2_score": np.nan, "em2_alias_score": 0.9, "em1_label": "", "tec_best_tier": "T3"})
+        assert xm.second_opinion(row) == "against"
 
     def test_second_opinion_mixed_score(self):
         row = pd.Series({"em2_score": 0.3, "em1_label": "", "tess_eb": "", "kostov_eb": "", "tec_best_tier": "T2"})

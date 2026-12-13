@@ -28,10 +28,15 @@ confirmed planet, 128 with a false-positive disposition):
   - The TESS EB catalogue lists 9 of the 150 planets (hot Jupiters) and 12 of the 128
     false positives: a listing there is a flag, not proof of a binary.
   - The ``second_opinion`` column on the 155 of those stars that pass this repository's
-    light-curve stage: "agrees" holds 37 planets and 5 false positives, "mixed" 3 and 9,
-    "none" 72 and 16, "against" no planet and 13 false positives (for TOI stars the FP and
-    NEB labels are the dispositions themselves, so that last number flatters the column;
-    on un-vetted stars it rests on the score, the EB and NTP labels and the triage tier).
+    light-curve stage (115 planets, 40 false positives): "agrees" holds 37 planets and 5
+    false positives, "mixed" 4 and 8, "alias" 6 and 2, "none" 68 and 14, "against" no planet
+    and 11 false positives (for TOI stars the FP and NEB labels are the dispositions
+    themselves, so that last number flatters the column; on un-vetted stars it rests on the
+    score, the EB and NTP labels and the triage tier).
+  - A score at an alias of the period and none at the period itself (``em2_alias_score``):
+    7 planets and 4 false positives of the 278.  It is >= 0.5 for 2 of the planets and for
+    no false positive, and below 0.1 for 1 planet and 2 false positives: a high alias score
+    supports a signal, a low one says little.
 A missing entry means "not covered", never "clean": the ExoMiner++ table holds only about
 half of those stars.
 
@@ -184,12 +189,14 @@ def annotate(cand: pd.DataFrame, cats: dict[str, pd.DataFrame]) -> pd.DataFrame:
         return g.get_group(tic) if g is not None and tic in g.groups else None
 
     out: dict[str, list] = {k: [] for k in (
-        "em2_score", "em2_min", "em2_max", "em2_n", "em2_other", "em1_label", "tec", "tec_best_tier", "tess_eb", "kostov_eb")}
+        "em2_score", "em2_min", "em2_max", "em2_n", "em2_alias", "em2_alias_score", "em2_other",
+        "em1_label", "tec", "tec_best_tier", "tess_eb", "kostov_eb")}
     for tic, p in zip(cand["tic"].astype(np.int64), cand["period_d"].astype(float)):
         r = rows_of("em2", tic)
         if r is None:
-            for k in ("em2_score", "em2_min", "em2_max", "em2_n"):
+            for k in ("em2_score", "em2_min", "em2_max", "em2_n", "em2_alias_score"):
                 out[k].append(np.nan)
+            out["em2_alias"].append("")
             out["em2_other"].append("")
         else:
             rel = r["period"].map(lambda q: period_relation(p, q))
@@ -198,6 +205,10 @@ def annotate(cand: pd.DataFrame, cats: dict[str, pd.DataFrame]) -> pd.DataFrame:
             out["em2_score"].append(float(same.median()) if len(same) else np.nan)
             out["em2_min"].append(float(same.min()) if len(same) else np.nan)
             out["em2_max"].append(float(same.max()) if len(same) else np.nan)
+            # The same events catalogued at a multiple or a fraction of the period.
+            alias = (rel != "same") & (rel != "")
+            out["em2_alias"].append(",".join(sorted(set(rel[alias]))))
+            out["em2_alias_score"].append(float(r.loc[alias, "mean_score"].median()) if alias.any() else np.nan)
             other = r[rel != "same"]
             out["em2_other"].append("; ".join(sorted({
                 f"{q:.3f}d:{s:.2f}" + (f"({a})" if a else "")
@@ -233,6 +244,11 @@ def second_opinion(row: pd.Series) -> str:
                  candidate's period, or TESS-ExoClass tier 3.
     ``agrees``   ExoMiner++ score of 0.5 or more and nothing against.
     ``mixed``    ExoMiner++ score between 0.1 and 0.5 and nothing against.
+    ``alias``    nothing at the candidate's period, but ExoMiner++ scored the star at twice,
+                 half, three times or a third of it (``em2_alias``, ``em2_alias_score``).
+                 Read it by hand.  A high score there supports the signal.  A low one says
+                 little: a transit folded at the wrong period shows a "secondary" as deep
+                 as the primary, or odd and even dips that differ, and is scored as a binary.
     ``none``     no catalogue covers the signal.  This is not a clean bill of health.
 
     The eclipsing-binary catalogues are reported in their own columns and not counted
@@ -247,6 +263,8 @@ def second_opinion(row: pd.Series) -> str:
         return "against"
     if np.isfinite(score):
         return "agrees" if score >= 0.5 else "mixed"
+    if pd.notna(row.get("em2_alias_score", np.nan)):
+        return "alias"
     return "none"
 
 
@@ -270,7 +288,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(res)} candidates; catalogues loaded: {', '.join(sorted(cats))}")
     scored = res["em2_score"].notna()
     print(f"  ExoMiner++ 2.0 score at the candidate's period: {int(scored.sum())} "
-          f"(>= 0.5: {int((res['em2_score'] >= 0.5).sum())}, < 0.1: {int((res['em2_score'] < 0.1).sum())})")
+          f"(>= 0.5: {int((res['em2_score'] >= 0.5).sum())}, < 0.1: {int((res['em2_score'] < 0.1).sum())}); "
+          f"only at an alias of it: {int((res['em2_score'].isna() & res['em2_alias_score'].notna()).sum())}")
     for col in ("em1_label", "tec", "tess_eb", "kostov_eb"):
         print(f"  {col}: {int((res[col] != '').sum())} matched")
     print(f"  second opinion: {res['second_opinion'].value_counts().to_dict()}")

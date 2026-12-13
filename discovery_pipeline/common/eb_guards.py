@@ -21,6 +21,7 @@ Every function here is pure numpy/pandas so it can be unit-tested offline.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -35,6 +36,17 @@ OCCULTATION_MAX_RATIO = 0.10
 # A dip that lives in one orbit only and stacks to at least this fraction of the
 # candidate's depth makes the transits "not unique" (lone_event_verdict).
 LONE_EVENT_MIN_RATIO = 0.5
+
+# A circular orbit puts the secondary eclipse at phase 0.5.  A dip found within this
+# window of it is one trial fixed in advance, not the best of the hundreds of phases
+# the whole-orbit scan looks at, so it needs less significance (secondary_verdict).
+HALF_PHASE_WINDOW = 0.02
+HALF_PHASE_MIN_SNR = 4.0
+
+# The examined sectors that do not confirm a signal must fall this many of their own
+# (white-noise) errors short of half the confirmed depth before the signal is called
+# not persistent (persistence_verdict).
+NOT_PERSISTENT_MIN_SIG = 8.0
 
 TESS_PIXEL_ARCSEC = 21.0
 
@@ -501,14 +513,31 @@ def secondary_recurrence(t: np.ndarray, flux: np.ndarray, period: float, t0: flo
 
 
 def secondary_verdict(scan: SecondaryScan, recurrence: SecondaryRecurrence, max_planet_ppm: float = np.nan,
-                      min_snr: float = 5.0, min_ratio: float = OCCULTATION_MAX_RATIO) -> str:
+                      min_snr: float = 5.0, min_ratio: float = OCCULTATION_MAX_RATIO,
+                      half_phase_min_snr: float = HALF_PHASE_MIN_SNR,
+                      half_phase_window: float = HALF_PHASE_WINDOW) -> str:
     """Reject text for an off-primary dip that only a stellar companion explains, else ``""``.
 
     The dip must be significant, recur from orbit to orbit, and be either at least
     ``min_ratio`` of the primary or deeper, by 3 sigma, than any occultation the planet
     could produce (``max_planet_ppm``, from :func:`max_occultation_ppm`).
+
+    Significant means ``min_snr`` for a dip anywhere in the orbit, because the scan keeps
+    the best of hundreds of phases.  Within ``half_phase_window`` of phase 0.5, where the
+    secondary eclipse of a circular binary must fall, the scan is one trial fixed in
+    advance and ``half_phase_min_snr`` is enough.
+
+    Measured 2026-12-13.  The lower threshold at phase 0.5 adds no rejection among 117
+    confirmed planets (their strongest recurring dip there reaches 3.3 sigma and is small
+    enough to be a hot Jupiter's occultation) and one among 46 TFOPWG false positives.  In
+    the all-tables hunt it removes 3 of the 95 light-curve survivors, all three rejected
+    by ExoMiner++ as well.  One of them, TIC 220479919, has a 773 ppm dip at 4.8 sigma
+    where a planet could show 86 ppm and had slipped past the 5 sigma threshold; it is
+    listed as a false positive by Lastovka et al. (arXiv:2610.28518).
     """
-    if not (np.isfinite(scan.snr) and np.isfinite(scan.depth) and scan.snr >= min_snr and recurrence.recurs):
+    at_half = np.isfinite(scan.phase) and abs(scan.phase - 0.5) <= half_phase_window
+    need_snr = min(min_snr, half_phase_min_snr) if at_half else min_snr
+    if not (np.isfinite(scan.snr) and np.isfinite(scan.depth) and scan.snr >= need_snr and recurrence.recurs):
         return ""
     where = f"phase={scan.phase:.3f},snr={scan.snr:.1f},{recurrence.n_orbits_dip}/{recurrence.n_orbits} orbits"
     if np.isfinite(scan.ratio) and scan.ratio >= min_ratio:
@@ -565,6 +594,64 @@ def max_occultation_ppm(depth_ppm: float, period_d: float, rstar_rsun: float, te
     x = 14387.77 / wavelength_um  # hc / (k lambda), in K
     thermal = depth_ppm * np.expm1(x / teff_k) / np.expm1(x / t_day)
     return float(reflected + thermal)
+
+
+@dataclass
+class OtherSectors:
+    """What the sectors that do not confirm a signal show at its ephemeris, taken together."""
+
+    n: int = 0
+    depth_ppm: float = np.nan     # inverse-variance mean depth in those sectors
+    err_ppm: float = np.nan
+    missing_sig: float = np.nan   # (half the confirmed depth - depth_ppm) / err_ppm
+
+
+def other_sectors_depth(depths_ppm, errs_ppm, confirmed_depth_ppm: float) -> OtherSectors:
+    """Combine the transit depths measured in the sectors that did not confirm a signal.
+
+    The confirming sectors are picked because they show the dip, so their depth says
+    nothing about whether the signal persists.  The other examined sectors were not
+    picked: if together they show less than half the confirmed depth, the "transit"
+    belongs to a few sectors and not to the star's orbit.  ``missing_sig`` is how many
+    of their own errors they fall short of half the confirmed depth (negative when they
+    show more than half).  Sectors without a finite depth and a positive error are skipped.
+    """
+    d = np.asarray(depths_ppm, dtype=float)
+    e = np.asarray(errs_ppm, dtype=float)
+    ok = np.isfinite(d) & np.isfinite(e) & (e > 0)
+    if not np.any(ok):
+        return OtherSectors()
+    w = 1.0 / e[ok] ** 2
+    depth = float(np.sum(w * d[ok]) / np.sum(w))
+    err = float(1.0 / np.sqrt(np.sum(w)))
+    missing = (0.5 * confirmed_depth_ppm - depth) / err if np.isfinite(confirmed_depth_ppm) else np.nan
+    return OtherSectors(n=int(np.sum(ok)), depth_ppm=depth, err_ppm=err, missing_sig=float(missing))
+
+
+def persistence_verdict(other: OtherSectors, min_sig: float = NOT_PERSISTENT_MIN_SIG) -> str:
+    """Reject text when the sectors that do not confirm rule the signal out, else ``""``.
+
+    A transit is there in every sector that could show it.  ``other`` (from
+    :func:`other_sectors_depth`) holds the depth of the examined sectors that did not
+    confirm; when it falls ``min_sig`` of its own errors short of half the confirmed
+    depth, the dip belongs to the sectors that were picked for showing it.
+
+    The caller passes white-noise errors, which are two to three times too small on real
+    light curves (TIC 143705205, no dip in two of five sectors: 15.9 with those errors,
+    4.9 with errors from null epochs), hence a threshold of 8.  The caller must also leave
+    out sectors where its ephemeris cannot be trusted, and must not search around the
+    predicted time (VETTING_ROADMAP.md section 4.4, lesson 9).
+
+    Measured 2026-12-13.  Benchmark: 5 of the 117 confirmed planets that reach the test
+    have an examined sector that did not confirm, 3 of them near enough to judge; the
+    largest value is 0.1.  Of 46 false positives one is rejected (TIC 357457104, 29).  That
+    is little evidence, and the reason the threshold sits where only a plainly absent
+    signal reaches it.
+    """
+    if other.n < 1 or not (np.isfinite(other.missing_sig) and other.missing_sig >= min_sig):
+        return ""
+    return (f"NOT_PERSISTENT({other.n} other sectors: {other.depth_ppm:.0f}+-{other.err_ppm:.0f}ppm,"
+            f"{other.missing_sig:.1f}sig short of half the depth)")
 
 
 # ---------------------------------------------------------------------------
@@ -981,6 +1068,7 @@ class CentroidResult:
     offset_sigma: float = np.nan
     n_transits: int = 0
     method: str = ""
+    peak_snr: float = np.nan     # significance of the difference-image peak (stack only)
 
 
 def transit_diff_stack(
@@ -1029,6 +1117,209 @@ def _robust_sigma(x) -> float:
     return float(1.4826 * np.median(np.abs(x - np.median(x))))
 
 
+FFI_FAINT_PERCENTILE = 30.0   # share of a cutout's pixels that are read as sky
+FFI_NOISE_CUT = 2.0           # a transit this many times noisier than the median one is left out
+
+
+def subtract_frame_sky(flux_cube: np.ndarray, faint_percentile: float = FFI_FAINT_PERCENTILE) -> np.ndarray:
+    """A cutout that is not background-subtracted, minus the change of its sky in each frame.
+
+    The sky of a frame is a plane (a level and two slopes) through the pixels that are
+    faintest on average, fitted to their change from their own median: star light in
+    those pixels is the same in every frame and stays out of the fit.  The median image is
+    left as it is; only what varies from frame to frame is removed.  A frame with a
+    missing value among those pixels loses its median level only.
+    """
+    cube = np.asarray(flux_cube, dtype=float)
+    n, ny, nx = cube.shape
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        med = np.nanmedian(cube, axis=0)
+        faint = (np.isfinite(med) & (med <= np.nanpercentile(med, faint_percentile))).ravel()
+        if faint.sum() < 6:
+            return cube.copy()
+        yy, xx = np.mgrid[0:ny, 0:nx]
+        design = np.column_stack([np.ones(ny * nx), (yy - (ny - 1) / 2.0).ravel(), (xx - (nx - 1) / 2.0).ravel()])
+        flat = cube.reshape(n, -1)
+        change = flat[:, faint] - med.ravel()[faint]
+        whole = np.isfinite(change).all(axis=1)
+        sky = np.repeat(np.nanmedian(change, axis=1)[:, None], ny * nx, axis=1)
+        if whole.any():
+            coef, *_ = np.linalg.lstsq(design[faint], change[whole].T, rcond=None)
+            sky[whole] = (design @ coef).T
+    return (flat - np.nan_to_num(sky, nan=0.0)).reshape(cube.shape)
+
+
+def remove_plane(img: np.ndarray, clip_sigma: float = 3.0) -> np.ndarray:
+    """An image minus the plane (a level and two slopes) fitted to it; NaN pixels stay NaN.
+
+    Two rounds of clipping keep a point source out of the fit, so its position and
+    brightness are left alone wherever it sits in the image.
+    """
+    z = np.asarray(img, dtype=float)
+    ny, nx = z.shape
+    yy, xx = np.mgrid[0:ny, 0:nx]
+    design = np.column_stack([np.ones(z.size), (yy - (ny - 1) / 2.0).ravel(), (xx - (nx - 1) / 2.0).ravel()])
+    flat = z.ravel()
+    finite = np.isfinite(flat)
+    if finite.sum() < 6:
+        return z - np.nanmedian(z) if finite.any() else z.copy()
+    ok = finite.copy()
+    coef = np.zeros(3)
+    for _ in range(3):
+        coef, *_ = np.linalg.lstsq(design[ok], flat[ok], rcond=None)
+        res = flat - design @ coef
+        scatter = _robust_sigma(res[ok])
+        if not (np.isfinite(scatter) and scatter > 0):
+            break
+        keep = finite & (np.abs(res) < clip_sigma * scatter)
+        if keep.sum() < 6 or np.array_equal(keep, ok):
+            break
+        ok = keep
+    return (flat - design @ coef).reshape(z.shape)
+
+
+def ffi_transit_diff_stack(flux_cube: np.ndarray, t: np.ndarray, period: float, t0: float, duration_d: float,
+                           **kwargs) -> tuple[np.ndarray, np.ndarray]:
+    """Per-transit difference images of a full-frame-image cutout, and the noise of each.
+
+    A full-frame-image cutout (TESSCut) is calibrated but its sky is not subtracted, and
+    scattered light changes that sky by far more than a shallow transit changes the star.
+    Fed to ``transit_diff_stack`` as it comes, TIC 394278368 (a 280 ppm dip, 0.7 e-/s in
+    the peak pixel) gave a stack whose every pixel was negative and a "centroid" 134
+    arcsec from the star: one sector's images scattered by 260 e-/s.  Two steps fix that:
+
+    * the sky of each frame, a level and a slope across the image, is taken off before
+      differencing (``subtract_frame_sky``);
+    * a plane is taken off each difference image (``remove_plane``), which removes what is
+      left of a sky that changed during the transit.
+
+    The same data then gave a single peak on the star, 5.4 sigma, 0.05 px from it.
+
+    Returns ``(stack, noise)``: the images as ``transit_diff_stack`` returns them and the
+    robust pixel scatter of each.  ``quiet_transits`` uses the second to leave out the
+    transits that are still noisy (a momentum dump or the Moon in the field: the quality
+    flags of a cutout do not mark every bad frame).
+    """
+    cube = np.asarray(flux_cube, dtype=float)
+    stack = transit_diff_stack(subtract_frame_sky(cube), t, period, t0, duration_d, **kwargs)
+    if not stack.shape[0]:
+        return stack, np.empty(0)
+    stack = np.stack([remove_plane(img) for img in stack])
+    return stack, np.array([_robust_sigma(img.ravel()) for img in stack])
+
+
+def quiet_transits(noise_by_part: list, cut: float = FFI_NOISE_CUT) -> list:
+    """For each part (sector), the mask of transits no noisier than ``cut`` times the median.
+
+    The median is taken over the transits of all parts together, so a sector that is bad
+    throughout is left out as a whole instead of setting its own standard.  The noise is
+    the scatter of a whole image, which a point source in one or two of its pixels barely
+    changes: the choice does not depend on where the dip comes from.
+    """
+    parts = [np.asarray(n, dtype=float) for n in noise_by_part]
+    pooled = np.concatenate(parts) if parts else np.empty(0)
+    pooled = pooled[np.isfinite(pooled)]
+    if not pooled.size:
+        return [np.zeros(n.shape, dtype=bool) for n in parts]
+    limit = cut * float(np.median(pooled))
+    return [np.isfinite(n) & (n <= limit) for n in parts]
+
+
+STACK_PRIOR_DOF = 4.0        # weight of the image-wide noise level in each pixel's variance
+STACK_MIN_COVER_FRAC = 0.6   # share of the transits (and at least 3) that must cover the peak pixel
+
+
+def stack_mean_and_snr(stack: np.ndarray, prior_var: float | None = None) -> tuple[np.ndarray, np.ndarray, float]:
+    """Mean of a stack of per-transit difference images and the significance of each pixel.
+
+    Returns ``(mean, snr, prior_var)``.  The significance is the mean over its standard
+    error, with two safeguards that a handful of transits needs:
+
+    * the pixel's variance is pulled toward the image-wide median variance
+      (``STACK_PRIOR_DOF`` degrees of freedom).  A variance from three or four values is
+      sometimes tiny by chance, and a pixel where the transits happen to agree would
+      outrank the real source;
+    * a pixel covered by fewer than ``STACK_MIN_COVER_FRAC`` of the transits (and by fewer
+      than three) gets ``-inf``.  On a sky-grid stack of several sectors the corners are
+      seen by one or two transits only.
+
+    Before 2026-12-13 neither existed and an edge pixel seen by two transits could score
+    a significance in the thousands and capture the centroid (TIC 150098860: 15 transits,
+    difference image centred within 0.05 px of the star, reported 4.6 px away).
+    """
+    st = np.asarray(stack, dtype=float)
+    n = st.shape[0]
+    count = np.isfinite(st).sum(axis=0)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)   # pixels that no transit covers
+        mean = np.nanmean(st, axis=0)
+        var = np.nanvar(st, axis=0, ddof=1)
+    covered = count >= max(3, int(np.ceil(STACK_MIN_COVER_FRAC * n)))
+    if prior_var is None:
+        usable = covered & np.isfinite(var) & (var > 0)
+        prior_var = float(np.median(var[usable])) if usable.any() else 0.0
+    dof = np.maximum(count - 1, 0)
+    var_mod = (STACK_PRIOR_DOF * prior_var + dof * np.where(np.isfinite(var), var, 0.0)) / (STACK_PRIOR_DOF + dof)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        snr = mean / np.sqrt(var_mod / np.maximum(count, 1))
+    return mean, np.where(covered & np.isfinite(snr), snr, -np.inf), prior_var
+
+
+# Significance the difference-image peak needs before the centroid means anything.  The
+# peak is the brightest of 121 pixels, so pure noise reaches about 3 (median of 1,200
+# simulated source-free stacks: 3.0; one reached 5).  A rejection needs a source found
+# blind, anywhere in the image; a pass needs less, because the peak then sits at the one
+# place where a source was expected.
+STACK_MIN_PEAK_SNR = 5.0             # to call the source off target
+STACK_MIN_PEAK_SNR_ON_TARGET = 3.5   # to call it on target
+
+
+def offset_significance(dr: float, dc: float, boot_row: float, boot_col: float, n_units: int,
+                        floor_px: float = 0.15) -> tuple[float, float, float]:
+    """Per-axis errors and the Gaussian-equivalent significance of a centroid offset.
+
+    ``boot_row`` and ``boot_col`` are the spreads of the centroid over resamples of
+    ``n_units`` transits.  Returns ``(sigma_row, sigma_col, significance)``, where a
+    significance of 3 means what "3 sigma" says: an offset this large arises by chance
+    once in 370 times.  Three corrections make that true for a handful of transits:
+
+    * resampling n units understates the error of their mean by sqrt((n - 1) / n);
+    * an error estimated from n units is itself uncertain, so each axis is read against
+      Student's t.  Its degrees of freedom follow Welch-Satterthwaite: n - 1 for the
+      resampled part, unlimited for the fixed floor;
+    * the offset has two axes, so the two are combined as a chi-square with two degrees
+      of freedom (a plain quadrature sum reaches "3" by chance 1.1% of the time).
+
+    Simulation (a smaller copy runs in tests/test_eb_guards.py::TestOffsetSignificance): a
+    source exactly on the target, 400 stacks per case.  With a single-transit peak
+    signal-to-noise of 2, the plain quadrature sum exceeded 3 in 11.0%, 7.5% and 5.2% of
+    stacks of 3, 4 and 5 transits, this function in 2.8%, 3.0% and 1.5%, and
+    ``tpf_verdict`` (which also asks for a detected peak) said NEB in 0.3% of each.  With
+    a signal-to-noise of 1 the three figures are 33.8%, 9.0% and 0.3% for 3 transits.
+    """
+    from scipy import stats
+
+    n = max(int(n_units), 2)
+    inflate = np.sqrt(n / (n - 1.0))
+    sigmas, zs = [], []
+    for d, boot in ((dr, boot_row), (dc, boot_col)):
+        if not (np.isfinite(d) and np.isfinite(boot)):
+            return np.nan, np.nan, np.nan
+        b = float(boot) * inflate
+        sigma = float(np.hypot(b, floor_px))
+        if sigma <= 0:
+            return np.nan, np.nan, np.nan
+        dof = np.inf if b <= 0 else (n - 1.0) * (sigma * sigma / (b * b)) ** 2
+        t = abs(float(d)) / sigma
+        tail = stats.norm.sf(t) if dof > 1e6 else stats.t.sf(t, dof)
+        zs.append(float(stats.norm.isf(max(float(tail), 1e-300))))
+        sigmas.append(sigma)
+    p_two_axes = float(np.exp(-0.5 * (zs[0] ** 2 + zs[1] ** 2)))
+    significance = float(max(stats.norm.isf(min(0.5 * p_two_axes, 0.5)), 0.0))
+    return sigmas[0], sigmas[1], significance
+
+
 def centroid_from_stack(
     stack: np.ndarray,
     tgt_row: float,
@@ -1040,7 +1331,9 @@ def centroid_from_stack(
     """Centroid of the mean per-transit difference image, peak chosen on significance.
 
     The error comes from resampling whole transits, so it includes transit-to-transit
-    systematics.  Needs at least three transits.
+    systematics; ``offset_significance`` turns it into a significance that holds for
+    few transits.  ``peak_snr`` is the significance of the peak itself.  Needs at least
+    three transits.
     """
     res = CentroidResult(method="stack")
     st = np.asarray(stack, dtype=float)
@@ -1049,28 +1342,27 @@ def centroid_from_stack(
     if n < 3:
         return res
 
-    def _cent(s):
-        mean = np.nanmean(s, axis=0)
-        sd = np.nanstd(s, axis=0, ddof=1)
-        snr = mean / np.where(sd > 0, sd / np.sqrt(s.shape[0]), np.inf)
-        return diff_image_centroid(mean, snr)
-
-    res.cent_row, res.cent_col = _cent(st)
+    mean, snr, prior_var = stack_mean_and_snr(st)
+    res.cent_row, res.cent_col = diff_image_centroid(mean, snr)
+    finite_snr = snr[np.isfinite(snr)]
+    res.peak_snr = float(finite_snr.max()) if finite_snr.size else np.nan
     rng = np.random.default_rng(seed)
     rows, cols = [], []
     for _ in range(n_boot):
-        r, c = _cent(st[rng.integers(0, n, n)])
+        # The same noise prior for every resample: one that drew a transit three times
+        # would otherwise see zero variance everywhere.
+        m, sn, _ = stack_mean_and_snr(st[rng.integers(0, n, n)], prior_var)
+        r, c = diff_image_centroid(m, sn)
         rows.append(r)
         cols.append(c)
     # Robust spread: with few transits an occasional resample's peak jumps to a noise
     # pixel, which would blow up a plain standard deviation.
     # Floor added in quadrature: calibrated on 61 confirmed planets re-detected by the
     # sweeps (WCS and PSF-shape systematics of ~0.15 px per axis; 48 ON-TARGET, 3 NEB).
-    res.sigma_row = float(np.hypot(_robust_sigma(rows), sigma_floor_px))
-    res.sigma_col = float(np.hypot(_robust_sigma(cols), sigma_floor_px))
     dr, dc = res.cent_row - tgt_row, res.cent_col - tgt_col
     res.offset_px = float(np.hypot(dr, dc))
-    res.offset_sigma = float(np.hypot(dr / res.sigma_row, dc / res.sigma_col))
+    res.sigma_row, res.sigma_col, res.offset_sigma = offset_significance(
+        dr, dc, _robust_sigma(rows), _robust_sigma(cols), n, sigma_floor_px)
     return res
 
 
@@ -1124,6 +1416,37 @@ def centroid_with_uncertainty(
     return res
 
 
+def resample_to_sky_grid(img: np.ndarray, world2pix, ra0: float, dec0: float, half: int = 5,
+                         scale_arcsec: float = TESS_PIXEL_ARCSEC) -> np.ndarray:
+    """One image resampled onto a square grid on the sky centred on ``(ra0, dec0)``.
+
+    Rows run north and columns east, ``scale_arcsec`` apart; the centre is element
+    ``[half, half]``.  ``world2pix(ra, dec)`` returns the (column, row) of each sky
+    position in ``img``.  Bilinear; anything outside the image is NaN.
+
+    Difference images of one star from different sectors lie on different pixel grids
+    at different roll angles.  On this grid they can be stacked, which is what lets a
+    signal with one or two transits per sector reach the three transits that
+    ``centroid_from_stack`` needs for an honest error.
+    """
+    from scipy.ndimage import map_coordinates
+
+    off = (np.arange(2 * half + 1) - half) * scale_arcsec / 3600.0
+    ddec, dra = np.meshgrid(off, off, indexing="ij")
+    ra = ra0 + dra / np.cos(np.radians(dec0))
+    dec = dec0 + ddec
+    col, row = world2pix(ra.ravel(), dec.ravel())
+    out = map_coordinates(np.asarray(img, dtype=float), [np.asarray(row, dtype=float), np.asarray(col, dtype=float)],
+                          order=1, mode="constant", cval=np.nan)
+    return out.reshape(ra.shape)
+
+
+def sky_grid_offset_arcsec(cent_row: float, cent_col: float, half: int = 5,
+                           scale_arcsec: float = TESS_PIXEL_ARCSEC) -> tuple[float, float]:
+    """(east, north) offset in arcsec of a position on the ``resample_to_sky_grid`` grid."""
+    return float((cent_col - half) * scale_arcsec), float((cent_row - half) * scale_arcsec)
+
+
 GAIA_DR3_EPOCH = 2016.0
 
 
@@ -1171,6 +1494,62 @@ def max_dilution_dmag(depth_ppm: float) -> float:
     return float(-2.5 * np.log10(depth_ppm * 1e-6))
 
 
+def viable_neighbours(gaia_df: pd.DataFrame, target_ra: float, target_dec: float, target_gmag: float,
+                      depth_ppm: float) -> pd.DataFrame:
+    """Gaia sources other than the target that could make ``depth_ppm`` with a total eclipse.
+
+    ``_sep_tgt`` is their distance from the target in arcsec.  Without a target magnitude
+    every neighbour counts.
+    """
+    cosd = np.cos(np.radians(target_dec))
+    nb = gaia_df.copy()
+    nb["_sep_tgt"] = np.hypot((nb["ra"] - target_ra) * cosd, nb["dec"] - target_dec) * 3600.0
+    nb = nb[nb["_sep_tgt"] > 2.0]  # drop the target itself
+    if np.isfinite(target_gmag):
+        nb = nb[(nb["phot_g_mean_mag"] - target_gmag) <= max_dilution_dmag(depth_ppm)]
+    return nb
+
+
+NEIGHBOUR_EXCLUDED_SIGMA = 3.0   # a neighbour closer to the centroid than this many errors is not ruled out
+
+
+def least_excluded_neighbour(
+    cent_ra: float,
+    cent_dec: float,
+    err_arcsec: float,
+    target_ra: float,
+    target_dec: float,
+    target_gmag: float,
+    gaia_df: pd.DataFrame | None,
+    depth_ppm: float,
+) -> dict:
+    """The neighbour that the position of the dip rules out least.
+
+    ``ON-TARGET`` says the centroid fits the star.  It does not say the centroid rules out
+    the star next to it: a dip injected 12" from TIC 394278368 (0.6 TESS pixel) was called
+    ``ON-TARGET`` in 18 of 54 trials, each time with the centroid part of the way to
+    the neighbour (tools/pixel_injection_test.py; VETTING_ROADMAP.md 4.4).  This is the number
+    that tells the two cases apart: the distance of the centroid from each neighbour that
+    could make the dip, in units of the centroid's error along one axis (``err_arcsec``).
+
+    Returns ``{"sigma", "sep_arcsec", "gmag"}`` for the neighbour with the smallest
+    ``sigma`` (``sep_arcsec`` is its distance from the target), or ``{}`` when no
+    neighbour is bright enough or there is no Gaia table.  ``sigma`` is NaN without a
+    usable error: such a neighbour is not ruled out.
+    """
+    if gaia_df is None or gaia_df.empty or not np.isfinite(cent_ra):
+        return {}
+    nb = viable_neighbours(gaia_df, target_ra, target_dec, target_gmag, depth_ppm)
+    if nb.empty:
+        return {}
+    cosd = np.cos(np.radians(target_dec))
+    dist = np.hypot((nb["ra"] - cent_ra) * cosd, nb["dec"] - cent_dec) * 3600.0
+    best = nb.loc[dist.idxmin()]
+    usable = np.isfinite(err_arcsec) and err_arcsec > 0
+    return {"sigma": float(dist.min() / err_arcsec) if usable else np.nan,
+            "sep_arcsec": float(best["_sep_tgt"]), "gmag": float(best["phot_g_mean_mag"])}
+
+
 def localize_host(
     cent_ra: float,
     cent_dec: float,
@@ -1195,12 +1574,7 @@ def localize_host(
         return np.hypot((np.asarray(ra) - cent_ra) * cosd, np.asarray(dec) - cent_dec) * 3600.0
 
     sep_t = float(sep(target_ra, target_dec))
-    nb = gaia_df.copy()
-    nb["_sep_tgt"] = np.hypot((nb["ra"] - target_ra) * cosd, nb["dec"] - target_dec) * 3600.0
-    nb = nb[nb["_sep_tgt"] > 2.0]  # drop the target itself
-    if np.isfinite(target_gmag):
-        lim = max_dilution_dmag(depth_ppm)
-        nb = nb[(nb["phot_g_mean_mag"] - target_gmag) <= lim]
+    nb = viable_neighbours(gaia_df, target_ra, target_dec, target_gmag, depth_ppm)
     if nb.empty:
         return "TARGET", f"centroid {sep_t:.1f}\" from target; no neighbour bright enough"
     nb["_sep_c"] = sep(nb["ra"].to_numpy(), nb["dec"].to_numpy())
@@ -1218,7 +1592,8 @@ def localize_host(
 
 def tpf_verdict(cres: CentroidResult, host_flag: str, max_px: float = 0.5,
                 max_sigma: float = 3.0, tiny_px: float = 0.15, clear_sigma: float = 2.0,
-                max_err_px: float = 0.5) -> str:
+                max_err_px: float = 0.5, min_peak_snr: float = STACK_MIN_PEAK_SNR,
+                min_peak_snr_on_target: float = STACK_MIN_PEAK_SNR_ON_TARGET) -> str:
     """Combine size, significance and neighbour tests into one TPF flag.
 
     ``NEB``: the offset is significant (>= ``max_sigma``) and not negligible, or a
@@ -1229,19 +1604,34 @@ def tpf_verdict(cres: CentroidResult, host_flag: str, max_px: float = 0.5,
     (when an error is available), and no neighbour fits better.
     ``INCONCLUSIVE``: anything else, e.g. a large offset measured too noisily to
     mean anything.  It is not a pass.
+
+    Two limits apply when the measurement itself is weak (benchmark numbers in
+    VETTING_ROADMAP.md section 4.4):
+
+    * a stack whose peak (``cres.peak_snr``) is fainter than ``min_peak_snr`` cannot
+      say ``NEB`` and one fainter than ``min_peak_snr_on_target`` cannot say
+      ``ON-TARGET``: without a detected source the brightest pixel is noise.  Every
+      far-off centroid the stack gave for a confirmed planet had a peak below 5;
+    * a phase-folded estimate from fewer than three transits cannot say ``NEB``: its
+      error comes from resampling single frames and is too small.  On 24 confirmed
+      planets with one or two transits in their best sector it said ``NEB`` six times.
     """
     if not np.isfinite(cres.offset_px):
         return "NO_CENTROID"
     sig = cres.offset_sigma if np.isfinite(cres.offset_sigma) else np.inf
     err = float(np.hypot(cres.sigma_row, cres.sigma_col))
-    if cres.offset_px >= tiny_px and sig >= max_sigma:
-        return "NEB"
-    if host_flag == "NEIGHBOUR_CLOSER" and sig >= clear_sigma:
-        return "NEB"
+    has_peak = np.isfinite(cres.peak_snr)
+    frame_errors = cres.method == "folded" and cres.n_transits < 3
+    if not frame_errors and (not has_peak or cres.peak_snr >= min_peak_snr):
+        if cres.offset_px >= tiny_px and sig >= max_sigma:
+            return "NEB"
+        if host_flag == "NEIGHBOUR_CLOSER" and sig >= clear_sigma:
+            return "NEB"
     # A pass also needs a measurement precise enough to mean something: with a
     # positional error of a pixel or more, "no significant offset" excludes nothing.
     precise = not np.isfinite(err) or err <= max_err_px
-    if (host_flag != "NEIGHBOUR_CLOSER" and precise and cres.offset_px < max_px
+    detected = not has_peak or cres.peak_snr >= min_peak_snr_on_target
+    if (detected and host_flag != "NEIGHBOUR_CLOSER" and precise and cres.offset_px < max_px
             and (sig < clear_sigma or cres.offset_px < tiny_px)):
         return "ON-TARGET"
     return "INCONCLUSIVE"

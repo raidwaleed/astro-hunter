@@ -26,12 +26,24 @@ from discovery_pipeline.common.eb_guards import (  # noqa: E402
     cmd_excess,
     per_transit_times,
     centroid_with_uncertainty,
+    resample_to_sky_grid,
+    sky_grid_offset_arcsec,
+    stack_mean_and_snr,
+    offset_significance,
+    STACK_MIN_PEAK_SNR,
+    STACK_MIN_PEAK_SNR_ON_TARGET,
+    diff_image_centroid,
     btjd_to_year,
     gaia_at_epoch,
     transit_diff_stack,
+    ffi_transit_diff_stack,
+    subtract_frame_sky,
+    quiet_transits,
+    remove_plane,
     classify_against_siblings,
     dv_centroid_flag,
     flag_eb_siblings,
+    least_excluded_neighbour,
     localize_host,
     scan_secondary_eclipse,
     secondary_reject_reason,
@@ -44,6 +56,8 @@ from discovery_pipeline.common.eb_guards import (  # noqa: E402
     max_occultation_ppm,
     secondary_recurrence,
     secondary_verdict,
+    other_sectors_depth,
+    persistence_verdict,
     lone_event_verdict,
     SecondaryScan,
     SecondaryRecurrence,
@@ -216,6 +230,79 @@ class TestSecondaryRecurrence(unittest.TestCase):
         self.assertEqual(reason, "")
         self.assertEqual(self._judge(t, f, p, t0, dur, max_planet_ppm=1500.0)[2], "")
         self.assertTrue(self._judge(t, f, p, t0, dur, max_planet_ppm=80.0)[2].startswith("SECONDARY_TOO_DEEP"))
+
+
+class TestOtherSectors(unittest.TestCase):
+    """Sectors that were not picked for showing the dip say whether the signal persists."""
+
+    def test_signal_absent_from_the_other_sectors(self) -> None:
+        # TIC 198241258: 171 ppm in the two confirming sectors, nothing in the others.
+        o = other_sectors_depth([-8.0, 33.0, 5.0], [16.0, 14.0, 17.0], 171.0)
+        self.assertEqual(o.n, 3)
+        self.assertLess(abs(o.depth_ppm), 25.0)
+        self.assertGreater(o.missing_sig, 5.0)
+
+    def test_signal_present_but_too_noisy_to_confirm(self) -> None:
+        # Three sectors at 2.5 sigma each: none confirms, together they show the full depth.
+        o = other_sectors_depth([300.0, 260.0, 340.0], [120.0, 110.0, 125.0], 310.0)
+        self.assertAlmostEqual(o.depth_ppm, 297.0, delta=15.0)
+        self.assertLess(o.missing_sig, 0.0)
+
+    def test_weights_follow_the_errors(self) -> None:
+        o = other_sectors_depth([0.0, 400.0], [10.0, 1000.0], 400.0)
+        self.assertLess(o.depth_ppm, 1.0)
+        self.assertAlmostEqual(o.err_ppm, 10.0, delta=0.01)
+
+    def test_no_usable_sector(self) -> None:
+        for o in (other_sectors_depth([], [], 300.0), other_sectors_depth([np.nan, 50.0], [20.0, 0.0], 300.0)):
+            self.assertEqual(o.n, 0)
+            self.assertTrue(np.isnan(o.missing_sig))
+            self.assertEqual(persistence_verdict(o), "")
+
+    def test_verdict(self) -> None:
+        gone = other_sectors_depth([-8.0, 33.0, 5.0], [16.0, 14.0, 17.0], 400.0)
+        self.assertTrue(persistence_verdict(gone).startswith("NOT_PERSISTENT(3 other sectors"), persistence_verdict(gone))
+        # The same sectors say nothing about a signal they could not have shown.
+        self.assertEqual(persistence_verdict(other_sectors_depth([-8.0, 33.0, 5.0], [160.0, 140.0, 170.0], 400.0)), "")
+        # Present at reduced depth, or simply noisy: not a rejection.
+        self.assertEqual(persistence_verdict(other_sectors_depth([521.0, 727.0], [134.0, 191.0], 1036.0)), "")
+        self.assertEqual(persistence_verdict(gone, min_sig=50.0), "")
+
+
+class TestSecondaryAtHalfPhase(unittest.TestCase):
+    """At phase 0.5 the scan is one trial fixed in advance, so 4 sigma is enough; elsewhere 5."""
+
+    RECURS = SecondaryRecurrence(n_orbits=24, n_orbits_dip=19, snr_without_deepest=4.2, snr_odd=3.1, snr_even=3.0)
+
+    @staticmethod
+    def _scan(phase: float, snr: float, depth: float, ratio: float) -> SecondaryScan:
+        return SecondaryScan(phase=phase, depth=depth, snr=snr, n_points=400, ratio=ratio)
+
+    def test_deep_dip_at_half_phase_is_rejected_from_four_sigma(self) -> None:
+        self.assertTrue(self.RECURS.recurs)
+        reason = secondary_verdict(self._scan(0.5, 4.6, 400e-6, 0.23), self.RECURS)
+        self.assertTrue(reason.startswith("SECONDARY_ANY_PHASE"), reason)
+        self.assertEqual(secondary_verdict(self._scan(0.5, 3.9, 400e-6, 0.23), self.RECURS), "")
+
+    def test_same_dip_away_from_half_phase_still_needs_five_sigma(self) -> None:
+        self.assertEqual(secondary_verdict(self._scan(0.40, 4.6, 400e-6, 0.23), self.RECURS), "")
+        self.assertEqual(secondary_verdict(self._scan(0.53, 4.6, 400e-6, 0.23), self.RECURS), "")
+        self.assertTrue(secondary_verdict(self._scan(0.40, 5.1, 400e-6, 0.23), self.RECURS))
+        self.assertTrue(secondary_verdict(self._scan(0.515, 4.6, 400e-6, 0.23), self.RECURS))
+
+    def test_tic220479919_case(self) -> None:
+        # 773 ppm at phase 0.500 and 4.8 sigma, 4% of the primary; a planet could show 86 ppm.
+        scan = self._scan(0.500, 4.77, 773e-6, 0.045)
+        reason = secondary_verdict(scan, self.RECURS, max_planet_ppm=86.0)
+        self.assertTrue(reason.startswith("SECONDARY_TOO_DEEP"), reason)
+        # The same dip is no evidence when a hot Jupiter could produce it, or when it does not recur.
+        self.assertEqual(secondary_verdict(scan, self.RECURS, max_planet_ppm=700.0), "")
+        self.assertEqual(secondary_verdict(scan, SecondaryRecurrence(n_orbits=24, n_orbits_dip=1), max_planet_ppm=86.0), "")
+
+    def test_thresholds_can_be_set(self) -> None:
+        scan = self._scan(0.5, 4.6, 400e-6, 0.23)
+        self.assertEqual(secondary_verdict(scan, self.RECURS, half_phase_min_snr=5.0), "")
+        self.assertTrue(secondary_verdict(self._scan(0.53, 4.6, 400e-6, 0.23), self.RECURS, half_phase_window=0.05))
 
 
 class TestLoneEvent(unittest.TestCase):
@@ -554,6 +641,363 @@ class TestTpfCentroid(unittest.TestCase):
         self.assertEqual(g.loc[lab, "source_id"], 2)
         moved = np.hypot((g.loc[lab, "ra"] - ra0) * cosd, g.loc[lab, "dec"] - dec0) * 3600
         self.assertGreater(moved, 25.0)  # >1 TESS pixel since J2000
+
+
+class _ToyWcs:
+    """A flat pixel grid at a roll angle: 21 arcsec pixels, target at (row0, col0)."""
+
+    def __init__(self, ra0, dec0, roll_deg, row0, col0):
+        self.ra0, self.dec0, self.row0, self.col0 = ra0, dec0, row0, col0
+        self.c, self.s = np.cos(np.radians(roll_deg)), np.sin(np.radians(roll_deg))
+
+    def world2pix(self, ra, dec):
+        east = (np.asarray(ra) - self.ra0) * np.cos(np.radians(self.dec0)) * 3600.0 / 21.0
+        north = (np.asarray(dec) - self.dec0) * 3600.0 / 21.0
+        return self.col0 + self.c * east + self.s * north, self.row0 - self.s * east + self.c * north
+
+    def image(self, east_arcsec, north_arcsec, shape=(13, 13), fwhm_px=1.6):
+        """A Gaussian source at a sky offset from the target, as this grid sees it."""
+        col, row = self.world2pix(self.ra0 + east_arcsec / 3600.0 / np.cos(np.radians(self.dec0)),
+                                  self.dec0 + north_arcsec / 3600.0)
+        rr, cc = np.mgrid[0:shape[0], 0:shape[1]]
+        return np.exp(-((rr - row) ** 2 + (cc - col) ** 2) / (2 * (fwhm_px / 2.355) ** 2))
+
+
+class TestLeastExcludedNeighbour(unittest.TestCase):
+    """How firmly the position of the dip rules out the stars next to the target."""
+
+    RA0, DEC0 = 150.0, -80.0
+
+    def _gaia(self, seps, gmags):
+        cosd = np.cos(np.radians(self.DEC0))
+        return pd.DataFrame({
+            "source_id": np.arange(len(seps) + 1),
+            "ra": [self.RA0] + [self.RA0 + s / 3600.0 / cosd for s in seps],
+            "dec": [self.DEC0] * (len(seps) + 1),
+            "phot_g_mean_mag": [11.0] + list(gmags),
+        })
+
+    def test_distance_is_counted_from_the_centroid_in_errors(self) -> None:
+        # Centroid at the star, neighbour 12" east, error 4" per axis: 3 errors away.
+        res = least_excluded_neighbour(self.RA0, self.DEC0, 4.0, self.RA0, self.DEC0, 11.0, self._gaia([12.0], [18.0]), 300.0)
+        self.assertAlmostEqual(res["sigma"], 3.0, places=2)
+        self.assertAlmostEqual(res["sep_arcsec"], 12.0, places=2)
+        self.assertAlmostEqual(res["gmag"], 18.0)
+
+    def test_centroid_part_of_the_way_to_the_neighbour_does_not_rule_it_out(self) -> None:
+        cosd = np.cos(np.radians(self.DEC0))
+        res = least_excluded_neighbour(self.RA0 + 7.0 / 3600.0 / cosd, self.DEC0, 4.0, self.RA0, self.DEC0, 11.0,
+                                       self._gaia([12.0], [18.0]), 300.0)
+        self.assertAlmostEqual(res["sigma"], 1.25, places=2)
+
+    def test_neighbour_too_faint_to_make_the_dip_does_not_count(self) -> None:
+        # 300 ppm needs a neighbour within 8.8 mag of the target: G 20.5 next to G 11 cannot.
+        gaia = self._gaia([12.0, 30.0], [20.5, 15.0])
+        res = least_excluded_neighbour(self.RA0, self.DEC0, 4.0, self.RA0, self.DEC0, 11.0, gaia, 300.0)
+        self.assertAlmostEqual(res["sep_arcsec"], 30.0, places=2)
+        self.assertEqual(least_excluded_neighbour(self.RA0, self.DEC0, 4.0, self.RA0, self.DEC0, 11.0,
+                                                  self._gaia([12.0], [20.5]), 300.0), {})
+
+    def test_the_least_excluded_one_is_reported_not_the_nearest_to_the_star(self) -> None:
+        cosd = np.cos(np.radians(self.DEC0))
+        gaia = self._gaia([-10.0, 20.0], [17.0, 17.0])
+        res = least_excluded_neighbour(self.RA0 + 12.0 / 3600.0 / cosd, self.DEC0, 4.0, self.RA0, self.DEC0, 11.0, gaia, 300.0)
+        self.assertAlmostEqual(res["sep_arcsec"], 20.0, places=2)
+        self.assertAlmostEqual(res["sigma"], 2.0, places=2)
+
+    def test_without_an_error_nothing_is_ruled_out(self) -> None:
+        res = least_excluded_neighbour(self.RA0, self.DEC0, np.nan, self.RA0, self.DEC0, 11.0, self._gaia([12.0], [18.0]), 300.0)
+        self.assertTrue(np.isnan(res["sigma"]))
+        self.assertEqual(least_excluded_neighbour(self.RA0, self.DEC0, 4.0, self.RA0, self.DEC0, 11.0, None, 300.0), {})
+
+
+class TestSkyGrid(unittest.TestCase):
+    RA0, DEC0 = 160.1, 84.8          # near the pole, where a degree of RA is short
+
+    def test_source_keeps_its_sky_offset_whatever_the_roll(self):
+        for roll in (0.0, 37.0, 141.0, -95.0):
+            wcs = _ToyWcs(self.RA0, self.DEC0, roll, row0=6.3, col0=5.6)
+            grid = resample_to_sky_grid(wcs.image(+30.0, -12.0), wcs.world2pix, self.RA0, self.DEC0, half=5)
+            self.assertEqual(grid.shape, (11, 11))
+            east, north = sky_grid_offset_arcsec(*diff_image_centroid(grid), half=5)
+            self.assertAlmostEqual(east, 30.0, delta=3.0, msg=f"roll {roll}")
+            self.assertAlmostEqual(north, -12.0, delta=3.0, msg=f"roll {roll}")
+
+    def test_target_lands_on_the_centre_element(self):
+        wcs = _ToyWcs(self.RA0, self.DEC0, 63.0, row0=5.2, col0=6.9)
+        grid = resample_to_sky_grid(wcs.image(0.0, 0.0), wcs.world2pix, self.RA0, self.DEC0, half=4)
+        self.assertEqual(np.unravel_index(np.nanargmax(grid), grid.shape), (4, 4))
+
+    def test_outside_the_image_is_nan(self):
+        wcs = _ToyWcs(self.RA0, self.DEC0, 0.0, row0=1.0, col0=1.0)   # target in a corner
+        grid = resample_to_sky_grid(wcs.image(0.0, 0.0), wcs.world2pix, self.RA0, self.DEC0, half=5)
+        self.assertTrue(np.isnan(grid).any())
+        self.assertTrue(np.isfinite(grid[5, 5]))
+
+    def test_transits_from_two_sectors_stack_into_one_centroid(self):
+        # One or two transits per sector, different rolls and pixel phases: on the sky
+        # grid they form one stack of five, and the source 1.5 px east of the star is found.
+        rng = np.random.default_rng(4)
+        stack = []
+        for roll, row0, col0, n in ((12.0, 6.2, 6.4, 2), (-48.0, 5.7, 6.1, 1), (171.0, 6.5, 5.5, 2)):
+            wcs = _ToyWcs(self.RA0, self.DEC0, roll, row0, col0)
+            for _ in range(n):
+                img = wcs.image(31.5, 0.0) + rng.normal(0.0, 0.03, (13, 13))
+                stack.append(resample_to_sky_grid(img, wcs.world2pix, self.RA0, self.DEC0, half=5))
+        res = centroid_from_stack(np.stack(stack), 5.0, 5.0)
+        self.assertEqual(res.n_transits, 5)
+        east, north = sky_grid_offset_arcsec(res.cent_row, res.cent_col, half=5)
+        self.assertAlmostEqual(east, 31.5, delta=4.0)
+        self.assertAlmostEqual(north, 0.0, delta=4.0)
+        self.assertGreater(res.offset_sigma, 3.0)
+
+
+class TestStackSnr(unittest.TestCase):
+    """Peak selection on a stack of a few per-transit difference images."""
+
+    @staticmethod
+    def _stack(n=4, seed=2):
+        rng = np.random.default_rng(seed)
+        rr, cc = np.mgrid[0:11, 0:11]
+        source = 3.0 * np.exp(-((rr - 5.0) ** 2 + (cc - 5.0) ** 2) / (2 * 0.8 ** 2))
+        return np.stack([source * rng.normal(1.0, 0.15) + rng.normal(0.0, 0.05, (11, 11)) for _ in range(n)])
+
+    @staticmethod
+    def _peak_on_source(snr):
+        """The most significant pixel is the source's centre or one next to it."""
+        row, col = np.unravel_index(np.argmax(snr), snr.shape)
+        return max(abs(row - 5), abs(col - 5)) <= 1
+
+    def test_pixel_where_few_transits_happen_to_agree_does_not_win(self):
+        st = self._stack()
+        st[:, 9, 1] = 0.2 + np.array([1e-7, -1e-7, 2e-7, 0.0])   # tiny flux, tiny variance
+        mean, snr, _ = stack_mean_and_snr(st)
+        self.assertGreater(mean[9, 1] / (np.std(st[:, 9, 1], ddof=1) / 2.0), 1e5)   # the naive ratio
+        self.assertTrue(self._peak_on_source(snr))
+        res = centroid_from_stack(st, 5.0, 5.0)
+        self.assertLess(res.offset_px, 0.3)
+
+    def test_pixel_covered_by_too_few_transits_cannot_be_the_peak(self):
+        st = self._stack(n=8)
+        st[2:, 10, 0] = np.nan            # a corner of the sky grid that two transits reach
+        st[:2, 10, 0] = 5.0
+        mean, snr, _ = stack_mean_and_snr(st)
+        self.assertEqual(snr[10, 0], -np.inf)
+        self.assertAlmostEqual(mean[10, 0], 5.0)
+        self.assertTrue(self._peak_on_source(snr))
+        self.assertLess(centroid_from_stack(st, 5.0, 5.0).offset_px, 0.3)
+
+    def test_one_transit_repeated_keeps_a_finite_significance(self):
+        st = self._stack(n=3)
+        _, _, prior = stack_mean_and_snr(st)
+        _, snr, _ = stack_mean_and_snr(st[[0, 0, 0]], prior)
+        self.assertTrue(np.isfinite(snr).all())
+        self.assertTrue(self._peak_on_source(snr))
+
+    def test_real_off_target_source_is_still_found(self):
+        rng = np.random.default_rng(8)
+        rr, cc = np.mgrid[0:11, 0:11]
+        source = 3.0 * np.exp(-((rr - 5.0) ** 2 + (cc - 7.5) ** 2) / (2 * 0.8 ** 2))
+        st = np.stack([source + rng.normal(0.0, 0.05, (11, 11)) for _ in range(5)])
+        res = centroid_from_stack(st, 5.0, 5.0)
+        self.assertAlmostEqual(res.cent_col, 7.5, delta=0.2)
+        self.assertGreater(res.offset_sigma, 5.0)
+
+
+class TestOffsetSignificance(unittest.TestCase):
+    """A significance of 3 has to mean 3 sigma, also for three transits and two axes."""
+
+    def test_two_axes_are_not_one(self):
+        # 3 sigma along one axis with a well-known error: once in 90 by chance, not once in 370.
+        sr, sc, sig = offset_significance(0.45, 0.0, 0.0, 0.0, 50)
+        self.assertAlmostEqual(sr, 0.15)
+        self.assertAlmostEqual(sc, 0.15)
+        self.assertAlmostEqual(sig, 2.54, delta=0.02)
+
+    def test_few_transits_lower_the_significance(self):
+        few = offset_significance(1.0, 0.0, 0.18, 0.18, 3)[2]
+        many = offset_significance(1.0, 0.0, 0.18, 0.18, 12)[2]
+        self.assertLess(few, 2.0)
+        self.assertGreater(many, 3.0)
+        # the resampled error itself grows by sqrt(n / (n - 1))
+        self.assertAlmostEqual(offset_significance(1.0, 0.0, 0.18, 0.18, 3)[0],
+                               np.hypot(0.18 * np.sqrt(1.5), 0.15), places=6)
+
+    def test_fixed_floor_does_not_count_as_few_transits(self):
+        # When the floor dominates, three transits are as good as thirty.
+        a = offset_significance(2.0, 0.0, 0.001, 0.001, 3)[2]
+        b = offset_significance(2.0, 0.0, 0.001, 0.001, 30)[2]
+        self.assertAlmostEqual(a, b, delta=0.05)
+        self.assertGreater(a, 10.0)
+
+    def test_no_offset_and_bad_input(self):
+        self.assertEqual(offset_significance(0.0, 0.0, 0.1, 0.1, 6)[2], 0.0)
+        self.assertTrue(np.isnan(offset_significance(0.3, 0.1, np.nan, 0.1, 6)[2]))
+
+    @staticmethod
+    def _on_target_stacks(n_transits, n_stacks, peak_snr, seed):
+        rng = np.random.default_rng(seed)
+        rr, cc = np.mgrid[0:11, 0:11]
+        for _ in range(n_stacks):
+            r0, c0 = 5 + rng.uniform(-0.5, 0.5), 5 + rng.uniform(-0.5, 0.5)
+            source = peak_snr * np.exp(-((rr - r0) ** 2 + (cc - c0) ** 2) / (2 * 0.75 ** 2))
+            yield r0, c0, np.stack([source + rng.normal(0.0, 1.0, (11, 11)) for _ in range(n_transits)])
+
+    def test_false_alarm_rate_with_three_faint_transits(self):
+        # A source exactly on the target, barely visible in one transit.  The plain
+        # quadrature sum of the two axes calls many of these significant offsets.
+        plain = corrected = neb = 0
+        n_stacks = 150
+        for k, (r0, c0, st) in enumerate(self._on_target_stacks(3, n_stacks, 2.0, seed=21)):
+            res = centroid_from_stack(st, r0, c0, n_boot=80, seed=k)
+            floor = 0.15
+            boot = [np.sqrt(max(s ** 2 - floor ** 2, 0.0)) / np.sqrt(1.5) for s in (res.sigma_row, res.sigma_col)]
+            plain += np.hypot((res.cent_row - r0) / np.hypot(boot[0], floor),
+                              (res.cent_col - c0) / np.hypot(boot[1], floor)) >= 3.0
+            corrected += res.offset_sigma >= 3.0
+            neb += tpf_verdict(res, "TARGET") == "NEB"
+        self.assertGreaterEqual(plain, 8)          # more than 5% of the stacks
+        self.assertLessEqual(corrected, plain // 2)
+        self.assertLessEqual(neb, 2)               # about 1%
+
+    def test_real_offset_is_still_found_with_five_transits(self):
+        rng = np.random.default_rng(5)
+        rr, cc = np.mgrid[0:11, 0:11]
+        found = 0
+        for k in range(40):
+            source = 4.0 * np.exp(-((rr - 5.0) ** 2 + (cc - 6.0) ** 2) / (2 * 0.75 ** 2))
+            st = np.stack([source + rng.normal(0.0, 1.0, (11, 11)) for _ in range(5)])
+            found += tpf_verdict(centroid_from_stack(st, 5.0, 5.0, n_boot=80, seed=k), "TARGET") == "NEB"
+        self.assertGreaterEqual(found, 36)         # a source one pixel away: at least 90% caught
+
+
+class TestVerdictLimits(unittest.TestCase):
+    def test_undetected_peak_is_inconclusive_wherever_it_sits(self):
+        on = CentroidResult(offset_px=0.05, offset_sigma=0.3, sigma_row=0.15, sigma_col=0.15,
+                            n_transits=6, method="stack", peak_snr=STACK_MIN_PEAK_SNR_ON_TARGET - 0.5)
+        off = CentroidResult(offset_px=2.0, offset_sigma=6.0, sigma_row=0.2, sigma_col=0.2,
+                             n_transits=6, method="stack", peak_snr=STACK_MIN_PEAK_SNR_ON_TARGET - 0.5)
+        self.assertEqual(tpf_verdict(on, "TARGET"), "INCONCLUSIVE")
+        self.assertEqual(tpf_verdict(off, "NEIGHBOUR_CLOSER"), "INCONCLUSIVE")
+        on.peak_snr = off.peak_snr = STACK_MIN_PEAK_SNR + 3.0
+        self.assertEqual(tpf_verdict(on, "TARGET"), "ON-TARGET")
+        self.assertEqual(tpf_verdict(off, "NEIGHBOUR_CLOSER"), "NEB")
+
+    def test_faint_peak_can_pass_at_the_target_but_cannot_reject(self):
+        # Between the two thresholds: enough for the place a source was expected,
+        # not enough for a source found blind somewhere else.
+        mid = 0.5 * (STACK_MIN_PEAK_SNR + STACK_MIN_PEAK_SNR_ON_TARGET)
+        on = CentroidResult(offset_px=0.05, offset_sigma=0.3, sigma_row=0.2, sigma_col=0.2,
+                            n_transits=8, method="stack", peak_snr=mid)
+        off = CentroidResult(offset_px=2.0, offset_sigma=6.0, sigma_row=0.2, sigma_col=0.2,
+                             n_transits=8, method="stack", peak_snr=mid)
+        self.assertEqual(tpf_verdict(on, "TARGET"), "ON-TARGET")
+        self.assertEqual(tpf_verdict(off, "TARGET"), "INCONCLUSIVE")
+        self.assertEqual(tpf_verdict(off, "NEIGHBOUR_CLOSER"), "INCONCLUSIVE")
+
+    def test_folded_estimate_from_two_transits_cannot_say_neb(self):
+        two = CentroidResult(offset_px=0.8, offset_sigma=4.7, sigma_row=0.1, sigma_col=0.1,
+                             n_transits=2, method="folded")
+        self.assertEqual(tpf_verdict(two, "TARGET"), "INCONCLUSIVE")
+        self.assertEqual(tpf_verdict(two, "NEIGHBOUR_CLOSER"), "INCONCLUSIVE")
+        four = CentroidResult(offset_px=0.8, offset_sigma=4.7, sigma_row=0.1, sigma_col=0.1,
+                              n_transits=4, method="folded")
+        self.assertEqual(tpf_verdict(four, "TARGET"), "NEB")
+
+    def test_folded_estimate_from_two_transits_can_still_pass(self):
+        two = CentroidResult(offset_px=0.1, offset_sigma=0.8, sigma_row=0.1, sigma_col=0.1,
+                             n_transits=2, method="folded")
+        self.assertEqual(tpf_verdict(two, "TARGET"), "ON-TARGET")
+
+
+class TestFfiDiffStack(unittest.TestCase):
+    """Difference images from a cutout whose sky is not subtracted (full-frame images)."""
+
+    PERIOD, T0, DUR = 0.72, 0.36, 0.06   # days; a 1.4-hour transit every 17 hours
+    SRC = (6, 8)                         # the dip comes from here, two pixels east of the centre
+
+    @classmethod
+    def _cube(cls, sky_amp=40.0, seed=5):
+        """13x13 cutout, 200-s frames, 14 days: a star, a 0.8 e-/s dip at SRC, and a sky that swings."""
+        rng = np.random.default_rng(seed)
+        t = np.arange(0.0, 14.0, 200.0 / 86400.0)
+        rr, cc = np.mgrid[0:13, 0:13]
+        star = 2000.0 * np.exp(-((rr - 6.0) ** 2 + (cc - 6.0) ** 2) / (2 * 0.8 ** 2))
+        dip = 0.8 * np.exp(-((rr - cls.SRC[0]) ** 2 + (cc - cls.SRC[1]) ** 2) / (2 * 0.6 ** 2))
+        in_tr = np.abs((t - cls.T0 + 0.5 * cls.PERIOD) % cls.PERIOD - 0.5 * cls.PERIOD) < 0.5 * cls.DUR
+        # Scattered light: a level that swings on the timescale of a transit, with a slope across the image.
+        level = sky_amp * (np.sin(2 * np.pi * t / 0.31) + 0.6 * np.sin(2 * np.pi * t / 1.9 + 1.0))
+        slope = 0.05 * sky_amp * np.sin(2 * np.pi * t / 0.47)
+        cube = (star[None] + 120.0 + level[:, None, None] + slope[:, None, None] * (cc[None] - 6.0)
+                - in_tr[:, None, None] * dip[None] + rng.normal(0.0, 1.5, (t.size, 13, 13)))
+        return t, cube
+
+    def test_frame_sky_is_removed_and_the_median_image_kept(self):
+        t, cube = self._cube()
+        out = subtract_frame_sky(cube)
+        self.assertEqual(out.shape, cube.shape)
+        # Corner pixels swung by tens of e-/s; what is left is the white noise put in (1.5).
+        self.assertGreater(float(np.std(cube[:, 0, 12])), 20.0)
+        self.assertLess(float(np.std(out[:, 0, 12])), 2.0)
+        self.assertLess(float(np.std(out[:, 12, 0])), 2.0)
+        self.assertLess(float(np.max(np.abs(np.median(out, axis=0) - np.median(cube, axis=0)))), 1.0)
+        # A frame with a missing sky pixel still loses its level.
+        cube2 = cube[:200].copy()
+        cube2[7, 0, 0] = np.nan
+        self.assertLess(abs(float(np.nanmedian(subtract_frame_sky(cube2)[7]) - np.nanmedian(np.median(cube2, axis=0)))), 3.0)
+
+    def test_remove_plane_keeps_a_point_source_in_place(self):
+        rr, cc = np.mgrid[0:13, 0:13]
+        src = 5.0 * np.exp(-((rr - 3.0) ** 2 + (cc - 9.0) ** 2) / (2 * 0.7 ** 2))
+        img = src + 7.0 + 0.4 * (rr - 6.0) - 0.9 * (cc - 6.0)
+        img[0, 0] = np.nan
+        out = remove_plane(img)
+        self.assertTrue(np.isnan(out[0, 0]))
+        self.assertEqual(np.unravel_index(np.nanargmax(out), out.shape), (3, 9))
+        self.assertAlmostEqual(float(out[3, 9]), 5.0, delta=0.1)
+        self.assertLess(abs(float(np.nanmedian(out))), 0.05)
+
+    def test_swinging_sky_hides_the_source_until_it_is_removed(self):
+        t, cube = self._cube()
+        raw = transit_diff_stack(cube, t, self.PERIOD, self.T0, self.DUR)
+        clean, noise = ffi_transit_diff_stack(cube, t, self.PERIOD, self.T0, self.DUR)
+        self.assertEqual(raw.shape, clean.shape)
+        self.assertEqual(noise.shape, (clean.shape[0],))
+        _, snr_raw, _ = stack_mean_and_snr(raw)
+        mean, snr, _ = stack_mean_and_snr(clean)
+        self.assertLess(float(snr_raw.max()), STACK_MIN_PEAK_SNR)          # the sky swamps it
+        self.assertEqual(np.unravel_index(np.argmax(snr), snr.shape), self.SRC)
+        self.assertGreater(float(snr.max()), STACK_MIN_PEAK_SNR)
+        self.assertAlmostEqual(float(mean[self.SRC]), 0.8, delta=0.25)
+        res = centroid_from_stack(clean, 6.0, 6.0)
+        self.assertAlmostEqual(res.cent_row, self.SRC[0], delta=0.3)
+        self.assertAlmostEqual(res.cent_col, self.SRC[1], delta=0.3)
+
+    def test_quiet_sky_gives_the_same_answer_either_way(self):
+        t, cube = self._cube(sky_amp=0.0)
+        raw = transit_diff_stack(cube, t, self.PERIOD, self.T0, self.DUR)
+        clean, _ = ffi_transit_diff_stack(cube, t, self.PERIOD, self.T0, self.DUR)
+        a, b = centroid_from_stack(raw, 6.0, 6.0), centroid_from_stack(clean, 6.0, 6.0)
+        self.assertAlmostEqual(a.cent_row, b.cent_row, delta=0.2)
+        self.assertAlmostEqual(a.cent_col, b.cent_col, delta=0.2)
+
+    def test_no_transit_in_the_data(self):
+        t, cube = self._cube()
+        stack, noise = ffi_transit_diff_stack(cube[:50], t[:50], self.PERIOD, self.T0 + 5.0, self.DUR)
+        self.assertEqual(stack.shape[0], 0)
+        self.assertEqual(noise.size, 0)
+
+    def test_quiet_transits_drop_the_noisy_ones_across_sectors(self):
+        good, bad = np.full(30, 0.3), np.array([0.3, 0.31, 5.0, 0.29, 80.0])
+        keep = quiet_transits([good, bad])
+        self.assertTrue(keep[0].all())
+        self.assertEqual(keep[1].tolist(), [True, True, False, True, False])
+        # A sector that is bad throughout does not set its own standard.
+        keep = quiet_transits([good, np.full(10, 3.0)])
+        self.assertTrue(keep[0].all())
+        self.assertFalse(keep[1].any())
+        self.assertEqual(quiet_transits([]), [])
+        self.assertEqual(quiet_transits([np.array([np.nan, np.nan])])[0].tolist(), [False, False])
 
 
 if __name__ == "__main__":

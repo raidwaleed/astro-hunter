@@ -11,7 +11,8 @@ verdict and measurements to a CSV so that a new gate can be tried on real number
 
 The SIMBAD gate and the ExoFOP / Exoplanet Archive novelty checks are skipped: they exist
 to remove known objects, which is what this sample is made of.  The pixel-level centroid
-test has its own benchmark (``tools/benchmark_tpf_centroid.py``).
+test has its own benchmark, which reads this script's CSV
+(``tools/benchmark_pixel_centroid.py``).
 
     python tools/benchmark_lightcurve_stage.py --cache /path/to/tce_cache --per-class 150
 
