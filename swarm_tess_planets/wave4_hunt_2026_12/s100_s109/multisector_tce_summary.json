@@ -1,0 +1,39 @@
+{
+  "files_loaded": [
+    "tess2026278012106-s0109-s0109_dvr-tcestats.csv",
+    "tess2026250113507-s0108-s0108_dvr-tcestats.csv",
+    "tess2026221140108-s0107-s0107_dvr-tcestats.csv",
+    "tess2026192221110-s0106-s0106_dvr-tcestats.csv",
+    "tess2026164215111-s0105-s0105_dvr-tcestats.csv",
+    "tess2026138015512-s0104-s0104_dvr-tcestats.csv",
+    "tess2026111123513-s0103-s0103_dvr-tcestats.csv",
+    "tess2026086122114-s0102-s0102_dvr-tcestats.csv",
+    "tess2026060041115-s0101-s0101_dvr-tcestats.csv",
+    "tess2026033114116-s0100-s0100_dvr-tcestats.csv"
+  ],
+  "raw_tces": 11142,
+  "after_exofop": 8159,
+  "after_physical": 434,
+  "after_dv_clean": 56,
+  "eb_sibling_rejects": 35,
+  "eb_sibling_rejected_tics": 29,
+  "unique_dv_clean": 20,
+  "prefilter_attempted": 20,
+  "prefilter_passed": 9,
+  "prefilter_rejects": {
+    "MAST_SECTORS": 1,
+    "GAIA_RUWE": 5,
+    "SIMBAD": 4,
+    "GAIA_NSS": 1
+  },
+  "multisec_lc_passed": 0,
+  "multisec_lc_rejects": {
+    "FEW_CLEAN_SECTORS": 5,
+    "NOT_2SEC_CONFIRMED": 2,
+    "SECONDARY": 1,
+    "SEC_DEPTH_MISMATCH": 1
+  },
+  "vetted_final": 0,
+  "rejected_final": 0,
+  "elapsed_sec": 40.1
+}

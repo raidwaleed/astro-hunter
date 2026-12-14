@@ -1,0 +1,8 @@
+tic,name,period_d,doi,published,source,note
+437259912,LP 792-16 b,11.5377671,10.5281/zenodo.23858324,2026-11-01,Zenodo dataset "TESS Planet Candidates and WISE T-Dwarf Candidates: Data and Code",planet candidate; TRICERATOPS FPP 0.066
+423454257,HIP 54922 b,12.6023392,10.5281/zenodo.23858324,2026-11-01,Zenodo dataset "TESS Planet Candidates and WISE T-Dwarf Candidates: Data and Code",planet candidate; TRICERATOPS FPP 0.071
+61710094,LP 931-48 b,1.8389602,10.5281/zenodo.23858324,2026-11-01,Zenodo dataset "TESS Planet Candidates and WISE T-Dwarf Candidates: Data and Code",planet candidate; TRICERATOPS FPP 0.13
+260608820,TYC 8543-1192-1 b,4.3755673,10.5281/zenodo.23858324,2026-11-01,Zenodo dataset "TESS Planet Candidates and WISE T-Dwarf Candidates: Data and Code",planet candidate; TRICERATOPS FPP 0.29
+32090046,TIC 32090046 b,3.9435584,10.5281/zenodo.23858324,2026-11-01,Zenodo dataset "TESS Planet Candidates and WISE T-Dwarf Candidates: Data and Code",planet candidate; TRICERATOPS FPP 0.206
+149390648,TIC 149390648 b,2.8368734,10.5281/zenodo.23858324,2026-11-01,Zenodo dataset "TESS Planet Candidates and WISE T-Dwarf Candidates: Data and Code",planet candidate; TRICERATOPS FPP 0.295
+149927512,TIC 149927512.01,1.4646834,10.48550/arXiv.2602.23364,2026-02-26,"Gillis, Cloutier & Pass, TESS Planet Occurrence Rates Reveal the Disappearance of the Radius Valley Around Mid-to-Late M Dwarfs (AJ, accepted)",new planet candidate reported in the paper's Appendix B; 0.92 Earth radii; transit S/N 8.0
