@@ -1,5 +1,8 @@
 # TIC 322705950 (PM J18367+2523) — a sub-Neptune candidate around an early M dwarf, in a crowded field
 
+> **Update 2026-12-13 (online check):** **Scored before, not published.** The ExoMiner++ catalogues score it (0.13–0.26 on 2-min data; 0.57 in the ExoMiner++ 2.0 FFI catalogue). No paper names it. The "no paper or catalogue" statement below predates this check; see the "Online check" section of [HUNT_RESULTS.md](HUNT_RESULTS.md).
+
+
 **Status (2026-12-13): planet *candidate*. Not a discovery.** SPOC detected the signal (a
 Threshold Crossing Event); it is not a TESS Object of Interest and I found no paper or
 catalogue that lists it. It passes every check this repository has and two independent

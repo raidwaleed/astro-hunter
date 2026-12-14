@@ -1,5 +1,8 @@
 # TIC 18018496 (TYC 3013-2379-1) — a small-planet candidate around a K0 dwarf, from two sectors
 
+> **Update 2026-12-13 (online check):** **Already published as a candidate.** ExoMiner++ (arXiv 2502.09790) lists it in Table 16 (6.25 d, score 0.91). This is not a first detection. The "no paper or catalogue" statement below predates this check; see the "Online check" section of [HUNT_RESULTS.md](HUNT_RESULTS.md).
+
+
 **Status (2026-12-13): planet *candidate*, the weakest of this hunt's five small-planet leads.
 Not a discovery.** SPOC detected the signal (a Threshold Crossing Event); it is not a TESS
 Object of Interest and I found no paper or catalogue that lists it. It passes every check this

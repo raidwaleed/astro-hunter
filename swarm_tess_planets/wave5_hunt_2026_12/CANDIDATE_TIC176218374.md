@@ -1,5 +1,8 @@
 # TIC 176218374 (HD 224762) — a small-planet candidate around a bright G dwarf
 
+> **Update 2026-12-13 (online check):** **Already claimed elsewhere.** A Zenodo report posted 2026-12-11 (10.5281/zenodo.25085579, A. Rus) describes this same 6.64 d candidate with the same period fix, and ExoMiner++ (arXiv 2502.09790) lists it in Table 16 at 13.28 d. This is not a first detection. The "no paper or catalogue" statement below predates this check; see the "Online check" section of [HUNT_RESULTS.md](HUNT_RESULTS.md).
+
+
 **Status (2026-12-13): planet *candidate*, the best lead of this hunt. Not a discovery.**
 NASA's SPOC pipeline detected the signal itself (it is a Threshold Crossing Event); nobody has
 promoted it to a TESS Object of Interest, and I found no paper, catalogue or web page that

@@ -1,5 +1,8 @@
 # TIC 394278368 (TYC 9405-29-1) — an ultra-short-period super-Earth candidate around a K dwarf
 
+> **Update 2026-12-13 (online check):** **Scored before, not published.** The ExoMiner++ catalogue scores it 0.62 (P = 0.718 d). No paper names it. Gaia DR4 classes the star as variable (SOLARLIKE), per the literature search. The "no paper or catalogue" statement below predates this check; see the "Online check" section of [HUNT_RESULTS.md](HUNT_RESULTS.md).
+
+
 **Status (2026-12-13): planet *candidate*. Not a discovery.** SPOC detected the signal once,
 in its S1–S13 multi-sector search (a Threshold Crossing Event); it is not a TESS Object of
 Interest, and I found no paper or catalogue that lists it. A dip of 260–300 ppm repeats every

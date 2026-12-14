@@ -1,5 +1,8 @@
 # TIC 459928783 (TYC 4636-449-1) — a sub-Neptune candidate around a K dwarf near the north celestial pole
 
+> **Update 2026-12-13 (online check):** **Already published as a candidate.** ExoMiner++ (arXiv 2502.09790) lists it in Table 16 (11.07 d, score 0.94). The star is a known rotating spotted variable (VSX ROT; Gaia DR3 SOLAR_LIKE). The "no paper or catalogue" statement below predates this check; see the "Online check" section of [HUNT_RESULTS.md](HUNT_RESULTS.md).
+
+
 **Status (2026-12-13): planet *candidate*. Not a discovery.** SPOC detected the signal (a
 Threshold Crossing Event); it is not a TESS Object of Interest, and I found no paper or
 catalogue that lists it. It passes every check this repository has, an independent
