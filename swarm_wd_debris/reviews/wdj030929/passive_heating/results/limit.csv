@@ -1,0 +1,2 @@
+id1,id2,pair_delta_G,formal_error,q_max,period_min_floor,L1_over_a_upper,R1_over_a_upper,fbol_upper_W_m2,response_upper,response_from_curve,fraction_upper,G_ceiling_e_s,required_fbol_W_m2
+67186111025525500,67190203317916049,322.47808,10.287775509103971,0.1,80,0.283,0.02,1.32e-15,1.85e+18,1.8349609848240243e+18,0.023504721954141494,229.5941240480541,1.854015503946028e-15

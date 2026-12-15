@@ -2,6 +2,10 @@
 
 **Open question.** Does the infrared light move with [Gaia DR3 4646377710523903104](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=I/355/gaiadr3&Source=4646377710523903104)? This candidate came from the [original infrared-excess screen](../../wave2/vetted_wd_debris.csv). The fits leave its physical origin unresolved. No new period, companion or disk is claimed.
 
+## Optical follow-up
+
+The [passive heating test](passive_heating/README.md) compares short Gaia brightness changes with the available reradiated power. It includes the selection cuts, all short pairs, the conditional upper bound and a separate check of the infrared predictions.
+
 ## Check the tables
 
 From the repository root, use Python 3.12. The check runs offline with the standard library.
