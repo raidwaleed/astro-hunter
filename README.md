@@ -139,6 +139,17 @@ The [candidate table](track_hypervelocity/vetted_candidates.csv) lists Gaia DR3 
 
 ---
 
+## How often does our screen flag a change within one Gaia visit?
+
+The [Gaia DR4 screening study](swarm_variables/reviews/gaia_visit_screen/README.md) includes the
+detector checks, a comparison sample of 4,293 white-dwarf candidates and
+[offline tests](swarm_variables/reviews/gaia_visit_screen/test_screen.py). The
+[follow-up protocol](swarm_variables/reviews/gaia_visit_screen/PROTOCOL.md) compares stars observed
+on the same scan. A flag is a reason to inspect the measurement. Establishing
+a stellar origin requires independent evidence.
+
+---
+
 ## 🛡️ False-Positive Vetting Architecture
 
 Each search uses the checks suited to its data.
