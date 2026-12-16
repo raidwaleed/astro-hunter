@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite this version of the matched pilot with the commit-specific URL of the files you used."
+type: dataset
+title: "A matched pilot of brightness changes within Gaia DR4 visits"
+version: "1.0"
+date-released: 2026-12-16
+authors:
+  - family-names: "Waleed"
+    given-names: "Raidh Shaaz"
+    orcid: "https://orcid.org/0009-0003-8360-7835"
+repository-code: "https://github.com/raidwaleed/astro-hunter"
+url: "https://github.com/raidwaleed/astro-hunter/tree/review/gaia-visit-screen/swarm_variables/reviews/gaia_visit_screen/pilot"
+abstract: >-
+  Exploratory matched comparison of Gaia DR4 measurements for white-dwarf
+  candidates and low-parallax field stars. Of 50 pairs selected, 47 had at
+  least ten matched visits. Neither group triggered in 982 visits per arm.
+  Sparse events, incomplete catalogue coverage and a proper-motion imbalance
+  limit interpretation. This is a public research record pending review.
+keywords:
+  - Gaia
+  - white dwarfs
+  - time series
+  - stellar photometry

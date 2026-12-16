@@ -6,6 +6,17 @@ whether the first three and the last three disagree even after removing any one
 of those six measurements. It flags visits for inspection. A trigger alone
 cannot establish an eclipse, a period, an event duration or a stellar origin.
 
+## Public research notes · 16 December 2026
+
+**[Raidh Shaaz Waleed](https://orcid.org/0009-0003-8360-7835)** · [Version record and checksums](pilot/RECORD.md)
+
+- [WDJ030929.20−690428.13](target/README.md) shows one apparent change in
+  calibrated photometry. Alternative image measurements reduce its rank.
+  The stellar origin remains unconfirmed.
+- [Matched pilot](pilot/README.md) found no triggers in 982 matched visits
+  per group. The pilot cannot establish equal rates. The groups also differ
+  in proper motion.
+
 ## What the reference run found
 
 The [comparison manifest](comparison.csv) identifies 4,293 white-dwarf candidates

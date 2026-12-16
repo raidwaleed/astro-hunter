@@ -1,0 +1,70 @@
+{
+  "primary": {
+    "pairs_supplied": 50,
+    "eligible_pairs": 47,
+    "visits_per_arm": 982,
+    "candidate_only": 0,
+    "field_only": 0,
+    "both": 0,
+    "neither": 47,
+    "hits": [
+      0,
+      0
+    ],
+    "fades": [
+      0,
+      0
+    ],
+    "paired_risk_difference": 0.0,
+    "exact_two_sided_p": null,
+    "median_lag_sec": 2.8533004158816766
+  },
+  "same_row": {
+    "pairs_supplied": 50,
+    "eligible_pairs": 27,
+    "visits_per_arm": 459,
+    "candidate_only": 0,
+    "field_only": 0,
+    "both": 0,
+    "neither": 27,
+    "hits": [
+      0,
+      0
+    ],
+    "fades": [
+      0,
+      0
+    ],
+    "paired_risk_difference": 0.0,
+    "exact_two_sided_p": null,
+    "median_lag_sec": 2.633968948794063
+  },
+  "strict": {
+    "pairs_supplied": 50,
+    "eligible_pairs": 47,
+    "visits_per_arm": 982,
+    "candidate_only": 0,
+    "field_only": 0,
+    "both": 0,
+    "neither": 47,
+    "hits": [
+      0,
+      0
+    ],
+    "fades": [
+      0,
+      0
+    ],
+    "paired_risk_difference": 0.0,
+    "exact_two_sided_p": null,
+    "median_lag_sec": 2.8533004158816766
+  },
+  "archive_rows": 8245,
+  "routine_rows": 4189,
+  "unique_sources": 100,
+  "median_all_pairs": {
+    "abs_dG": 0.0451055000000018,
+    "abs_dBP_RP": 0.047919270000000014,
+    "separation_deg": 0.0832501867785293
+  }
+}

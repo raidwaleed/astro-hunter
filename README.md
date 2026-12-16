@@ -148,6 +148,9 @@ detector checks, a comparison sample of 4,293 white-dwarf candidates and
 on the same scan. A flag is a reason to inspect the measurement. Establishing
 a stellar origin requires independent evidence.
 
+[Raidh Shaaz Waleed](https://orcid.org/0009-0003-8360-7835) · 16 December 2026  
+[Unconfirmed WDJ030929 measurement](swarm_variables/reviews/gaia_visit_screen/target/README.md) · [Matched pilot results](swarm_variables/reviews/gaia_visit_screen/pilot/README.md) · [Verify the independent timestamp](swarm_variables/reviews/gaia_visit_screen/pilot/TIMESTAMP.md)
+
 ---
 
 ## 🛡️ False-Positive Vetting Architecture
