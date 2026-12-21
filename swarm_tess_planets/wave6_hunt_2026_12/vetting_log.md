@@ -3,7 +3,7 @@
 | TIC | P (d) | Outcome |
 |---|---|---|
 | 1923244057 / 410308061 | 0.8921 | open, see candidates/ |
-| 94350984 | 18.403 | open, see candidates/ |
+| 94350984 | 18.403 | already claimed (Zenodo 24391685, 2026-11-20), see candidates/ |
 | 466172336 | 1.7441 | open, weak (8.3 sigma; 1 to 3 sigma per sector in TESS-SPOC) |
 | 405746977 | 8.8164 | open, crowded field: a G 17.8 star 4.7" away needs a 22 % eclipse |
 | 264151965 | 4.8158 | already claimed (GitHub advaitpaliwal/TIC264151965) |
@@ -18,3 +18,5 @@
 | 48892252 | 10.321 | rejected: Gaia DR4 velocity error 58 km/s, 1.3" companion |
 | 295459344 | 1.4122 | rejected: transit far too long for the star (density 18 times too low) |
 | 67212349, 286497525, 229215712, 294068279 | | the dip is on a neighbouring star |
+
+Every survivor needs a Zenodo search by number as well as a web search: the web search missed Zenodo 24391685.
