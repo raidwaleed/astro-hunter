@@ -30,16 +30,12 @@ def run_star(a):
         r = S.search(c, rad, mass)
         out.update(r, status="OK")
         if r["snr"] >= SNR_MEASURE:
-            out.update(M.measure(segs, r["p"], r["t0"] + offset(c), r["dur"]))
-            out.update(M.apertures(segs, r["p"], r["t0"] + offset(c), r["dur"]))
+            out.update(M.measure(segs, r["p"], r["t0"], r["dur"]))
+            if out.get("snr_red", 0) >= 7.5:
+                out.update(M.apertures(segs, r["p"], r["t0"], r["dur"]))
     except Exception as exc:  # a failed star is listed as failed, never as empty
         out.update(status="ERROR", error=repr(exc)[:200])
     return out
-
-
-def offset(c):
-    """refine() folds absolute times, so its phase is already absolute."""
-    return 0.0
 
 
 def clean(o):

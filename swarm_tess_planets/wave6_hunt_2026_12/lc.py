@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 
 import numpy as np
@@ -12,6 +13,8 @@ from astropy.io import fits
 
 BIN_D = 10.0 / 1440.0
 _LOCAL = threading.local()
+THREADS = 4
+_POOL = {}  # one pool per process, so connections are reused from star to star
 
 
 class ArchiveError(RuntimeError):
@@ -91,8 +94,9 @@ def load_star(tic: int, sectors, cache: str | None = None) -> tuple[dict, list[d
             segs.append({"sector": int(s), **{k.split("_", 1)[1]: z[k] for k in z.files if k.startswith(f"{s}_")}})
         return dict(tmag=float(m[0]), teff=float(m[1]), rad=float(m[2]), ra=float(m[3]), dec=float(m[4])), segs
     meta, segs = {}, []
-    for s in sectors:
-        b = get(url(tic, s))
+    if os.getpid() not in _POOL:
+        _POOL[os.getpid()] = ThreadPoolExecutor(THREADS)
+    for s, b in zip(sectors, _POOL[os.getpid()].map(lambda s: get(url(tic, s)), sectors)):
         if b is None:
             continue
         m, a = binned(b)

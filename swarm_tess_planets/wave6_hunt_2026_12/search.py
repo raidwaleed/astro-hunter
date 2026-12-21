@@ -161,7 +161,7 @@ def groups(segs):
     return out
 
 
-def grid(span, rad, mass, os=3.0, pmin=PMIN, pmax=PMAX):
+def grid(span, rad, mass, os=2.2, pmin=PMIN, pmax=PMAX):
     """Trial frequencies: the step keeps the drift over ``span`` under a duration / os."""
     f = [1 / pmax]
     while f[-1] < 1 / pmin:
@@ -206,13 +206,15 @@ def refine(segs, p0, dp, rad, mass, os=3.0):
     fr = np.linspace(f0, f1, max(3, int((f1 - f0) / df) + 1))
     lo, hi = max(0.4 * d, 0.02), 1.25 * d
     n = len(fr)
-    s = _scan(t, r * w, w, fr, np.full(n, lo), np.full(n, hi))
+    m = 1 if d < 0.055 else 2 if d < 0.085 else 3
+    tt, rr, ww = rebin(t, r, w, m) if m > 1 else (t, r, w)
+    s = _scan(tt, rr * ww, ww, fr, np.full(n, max(lo, m * 0.008)), np.full(n, hi))
     p = 1 / fr[int(np.argmax(s))]
     g, ph, du, de = _fold_best(t, r * w, w, w.sum(), p, lo, hi)
     return dict(p=p, t0=ph, dur=du, depth=de, snr=float(np.sqrt(g)))
 
 
-def search(segs, rad, mass, npeaks=30, pmax=PMAX):
+def search(segs, rad, mass, npeaks=20, pmax=PMAX):
     """Best coherent signal of a cleaned star (list of (t, r, e) per sector)."""
     fr, tot, ng = coarse(segs, rad, mass, pmax=pmax)
     # expected noise power varies smoothly with period: compare with the local median
