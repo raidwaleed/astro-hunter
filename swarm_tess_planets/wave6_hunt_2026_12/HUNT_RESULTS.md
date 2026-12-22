@@ -5,12 +5,12 @@
 | | TIC 410308061 | TIC 276217653 |
 |---|---|---|
 | Star | close pair of red dwarfs, 43 pc | single red dwarf, 150 pc |
-| Period | 0.892126 d | 3.23319 d |
+| Period | 0.892126 d | 3.233195 d |
 | Size if it is a planet | 1.5 to 1.7 Earth radii | 3.8 to 4.1 Earth radii |
 | Strength in the searched data | 9.8 sigma | 9.1 sigma |
 | Seen again in data the search did not use | sector 13, 6.6 sigma (SPOC 2-minute) | sectors 11 and 38, 4.4 and 4.0 sigma |
 | Strongest reason it might be false | a faint eclipsing pair bound to the system, unresolved; and the host star is unknown | an unresolved or background eclipsing pair; no sharp image exists |
-| What would settle it | a transit seen from the ground with the two stars separated, plus a high-resolution image | a transit seen with 1" to 2" images (0.45 %, 1 m telescope), plus a high-resolution image |
+| What would settle it | a transit seen from the ground with the two stars separated, plus a high-resolution image | a transit seen with 1" to 2" images (0.45 %, about 5 sigma with a 0.6 m telescope by our estimate), plus a high-resolution image |
 | Details | [candidates/TIC410308061.md](candidates/TIC410308061.md) | [candidates/TIC276217653.md](candidates/TIC276217653.md) |
 
 ## What was searched
@@ -91,4 +91,13 @@ Not verified:
   the centroid).
 - Gaia mass limits assume circular orbits.
 
-Nothing was submitted or published anywhere.
+## Next step: one ground-based transit of TIC 276217653
+
+A request for one transit has been prepared for a telescope group in Chile. As of 2026-12-22 it has not been sent.
+It asks one question: does this star dim, or a neighbour?
+
+- One-page target sheet: [observing_request/TIC276217653_target_sheet.pdf](observing_request/TIC276217653_target_sheet.pdf) (coordinates, neighbours to check, nine dates from La Silla)
+- Best nights in 2027: 11-12 May (mid-transit 06:03 UT) and 6-7 June (02:50 UT), each +- 7 minutes
+- Ephemeris refitted with all five sectors: BJD_TDB 2461528.0590 +- 0.0045, P 3.233195 +- 0.000007 d. The earlier one put 2027 transits 6 minutes too early.
+
+Nothing has been submitted to a catalogue or journal.
