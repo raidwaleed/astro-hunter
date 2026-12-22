@@ -32,6 +32,13 @@
 | 254844704 | 11.80 | rejected: present in S38 and S103, absent in S65; odd and even depths differ |
 | 247773101, 60898726 | 8.83, 10.31 | inconclusive: 8 sigma, no source position |
 | 236838176, 321651031, 452328346 | | the dip is on a neighbouring star |
+| 144323895 | 5.4615 | catalogued as an eclipsing binary (Kostov et al. 2025), but Gaia DR4 excludes a stellar companion: see candidates/TIC144323895.md |
+| 49570643 | 1.4251 | already claimed (GitHub eumemic/exoplanets, candidates_allsky) |
+| 217923916 | 3.0832 | open, weak: 9.6 sigma, 6 Earth radii, but 1.4 times too long for a central transit of this star, and stars of G 17.2 to 17.3 at 2.5" and 3.5" need only 14 to 16 % |
+| 364658064 | 0.6880 | open, weak: 8.9 sigma; a G 15.9 star at 2.8" needs only 2 % |
+| 311557872 | 0.5083 | rejected: continuous variation, not a transit |
+| 266631954, 84531123, 339454194, 129478055, 290274623, 254434248 | 8.8 to 11.9 | rejected: dips present in some passes and absent or of another depth in others |
+| 221672548, 128357018, 207586342, 5321536, 61091307 | | the dip is on a neighbouring star |
 | 311958594 | 0.6222 | eclipsing binary: odd and even depths differ by 16 sigma |
 | 48892252 | 10.321 | rejected: Gaia DR4 velocity error 58 km/s, 1.3" companion |
 | 295459344 | 1.4122 | rejected: transit far too long for the star (density 18 times too low) |
@@ -41,3 +48,6 @@ Every survivor needs a Zenodo search by number as well as a web search: the web 
 
 Survivors with P between 12.4 and 14.1 d and an inconclusive pixel test are not listed one by one: that is half a TESS sector, the period of the
 spacecraft orbit, and none has a source position. They are counted in HUNT_RESULTS.md.
+
+The eclipsing-binary catalogues of Kostov et al. (2025) and Prsa et al. (2022) were added to the checks at this batch and matched against all survivors: only
+144323895 agrees in place and period. TIC 410308061 and TIC 276217653 are not in either.
