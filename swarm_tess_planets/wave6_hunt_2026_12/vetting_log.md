@@ -27,6 +27,11 @@
 | 328758689, 379405535 | 1.3113, 3.7134 | already claimed (GitHub eumemic/exoplanets, candidates_allsky) |
 | 179367270 | 2.627 | rejected: dips change from 0.9 % (S11) to nothing (S38) to 0.2 to 0.7 % (S102) and are lopsided; the star is far too bright for its colour, so probably young with dust or spots. SPOC lists it at 12.03 and 20.98 d |
 | 460847371, 312569913, 254652841, 382739725, 274252266, 213477852, 418282768, 447787501, 316237610, 217973120 | | the dip is on a neighbouring star |
+| 276217653 | 3.2332 | **open, strong**: 9.1 sigma, recovered in S11 and S38, which were not searched. See candidates/TIC276217653.md |
+| 443666344 | 7.3436 | known: the 4" companion of TOI-3500 |
+| 254844704 | 11.80 | rejected: present in S38 and S103, absent in S65; odd and even depths differ |
+| 247773101, 60898726 | 8.83, 10.31 | inconclusive: 8 sigma, no source position |
+| 236838176, 321651031, 452328346 | | the dip is on a neighbouring star |
 | 311958594 | 0.6222 | eclipsing binary: odd and even depths differ by 16 sigma |
 | 48892252 | 10.321 | rejected: Gaia DR4 velocity error 58 km/s, 1.3" companion |
 | 295459344 | 1.4122 | rejected: transit far too long for the star (density 18 times too low) |
