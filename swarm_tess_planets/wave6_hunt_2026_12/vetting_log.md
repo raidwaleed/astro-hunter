@@ -4,7 +4,7 @@
 |---|---|---|
 | 1923244057 / 410308061 | 0.8921 | open, see candidates/ |
 | 94350984 | 18.403 | already claimed (Zenodo 24391685, 2026-11-20), see candidates/ |
-| 466172336 | 1.7441 | open, not in eumemic/exoplanets, weak (8.3 sigma; 1 to 3 sigma per sector in TESS-SPOC) |
+| 466172336 | 1.7441 | open, in none of the four GitHub projects read, weak (8.3 sigma; 1 to 3 sigma per sector in TESS-SPOC) |
 | 405746977 | 8.8165 | already claimed (GitHub eumemic/exoplanets, all-sky list, P = 8.816509 d) |
 | 264151965 | 4.8158 | already claimed (GitHub advaitpaliwal/TIC264151965) |
 | 351339274 | 4.2251 | already claimed (arXiv 2610.28575, GJ 774 A) |
