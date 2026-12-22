@@ -52,11 +52,17 @@ def clean_masked(segs, col, p, t0, dur, win=0.9):
     return out
 
 
+def sample_step(t):
+    """Days covered by one sample: 30 min in sectors 1-26, the 10-minute bin afterwards."""
+    return max(S_BIN, float(np.median(np.diff(t))))
+
+
 def measure(segs, p, t0, dur, col="det"):
     c = clean_masked(segs, col, p, t0, dur)
     if not c:
         return {}
     t, r, e = (np.concatenate([x[k] for x in c]) for k in (1, 2, 3))
+    step = np.concatenate([np.full(len(x[1]), sample_step(x[1])) for x in c])
     d, ed, n = box(t, r, e, p, t0, dur)
     out = dict(depth_ppm=d * 1e6, npts=n)
     ph = np.arange(0.0, 1.0, max(0.01, 0.5 * dur / p))
@@ -92,7 +98,7 @@ def measure(segs, p, t0, dur, col="det"):
     sg = []
     for k in np.unique(cyc[it]):
         m = it & (cyc == k)
-        if m.sum() * S_BIN >= 0.5 * dur:
+        if step[m].sum() >= 0.5 * dur:
             v, ev = wmean(r[m], 1 / e[m] ** 2)
             sg.append((-v / ev, -v))
     sg = np.array(sg)
