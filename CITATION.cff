@@ -1,10 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this software or discovery catalog, please cite it as below."
+message: "If you use this software or its candidate tables, please cite it as below."
 type: software
-title: "Astro-Hunter: Multi-Survey Programmatic Astronomical Discovery & False-Positive Vetting Pipelines"
-version: 1.0.0
-doi: "10.5281/zenodo.24984305"
-date-released: 2026-12-09
+title: "Astro-Hunter: Candidate Searches in TESS, Gaia and Imaging Surveys, with False-Positive Vetting"
+version: 1.1.0
+doi: "10.5281/zenodo.24984304"  # all versions; always resolves to the newest one
 authors:
   - family-names: "Waleed"
     given-names: "Raidh Shaaz"
@@ -21,12 +20,13 @@ keywords:
   - variable stars
   - citizen science
 abstract: >-
-  Open-source multi-survey astronomical discovery and automated false-positive vetting
-  pipelines spanning NASA TESS (SPOC and QLP), ESA Gaia DR3, DESI Legacy Survey DR10,
-  AllWISE/CatWISE2020, and Pan-STARRS1. Includes 135 verified astronomical candidates
-  and dossiers (correction 2026-12-08: TIC 365356389, previously listed as a Warm Jupiter
-  cTOI candidate, is an eccentric eclipsing binary and is withdrawn; see
-  swarm_verified/RETRACTIONS.md),
-  28 visually vetted White Dwarf mid-infrared excess planetary debris disk candidates,
-  52 uncatalogued Legacy Survey DR10 strong gravitational lens candidates, 32 TESS
-  eclipsing binaries and variable stars, and 20 hypervelocity star candidates.
+  Open-source Python code that searches public survey data (TESS, Gaia DR3, DESI Legacy
+  Surveys DR10, AllWISE, CatWISE2020 and Pan-STARRS1) for candidate objects and checks them
+  for false positives. Every object listed is an unconfirmed candidate; none is a confirmed
+  planet, and the work has not been peer reviewed. Version 1.1.0 corrects
+  version 1.0.0: TIC 365356389 is an eclipsing binary and not a Warm Jupiter, the eclipses of
+  TIC 140889464 come from a neighbouring star (see swarm_verified/RETRACTIONS.md), and the
+  total of "135 verified astronomical candidates" is withdrawn. It adds a search of TESS full-frame images for 55,539 K and M
+  dwarfs, which left two unconfirmed candidates that we found listed nowhere else:
+  TIC 276217653 and TIC 410308061. Much of the work was done with generative AI agents at
+  the author's direction.

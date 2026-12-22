@@ -1,0 +1,26 @@
+{
+  "title": "Astro-Hunter: Candidate Searches in TESS, Gaia and Imaging Surveys, with False-Positive Vetting",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Waleed, Raidh Shaaz"
+    }
+  ],
+  "keywords": [
+    "astronomy",
+    "exoplanets",
+    "transit photometry",
+    "TESS",
+    "Gaia DR3",
+    "M dwarfs",
+    "eclipsing binaries",
+    "white dwarfs",
+    "gravitational lensing",
+    "variable stars",
+    "citizen science"
+  ],
+  "description": "<p>Astro-Hunter is open-source Python code that searches public survey data (TESS, Gaia DR3, DESI Legacy Surveys DR10, AllWISE, CatWISE2020 and Pan-STARRS1) for candidate objects and checks them for false positives. This record archives the code, the candidate tables and the vetting notes. <strong>Every object listed is an unconfirmed candidate.</strong> None is a confirmed planet, and none of this work has been peer reviewed.</p><p><strong>Correction to version 1.0.0.</strong> Version 1.0.0 described TIC 365356389 as a \"4-sector-confirmed Warm Jupiter\". That was wrong: it is an eclipsing binary, with a main eclipse 13.8% deep. TIC 140889464 (HD 313350), which that version called \"submission-ready\", is withdrawn too: its eclipses come from a neighbouring star. Two signals in its tables, TIC 146435300 and TIC 198366673, are also eclipsing binaries. The evidence is in swarm_verified/RETRACTIONS.md. The total of \"135 verified astronomical candidates\" is also withdrawn: the groups it listed add up to 133, and passing automated checks does not verify an object.</p><p><strong>New in this version: a search of TESS full-frame images.</strong> We searched 55,539 K and M dwarfs within 400 pc for transits with periods of 0.5 to 14 days. Of these, 284 passed every automated filter, and a pixel test placed the signal on the target star for 50. Others had already claimed or listed 33 of those 50. Two candidates remain that we found listed nowhere else:</p><ul><li>TIC 276217653: a single red dwarf at 150 pc, period 3.233195 d, 3.8 to 4.1 Earth radii if it is a planet.</li><li>TIC 410308061: a close pair of red dwarfs at 43 pc, period 0.892126 d, 1.5 to 1.7 Earth radii if it is a planet. It is not known which of the two stars dims.</li></ul><p>Either signal could come from an unresolved eclipsing binary. Neither star has a ground-based transit, a high-resolution image or a mass measurement, and SIMBAD could not be reached to check for earlier reports. Passing the filters is weak evidence by itself: among 3,000 stars, 15 signals passed when the light curves were turned upside down, against 16 in the real data. The case for the two candidates rests on their dips returning at the predicted times in data the search had not used. Detection rates, every star searched and the rejected signals are in swarm_tess_planets/wave6_hunt_2026_12.</p><p><strong>Other candidate lists.</strong> The main lists hold 5 eclipsing binaries, 7 white dwarfs with infrared excess, 12 possible strong lenses and 20 stars with high tangential velocity. Longer second-round tables add 23 white dwarfs, 40 possible lenses and 29 variable stars, which have not been checked independently. For 24 of those 29 variable stars the comparison with the VSX catalogue timed out, so they may already be known. Labels such as \"verified\" and \"submission ready\" in older files mean only that an object passed automated checks.</p><p><strong>Use of generative AI.</strong> AI agents did much of this work at the author's direction. From 8 December 2026, Anthropic's Claude Code wrote most of the new code, ran the searches, vetted the signals and drafted the reports, including the whole full-frame search. The earlier searches were developed with Google Antigravity. The measurements were computed from public survey data by the code in this archive.</p>"
+}
