@@ -43,6 +43,22 @@
 | 48892252 | 10.321 | rejected: Gaia DR4 velocity error 58 km/s, 1.3" companion |
 | 295459344 | 1.4122 | rejected: transit far too long for the star (density 18 times too low) |
 | 67212349, 286497525, 229215712, 294068279 | | the dip is on a neighbouring star |
+| 92320745 | 3.3693 | already in RAVEN's signal list and Kostov's unvetted list, no claim; Gaia DR4 excludes a stellar companion: see candidates/TIC92320745.md |
+| 394517146 | 34.392 | new eclipse, unlisted, probably a small star (the search gave a third of the period): see candidates/TIC394517146.md |
+| 401441442 | 2.1195 | eclipsing binary: odd and even dips 3.68 and 3.09 % (10 sigma), 16 Earth radii, Gaia DR4 velocity scatter 17 km/s per visit against 8 for like stars; true period probably 4.239 d. In Kostov's unvetted list |
+| 292547242 | 7.1393 | already listed: SPOC TCE, ExoMiner++ 2.0 score 0.87 (2-minute) and 0.64 (full-frame), brahle/exoplanet-candidates "unclassified". 7 Earth radii; Gaia DR4 excludes 60 Jupiter masses or more (0.06 %) |
+| 89247735 | 6.1077 | already claimed (GitHub fergmolina/tess-transit-candidates, one of its two lead candidates) |
+| 372125371 | 3.8505 | already listed in T16 |
+| 271581074 | 2.6690 | the 3.5" neighbour of TOI-1101 |
+| 152226059, 131330901 | 1.4312, 4.271 | neighbours of CTOIs 152226055.01 and 131330900.01 |
+| 193831684 | 1.2931 | known eclipsing binary (Prsa et al. 2022) |
+| 352510325, 30834954, 343298093, 355585494, 440808270, 79114727 | 13.03, 11.77, 0.766, 0.944, 3.223, 2.017 | already in GitHub eumemic/exoplanets |
+| 91033465 | 1.6588 | rejected: V-shaped, 1.4 times too long for the star, and a G 16.7 star at 6.2" needs only a 5 % eclipse |
+| 31569076 | 13.750 | rejected: present in S39, S93 and S104, absent in S66; near half a sector; 18 stars within 21" |
+| 112343627 | 0.5290 | rejected: smooth continuous variation |
+| 418461978, 57645079, 343997221, 443438146, 359530240, 389520945, 326264555, 1991822800, 89730319, 60627952, 166628192 | | the dip is on a neighbouring star |
+| 34639690, 118801761, 119501994, 1991997304, 290971312, 112215917, 290482417 | 6.24, 8.54, 2.97, 7.44, 10.38, 12.11, 12.20 | inconclusive: 8 to 11 sigma, no source position |
+| 387221242, 360876935, 355545170, 441299831, 351394756 | 3.10, 10.81, 10.28, 9.77, 10.39 | inconclusive, and already in eumemic/exoplanets |
 
 Every survivor needs a Zenodo search by number as well as a web search: the web search missed Zenodo 24391685.
 
@@ -51,3 +67,7 @@ spacecraft orbit, and none has a source position. They are counted in HUNT_RESUL
 
 The eclipsing-binary catalogues of Kostov et al. (2025) and Prsa et al. (2022) were added to the checks at this batch and matched against all survivors: only
 144323895 agrees in place and period. TIC 410308061 and TIC 276217653 are not in either.
+
+**Large published signal tables** (`published_tables.py`, added at the last batch, run on all 275 survivors). RAVEN's 14,815 signals: eight matches, of which only 92320745
+changes a verdict. ExoMiner++ 2.0, both catalogues: 292547242, 215012579, 295459344 and 286497525 are listed; none is an open signal. Kostov et al. (2025) table 2 (900,000 unvetted stars, no
+periods): ten survivors. A match by period alone had missed that table.
