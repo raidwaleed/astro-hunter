@@ -18,9 +18,16 @@
 | 328805231 | 18.5057 | open, real eclipse, probably a low-mass star or brown dwarf, see candidates/ |
 | 171218901 | 0.8434 | already claimed (GitHub eumemic/exoplanets, candidates_allsky) |
 | 304185207, 295760655, 454037632, 307610349, 94376147, 452166412, 72594866 | | the dip is on a neighbouring star (304185207 is also in T16) |
+| 254409641 | 2.4889 | open, weak: 9 to 10 sigma, 3.9 Earth radii, transit-shaped, 172 pc. Very crowded: G 17.2 at 5.2" needs only a 7 % eclipse and the pixel test (1.7" +- 3.6") cannot separate it. No dip in 9 QLP stars within 1.7'. No prior claim found (Zenodo, web, ExoFOP, TOI, CTOI, 15 GitHub projects; VSX lists the star as an active RS variable) |
+| 351133404 | 0.5189 | rejected: smooth sinusoid, a rotating spotted star |
+| 67617359 | 18.512 | already claimed (GitHub eumemic/exoplanets, candidates_allsky; the search gave a third of the period) |
+| 83006093, 217478611, 259914805, 95103182, 212697670, 326306566, 258487934, 431095449, 271488507, 73649613, 334134770 | | the dip is on a neighbouring star (73649613 is TOI-756.01) |
 | 311958594 | 0.6222 | eclipsing binary: odd and even depths differ by 16 sigma |
 | 48892252 | 10.321 | rejected: Gaia DR4 velocity error 58 km/s, 1.3" companion |
 | 295459344 | 1.4122 | rejected: transit far too long for the star (density 18 times too low) |
 | 67212349, 286497525, 229215712, 294068279 | | the dip is on a neighbouring star |
 
 Every survivor needs a Zenodo search by number as well as a web search: the web search missed Zenodo 24391685.
+
+Survivors with P between 12.4 and 14.1 d and an inconclusive pixel test are not listed one by one: that is half a TESS sector, the period of the
+spacecraft orbit, and none has a source position. They are counted in HUNT_RESULTS.md.
