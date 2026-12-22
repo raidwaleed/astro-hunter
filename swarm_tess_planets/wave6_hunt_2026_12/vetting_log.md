@@ -62,12 +62,16 @@
 
 Every survivor needs a Zenodo search by number as well as a web search: the web search missed Zenodo 24391685.
 
+**After the correction of the transit count** (see HUNT_RESULTS.md): 246740274, 143547924, 382331142, 60966078, 182449956 and 272095992 (12.13, 12.25, 12.39, 12.38, 12.36 and 11.54 d)
+now pass the gates; all are inconclusive, with no source position. Nine more that now pass lie between 12.4 and 14.1 d. No longer passing: 118801761, 253768323, 324899814, 343298093,
+343889874, and 328805231 at the period the search gave it.
+
 Survivors with P between 12.4 and 14.1 d and an inconclusive pixel test are not listed one by one: that is half a TESS sector, the period of the
 spacecraft orbit, and none has a source position. They are counted in HUNT_RESULTS.md.
 
 The eclipsing-binary catalogues of Kostov et al. (2025) and Prsa et al. (2022) were added to the checks at this batch and matched against all survivors: only
 144323895 agrees in place and period. TIC 410308061 and TIC 276217653 are not in either.
 
-**Large published signal tables** (`published_tables.py`, added at the last batch, run on all 275 survivors). RAVEN's 14,815 signals: eight matches, of which only 92320745
+**Large published signal tables** (`published_tables.py`, added at the last batch, run on the 275 survivors before the correction). RAVEN's 14,815 signals: eight matches, of which only 92320745
 changes a verdict. ExoMiner++ 2.0, both catalogues: 292547242, 215012579, 295459344 and 286497525 are listed; none is an open signal. Kostov et al. (2025) table 2 (900,000 unvetted stars, no
 periods): ten survivors. A match by period alone had missed that table.
