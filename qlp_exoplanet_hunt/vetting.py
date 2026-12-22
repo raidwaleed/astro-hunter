@@ -17,6 +17,8 @@ import pandas as pd
 from astropy.coordinates import SkyCoord
 from scipy.signal import savgol_filter
 
+from . import eb_scan as eb_guards
+
 BAD_SIMBAD_OTYPES = {
     "EB*",
     "Algol",
@@ -874,6 +876,11 @@ def vet_candidate(
             sec_snr = float(d_sec / sec_err) if sec_err > 0 else float("nan")
             sec_depth_ratio = float(d_sec / depth) if (np.isfinite(depth) and depth > 0) else float("nan")
 
+    # Gate 7b: whole-orbit secondary search (eccentric EBs, e.g. TIC 365356389 at phase 0.40)
+    sec_any = eb_guards.SecondaryScan()
+    if is_multi and np.isfinite(dur_d) and p_d > 4.0 * dur_d and np.isfinite(depth) and depth > 0:
+        sec_any = eb_guards.scan_secondary_eclipse(t, det_flux, p_d, t0, dur_d, depth, good=~bad, min_points=5)
+
     # Gate 8: QLP Centroid (SAP_X, SAP_Y)
     sap_centroid_px = float("nan")
     sap_centroid_sig = float("nan")
@@ -973,6 +980,8 @@ def vet_candidate(
         and sec_depth_ratio > 0.25
     ):
         _append_reason(reject_reasons, "SEC_ECLIPSE")
+    if eb_guards.secondary_reject_reason(sec_any):
+        _append_reason(reject_reasons, "SEC_ECLIPSE_ANY_PHASE")
 
     # Gate 8: QLP Centroid
     if (
@@ -1208,6 +1217,9 @@ def vet_candidate(
         "odd_even_sig": odd_even_sig,
         "sec_depth_ppm": sec_depth_ppm,
         "sec_snr": sec_snr,
+        "sec_any_phase": sec_any.phase,
+        "sec_any_snr": sec_any.snr,
+        "sec_any_ratio": sec_any.ratio,
         "sap_centroid_px": sap_centroid_px,
         "sap_centroid_sig": sap_centroid_sig,
         "tpf_sector": tpf_sector,

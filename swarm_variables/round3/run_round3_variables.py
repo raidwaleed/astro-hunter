@@ -10,6 +10,7 @@ Round 3 Variable Star & Eclipsing Binary Pipeline:
           and VSX-ready phase PNGs + CSV.
 """
 
+import sys
 import os
 import re
 import json
@@ -29,6 +30,11 @@ from astropy.timeseries import LombScargle, BoxLeastSquares
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from discovery_pipeline.common.exofop_lists import load_known_tics  # noqa: E402
 
 BASE_DIR = "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_variables"
 OUT_DIR = os.path.join(BASE_DIR, "round3")
@@ -432,19 +438,8 @@ def run_part1_gaia_neb():
 # ==============================================================================
 def fetch_known_exofop_tics():
     known_tics = set(SKIP_TICS)
-    for name, url in [
-        ("TOI", "https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv"),
-        ("cTOI", "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=csv"),
-    ]:
-        try:
-            r = requests.get(url, timeout=30)
-            r.raise_for_status()
-            df = pd.read_csv(StringIO(r.text))
-            tic_col = next((c for c in df.columns if "TIC" in c.upper()), None)
-            if tic_col:
-                known_tics.update(set(pd.to_numeric(df[tic_col], errors="coerce").dropna().astype(int)))
-        except Exception:
-            pass
+    # Fail closed: without these lists known TOIs and cTOIs come back as new signals.
+    known_tics.update(load_known_tics(os.path.dirname(os.path.abspath(__file__)), log=lambda msg: print(msg, flush=True)))
     for prev_csv in [
         os.path.join(BASE_DIR, "raw_s91_s92_variable_hits.csv"),
         os.path.join(BASE_DIR, "round2", "round2_raw_ontarget_hits.csv"),

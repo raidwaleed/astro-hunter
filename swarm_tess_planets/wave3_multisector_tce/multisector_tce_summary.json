@@ -27,29 +27,32 @@
   "raw_tces": 164380,
   "after_exofop": 146004,
   "after_physical": 8814,
-  "after_dv_clean": 1756,
-  "unique_dv_clean": 1006,
-  "prefilter_attempted": 200,
-  "prefilter_passed": 55,
+  "after_dv_clean": 1324,
+  "eb_sibling_rejects": 1002,
+  "eb_sibling_rejected_tics": 641,
+  "unique_dv_clean": 231,
+  "prefilter_attempted": 231,
+  "prefilter_passed": 106,
   "prefilter_rejects": {
-    "GAIA_RUWE": 96,
-    "SIMBAD": 31,
-    "GAIA_NSS": 18
+    "GAIA_RUWE": 101,
+    "SIMBAD": 21,
+    "GAIA_NSS": 3
   },
-  "multisec_lc_passed": 3,
+  "multisec_lc_passed": 1,
   "multisec_lc_rejects": {
-    "SECONDARY": 8,
-    "FLARE_NEAR": 8,
-    "NOT_2SEC_CONFIRMED": 9,
-    "FEW_CLEAN_SECTORS": 13,
-    "SEC_DEPTH_MISMATCH": 6,
+    "FLARE_NEAR": 16,
+    "FEW_CLEAN_SECTORS": 42,
+    "STITCH_SNR": 2,
+    "SEC_DEPTH_MISMATCH": 14,
+    "NOT_2SEC_CONFIRMED": 25,
+    "BKG_SIG": 1,
+    "SAP_MISMATCH": 2,
     "STITCH_DEPTH": 1,
-    "STITCH_SNR": 3,
-    "RP": 1,
-    "BKG_SIG": 2,
-    "ODD_EVEN": 1
+    "SECONDARY": 1,
+    "SECONDARY_ANY_PHASE": 1
   },
-  "vetted_final": 1,
-  "rejected_final": 2,
-  "elapsed_sec": 502.2
+  "vetted_final": 0,
+  "rejected_final": 1,
+  "elapsed_sec": 72.4,
+  "note": "2026-12-08 re-run with discovery_pipeline/common/eb_guards.py (EB sibling check, DV weak-secondary and centroid significance, whole-orbit secondary search, TPF centroid significance + Gaia neighbour test). Previous run (1,006-star shortlist) vetted TIC 365356389, which is an eclipsing binary; see swarm_verified/RETRACTIONS.md."
 }
