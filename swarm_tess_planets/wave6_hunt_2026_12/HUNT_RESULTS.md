@@ -93,7 +93,7 @@ Not verified:
 
 ## Next step: one ground-based transit of TIC 276217653
 
-A request for one transit has been prepared for a telescope group in Chile. As of 2026-12-22 it has not been sent.
+A request for one transit was emailed on 2026-12-22 to an astronomer whose team uses suitable telescopes in Chile. No reply yet, and no time is agreed.
 It asks one question: does this star dim, or a neighbour?
 
 - One-page target sheet: [observing_request/TIC276217653_target_sheet.pdf](observing_request/TIC276217653_target_sheet.pdf) (coordinates, neighbours to check, nine dates from La Silla)
