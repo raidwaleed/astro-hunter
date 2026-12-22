@@ -42,6 +42,17 @@ In a separate study of **WDJ030929.20−690428.13**, the [WISE motion estimates]
 
 An [optical follow-up analysis](https://github.com/raidwaleed/astro-hunter/blob/fbf3efe7142532964028ae98469dc5a32703018f/swarm_wd_debris/reviews/wdj030929/passive_heating/README.md) asks how much of the brightness change a low-mass companion could explain by reradiating light from the white dwarf. Both analyses include code, result tables and offline checks for independent review.
 
+### Two unconfirmed planet candidates from TESS full-frame images
+
+A December 2026 search of **55,539 nearby red and orange dwarfs** left two transit-like signals that we found reported nowhere else. Neither is a confirmed planet, and SIMBAD was offline, so that check is still open.
+
+| Target | Star | Period (d) | Size, if a planet | Main doubt |
+| :--- | :--- | :---: | :---: | :--- |
+| **[TIC 276217653](swarm_tess_planets/wave6_hunt_2026_12/candidates/TIC276217653.md)** | single red dwarf, 150 pc | `3.233195` | 3.8–4.1 R⊕ | a hidden or background eclipsing pair |
+| **[TIC 410308061](swarm_tess_planets/wave6_hunt_2026_12/candidates/TIC410308061.md)** | close pair of red dwarfs, 43 pc | `0.892126` | 1.5–1.7 R⊕ | the same, and it is unknown which star dims |
+
+The [full results](swarm_tess_planets/wave6_hunt_2026_12/HUNT_RESULTS.md) include the false-alarm test, every rejected signal and the follow-up plan.
+
 ---
 
 ## ⭐ 1. TESS variable stars and proposed VSX classifications
