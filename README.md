@@ -4,7 +4,7 @@
 
 ### Searching public sky surveys for objects worth a closer look
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24984305.svg)](https://doi.org/10.5281/zenodo.24984305)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24984304.svg)](https://doi.org/10.5281/zenodo.24984304)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Unit tests](https://img.shields.io/badge/Unit_tests-unittest-3776AB?style=flat-square)](tests/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
