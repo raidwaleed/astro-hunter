@@ -4,7 +4,7 @@
 |---|---|---|
 | 1923244057 / 410308061 | 0.8921 | open, see candidates/ |
 | 94350984 | 18.403 | already claimed (Zenodo 24391685, 2026-11-20), see candidates/ |
-| 466172336 | 1.7441 | open, in none of the four GitHub projects read, weak (8.3 sigma; 1 to 3 sigma per sector in TESS-SPOC) |
+| 466172336 | 1.7441 | open, in none of the 14 GitHub projects read, weak (8.3 sigma; 1 to 3 sigma per sector in TESS-SPOC) |
 | 405746977 | 8.8165 | already claimed (GitHub eumemic/exoplanets, all-sky list, P = 8.816509 d) |
 | 264151965 | 4.8158 | already claimed (GitHub advaitpaliwal/TIC264151965) |
 | 351339274 | 4.2251 | already claimed (arXiv 2610.28575, GJ 774 A) |
@@ -15,6 +15,9 @@
 | 135425484, 422351625 | 8.033, 8.146 | named in the same project |
 | 214311908, 101653309 | 5.6915, 0.7034 | already claimed (Zenodo 23452846; arXiv 2612.26493) |
 | 215012579 | 2.9328 | already listed (GitHub fergmolina/tess-transit-candidates, at 8.79802 d = 3 times our period) |
+| 328805231 | 18.5057 | open, real eclipse, probably a low-mass star or brown dwarf, see candidates/ |
+| 171218901 | 0.8434 | already claimed (GitHub eumemic/exoplanets, candidates_allsky) |
+| 304185207, 295760655, 454037632, 307610349, 94376147, 452166412, 72594866 | | the dip is on a neighbouring star (304185207 is also in T16) |
 | 311958594 | 0.6222 | eclipsing binary: odd and even depths differ by 16 sigma |
 | 48892252 | 10.321 | rejected: Gaia DR4 velocity error 58 km/s, 1.3" companion |
 | 295459344 | 1.4122 | rejected: transit far too long for the star (density 18 times too low) |
