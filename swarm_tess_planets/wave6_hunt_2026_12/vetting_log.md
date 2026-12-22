@@ -14,6 +14,7 @@
 | 32636748 | 0.7323 | already claimed (same project; also a TESS director's-time target) |
 | 135425484, 422351625 | 8.033, 8.146 | named in the same project |
 | 214311908, 101653309 | 5.6915, 0.7034 | already claimed (Zenodo 23452846; arXiv 2612.26493) |
+| 215012579 | 2.9328 | already listed (GitHub fergmolina/tess-transit-candidates, at 8.79802 d = 3 times our period) |
 | 311958594 | 0.6222 | eclipsing binary: odd and even depths differ by 16 sigma |
 | 48892252 | 10.321 | rejected: Gaia DR4 velocity error 58 km/s, 1.3" companion |
 | 295459344 | 1.4122 | rejected: transit far too long for the star (density 18 times too low) |
