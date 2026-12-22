@@ -22,6 +22,11 @@
 | 351133404 | 0.5189 | rejected: smooth sinusoid, a rotating spotted star |
 | 67617359 | 18.512 | already claimed (GitHub eumemic/exoplanets, candidates_allsky; the search gave a third of the period) |
 | 83006093, 217478611, 259914805, 95103182, 212697670, 326306566, 258487934, 431095449, 271488507, 73649613, 334134770 | | the dip is on a neighbouring star (73649613 is TOI-756.01) |
+| 179482603 | 4.3466 | already claimed (Zenodo 24067139, PHANTOM, 2026-11-09) |
+| 72757029, 9468431 | 3.732, 8.354 | already listed in T16 (72757029 under its 6" neighbour TIC 72757027) |
+| 328758689, 379405535 | 1.3113, 3.7134 | already claimed (GitHub eumemic/exoplanets, candidates_allsky) |
+| 179367270 | 2.627 | rejected: dips change from 0.9 % (S11) to nothing (S38) to 0.2 to 0.7 % (S102) and are lopsided; the star is far too bright for its colour, so probably young with dust or spots. SPOC lists it at 12.03 and 20.98 d |
+| 460847371, 312569913, 254652841, 382739725, 274252266, 213477852, 418282768, 447787501, 316237610, 217973120 | | the dip is on a neighbouring star |
 | 311958594 | 0.6222 | eclipsing binary: odd and even depths differ by 16 sigma |
 | 48892252 | 10.321 | rejected: Gaia DR4 velocity error 58 km/s, 1.3" companion |
 | 295459344 | 1.4122 | rejected: transit far too long for the star (density 18 times too low) |
