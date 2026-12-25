@@ -9,7 +9,7 @@
 - I did not re-fit the TESS transit (outside this check).
 
 **3 Tests, control, boring explanations**
-- Star is not a TOI or CTOI; no list entry within about 2.5 arcmin in the full ExoFOP TOI (8,198) and CTOI (5,139) files.
+- Star is not a TOI or CTOI; the nearest entry in the full ExoFOP TOI (8,198) and CTOI (5,139) files is over 1 degree away.
 - No VSX variable within 150 arcsec. Control: the same query returns RR Lyr at its own position. A catalogued eclipsing neighbour is therefore not the explanation.
 - NED has only the WISE source, no notes.
 - **Weakens the Gaia part:** three other visits are nearly as low in G: BTJD 21.19 (-1.54), 48.68 (-1.30) and 48.75 (-1.26), with RP -1.0 to -1.3; 72.4-72.5 is at -0.8. This looks like slow variability in 2014-15. The 2017 pair still differs, because it recovers 1.7% within 1.8 h and the visits 15 d earlier are at -0.3%. Low points alone are not rare in this star.
@@ -25,7 +25,7 @@
   - [Zenodo 24436260](https://zenodo.org/records/24436260): its target and candidate tables (517 single/duotransits); rest of the 583 MB package not opened.
   - About 50 other Zenodo records, opened and searched inside, including single-transit and DR4 + TESS lists. Zenodo search on the identifiers: zero hits.
   - GitHub archives present in `zen_shared`: eumemic/exoplanets, macrogrants/skydex, gaia-orbit-transits, saliou33/tess-longperiod-transits, monohunter and others. One string hit in eumemic was digits inside an unrelated number.
-  - Four web searches and nine arXiv title/abstract searches.
+  - Seven web searches and nine arXiv title/abstract searches.
 
 **5 Failed or not done**
 - Planet Hunters TESS Talk: my query returned 404. Volunteers may have flagged the dip there; this is the main gap.
