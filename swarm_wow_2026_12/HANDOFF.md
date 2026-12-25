@@ -5,7 +5,8 @@ Branch: `claude/wave6-ffi-planet-hunt` (all hunt and check branches are merged i
 ## What is done
 - Planet hunt: `swarm_tess_planets/wave6_hunt_2026_12/HUNT_RESULTS.md`. Two unconfirmed candidates, TIC 276217653 and TIC 410308061.
 - Rare-object hunt: `swarm_wow_2026_12/RANKED.md` (15 leads, all unconfirmed).
-- One-page reports on the top four: `swarm_wow_2026_12/reports/`. The email with report 1 was sent to Dr Goodwin on 25 December at the owner's request. Three Gmail drafts, for reports 2 to 4, are **not sent**: they wait for the SIMBAD check.
+- One-page reports on the top four: `swarm_wow_2026_12/reports/`. The email with report 1 was sent to Dr Goodwin on 25 December at the owner's request. Three Gmail drafts, for reports 2 to 4, are **not sent**. Plan: hold them until 4 January 2027, look up SIMBAD if a copy answers, then send with the owner's yes.
+- Paper search for reports 2 to 4 is done: `swarm_wow_2026_12/reports/PAPER_SEARCH.md`. The three reports and drafts were corrected.
 - GitHub release v1.1.0 is published and archived as DOI 10.5281/zenodo.25620483. **Do not publish it again.**
 
 ## Done in the owner's browser on 25 December, 10:10 UTC (both checked live)
@@ -23,7 +24,7 @@ Look up each position in SIMBAD, NED and the Transient Name Server (TNS), and no
 |---|---|---|
 | NVSS J145824-373010 | 224.6014, -37.5030 | SIMBAD (NED and TNS done: see `RANKED.md`) |
 | 2CXO J184508.9-030446 | 281.2871, -3.0797 | SIMBAD |
-| GALEX J20530+0410 | 313.2543, +4.1764 | SIMBAD (also any spectrum) |
+| GALEX J20530+0410 | 313.2543, +4.1764 | SIMBAD (no spectrum in SDSS, LAMOST, ESO or Gemini) |
 | Gaia DR4 4223502720986764672 | 302.8994, -2.2280 | SIMBAD |
 | TIC 276217653 | 224.4347, -40.7054 | SIMBAD |
 

@@ -13,6 +13,12 @@ The hunt missed this paper; the session on the owner's computer found it through
 neither do two later papers on such galaxies (arXiv 2509.22783 and 2604.27065). An ordinary active nucleus that faded is now the likelier
 explanation, so the scores below, set before this, are too high for this lead. The Transient Name Server lists nothing within 60".
 
+Added 25 December, 11:00 UTC, after a deeper paper search for numbers 2 to 4 ([details](reports/PAPER_SEARCH.md)):
+- Number 4: a professional team took VLT spectra of it in 2025, now public, and it was already listed as a cataclysmic variable candidate. The 244.2 s pulse was not
+  found reported. He II is weak, which is unlike most intermediate polars, but the hydrogen lines are wide, so the type stays open. Its "unreported" chance is now lower than shown.
+- Number 3: it is also listed as the candidate central star of a possible planetary nebula, so it may not be an ordinary hot subdwarf. No report of the fade was found.
+- Number 2: only catalogue entries, none with a period.
+
 Eleven groups (A to I, plus two checking groups), about 220 agents. **Every object here is an unconfirmed candidate.**
 Nothing has been submitted anywhere, and nobody outside has checked any of it. Report 1 was emailed to one expert on 25 December.
 
@@ -23,8 +29,8 @@ Differences under about 1 point mean nothing. "Rechecked" means that this main s
 |---|---|---|---|---|---|---|---|
 | 1 | NVSS J145824-373010 (224.6014, -37.5030) | Radio source in a small galaxy 360 million light-years away that faded about 80 times since the 1990s | 0.98 | 0.75 | 6.6 | Galaxy already listed as an active black hole (Sacchi+ 2024), so probably one that calmed down | yes |
 | 2 | 2CXO J184508.9-030446 (281.2871, -3.0797) | X-ray source pulsing every 8.97 s in August 2009, gone by April 2010: magnetar or other neutron star | 0.93 | 0.80 | 6.0 | One observation, 86 to 92 photons | yes |
-| 3 | GALEX J20530+0410 (313.2543, +4.1764) | Hot, stripped star that has faded for about 130 years and still does | 0.95 | 0.85 | 5.7 | No spectrum; cause unknown | partly |
-| 4 | Gaia DR4 4223502720986764672 (302.8994, -2.2280) | Star pulsing every 244.2 s in a 3.73 h orbit: possible white dwarf pulsar (three are known) | 0.98 | 0.65 | 5.7 | About as likely an ordinary magnetic white dwarf; a rival project was not checked | yes |
+| 3 | GALEX J20530+0410 (313.2543, +4.1764) | Hot, stripped star that has faded for about 130 years and still does | 0.95 | 0.85 | 5.7 | No spectrum; cause unknown; may be the centre of an unconfirmed nebula | partly |
+| 4 | Gaia DR4 4223502720986764672 (302.8994, -2.2280) | Star pulsing every 244.2 s in a 3.73 h orbit: possible white dwarf pulsar (three are known) | 0.98 | 0.65 | 5.7 | Could be an ordinary accreting magnetic white dwarf; professionals took spectra in 2025; a rival project was not checked | yes |
 | 5 | TIC 253137685 (194.7546, -56.1637) | Object of about 90 Jupiter masses crossing a red dwarf every 41.918 d | 0.98 | 0.80 | 5.5 | Companion already a Gaia candidate; only the crossings are new | group A judge |
 | 6 | IGR J19149+1036 (288.7367, +10.6108) | Known X-ray binary whose spin, 64.6 s, seems never to have been measured | 0.98 | 0.80 | 5.5 | One strong detection, near a detector edge | no |
 | 7 | EPIC 251406241 (134.9513, +25.1465) | Jupiter-size body, one 14 h dip on a bright star | 0.90 | 0.80 | 5.0 | Single event | no |

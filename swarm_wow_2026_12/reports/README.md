@@ -1,6 +1,7 @@
 # One-page reports on the four strongest leads (25 December 2026)
 
-All four objects are unconfirmed candidates. Nothing has been sent or submitted.
+All four objects are unconfirmed candidates. Report 1 was emailed to one expert on 25 December; reports 2 to 4 have not been sent.
+Reports 2 to 4 were updated on 25 December after a deeper paper search: see [PAPER_SEARCH.md](PAPER_SEARCH.md).
 
 1. `1_NVSS_J145824-373010.pdf`: radio source that faded about 80 times in a nearby galaxy
 2. `2_2CXO_J184508.9-030446.pdf`: X-ray source with an 8.97 s pulse in one 2009 observation
