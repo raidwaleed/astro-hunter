@@ -1,0 +1,30 @@
+
+## main tone 244 s, 2018-2025: 1354 points
+slowing   f=353.782979971 c/d  fdot=-3.5265e-07 c/d^2 (-4.72e-17 Hz/s)  brightest-light phase 0.1124 of the tone  half-range 0.223 mag  chi2 1793
+constant  f=353.783011313 c/d  fdot=0.0000e+00 c/d^2 (0.00e+00 Hz/s)  brightest-light phase 0.1849 of the tone  half-range 0.193 mag  chi2 2079
+2027-05-01 MJD 61526: slowing 61526.000035 +- 15 s | constant 61526.001017 +- 11 s | gap -0.347 cycle = 85 s | errors 0.060 0.045 cycle
+2027-06-15 MJD 61571: slowing 61571.002288 +- 15 s | constant 61571.000352 +- 11 s | gap -0.315 cycle = 77 s | errors 0.063 0.047 cycle
+2027-08-01 MJD 61618: slowing 61618.000121 +- 16 s | constant 61618.000913 +- 12 s | gap -0.280 cycle = 68 s | errors 0.066 0.048 cycle
+2027-09-15 MJD 61663: slowing 61663.002378 +- 17 s | constant 61663.000247 +- 12 s | gap -0.246 cycle = 60 s | errors 0.069 0.049 cycle
+2027-10-15 MJD 61693: slowing 61693.001057 +- 17 s | constant 61693.001688 +- 12 s | gap -0.223 cycle = 54 s | errors 0.071 0.050 cycle
+2028-07-01 MJD 61953: slowing 61953.000013 +- 22 s | constant 61953.000040 +- 14 s | gap -0.010 cycle = 2 s | errors 0.089 0.057 cycle
+
+## half-period tone 122 s, 2018-2026: 1742 points
+slowing   f=353.782994896 c/d  fdot=-3.4785e-07 c/d^2 (-4.66e-17 Hz/s)  brightest-light phase 0.2181 of the tone  half-range 0.134 mag  chi2 3342
+constant  f=353.782710648 c/d  fdot=0.0000e+00 c/d^2 (0.00e+00 Hz/s)  brightest-light phase 0.1100 of the tone  half-range 0.079 mag  chi2 3660
+2027-05-01 MJD 61526: slowing 61526.001332 +- 4 s | constant 61526.000887 +- 6 s | gap +0.315 cycle = 38 s | errors 0.033 0.049 cycle
+2027-06-15 MJD 61571: slowing 61571.000755 +- 4 s | constant 61571.000259 +- 6 s | gap +0.351 cycle = 43 s | errors 0.036 0.050 cycle
+2027-08-01 MJD 61618: slowing 61618.001411 +- 5 s | constant 61618.000860 +- 6 s | gap +0.390 cycle = 48 s | errors 0.038 0.053 cycle
+2027-09-15 MJD 61663: slowing 61663.000839 +- 5 s | constant 61663.000233 +- 7 s | gap +0.429 cycle = 52 s | errors 0.040 0.056 cycle
+2027-10-15 MJD 61693: slowing 61693.000929 +- 5 s | constant 61693.000285 +- 7 s | gap +0.455 cycle = 56 s | errors 0.042 0.058 cycle
+2028-07-01 MJD 61953: slowing 61953.001279 +- 7 s | constant 61953.000272 +- 9 s | gap -0.288 cycle = 35 s | errors 0.056 0.073 cycle
+
+## half-period tone 122 s, 2018-2025: 1354 points
+slowing   f=353.782995460 c/d  fdot=-3.5987e-07 c/d^2 (-4.82e-17 Hz/s)  brightest-light phase 0.2113 of the tone  half-range 0.143 mag  chi2 2624
+constant  f=353.782763891 c/d  fdot=0.0000e+00 c/d^2 (0.00e+00 Hz/s)  brightest-light phase 0.1362 of the tone  half-range 0.084 mag  chi2 2909
+2027-05-01 MJD 61526: slowing 61526.001383 +- 6 s | constant 61526.000631 +- 12 s | gap -0.468 cycle = 57 s | errors 0.046 0.095 cycle
+2027-06-15 MJD 61571: slowing 61571.000809 +- 6 s | constant 61571.001410 +- 12 s | gap -0.425 cycle = 52 s | errors 0.048 0.099 cycle
+2027-08-01 MJD 61618: slowing 61618.000055 +- 6 s | constant 61618.000591 +- 13 s | gap -0.379 cycle = 46 s | errors 0.050 0.103 cycle
+2027-09-15 MJD 61663: slowing 61663.000899 +- 6 s | constant 61663.001370 +- 13 s | gap -0.333 cycle = 41 s | errors 0.053 0.107 cycle
+2027-10-15 MJD 61693: slowing 61693.000992 +- 7 s | constant 61693.000005 +- 13 s | gap -0.302 cycle = 37 s | errors 0.055 0.110 cycle
+2028-07-01 MJD 61953: slowing 61953.001361 +- 9 s | constant 61953.001366 +- 16 s | gap -0.004 cycle = 0 s | errors 0.074 0.132 cycle
