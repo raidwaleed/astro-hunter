@@ -64,6 +64,34 @@ Bursts of this length and brightness are known from accreting magnetic white dwa
 **What this does to the interpretation.** The measured drift is firmer for 2018-2025; that it is a lasting spin-down is not proven. The white dwarf pulsar reading is weaker: the burst, the wide lines and the changing pulse all suggest that gas reaches the white dwarf at least
 sometimes. An intermediate polar is now at least as likely as a white dwarf pulsar.
 
+## Added later the same day: SkyMapper 2015, radio images and an archive sweep
+**SkyMapper sees the pulse in 2015.** 213 public SkyMapper DR4 images of 45 s or longer were measured here; 172 from 37 nights between 13 May and 13 August 2015 pass the cuts (blur under 5 arcsec, good calibration).
+The 244 s tone is there at full strength: half-range 0.21 mag, improvement 44, and none of 1,500 unrelated periods does as well. It is strong in u, v, g and r and weak in i and z.
+
+**Its timing is close to the prediction, but not equal.** The prediction was written down first (`scripts/slowdown/PREDICTION_SKYMAPPER.txt`). On the clock fitted to 2018-2025 the slowdown predicts phase 0.105 +- 0.031 and a constant period 0.197 +- 0.073.
+Measured: 0.980 +- 0.024. So the pulse is 0.125 +- 0.039 cycle (30 +- 10 s) earlier than the steady slowdown predicts, a 3-sigma miss. The two predictions are almost one whole cycle apart (1.09 cycles),
+so this phase alone cannot separate slowdown from constant period.
+
+**All timing fitted together, 2015 to 2025:**
+
+| Clock | chi-squared | Rate (x 10^-17 Hz/s) |
+|---|---|---|
+| Constant period | 2120 | 0 |
+| Steady slowdown | 1385 | -4.6 |
+| Slowdown whose rate changes | 1374 | -4.9 in 2022 |
+
+A steady slowdown remains far better than a constant period. A changing rate is better still by 11, for one extra parameter. Wandering of that kind is known in intermediate polars.
+
+**SkyMapper's clock is right.** AR Sco's pulses (43 SkyMapper images, against a ZTF-based model with the published slowdown) give a shift of -5 s (-9 to +1 s), and -13 s (-15 to -3 s) in 2015 alone. That does not explain 30 s: correcting for it makes the miss slightly larger.
+
+**No radio signal.** VLASS at 3 GHz: 0.02, 0.04 and 0.20 mJy at the position in 2017, 2020 and 2023, with noise of 0.14 to 0.16 mJy each; combined, below about 0.35 mJy (3 sigma). RACS at 0.9 GHz: nothing, noise 0.43 mJy.
+
+**Archives searched on 25 December 2026.**
+- Used: ZTF, Gaia DR4, Pan-STARRS, SkyMapper DR4, X-shooter (ESO), VLASS, RACS.
+- Has images, not useful for timing: CFHT and Subaru (a few exposures), TESS (sectors 54 and 81; the star is too faint and the exposures too long), NEOSSat, LCO.
+- Searched, nothing on the star: Chandra, XMM-Newton (17 arcmin off), Swift (17 arcmin off), NuSTAR, NICER, Suzaku, ROSAT pointings, Gemini, SDSS, LAMOST, PTF, Rubin alerts (Fink and ALeRCE).
+- Could not be searched: SIMBAD (offline), ATLAS (needs a free account), NOIRLab, DESI, Keck and NEOWISE (connections failed), CRTS (server error), TNS (refused), unpublished data.
+
 ## What kind of star
 For a white dwarf pulsar:
 - The slowdown rate, and a power loss of about 10^33 erg/s (white dwarf of 0.6 to 1 solar mass), about 50 times the light in the Gaia band.

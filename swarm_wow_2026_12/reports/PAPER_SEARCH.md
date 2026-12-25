@@ -26,4 +26,6 @@ text of the closest papers, the ESO, Gemini, SDSS DR19 and LAMOST archives, and 
 - Not in the candidate table of Pelisoli+ 2025. No report of the 244.2 s pulse was found.
 
 ## Not checked
-SIMBAD (offline), the GitHub project named in report 4 (access refused), the MAST and NOIRLab archives (queries failed), unpublished work.
+SIMBAD (offline), the GitHub project named in report 4 (access refused), the NOIRLab archive (connection failed), unpublished work.
+
+For the pulsing star only, telescope archives were searched later the same day; the list is in [SLOWDOWN.md](SLOWDOWN.md).

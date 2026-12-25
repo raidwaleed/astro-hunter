@@ -1,0 +1,5 @@
+SLOWDOWN: maximum of the 244 s tone at phase 0.105 on the fixed reference clock, bootstrap error 0.031 (68% range 0.027)
+CONSTANT PERIOD: maximum of the 244 s tone at phase 0.197 on the fixed reference clock, bootstrap error 0.073 (68% range 0.065)
+Reference clock: phase = f*x + 0.5*fd*x^2, x = barycentric TDB mid-exposure - 59585.0, f=353.7829912432, fd=-3.6742e-07. Evaluated at MJD 57200 (mid-2015).
+Written before any SkyMapper image was opened or measured. Test: one 244 s tone (and its half-period) fitted to the 2015 images alone, same method, seeing and burst rules not needed; blurred images over 5 arcsec left out.
+Fri Dec 25 12:01:15 UTC 2026
