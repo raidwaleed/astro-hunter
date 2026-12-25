@@ -4,3 +4,11 @@
 - pair.py/run2.py: WDxUCD first pass (partial sky, capped pulls): 20 pairs <50kAU, shift null 0 within 20 kAU. Need M_G>17 (true BD).
 - run3.py planet hosts x UCD (null 0/6 shifts each): HIP 54597 (planet host) + DR4 5452634194009210112, M_G 17.24 (BD, ~L4-5), 51", 2026 AU  <- top so far. Also ASOI-00544 + M_G16.2; TOI-1203 + M_G15.8; G196-3B recovered (known).
 - ESA jobs ABORT at ~60 s now: use narrow parallax bands, halve on abort (bands.py)
+- log10(parallax) in ADQL errors when planner sees negative parallax: use parallax>power(10,(..)/5)
+- DR4-new (no DR3 parallax): ASOI-00544 host 3345757292835295872 + 3345757365849863552 (M_G 16.16, 20.1", 1733AU); ASOI-01200 host 196371544065786240 + 196371544069479168 (M_G 15.96, 3.7", 86AU, 23pc, pm 670). 2490794200879174912 is probably double cool WD (blended RP).
+- HIP 54597 B known (Reyle 2018, Baig 2024).
+- 544B: PS1 giy image shows an isolated very red point source at the DR4 position (img/544B.jpg) -> real ultracool dwarf. TOP LEAD. Sweep sid.py running (s_*.csv = 1/240 sky chunks).
+- LEAD ASOI-00544 = TYC 1314-1122-1 = TIC 434307728 (G8V/K0V, 86 pc): DR4 orbit P=1342+-77 d, e=.18, m2=0.00795 Msun (8.3 MJ [7.7-9.0]) planet candidate; wide comp 3345757365849863552 G20.65 M_G16.16, PS1 i20.00 z18.72 y17.66, 2MASS J15.96 K14.51 (M_J~11.3): ~L0-L2. 2MASS position matches backward PM.
+- ASOI-01200 B known (WDS CRC 49, M4V+M8V); orbit gof 20.8 -> drop.
+- ASOI-00544 = HD 253662; its companion is KNOWN: WDS 06139+1514 DEA 70, G8IV+L0.5 (Deacon+2014). Only the combination with the DR4 8 MJ candidate is new.
+- Competitors: Zenodo 24956918 (23 wide cool-WD/L0 systems DR4), skydex PR 535, arXiv 2612.17138 (Euclid UCD+WD).

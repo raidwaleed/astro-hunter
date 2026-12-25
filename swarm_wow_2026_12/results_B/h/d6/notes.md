@@ -9,3 +9,5 @@
 - J1247-1343 XP: near featureless blue, weak Halpha: hot subdwarf, vt 650+-157, Igoshev 2022 listed at 443 km/s, Culpan 2022 hot sd candidate. J0952+5607 XP too noisy (3 relevant bases), ordinary WD likely. J1907 = twin of BHB 3616860477575903616.
 - NEW LEAD 3948319763985443200 (189.500+19.775) G17.51 bp_rp -.117 MG 5.13 vt 562+-119 VARIABLE; in the gap between sdB/BHB and WD
 - 3948319763985443200 = known ELM WD binary J1238+1946 (Brown+, P=0.2227 d). Not a lead.
+- J1919-1353 (4185588433336966272) and J1710-1428 (4139602802607306112): XP blue, no strong metal features -> reddened hot subdwarfs, vt 588/554, S/N 3.9/3.2, bound-compatible.
+- RESULT: no lead. Coverage 95% of source_id space; gaps 4467570830351532032-4755801206503243776 and 5908722711110090752-5980780305148018688 (Milky Way plane/bulge).
