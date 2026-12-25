@@ -1,0 +1,4 @@
+# refute_A5 notes (2026-12-25)
+- L1 TIC 219422823: dip reproduced (own BLS 3.96941 d S/N 12.2 SPOC, 12.95 QLP; flip 5.9; 856+-65 ppm). NEW: DR4 resolves the companion: 4772544436427055616 G15.80 0.86" same plx/pm, in nss_multiplicity. Transit shape: A k=.039 b=.95 (5 Re) or Ab k=.164 b=.82 (~10 Re) equally good (chi2 120/122); C (4.66") worse by 28 at its nominal density. Centroid: 2+-1.2" from A: A and C equal. B's CMD: M_G 8.31 at BP-RP 1.83, brighter than 98.8% of halo-speed stars -> near-solar metallicity; [M/H] -1.45 doubtful.
+- L2 GJ 341: 2.42658 d reproduced blind (SPOC 9.7, QLP 8.5, flips 6.3/6.5), 72-86 ppm; public SPOC TCE s1-96; no ephemeris twin in TCE tables; EB TIC 359270875 (177") P=.416 d no match.
+- L3/L4 reproduced (SPOC/QLP). TARS table 2 lists both; base rate: 101 of 6224 clean fast M dwarfs in TARS have max/min sector amplitude >=9, 71 >=10, 35 >=13 -> not rare.
