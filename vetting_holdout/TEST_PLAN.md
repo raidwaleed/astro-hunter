@@ -62,8 +62,12 @@ Unit: one star, one signal.
 | **H3** Noise signals that pass the same stages | All 11,195, then every catalog survivor | never measured | upper limit ≤ 1% |
 | **H4** Dips on a neighbour called ON-TARGET **without** the `NEIGHBOUR_NOT_EXCLUDED` warning | 40 stars (below) | 1/180 per neighbour, one star | upper limit ≤ 5% |
 
-If H2 needs the cap of 400, its rate is the product of the two stages and its interval comes from 10,000 bootstrap
-resamples of stars. H4 is also bootstrapped by star, because trials on one star are not independent.
+If H2 needs the cap of 400, its rate is the product of the two stages, and its limits are the products of the two exact
+limits at half the error rate each (conservative). Trials on one star are not independent, so the H4 upper limit is the
+larger of a bootstrap over stars and an exact limit at the effective number of trials, with a within-star correlation of
+at least 0.05. (Changed before the freeze: the first draft used the bootstrap alone, which reports no uncertainty when
+nothing fails.) `run_holdout.py` runs the stages, `analyse_holdout.py` applies these rules, `tests/test_holdout.py`
+tests both.
 
 **Power.** H1 with 912 planets: 99% if the true rate is still 76.7%, 87% at 75%, 17% at 72%. H3: over 99% at a true rate
 of 0.1%, 75% at 0.5% (computed for 3,000 stars, so conservative).
@@ -109,10 +113,13 @@ comparison group. The gates may not be called new either; most have precedents (
 - [ ] **Recover `lightcurve_stage_benchmark.csv` from the 2026-12-13 run.** It names the 150 planets to exclude from H1 and
       is not in the repository. Labels have changed since, so the seed no longer redraws the same stars. If it is lost, H1
       runs on all 1,062, and up to 14% of them are not held out; the paper must say so.
-- [ ] Add those 150 to `lock.json`, with the H1 list.
+- [ ] Add those 150 to `lock.json` as `h1_exclude` (or `[]`, with the caveat above). `run_holdout.py` refuses H1 without it.
+- [ ] Find or rebuild the Wave 6 target table (sectors, radius, mass per star) that `false_alarms.py` reads, for D1. It is
+      not in the repository either; `searched_stars.csv.gz` lacks those columns.
 - [ ] Write the runner and the analysis script, and test them **on the 150 + 128 already-used stars only**.
 - [x] The author reviewed the four limits in section 4 and kept them as written (2026-12-25).
-- [ ] Commit, push, and archive on Zenodo or OSF for an independent timestamp. Record the DOI here.
+- [ ] Commit, push, and archive on Zenodo or OSF for an independent timestamp. Record the DOI here and in `lock.json`
+      (`"frozen": {"archive_doi": ..., "date": ...}`). Until then `run_holdout.py` refuses every held-out star.
 - [ ] Only then run H1-H4, once.
 
 ## 9. Deviations
