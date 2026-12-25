@@ -9,3 +9,4 @@ TOP: 5697851469133867264 (122.4562 -24.5694, b=4.7, 2015, G 17.0, textbook decay
 !! 6614149722016494976 (336.6470 -30.6610): Apr 2019 flare G19.85->18.3, W2 14.25->11.83 still bright 2022-24. Unlisted in Flaires/TDECat/WTP/DR4 paper
 LEADS: 6614149722016494976 (B2226-3039), 5697851469133867264 (C0809-2434), 3465417658680534144 (A1150-3344). Epoch-astrometry flare-host offset (off.py): B 1.5+-1.5,1.5+-1.2 mas; A -1.4+-1.5,2.5+-2.6; C 0.8+-1.0,1.6+-1.7. SkyMapper: A brighter in 2018 (first epoch 58229) but no pre-flare epoch.
 NED: B z=0.06025 (spec, 2017A&A...599A..81M WINGS). C z_phot=0.097 (2014ApJS..210....9B). A no z.
+FINAL leads order: 5697851469133867264, 6614149722016494976, 3465417658680534144. near-miss: 4720093161938364416 (44.55 -65.08) 5837536892355692288 (190.76 -75.61) dW>1.4 not vetted. TNS, SIMBAD, eROSITA/XMM (heasarc csv), VizieR all-catalogue rows, IRSA dust for C, ZTF for C = NOT checked.

@@ -6,3 +6,6 @@
 - next: python fin.py o4 (all 257k), acc.py, population by period.
 - Full run: 69,784 fitted, 36,555 well covered (>=12 seasons). |Pdot/P|>5e-6/yr (8 sig): P 0.5-2 d: 57 decreasing vs 6 increasing; P<0.5: 182 vs 146; P>2: 16 vs 23. New strong accelerating: ECL-268083, ECL-345263, ECL-174820, ELL-015955, ELL-020110, ELL-020666.
 - ltt.py: third body would need: ELL-020110 m3>=17 Msun, 268083 >=11.6, 345263 >=10, ELL-020666 >=5.5, ELL-012661 >=9.4. 268083/345263 look like a period switch ~2016-18 not smooth decay. Best lead: ELL-020110. Checking ZTF + DR4 epochs, claims, Zenodo.
+- DR4 G epochs (bulk parquet) confirm phase: ELL-020666 at 2019.0 is 83+-12 min early vs constant P, 7+-12 from OGLE curve; ELL-020110 2018.9 -94+-13 vs const, +24+-13 vs OGLE; ECL-161150 same.
+- Time-reversal null (P0.5-2, |rate/P|>1e-5): accelerating shrink 59, decelerating shrink 52, accelerating growth 15, decelerating growth 12. So shrinking excess real, but acceleration is NOT preferred.
+- shrinking_P05_2_57.csv = the 57. ZTF useless here (gaps, blends).
