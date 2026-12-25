@@ -1,6 +1,6 @@
-# Group C results, version 2 (interim)
+# Group C results, version 3 (interim)
 
-Written 2026-12-25, about 07:40 UTC, from the hunters' notes, the skeptics' verdicts and my own rechecks. The final judge has not run yet.
+Written 2026-12-25, about 07:45 UTC, from the hunters' notes, the skeptics' verdicts and my own rechecks. The final judge has not run yet.
 Every object here is an **unconfirmed candidate**. "Unreported" means only that our searches found no earlier report. Probabilities are judgements, not measurements.
 
 ## Best leads so far
@@ -40,6 +40,20 @@ A second skeptic refetched everything and could not refute any of them. Each fla
 - **Weak points:** the Transient Name Server refuses scripts, so **it has not been properly checked**; look up all four by hand. An earlier skeptic reported "no entry" for J0415, but got that by making a script pose as a browser, so do not rely on it. A team with 485 infrared candidates (arXiv 2606.31926) may already hold three of these. J0809's distance is only a colour-based estimate.
 - **Next observation:** one optical spectrum each, J1150 and J0809 first.
 
+### 4. Three likely novae that nobody seems to have recognised
+Checked by a skeptic from fresh data; I have not rechecked these myself. No spectrum of any of them was found.
+
+| Object | Seen | Real | Nova | Unreported as a nova |
+|---|---|---|---|---|
+| Gaia17ckr = AT 2017gzj | Sept 2017; W1/W2 7.7/5.1 fading to 11.1/8.5 in 164 days; probably made dust | 0.99 | 0.92 | 0.55 |
+| Gaia17ajx = AT 2017axc | Early 2017; W1/W2 7.8/6.9 to 10.8/9.66 in 168 days | 0.99 | 0.92 | 0.55 |
+| Gaia18bxi = AT 2018ehj | Mid-2018; W1/W2 9.8/8.7 to about 12.6/11.2 in 162 days | 0.98 | 0.87 | 0.6 |
+
+- **New support:** the VISTA telescope catalogue holds a source within 0.4 arcsec of each, so three telescopes agree.
+- **Already known:** all three are public Gaia alerts of unknown class, so only the nova reading could be new. VSX lists Gaia18bxi as a possible dwarf nova, which looks wrong.
+- **Main risk:** arXiv 2511.11541 has 54 unnamed nova candidates, 14 with unclassified Gaia counterparts, and gives no positions. These three fit that description. The Transient Name Server and SIMBAD were not checked.
+- **Next observation:** ask those authors for positions; then a near-infrared spectrum.
+
 ## Other leads that survived a skeptic
 
 | Lead | What it is | Real | Unreported | Main weakness |
@@ -73,7 +87,6 @@ A second skeptic refetched everything and could not refute any of them. Each fla
 
 Treat these as raw claims.
 
-- **Possible missed novae (check running):** Gaia17ckr, Gaia17ajx, Gaia18bxi.
 - **Changing quasars (skeptic running):** SDSS J155532.00+035038.0, SDSS J144841.35+021233.2, WISEA J215556.16+210052.0.
 - **Periodic sources (skeptic running):** M33 star J013459.47+303701.9 (245 days), quasar SDSS J145007.23+315050.6 (about 588 days).
 - **Helium binaries (skeptic running):** Gaia DR4 2204136882281518080, MASTER OT J013730.51-585139.8, Gaia DR4 6468640074023886592.
