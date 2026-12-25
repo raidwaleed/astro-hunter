@@ -1,0 +1,13 @@
+# darkgas notes
+- a100 31502 rows, FASHI 41741 (13423 without ALFALFA/SGA/SDSS id), WALLABY PDR1 711 + PDR2 3454 downloaded.
+- known lists: Kwon+2025 (344 ALFALFA no-OC, 142 dark), Monaci+2026 (70 FASHI <50 Mpc), AGC 322753, 2604.09082 (49 empty fields)
+- routes: A) ALFALFA OC with SDSS/DESI z that disagrees with HI, confirmed by FASHI; B) FASHI S/N>22, |b|>20, no counterpart, Legacy Survey catalogue screen
+- FASHI positions wander up to 1-1.5' even at high S/N (blends) -> search to 100". First look: FASHI 20230031055 (111.1189,+49.2373, cz 5857, S/N 85, logM 9.53) and 20230031205 (111.1237,+49.4166, cz 6138, S/N 57, logM 9.31): no galaxy in LS, both ~4' and 7' from Ark 130 (cz ~5900-6060): tidal/ring gas?
+- ALFALFA route: 18898 counterparts with SDSS(Tempel)/DESI z: 28 disagree by >400 km/s, 16 with no other galaxy at HI velocity within 4'. Best AGC 193884 (143.17,16.176, cz 6294, W50 387, S/N 7) empty field; most look like weak detections
+- FASHI 20230056754 (105.7344,+54.1766) cz 10981 W50 44 S/N 110 logM 10.31: NO galaxy in LS/PS1/DSS/GALEX/unWISE, but a very bright star 84" E hides part of field. nearest known-z galaxy at that velocity 11'. Must test RFI (1370.2 MHz).
+- FASHI 20230002905 (60.3538,-2.9841) cz 7315 W50 82 S/N 30 logM 9.53: very faint blue smudge ~40" in LS dr10: almost dark
+- FASHI 20230002190 (141.8221,-3.7474) cz 25522 S/N 33: empty, in RFI-prone 1309 MHz; no WISE ULIRG so not an OHM; likely RFI
+- FASHI-optical offset statistic (3506 ALFALFA matches): median 21", >60" in 5%, >100" in 1.3%, S/N does not help. Star G=7.43 81" E of 20230056754.
+- LEAD: Ark 130 (111.0965,+49.3014, cz 5895 opt) is a giant ELLIPTICAL. Cloud A 3.9' S at 5857, cloud B 7' N at 6138, both empty in LS/PS1/DSS/unWISE; galaxy itself listed at 6064, W50 488. Two dark clouds on opposite sides with opposite velocities = giant HI ring / tidal debris? Merger 1.7' NE of A is background (cz 20039).
+- Smoothed LS photometry: A, B empty to 3 sigma g~27.3 / 28.3 mag/arcsec2 in 15" apertures (pixel calibration check pending); 2905 has 3 sigma smudge in both g and r (cirrus nearby); 2907 (60.4802,-2.9819, cz 7324, S/N 18, logM 9.12) empty
+- ALFALFA route: 42/20519 mismatches, 22 with no other galaxy; nearly all S/N 6-9; null shift gives 14 mismatches of 16 chance matches. No strong lead.
