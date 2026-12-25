@@ -8,3 +8,5 @@
 - CN 800nm index (idx.py) separates known RCB (cn2 .2-.37) from C-rich LPV (median .52). #33: cn1 .29 cn2 .32 cn3 .48 c2a 1.23 c2b 1.10 (snr 24) = RCB-like; amp 1.8 G, fades 2014-15 and 2019. ASAS-SN X lists as SR P=616 g amp 1.73. #19 also RCB-like (cn2 .19, low snr).
 - NULL: LC cut passes 55/131 known RCB, 26/500 random C-rich LPV (14 when flipped). Joint LC+XP cut: 11/40 known, LPV control 1/185 and that one IS EROS2-CG-RCB-6. Only new pass in Q: #33 4041149301746324224.
 - !!! #33 SkyMapper DR4 r=17.68 (flags 0) MJD 58988.5 vs 13.74-13.97 normal => 3.9 mag fade in 2020 May, after DR4 window; r=15.88 Aug 2020. NEOWISE W1 brightest 4.98 in 2018-03..08 (saturated). Not in training; DR3 class LPV. IRAS 17379-3557.
+- RVS spectrum (rvs.bin): #33 correlates 0.947 with C*2610 (known RCB), 0.888 EROS2-CG-RCB-6, 0.62 with a C LPV; #1 0.77 with #33 (low SNR). Control sample rvs2.py pending.
+- RVS control sample (25 LPV+25 RCB) download timed out: not done. FINAL leads: 33, 1, 19; near miss 9.
