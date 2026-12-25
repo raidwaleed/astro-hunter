@@ -19,6 +19,11 @@ Added 25 December, 11:00 UTC, after a deeper paper search for numbers 2 to 4 ([d
 - Number 3: it is also listed as the candidate central star of a possible planetary nebula, so it may not be an ordinary hot subdwarf. No report of the fade was found.
 - Number 2: only catalogue entries, none with a period.
 
+Added 25 December, 11:30 UTC ([details](reports/SLOWDOWN.md)):
+- **Number 4 is now the strongest lead.** Its 244.2 s pulse is slowing down, by (-4.9 +- 0.3) x 10^-17 Hz/s, close to the two white dwarf pulsars with published rates.
+  No earlier report of this was found. It is still an unconfirmed candidate, and an accreting white dwarf is not excluded. The scores below were set before this.
+- Number 3: a third data set, ZTF, also shows the fade, by about 3 mmag a year from 2018 to 2025.
+
 Eleven groups (A to I, plus two checking groups), about 220 agents. **Every object here is an unconfirmed candidate.**
 Nothing has been submitted anywhere, and nobody outside has checked any of it. Report 1 was emailed to one expert on 25 December.
 

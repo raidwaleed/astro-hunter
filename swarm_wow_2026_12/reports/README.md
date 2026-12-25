@@ -6,7 +6,7 @@ Reports 2 to 4 were updated on 25 December after a deeper paper search: see [PAP
 1. `1_NVSS_J145824-373010.pdf`: radio source that faded about 80 times in a nearby galaxy
 2. `2_2CXO_J184508.9-030446.pdf`: X-ray source with an 8.97 s pulse in one 2009 observation
 3. `3_GALEX_J20530+0410.pdf`: hot subdwarf fading for more than a century
-4. `4_Gaia_DR4_4223502720986764672.pdf`: star with a 244 s pulse and a 3.73 h orbit
+4. `4_Gaia_DR4_4223502720986764672.pdf`: star with a 244 s pulse that is slowing down, in a 3.73 h orbit: see [SLOWDOWN.md](SLOWDOWN.md)
 
 New check for report 3: the Harvard plate fade was remeasured from freshly downloaded DASCH light curves
 (APASS B calibration, plates deeper than 14.8). Slope before 1956: +9.2 +- 0.6 mmag/yr. 27 comparison hot

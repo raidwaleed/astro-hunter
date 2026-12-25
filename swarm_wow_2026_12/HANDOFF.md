@@ -7,6 +7,7 @@ Branch: `claude/wave6-ffi-planet-hunt` (all hunt and check branches are merged i
 - Rare-object hunt: `swarm_wow_2026_12/RANKED.md` (15 leads, all unconfirmed).
 - One-page reports on the top four: `swarm_wow_2026_12/reports/`. The email with report 1 was sent to Dr Goodwin on 25 December at the owner's request. Three Gmail drafts, for reports 2 to 4, are **not sent**. Plan: hold them until 4 January 2027, look up SIMBAD if a copy answers, then send with the owner's yes.
 - Paper search for reports 2 to 4 is done: `swarm_wow_2026_12/reports/PAPER_SEARCH.md`. The three reports and drafts were corrected.
+- The fourth lead's pulse was found to be slowing down (`swarm_wow_2026_12/reports/SLOWDOWN.md`). Reports 3 and 4 and their drafts were updated again on 25 December, about 11:30 UTC. Number 4 is now the strongest lead.
 - GitHub release v1.1.0 is published and archived as DOI 10.5281/zenodo.25620483. **Do not publish it again.**
 
 ## Done in the owner's browser on 25 December, 10:10 UTC (both checked live)
