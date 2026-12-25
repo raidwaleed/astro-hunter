@@ -1,0 +1,13 @@
+# x_wdpulsar notes (started 08:10). Reusing wdpulsar/sel.csv (16471), adding vari_summary by id chunks -> v/*.csv
+- base: 743,075 box sources (MS-WD gap, Gaia); cut poe>4,ruwe<1.8,mp<20,unblended,amp>.18,RP scatter>.08 -> s.csv 9619; vari_summary -> fast metric fx (m.py). CCD epochs via EPOCH_PHOTOMETRY_CCD (ccd.py), per-transit trend test (an.py): fraction of FoV transits with trend chi2 gain>16: AR Sco 1.00, J1912 .72, J2306 .44: all three recovered.
+- MISTAKE: 08:12-08:20 runs lacked WOW_WORK, so ~10 cache files + lock use went to s/692694774942/scratchpad/wow (nothing changed or deleted there); exported since.
+- 08:26 fov.py: 1983 sources with bulk FoV epochs; fx16 (fraction of transits with intra-transit scatter >1.7x noise) >.3: 241 (known: 1.0/.67/.35); sel_A.csv, crossmatch x2.py
+- 08:29 best unlisted: 4223502720986764672, 2058546012175021696, 4355801079639636224 (colour-mag corr like known 3), X-ray ones 6018793136543095424 6055938869868731776 5360633963010856448 6214078637998302080; CCD fetch c1.txt
+- 4223502720986764672 VSX 'VAR' P=.155597 d; 2058546012175021696 = ZTF J200130.57+343517.9 VSX EW P=.2805216 (half .14026)
+- 08:33 CCD test: 4223502720986764672 fs=.66 (shuffle null .27), smooth, slope .33/min, P 3.73 h, M_G 10.31, bp_rp 1.71 => J1912 twin? next spin search spin.py on Gaia CCD
+- 08:37 !!! 4223502720986764672 (302.89939,-2.22795) ZTF 1353 pts: P=244.2175 s, LS power .226 after orbit (3.7344 h) removed; daily aliases. verifying (ver.py)
+- 08:39 period in g, r, i separately and both halves (353.783 c/d each; powers .26/.27/.38, .35/.28). Not in Zenodo; VSX row 'VAR' P=.155597 only; no VLASS/RACS/NVSS/ROSAT/XMM/Chandra/Swift/GALEX rows; AllWISE none
+- LEAD 4223502720986764672: Porb 3.7344 h, P 244.2175 s; amp 6% (orbital minimum) to 36% (max), mean 22%; sidebands -orb .057, +orb .037, 2f .044. Independent Gaia CCD: P=244.21709, LS power .264; same-size window at 1500 random freqs max .164 (0 exceed). ZTF halves 244.21735, 244.21765 -> possible lengthening (tentative). G=18.06 star 5.6", G=19.72 star 6.7".
+- near miss 2058546012175021696: Porb 3.366 h; spin search see v3b.log. 4355801079639636224: no ZTF data (6 pts).
+- scripts: v.py pick.py bulk/ fov.py ccd.py an2.py zs.py v3.py v4.py
+- null: 5 shuffles x 20000 random freqs max .018 vs real .245 (full-grid shuffle did not finish). Spin search of 2058546012175021696 NOT completed. LoTSS/FIRST footprint not checked. Stopped 08:44.

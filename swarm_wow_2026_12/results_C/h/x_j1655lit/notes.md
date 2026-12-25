@@ -1,0 +1,20 @@
+x_j1655lit notes
+- DR3 id = DR4 id (GF21 lists same number).
+- YourKey: row only in data/wd_vari.csv (abbe .206); not in wd_cands(38), not in README. skydex: row in polluted-WD companion limits s40_stars.csv (astrometry null, no detection). CraigVG, carson-olaf, guillochon: 0 hits (parquet/gz decoded).
+- Curd+17: 11060 K, 9.20, 1.27; NOV <2.5 mma (Apr & Aug 2015). Jewett24: 11194+-75, 1.287, listed as Curd+17. Jewett25: NOV table only.
+- Zenodo API by id/J-names: 0 hits all.
+- MAST: TESS targeted 2-min in GI G04244/G04137, G06049/G06028 = TIC 1270054782; no HST/JWST in CAOM
+- PS1 2009-2014 grizy flat (<=0.02 mag by season); lone r=17.35 (+0.27) point MJD 54997 is a bad exposure (24 neighbours +0.47).
+- TESS 20 s S79: no pulsation >~6.5 mma 100-2000 s; S79 120 s <7; S52 <15. Gaia Alerts csv: none within 30 arcmin.
+- My binned Gaia: .984(57818) .991(57871) .976-.980(57918) .954(57927.7) .918(57971) .941(57997) .967-.971(58076-89) .982(58139) .988(58194) .987(58294) .992(58377) ~1 (58457)
+- depth ratio BP/G .91+-.23, RP/G .37+-.38 (weak)
+- !! IDs: SDSS J165538.92+253345.9; LSPM J1655+2533; NLTT 43827; 2 SDSS spectra 1692-53473-163 (S/N32), 4180-55679-384 (S/N45); LAMOST obsid 567907183 (~2017!); DESI DR1 targetid 39628385487423181 main/bright healpix 9281, MJD 59671.5, subtype WD. VSX no row, Guidry21 VizieR table no row, vclassre no row, ASAS-SN II/366 no row.
+- skydex PR search page "white dwarf dimming": 11 PRs, none ours. sweep.log = 190 other repos scan (frozensimo bulk CMD row only so far)
+- noirlab db, IRSA TAP, SIMBAD, MWDD pages, skyserver failed.
+- SPECTRA measured: SDSS 2005-04 (S/N33), BOSS 2011-04-28 (S/N42), LAMOST 2017-04-30 (MJD 57873, S/N20: at the very START of fade, G .991), DESI 2022-04 MJD 59671 (S/N29). All clean DA; no Ca K (BOSS 3s <~0.24 A; DESI 0.27+-0.15 A), MgII, CaT emission, Zeeman.
+- W1 CatWISE 17.15 vs photosphere 16.92 -> no excess; W2 discordant between catalogues (17.04-17.69), blended (fracflux .44-.55)
+- Zenodo/github sweep: 190 more repos scanned: only frozensimo 100pc CMD bulk row.
+- FINAL: YourKey row passes most of its stated cuts but dip/MAD 8.7 (their 38 have >=9.0): near miss, not discussed. frozensimo + skydex rows bulk only.
+- Curd17 text: J1655 is the one non-pulsator OUTSIDE strip by spectroscopic parameters (red side).
+- Closest analogue ZTF J0347-1802 (Guidry21): DA, no metals, 1.13+-0.02, 70 d dip, no short-term var. J0015+3038 (van Roestel26) log g 8.82 single dimming. Most massive polluted: WD J0850-5848 1.149.
+- decay: exp tau 100+-12 d. In-dip pair scatter 0.65% = out 0.57%: no hour-scale structure. Ring at 1.3 Rsun height 2R tau .085 kappa 1e3 = 3e16 g (~3 km body). Wide orbit: a>~4 AU, P>~8 yr.

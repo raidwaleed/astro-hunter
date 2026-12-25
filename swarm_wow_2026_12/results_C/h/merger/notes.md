@@ -1,0 +1,11 @@
+# merger notes
+- OGLE bulge ECL catalogue was replaced Nov-Dec 2026 (Soszynski 2026): 698,939 ECL + 34,120 ELL, OGLE-IV photometry now 2010-2024. Streaming phot tar through s.c -> per-season phase of harmonic 2 (o3.bin, o4.bin; struct i4 id,i2 seg,i2 n,5f4 t,m,a2,ph,e) for C+ELL.
+- O3 quadratic preselect -> 663 individual O4 files (sub4.bin); fin.py/sel2.py: 508 clean, |Pdot|>2e-6: 21 neg vs 8 pos. Next: O3 slope-vs-catalogue-P preselect (catches acceleration), then full stream o4.bin.
+- acc.py: accelerating shrink 77 vs accelerating growth 77 (null = mirror sign) -> population symmetric. Best: ELL-020110 (P1.314), ELL-020666 (1.553), ELL-012661 (1.275), ELL-017420 (1.040), ECL-161150 (0.873), ELL-015581, ECL-299993. LTT needs f(m) 15-100 Msun; Applegate too weak. To check: spots/Ap star, DR4 timing, V vs I amplitude, common clock error.
+- lc.py: ELL-020110/020666/012661/017420/015581 shape perfectly stable 22 yr, V and I amplitude equal -> ellipsoidal/contact not spots. Not in Pietrukowicz17, Hong22, Hong24 lists. ECL-161150 is in Hong24 (Pdot -6.2e-6, LTT 17 yr). Excess: 0.5<P<2 d, |Pdot/P|>5e-6: 34 neg vs 4 pos. g.py = DR4 lookups.
+- next: python fin.py o4 (all 257k), acc.py, population by period.
+- Full run: 69,784 fitted, 36,555 well covered (>=12 seasons). |Pdot/P|>5e-6/yr (8 sig): P 0.5-2 d: 57 decreasing vs 6 increasing; P<0.5: 182 vs 146; P>2: 16 vs 23. New strong accelerating: ECL-268083, ECL-345263, ECL-174820, ELL-015955, ELL-020110, ELL-020666.
+- ltt.py: third body would need: ELL-020110 m3>=17 Msun, 268083 >=11.6, 345263 >=10, ELL-020666 >=5.5, ELL-012661 >=9.4. 268083/345263 look like a period switch ~2016-18 not smooth decay. Best lead: ELL-020110. Checking ZTF + DR4 epochs, claims, Zenodo.
+- DR4 G epochs (bulk parquet) confirm phase: ELL-020666 at 2019.0 is 83+-12 min early vs constant P, 7+-12 from OGLE curve; ELL-020110 2018.9 -94+-13 vs const, +24+-13 vs OGLE; ECL-161150 same.
+- Time-reversal null (P0.5-2, |rate/P|>1e-5): accelerating shrink 59, decelerating shrink 52, accelerating growth 15, decelerating growth 12. So shrinking excess real, but acceleration is NOT preferred.
+- shrinking_P05_2_57.csv = the 57. ZTF useless here (gaps, blends).

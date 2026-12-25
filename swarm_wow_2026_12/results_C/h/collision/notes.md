@@ -1,0 +1,21 @@
+# collision notes
+- IRSA TAP down (tunnel). Works: NOIRLab Data Lab query service (dl.py, documented anonymous access) for Gaia DR3 x AllWISE x CatWISE2020; NEOWISE single exposures via public S3 parquet nasa-irsa-wise (healpix_k5, years 1-11).
+- Plan A: FGK dwarfs plx>2, G<15: CatWISE (2010-2018) W2 brighter than AllWISE (2010), redder W1-W2. Null: same cut with sign flipped (faders).
+- Plan B: Gaia DR4 optical dimmers among FGK dwarfs -> NEOWISE check for later (2019-24) events.
+- Branch C: Gaia Alerts dimmers on main sequence (17) -> NEOWISE. STANDOUT: Gaia20cmg = DR3 5332042022123062144 (134.45399 -43.21455, b=1.6, Vela), G 15.5->18.6, W2 10.1 (2016-18) -> 13.7 (2021-24): 3.6 mag IR glow vanished. Check YSO/outburst.
+- NEOWISE S3 reader validated on ASASSN-21qj (recovers 2018 brightening).
+- Gaia20cmg: Gaia alerts LC: 15.2-16.6 erratic 2014-2020, 18.8 flat since 2021; 2MASS J15.3 K14.4, AllWISE W1 14.07 (2010) => 2014-2020 OUTBURST of low-mass young star, not collision. Near miss / off-topic lead.
+- Gaia20cmg is in KYSO, Pismis 5 cluster member lists, VMR Halpha star list (1994): known young star. A-branch at 1/3 sky: 22 picks, NEOWISE flat for all.
+- Branch B: longeclipse/q1.csv (DR4 vari_summary dimmers) cut to FGK MS -> dimr.csv, NEOWISE via run5.py, table: v/bin/python tb.py dimr.csv 40
+- !!! 1908310667480617344 (dimr): NEOWISE W1 -0.9, W2 -1.3 mag brightening peak ~2023, DR4 dimmer. 2780875776655685120 (branch A, clean, W2 +0.13 redder)
+- 1908310667480617344: AllWISE W4=6.07 (SNR 21), W3 10.06, 2MASS K excess => pre-existing inner-hole disc in 2010; l=96.6 b=-16.4 plx1.96 (Lac OB1 direction) => probably young transition disc, checking
+- !!! 1908310667480617344 (WISE J223741.67+393108.4, G13.6, 510 pc, Teff 5075 logg 4.0): ZTF flat r=13.57+-0.03 in 2018-19H1, then deep irregular dips (0.3-1 mag) from late 2019 on; NEOWISE W1-W2 -0.03 (2014-18) -> +0.45 (2023), W2 10.95->9.62. IR glow + dimming. BUT W4 excess in 2010 (6.07, SNR21), AllWISE var flag 89. Lead 1.
+- 1908310667480617344 ALREADY SINGLED OUT: GitHub gaia-dr4-anomalies README l.222 (copy in h/x_j1655lit/yk) = Gaia21ajl = AT 2021azd, Lac OB1. That repo covers DR4-dimmer+NEOWISE thoroughly. My independent edge: branch A (IR only).
+- Branch A finished (179/180 slices). Check 2198490988845341184
+- !!! 2198490988845341184 (334.50508 +57.28817, G11.42, bp_rp .85, 255 pc, MG 4.4): NEOWISE W2 9.58 -> 9.06 between MJD 57025 and 57384, slow decay to 9.32 by 2024 = textbook collision afterglow. Check blend: ef 1.378, ruwe 1.6, AllWISE nb=2 cc h0p0, W3 7.4
+- 2198490988845341184: AllWISE 2010 W3=7.43(SNR69) W4=6.61(17) centred 0.15" => already an extreme warm debris disc in 2010; W1/W2 step in 2015 with slow decay, no centroid shift. ipd multi peak 67 -> close pair. Checking literature.
+- DR4: Teff 6260 logg 4.31 [M/H]+.19 G 11.50 (DR3 11.42) plx 3.850+-.008 ruwe 1.04 vbroad 12, phot class SOLARLIKE, variable. Not named in 10 EDD papers (2612.25147, 2607.06684 lists etc). VizieR rows being read (r.py).
+- !!! 2198490988845341184 = YZ Cep (TYC 3990-1258-1, TIC 343134484, G0V, VSX ISB V 11.0-13.1; Cruz-Saenz de Miera+2014 excess T=442K f=1.25e-2; SPICY 116337 ClassII; Neha+2025 table2 LCType "Drop" dW2 .49). IR jump 2015 not singled out so far. LEAD 1. LAMOST MRS spectrum obsid 690604169.
+- YZ Cep NEOWISE (c2.py): W1 9.534->9.365, W2 9.554->9.069 between 2015.51 and 2015.99, slow fade to 9.532/9.381 at 2024.51. Spitzer/IRAC 2009: 9.655/9.573, 24um 7.13 (quiet). 
+- !!!! arXiv:2612.10405 (7 Dec 2026): YZ Cep = 9 Gyr G0 dwarf with 17-yr 1.1 mag dimming 1924-1940 (DASCH); ASAS-SN dip 1.4 mag on 2015-11-04. Paper text has NO mention of NEOWISE. My NEOWISE step is between Jul and Dec 2015 = brackets that dip. NEW = the IR brightening timing.
+- DR4 epoch G: 11 visits before 2015-09-30: 11.398 std .012, 0 dips; 45 visits after 2015-10-10: 36 >0.05 mag fainter, deepest 11.87 (2016.12); never settles through 2020.0. dBP/dRP 1.20. IR step Jul-Dec 2015; added excess T 665-795 K, L 1.4-1.6% Lstar. STRONG.

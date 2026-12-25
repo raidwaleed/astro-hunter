@@ -1,0 +1,12 @@
+# x_faded notes
+- 3005677354228593024: ALREADY KNOWN: zenodo 24845834 (2026-12-04), RNAAS submitted. plx 2.93 (~340pc), DR4 class YSO, G 15.20 flat -> 18.3-21.2 from t=3041d
+- 1908374232996393472: plx 1.978+-0.028 (505pc), G 15.8->19.7, irregular since 2015-17 dips. Lac OB1 / LkHa233 region? In Frostbyrne pathwayA raw list; YourKey ir_steps_meta (W1 step -1.30 mag at 2021.47)
+- 1908...: VSX has it: "Gaia DR3 1908374232996393472" type YSO G 15.74-17.48; DR3 classifier YSO; ATLAS 'dubious' o=15.72 c=16.96 P~7.06d; AllWISE 11.70/11.15/8.29/5.56 = disc. USNO-B R1=19.14 R2=19.50 but I=14.67; GSC2.3 F=19.74 (1989.67) N=15.58 => earlier deep fades on plates
+- 1908 ZTF (vanished/z2.csv, all catflags=4096, 1435 pts): r 16.0-19 in 2018.25, ~19.5-20 2019.25-2025.75 with short brightenings to r=16.8-17.3 (2019.4, 2021.6, 2022.3); still faint late 2025. AllWISE epochs W1 11.68/11.73 2010-11
+- 1908 PS1 DR2 2010-2014 steady g17.6 r16.2 i15.15 (y-band 2 odd faint detections 18.6 in 2011.5, 17.8 2012.9, unverified). DSS2 red 1989-09-03 and POSS1 red 1953-08-11 FAINT, IR 1995 bright -> recurrent deep fades. 219 DR4 co-moving, co-distance stars within 1 deg => Lac OB1 member. Not in Lee&Chen 2007 list. Zenodo 0 hits.
+- NEOWISE: W1 11.75 (2014-18) -> 12.33 (2019.5), 12.73 (2021.0), 11.8-12.3 to 2024.5; much smaller than optical => dust occultation by disc. Neither star in Gaia DR4 science_alerts.
+- 3005 NEOWISE (neo_a.csv): W1 12.13 -> 13.88 at 2017.0, back 12.14 by 2022.5; agrees with zenodo claim (published duration 4.98-5.87 yr).
+- 1908 colours: BP-RP 2.41 (G15.9) -> 3.23 (G17.1) -> 1.86 (G19.7, 2 transits only): UXor-like reddening then blueing. ZTF last point 2025-10-21, r~19.45.
+- VERDICT: 3005 already_known; 1908 weakened (known YSO in VSX/DR3, recurrent fades on plates 1953,1989; the 7-yr fade itself not found described). 
+- FAILED: gaiadr4.vari_yso (timeouts), HEASARC X-ray, SIMBAD offline, NED, ALeRCE/SNAD/ASAS-SN/TNS/VSX-live not queried, no spectrum examined.
+- TOOL WARNING: vizier_cone appears to list catalogues with no match (Tycho-2 for a G=15 star); use vizier_rows.

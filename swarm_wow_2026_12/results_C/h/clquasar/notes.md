@@ -1,0 +1,14 @@
+# clquasar notes
+- vari_agn half_range_g>0.6: 11761 sources. SPARCL + NOIRLab TAP down; DESI DR2 not public (401, left alone). SDSS SkyServer + DESI DR1 files work.
+- Prior art: slopdealer AS-029 (all vari_agn, 85+12 list in sd/), Dennefeld 2601.14932 (Gaia alerts CLQ), Guo DESI papers, CLAS+ 2609.03232, Changing-state 2610.16982.
+- 1930 sources (half_range>0.72, eta_e<0.015): pos.csv; DESI QSO cat match desi.csv (476); agnqso VAC stream s6; SDSS s4; Gaia epochs via bulk.py -> ep/
+- cmp.py: SDSS vs DESI broad line comparison for 187 sources -> cmp.csv. Top: 1021790316200448256 (z .62 turn-on), 3897897024025174528 (z .06), 2497103640980999552, 2817129904839185920, 3878724874130417152, turn-offs 3900635976208951680, 4004948701625301120, 2444169543447699328
+- STRONG: 1021790316200448256 = J094746.6+544955 z=.619: SDSS 2012 passive galaxy, DESI 2022 luminous broad-line quasar, Gaia +1.7 mag monotonic rise 2016-2020. [OIII] nearly absent in 2022
+- J0947+5449 KNOWN (Wang+2024 ApJ ad94ed 'fresh quasar'). dropped; good recovery test
+- Leads to vet: 3663023851224876288 (z .299 galaxy 2000 -> G=17.45 flare 2015 -> galaxy again DESI 2022: ANT/TDE-like?), 1781052916800650880 (z .185 post-starburst host, sudden 1.1 mag drop 2018), 1429644323344688256 (z .193 2.3 mag fade), 1202249002140094336 (z .42 rise), 2444169543447699328
+- 3663023851224876288 KILLED: 125-139 mJy radio, no broad lines = BL Lac/LINER. 1781052916800650880: ZTF shows re-brightening 2022-25
+- 1355075204229745152 z1.595 flare w CIV x3 (ZTF returned to faint by 2022); 2444169543447699328 z.485 quasar->type1.9 (novelty vs Guo DR1 list unverified)
+- Guo+2025 VizieR J/ApJS/278/28 (guo.tsv, 561 obj): only 13 of our 1930 in it. 2444169543447699328 is in it (known). NOT in it: 4425228401346783360 (z.139 off), 4004948701625301120 (z.255 off), 3652412528929472000 (z.21 off), 2817129904839185920 (z.72 on), 1781052916800650880
+- BEST: J1555+0350 (4425228401346783360) & J1448+0212 (3652412528929472000), J1143+2424: broad Hb vanished SDSS->DESI, [OIII] same; ZTF: first two stay off to 2025. Checking lists.
+- J1555 (4425228401346783360): broad Hb/[OIII] 8.9+-0.8 (2008) -> 0.47+-0.11 (2022), fixed-width limit factor >=6; ZTF flat at host level 2018-2025. J1448 (3652412528929472000): 1242->213 (5.8x). Neither in Guo DR1 table, Gaia alerts, Zenodo, CLAS+, SDSS/LAMOST/DESI 45. Null (nul.py) and NEOWISE (nw.py) running.
+- NEOWISE failed (IRSA timeout). Null: short-gap repeat pairs 1/815 beyond x2.9 vs 8/108 long-gap sources <0.35. FINAL leads J1555, J1448, J2155

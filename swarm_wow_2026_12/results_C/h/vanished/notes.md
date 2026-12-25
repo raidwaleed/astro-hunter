@@ -1,0 +1,15 @@
+# vanished
+- Gaia async jobs are killed after 60 s: DR3xDR4 whole-sky join impossible. 
+- Used gaiadr4.vari_summary: time_duration_g_fov<1250 d, >=20 FoV transits, mean G<18.5 -> 34,404 sources (vari_short.csv)
+- faders.csv: vari_summary range>2.5, abbe<0.12, n>=20, mean<19.5: 7884; 611 not LPV/CV/RR/ECL -> epoch photometry (getep.py)
+- epochs in ep/. 6078858017953415424 = SN IIP-like in a galaxy (2016-05), novae: 5254540166247947136 (V906 Car), 1861652994654889856 (V2659 Cyg), etc: all known kinds
+- short.csv/short_cand.csv: short-duration sources whose DR4 transit count ~ DR3 count (steady then no more transits). Next: DR4 neighbours within 3", epochs, images.
+- All steady short-duration ones sit beside a bright star (window conflicts), images c*.png: no true vanishing star
+- TWO STRONG: 3005677354228593024 (92.660,-8.892): G=15.2 flat until ~JD2010+2550d then 18.3-21 from 3045d on. 1908374232996393472 (339.062,39.672): G 15.9 until 3050d then fades to ~19.7; faint also on DSS2. p2.png, f12.png. Need: ZTF, claims.
+- 3005677354228593024: ZTF shows it BACK at r=15.12,g=16.41 from 2022.83; faint r~20.5 2018.75-2020.9. => eclipse of ~2-6 yr, up to 6 mag. ep/, z1.csv
+- 3005677354228593024 ALREADY REPORTED: zenodo 24845834 (Dec 2026). Also GitHub Frostbyrne/gaia-dr4-fading-stars lists 76 faders; arXiv 2612.21476
+- 1908374232996393472: ZTF confirms: r 16.0 (2018.25) -> ~19.5 and still down late 2025 (z2.csv). MAIN LEAD. In Frostbyrne pathwayA raw list only.
+- Others from p3.png: 5255084763758421504, 6054777407665729792, 4868782971222165632, 4890847523891612032
+- 1908374232996393472 history: USNO-B R1=19.14 (POSS-I), R2=19.50, GSC2.3 F=19.74 (1989.7), IVN I=14.67; 2MASS J=13.50; PS1 r=16.20; VSX YSO 15.74-17.48; ZTF suspected var; member Lac OB1 region (SPYGLASS SCYA-42); disk W3/W4. Bright 2009-2018, faint 1950s?,1989, 2018->2025.
+- lead 2: 5255084763758421504 (154.3614,-59.5462) FUor/EXor-like outburst 2017, IR excess, not in VSX/alerts. lead3?: 4868782971222165632 nuclear flare 2017.8 in galaxy
+- TNS coordinate search works by script (control SN 2016cdd found at 6078858017953415424). None at leads. NEOWISE of Lac star: W1 11.74 -> up to 12.73, recovers irregularly (w2.log). Null: 39 steady short-duration -> 0 real.

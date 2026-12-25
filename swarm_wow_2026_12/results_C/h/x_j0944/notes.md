@@ -1,0 +1,17 @@
+# x_j0944 notes, start 06:52
+- PRIOR so far: id is a row in Frostbyrne pathwayA preselection (12,269 ids, line 1185, not in 955 all_candidates; their classifier flags events starting t<1730 as EPSL); YourKey allsky_meta & ir_steps_meta (input lists; not singled out); Zenodo 25107130 (Mathur) S2_classified.parquet 1 of 6238 rows; Zenodo 25127493 (rpinho) tap input tables 1 of 1611. Zenodo id/J-name searches 0. WebSearch 0.
+- DR4: ESP-ELS Halpha pEW -0.117 (nm), spectype K; ESP-CS accretion fit log Mdot -9.69 (given to 42M stars, need control)
+- !! Ryze-ai/gaia-dr4-allsky-variable-discovery (Zenodo 25037381) lists our star in allsky_clean_unclassified_catalog.csv as LOW_LAT_DIPPER, with its own gaia+NEOWISE light-curve files. Checking how singled out.
+- !!! KEY PRIOR CLAIM: Ryze-ai allsky_gold_uncataloged_discoveries.csv = 39 stars; ours is there: forensic_tier GOLD_DISCOVERY, proposed_vsx_type DIP:, nw_dw1 0.542, nw_dw2 0.26 (NEOWISE dip already noted). => already flagged as a named candidate, no text about it.
+- Zenodo 25037381 published 2026-12-10, "39 Gold, 18 Silver verified uncataloged". Our star not in its report text or figures. So: SINGLED OUT as 1 of 39 gold dipper candidates (Gaia+NEOWISE dip recorded); not discussed; no SkyMapper, no youth.
+- B1 local: 695 random stars G15-16.8 within 0.6deg with same EPSL scans, 8264 EPSL transits: median shift +0.002, scatter .003; 2 stars with a single >1 mag transit, 0 with sustained; target 12/12 transits, dim in G,BP,RP. No special proc flags on target.
+- TESS (TESScut 13x13, PCA) P=5.06-5.21 d in 6 independent sectors (9,10,36,37,63,64), amp ~2-2.7%; control apertures quieter; Gaia post-event G sd 0.034 mag, P 5.10 among its peaks
+- TESS pixel map: 5.16 d signal lands on target within 0-4 arcsec in all 6 sectors; 16" neighbours far fainter/other. amp 2-4% => K4V rotation 5.16 d.
+- Halpha pEW -0.117+-0.055 nm: 15th percentile of 355 similar field stars (median -0.034) => no significant emission. eRASS1 no source within 60".
+- Group: dpm<0.4,R<1deg: 8 vs 0.7-1.2 expected; dpm<0.6,R<1.5: 14 vs ~5 median control (13.5% of controls >=14, contaminated by a real cluster at l276.3 b-3.0, 3.4deg away, pm(-11.9,7.5), plx 1.62)
+- NEW EPOCH: VPHAS+ r,i,Ha of field 1628 taken MJD 56727.02-.05 (2014-03-11), 28 d before SkyMapper dim; also 57374, 57741 normal comparison. Fetching via ESO ObsCore.
+- !!! VPHAS+ (vp3.py): MJD 56727.02-.05 NOT dim: Ha -0.116, r -0.176, i -0.122 mag (BRIGHTER than 2016-12; field scatter .013-.019; 2015-12 r,g,u equal 2016-12). Dimming start is 56727.05-56755.4; event span 130-242 d.
+- B1 far (5 EPSL fields, 1475 stars, 139,710 EPSL transits): 7 stars with any >1 mag transit; 14 transits. None looks sustained in G for a star otherwise quiet with a coherent start (1 star w/ only 2 transits).
+- Hunt+2023: absent from members; nearest clusters HSC_2244 (3.4 deg, plx 1.66, pm -11.66,+7.90, logAge 7.94) = my clump. Not a member.
+- r-Ha vs locus: +0.04+-0.04 (2014-03), +0.08+-0.04 (2016-12): no strong emission.
+- VERDICT: event real; ALREADY FLAGGED (Ryze-ai Zenodo 25037381, 2026-12-10, 1 of 39 "gold"), not described. Failed: NED, ASAS-SN light curves, NOIRLab (NSC/DECaPS), SIMBAD, TNS, large files of Zenodo 25581101.

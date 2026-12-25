@@ -1,0 +1,21 @@
+# x_yzceplit notes (started)
+- DR4: second source 2198490993152995456 at 0.767", G 13.37, plx 3.786+-.026 (main 3.850+-.008), pm (0.36,12.48) vs (1.20,12.59), RUWE 3.4, RV -16+-4 vs -5.9+-0.5 => physically associated K dwarf ~200 au (paper only notes the source, not that it is bound)
+- Zenodo: 13 identifiers each 0 hits. arXiv: only 2612.10405v1 names YZ Cep. GitHub: digests only.
+- Vizier rows: J/ApJS/278/10 lists it Np18 dW2 0.49 LCType "Drop" (statistical label = faintward outlier; not a brightening claim). SPICY ClassII 116337, IRAC 2009 9.655/9.573/9.427/8.698. GCVS "ISB:", VSX ISB 11.0-13.1. IRAS/AKARI: no row. AllWISE W1..W4 9.621 9.546 7.425 6.613.
+- full text (13 papers) 0 hits. DR4 epoch: no common transits with companion's 45 transits
+- LAMOST MRS 690604169 (openapi dr10): my Li EW 33-72 mA dep. continuum (paper 35-70 OK), Halpha deep absorption no emission/core => not T Tauri; age >~0.3 Gyr by Li. FITS lamgood.fits.gz
+- ASAS-SN skypatrol API connection refused; KWS under maintenance; NSVS host unreachable; VSX API 403
+- DR4: nss_multiplicity links the 2 sources as a pair (number_of_pairs=1). Companion phot flag NON_VARIABLE; primary VARIABLE SOLARLIKE and in vari_rotation_modulation: P=33.57 d, amp .17, FAP 7e-7 (dips, not spots?) DR4 Teff 6260
+- ASAS-SN public V (as2.csv): steady (median 11.35) to MJD 57288; 11.44-11.50 from 57297; 1.4? 12.045 at 57333. Later scatter larger. OMC file omc_lc obtained.
+- phys.py: added dust T 735+-49 K falling to ~600-700, L_added/L* 1.9% (2015.99) -> 1.0% (2023.95); cross-section 0.007 AU^2 (86x stellar disc); W2 e-fold 10.8+-1.0 yr (W1 9.0+-1.8), exponential fits better than power law; r_bb 0.18 AU, P 27 d (small grains 2x r: 76 d). mass >=3e20-6e20 g (0.5-1um; ~30-37 km body); 1 mm cascade 1.4e22 g (104 km); 1 km cascade 1.4e25 g (1040 km)
+- OMC nights: 2003-07 0/42 >0.05 faint; 2011-mid2015 7/36 >0.05, 3 >0.1 (max .15), all in 2011-Apr2012 -> maybe mild dips 2011-12 (checking comparison stars)
+- !! NEOWISE frame-corrected centroid (cen.py, 42 comp stars): shift at brightening dX -0.062+-0.010 (null sd .019), dY +0.151+-0.013 (null .013; ~.035 is proper motion). Companion is 0.767" E. New flux located at X=+0.03+-0.08 (f~.25) => ON THE PRIMARY, not companion (~9 sigma), nor 9.3" giant.
+- !! OMC vs neighbours: dips 0.08-0.15 mag on ~6 nights May 2011-Apr 2012 (comps flat 0.02), none 2003-07 (42 nights), none mid2012-Jan2015 (~20 nights). So 2015 not first activity.
+- Period test: DR4 table P=33.57 d; ASAS-SN post-2015 independent best 32.4 d (FAP<0.5% by shuffling; resolution +-1.4 d) -> hint, checking. NEOWISE residual sd 0.018-0.019 mag, no significant period (>1 yr only testable).
+- GitHub/Zenodo/arXiv v2: none. Semantic Scholar citations 429 (failed)
+- Neighbours DR4 4 deg: 3 other stars within 1 mas/yr, all >2.6 deg away => no moving group.
+- Undimmed primary G 11.40, A_G~.27 => M_G 4.05; ~0.5 mag above ZAMS at 5900-6000 K => several Gyr (hand estimate; MIST/PARSEC web failed: blank reply / TLS chain). PMS 15-20 Myr alternative excluded by Li 33-72 mA (would be ~200).
+- Zenodo 25581101 + 25384688 (18,585-star and 17,929-row dip lists): star absent. Near-twin published: Zenodo 25568712 (Gaia DR4 6055847232492977408, 2019 IR jump 9.5% Lstar 830 K + dips).
+- Period: ASAS-SN 32.4 d shuffle p .006 (.016 without deep dips); Gaia 33.6 window p .018 but overall not significant => hint only.
+- Failed: ASAS-SN Sky Patrol v2, KWS, NSVS, VSX API, Semantic Scholar citations, all-VizieR cone, MIST/PARSEC. WASP, TESS not re-measured.
+- VERDICT: survives; IR jump unreported ~0.85, real 0.98, mature 0.9

@@ -1,0 +1,15 @@
+# futurelens notes
+- PF-DR4 (zenodo 25296125, 16 Dec 2026) already lists 725 DR4 events 2027-2045, G_lens>12, pm>20. Zenodo 24843133: 4 events. So hunt its gaps: G<12 lenses, pulsars, Gaia BHs, brown dwarfs outside Gaia.
+- bright tier b (pm300-1000,G<12) done: 320 pairs shift>0.1; most in Kluter 2018/2022. Unlisted by those: 4267889936728497920/4267889936683348992 t2031.18 b142 mas sh1.34 mas (clean). Scripts: q1.py q1a.py(tier a) q3.py(psr/bd/bh) ana.py run_b.py mcb.py
+- tier a0-9,b,c run (run_all.py): candidates to vet: lens 2072327359638827523 (plx 122.7? source G7.7, t2029.785 b36 sh5.5 - SUSPICIOUS), 5964575707105020800, 1717031172213677440, Proxima x 5853497441870541187 t2036.5, 4267889936728497920
+- REJECTED: 2072327359638827523 (gaia_source_environment astrometry; that table has >50,000 rows with parallax >30 or < -10, i.e. many absurd values), Proxima x 5853497441870541187 (ghost 0.49" from known source ..184).
+- BD tier: STRONG: UGPS J0521+3640 (T8.5, 8.2pc, pm1.6"/yr) passes ~56 mas from G=11.2 star DR4 184058800544039552 at 2030.75, shift ~0.7 mas (M=.04). Need lens position refinement (UKIDSS/Spitzer/WISE/2MASS) + novelty check.
+- Luhman16 events 2033.04, 2036.14 (check listed). A 4267889936728497920: PS1 detects source (i 18.7) => real star.
+- UGPS0521: WARNING CatWISE pos disagrees with UKIDSS 2007.82 pos+pm by (1.1,-1.9)" toward the bright star => blend. With UKIDSS pos b~0.45" t~2032.1 sh~0.09 mas. Need Spitzer/UKIDSS epochs.
+- UGPS0521 with UKIRT astrometry (J/ApJS/240/19, ep 2012.65, matches UKIDSS 2007.8 to 0.1"): b=480 (+-80) mas at 2031.92, shift 0.083 mas(0.04Msun). Weak but real; CatWISE value was a blend.
+- Luhman16: need AB orbit, not barycentre.
+- BEST: Luhman 16 AB (DR4 5353626573563200384 A, ..566855040 B) vs sources 5353625164807567488 (G20.5; barycentre t2033.04 b173mas) and 5353625164808386816 (G20.9; t2036.14 b151). Need AB orbit (Bedin+2024 P=26.55; DR4 paper 2612.03619 Table 8 P=23.85). No microlensing mention in 2612.03619.
+- Side finding: DR4 nearest_stars_dynamics labels of Luhman 16 A/B look swapped (accel ratio -> 'A' lighter; PA 2013 should be 313, DR4 gives 134; barycentre pm only matches Bedin+2024 if swapped). True L7.5 primary = 5353626573566855040.
+- LEAD 1: with labels fixed, bary pm matches Bedin 0.7 mas/yr, pos 2 mas. Luhman 16 A (0.0338 Msun) passes 91 mas (95%: 57-117) from DR4 5353625164808386816 (G20.89) at 2036.44, shift 1.5 mas (1.16-2.33). Also 2033.33: 566 mas from G20.47 5353625164807567488, 0.24 mas. (lu4.py)
+- Lead1 source confirmed in DECaPS2 (i=19.88, 0.04" from DR4 pos). Not in PF-DR4, K18, K22, Luberto22(no 1049), N&B 1811.03421. Lead 2 = 4267889936728497920.
+- final: returned 2 leads (Luhman 16 A 2036.44; 4267889936728497920 2031.18)
