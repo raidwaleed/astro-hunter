@@ -1,6 +1,6 @@
-# Group C results, version 1 (interim)
+# Group C results, version 2 (interim)
 
-Written 2026-12-25, about 07:30 UTC, from the hunters' notes, the skeptics' verdicts and my own rechecks. The final judge has not run yet.
+Written 2026-12-25, about 07:40 UTC, from the hunters' notes, the skeptics' verdicts and my own rechecks. The final judge has not run yet.
 Every object here is an **unconfirmed candidate**. "Unreported" means only that our searches found no earlier report. Probabilities are judgements, not measurements.
 
 ## Best leads so far
@@ -26,11 +26,24 @@ Gaia DR4 1306197930941817984, RA 253.9124, Dec +25.5620, 36.6 pc, about 1.27-1.2
 - Real 0.98, unreported 0.83-0.88.
 - **Next observation:** a high-resolution or ultraviolet spectrum to look for metals.
 
+### 3. Four galaxy centres that flared, found late in Gaia and infrared data
+A second skeptic refetched everything and could not refute any of them. Each flare sits on the galaxy's centre to within a few thousandths of an arcsecond.
+
+| Galaxy (Gaia DR4 id) | Flare | Best reading | Real | Star torn apart by black hole | Unreported |
+|---|---|---|---|---|---|
+| WISEA J041527.14-370120.7 (4868782971222165632) | Late 2017, G about 21.5 to 17.6; W1 +1.9, W2 +2.1 mag; W2 still 1.2 mag bright in 2024 | Black hole switching on | 0.99 | 0.25 | 0.65 |
+| WISEA J115021.04-334344.9 (3465417658680534144) | July 2017, G 20.50 to 18.71; W1 and W2 up about 2 mag | Star torn apart, or switching on | 0.99 | 0.55 | 0.65 |
+| WISEA J080949.45-243409.9 (5697851469133867264) | Early 2015, G 20.43 to 16.96, most of it within 14 days | Star torn apart; a very bright supernova is possible | 0.97 | 0.55 | 0.6 |
+| WISEA J222635.27-303939.6 (6614149722016494976) | 2019, G 19.85 to 18.29; W2 +2.4 mag, peaking in 2022 | Dusty version of either, z = 0.060 | 0.99 | 0.5 | 0.55 |
+
+- **Rechecked from raw data:** in the first two, Gaia's own spectra show an emission line that appeared with the flare. In a fresh download its strength is 0.1 +/- 0.5 before and 21.0 +/- 1.1 after for J0415, and 0.2 +/- 0.3 before and 5.8 +/- 0.5 after for J1150. The other two galaxies show no line at those pixels, so it is not an instrument effect. As hydrogen (H-alpha) it gives redshifts of about 0.122 and 0.138; that identification is the skeptic's and rests on one clear line.
+- **Weak points:** the Transient Name Server refuses scripts, so **it has not been properly checked**; look up all four by hand. An earlier skeptic reported "no entry" for J0415, but got that by making a script pose as a browser, so do not rely on it. A team with 485 infrared candidates (arXiv 2606.31926) may already hold three of these. J0809's distance is only a colour-based estimate.
+- **Next observation:** one optical spectrum each, J1150 and J0809 first.
+
 ## Other leads that survived a skeptic
 
 | Lead | What it is | Real | Unreported | Main weakness |
 |---|---|---|---|---|
-| Gaia DR4 4868782971222165632 (WISEA J041527.14-370120.7) | Galaxy centre that flared in late 2017; W1 +1.8 and W2 +2.0 mag, still bright in 2024 | 0.98 | 0.7 | No distance; may already have held a weak active nucleus. Second check running |
 | Luhman 16 A and Gaia DR4 5353625164808386816 | Prediction: brown dwarf passes 50-90 mas from a background star in 2036.27-2036.51, shifting it by 1.5-2.7 mas | 0.85 | 0.85 | The background star's position is flagged unreliable; hard to measure |
 | Gaia DR4 5255084763758421504 (AllWISE J101726.62-593246.3) | Outburst in 2017, G 20.3 to 16.8, seen by NEOWISE too; probably a young star | 0.97 | 0.65 | Type not confirmed by a spectrum |
 | ASASSN-20hy | Very short brightness cycle, about 23.5 or 23.1 minutes | 0.95 | 0.75 | Two periods fit equally well (61.37 or 62.37 per day); known dwarf nova |
@@ -60,7 +73,6 @@ Gaia DR4 1306197930941817984, RA 253.9124, Dec +25.5620, 36.6 pc, about 1.27-1.2
 
 Treat these as raw claims.
 
-- **Galaxy-centre flares (check running):** WISEA J080949.45-243409.9 (2015), WISEA J222635.27-303939.6 (2019), WISEA J115021.04-334344.9 (2017).
 - **Possible missed novae (check running):** Gaia17ckr, Gaia17ajx, Gaia18bxi.
 - **Changing quasars (skeptic running):** SDSS J155532.00+035038.0, SDSS J144841.35+021233.2, WISEA J215556.16+210052.0.
 - **Periodic sources (skeptic running):** M33 star J013459.47+303701.9 (245 days), quasar SDSS J145007.23+315050.6 (about 588 days).
