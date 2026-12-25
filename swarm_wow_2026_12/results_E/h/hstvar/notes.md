@@ -11,3 +11,4 @@
 - LEAD: NGC1566 64.97540-54.93221 2017-08-02 F555W 23.76 F814W 23.82, PSF, absent 2013 and 2024/25: nova-like M~-7.5.
 - LEAD: UGC4879 dwarf star 139.00372+52.84327: F814W 21.20 F606W 22.24 (2010-02-21) -> F814W 23.3-23.6, F475W 27.6 (2019-01): faded, very red: RCB/DYPer or dusty Mira.
 - NGC300 13.61177-37.73786: luminous LPV 22.86->20.75; NGC2403 114.30926+65.63273 2005 21.33->23.85.
+- runA done 329, runB2 done 218; final: M66 2014, NGC1566 2017, UGC4879 star. VizieR all-catalogue cone did not answer.
