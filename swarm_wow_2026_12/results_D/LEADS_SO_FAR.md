@@ -1,6 +1,6 @@
 # Group D: leads so far (interim)
 
-6 of 18 hunters finished, 0 leads checked by a skeptic. Every object is an **unconfirmed candidate**; probabilities are the hunters' own guesses. RESULTS_D.md will replace this.
+8 of 18 hunters finished, 0 leads checked by a skeptic. Every object is an **unconfirmed candidate**; probabilities are the hunters' own guesses. RESULTS_D.md will replace this.
 
 ## WISEA J003015.70-222423.0 (LS DR10 ls_id 10995330203000033)
 RA 7.565438, Dec -22.406419
@@ -43,6 +43,48 @@ Three glowing radio arcs lie on one circle about 2 arcminutes across with nothin
 **Failed checks:** SIMBAD offline; NED query failed for this position; VLASS and FIRST images could not be loaded; Koribalski review arXiv 2612.21336 full text unreadable; RAD@home paper (arXiv 2510.01999) not read in full; no spectroscopic redshift found.
 
 P(real) 0.93, P(unreported) 0.8
+
+## HD 75860 (Gaia-BHOI-104, bow shock G264.1438+00.2735)
+RA 132.721797, Dec -43.751485
+
+A blue supergiant pushing a glowing arc of dust ahead of it is also one of Gaia's 'uncertain' black-hole candidates, and Gaia DR4's orbit shows its true motion is slower than published and points close to the arc.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Orbit (DR4): P=1888.6+-36.7 d, e=0.751+-0.013, a0=2.032+-0.035 mas, i=115.1+-0.7 deg, significance 57, astrometric mass function 4.10 (3.77-4.46) Msun. Star: G=7.35, B2-3 I, Teff=21800+-1100 K, M=32+-6 Msun, L=6.3e5 Lsun (Kobulnicky 103-star paper). My unseen-companion mass: 23.2 (+2.4/-2.6) Msun for M1=32+-6, or 15.9+-1.7 for the older M1=15.5; assumes the companion gives no light. Proper motion: DR3 (-6.680+-0.043, +4.792+-0.048) with RUWE 2.50; DR4 orbital solution (-5.505+-0.013, +4.323+-0.018) mas/yr. LSR tangential speed: DR3 22+-4 km/s at PA 277; DR4 11-17 km/s at PA 251-274, depending on parallax zero point (0.366 or 0.425 mas) and rotation speed (225-240 km/s). Published arc: PA 260, standoff 59 arcsec.
+
+**Evidence:** Position match to the Kobulnicky+2016 bow-shock star is 0 arcsec. The arc is visible in W3 and W4 on the side the star moves toward. The DR4 orbit predicts a false single-star motion over the DR3 time window of (-1.16, +0.43) mas/yr; the observed DR3 minus DR4 difference is (-1.17, +0.47). This supports the orbit and shows the published runaway speed (25-31 km/s) and traceback to cluster Cl 1594 (arXiv 2604.11988) used a motion contaminated by the orbit. Separately, arXiv 2612.09953 found 58 flagged Gaia velocities and a 2017 UVES velocity consistent with the orbit (K=39.5+-0.6 vs 37.8 km/s predicted).
+
+**Null test:** The blind scan recovered this arc at PA 240 with W4 score 2.98; at score >3 the scan gives 10 aligned vs 5 opposite, so the image score alone is weak evidence. Chance of a random direction falling within about 15 deg of the arc is about 8%. The DR3-DR4 agreement uses the same satellite, so it is a consistency check, not fully independent.
+
+**Boring explanation:** The companion is probably an ordinary main-sequence O star. By my rough estimate a 16-23 Msun O star would give only about 4-5% of the visible light and could be missed beside this supergiant. That is why the Gaia team rated it 'uncertain'. The arc lies in the Gum 18 H II region, so some of the dust structure may be unrelated.
+
+**Already listed:** Both halves are published separately: bow shock and runaway (Kobulnicky 2016 and later papers; arXiv 2604.11988), and black-hole candidate (arXiv 2612.04279, 2612.09953; its orbit is also in 2612.30798). I found nobody linking them: none of 13 recent black-hole/DR4 binary papers I text-searched contains 'bow shock', and a web search for the pair found no such claim.
+
+**Failed checks:** SIMBAD offline. NED not checked: the claims() run timed out before printing. VizieR answered (581 tables) but I only skimmed titles. X-ray: no rows in XMM, ROSAT 2RXS, Chandra or eRASS1 tables near the star; three Swift pointings lie nearby and were not analysed. No independent long-baseline proper motion was tested.
+
+P(real) 0.9, P(unreported) 0.7
+
+## Thin cold stream candidate 7-9 deg south of Indus, crossing in front of the LMC (possibly the 'Indus spur')
+RA 63.0605, Dec -73.9636
+
+A long, very narrow ribbon of stars about 10 kpc away, probably the shredded remains of a star cluster, passes in front of the Large Magellanic Cloud, and pieces of it had been catalogued as clusters belonging to the Magellanic Clouds.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Followed from about RA 25, Dec -74 to RA 88, Dec -70.5; the track is still visible to the edge of my data, and four catalogue fragments on the same orbit span RA 0-93. The single orbit fitted to 8 RV stars gives chi2 = 23 for 26 degrees of freedom. Reference star (G=12.9): RA 63.060, Dec -73.964, pm (7.14, 1.02) mas/yr, RV 125.2+-0.5 km/s. RV rises from 111 km/s (RA 42) to 165 km/s (RA 88). Fitted distance 10.3+-0.8 kpc. Rms width of the RV stars 0.22 deg (about 40 pc). Pericentre 9.7 kpc, apocentre 13.3 kpc in a static Milky Way potential without the LMC. Angular momentum (kpc km/s) = (-1696, 1647, -578) with star-to-star scatter (23, 21, 42), against (-1530, 2368, -987) with scatter (137, 157, 73) for Indus stars in the same region. XP [M/H] of the 8 stars is -0.7 to -1.4; RVS [M/H] of the two brightest is -1.45 (-1.75 to -1.13) and -0.81 (-1.07 to -0.35). RV stars, DR4 ids: 4640317408590535424, 4641036008159041920, 4629358193944150144, 4653355932868798592, 4652627162819320832, 4651313413932750592, 4657085304569528192, 4657308367947707264.
+
+**Evidence:** (1) Nine DR4 RV stars share proper motion and velocity in a region offset from Indus; 8 of them lie within about 0.45 deg of one orbit over roughly 14 deg, while 14 Indus stars in the same region miss that orbit by 5-12 deg. (2) The orbit was fixed from RV giants with G<16.1, then tested on fainter stars with no RV. Counts within 0.5 deg of the predicted track, against the count expected from offset proper motions: 118 vs about 6.5 at G 19-20.2, 17 vs about 3 at G 18-19, 11 vs about 0.7 at G 16-18. (3) The excess runs along the whole track and its colour-magnitude diagram shows a subgiant branch and main-sequence turnoff at the fitted distance. (4) An independent DR4 clustering catalogue has four low-significance groups on this orbit with matching proper motions.
+
+**Null test:** Whole pipeline on a catalogue with velocities shuffled among neighbours in position: 128 seeds with score >3, against 236 in the real data; most of the shuffled finds are leftover Omega Cen stars, plus at least one Sgr group (I listed the top 12 of 19 groups). For this feature: 124 windows displaced in proper motion and/or RV, same sky area, gave a mean of 0.10 and a maximum of 2 stars, against 9 observed. For the faint stars: 157 candidates within 0.5 deg of the track against 20-34 per equal-area strip at 1.5-3.5 deg, so roughly 130 excess stars.
+
+**Boring explanation:** It is a piece of the known Indus stream: the published Indus spur, or debris stripped from the same dwarf galaxy. This is quite possible as an origin. Against it being just the edge of Indus: the angular momentum differs clearly, the track is much narrower, and few stars lie between the two. Distances for the angular-momentum comparison came from a smooth assumed distance trend for Indus, so that offset needs a proper joint fit. LMC contamination is not a good explanation, because LMC stars differ by about 5 mas/yr in proper motion and roughly 100 km/s in RV.
+
+**Already listed:** Partly. Yang et al. (arXiv 2603.09305, MNRAS 547 stag488) mark a small overdensity below Indus with five STREAMFINDER stars, call it a possible spur, give no RVs for it, and mask the LMC where this track continues; my track passes through the same area of their residual map. Hunt et al. (arXiv 2612.39517) list CCATS_3234 (87.4, -70.6), CCATS_3209 (92.6, -69.6), CCATS_3686 (18.7, -74.4) and CCATS_3827 (0.1, -70.4) as separate low-significance groups flagged as LMC/SMC and not as Galactic. None of the 217 galstreams tracks matches within 2 deg with similar proper motion. I found no paper presenting it as one stream, nor any with its velocities or orbit. Beas, Wayfinding, Achelous and Sita do not match its position and motion.
+
+**Failed checks:** VizieR (CfA mirror) timed out or returned errors, so the STREAMFINDER 2024 member table could not be read and I could not check whether its five spur stars are the same stars. SIMBAD offline. Via Machinae 2026 candidates have no coordinates in the page text I read, so not compared. The Euclid DR1 stream positions were not compared. No non-Gaia photometry or spectroscopy was checked. LMC gravity was not included in the orbit.
+
+P(real) 0.98, P(unreported) 0.55
 
 ## J0114+0825 (radio core ILT J011446.9+082517)
 RA 18.69544, Dec 8.42146
@@ -191,6 +233,48 @@ A bright blue arc wraps closely around one side of a very red, probably distant 
 
 P(real) 0.7, P(unreported) 0.45
 
+## NSVS 5759590 (VSX NSVS 5873479, bow shock G083.9246-00.6778)
+RA 312.959174, Dec 43.324935
+
+A star catalogued as the driver of an infrared bow shock is a tight pair of massive stars, probably trading gas, with an unseen-in-the-spectrum partner that Gaia puts at 15 or more Suns.
+
+**Skeptic:** not checked yet
+
+**Numbers:** DR4 single-lined orbit: P=8.23278+-0.00094 d, K=192.5+-6.6 km/s, e=0.05+-0.03, spectroscopic mass function 6.06 Msun, 37 velocities. DR4 mass table: M1=9.95 (9.50-9.99) Msun, M2 lower limit 15.1 Msun. G=12.52, Teff about 17,100 K, A_G about 4.5 mag, parallax 0.239+-0.006 mas. LSR tangential speed only about 7-8 km/s.
+
+**Evidence:** DR4 epoch photometry folded on 8.2328 d shows two deep minima per orbit in G, BP and RP, total range about 0.63 mag in G, with strongly curved shoulders. VSX and ZTF independently give 8.23336 d. So the orbit is real and the shape suggests a star filling its Roche lobe. The W4 image shows bright extended emission around the star.
+
+**Null test:** None specific to this object. It came from matching published bow shocks to DR4 orbits, where it had the largest spectroscopic mass function. The period is confirmed by two independent surveys.
+
+**Boring explanation:** Two deep eclipses mean the companion is a large, light-blocking object: a massive star, perhaps inside a gas disc (beta Lyrae type), not a black hole. The low speed means the 'bow shock' may be ejected gas or a dust wave. M1 comes from a single-star model and may be wrong.
+
+**Already listed:** Eclipsing binary in VSX and ZTF (8.23336 d), listed as a Cepheid with half the period in ASAS-SN; bow-shock candidate in Kobulnicky 2016 and 2022; orbit is an official DR4 row. I did not find a paper stating the large mass function together with the nebula.
+
+**Failed checks:** SIMBAD offline; full VizieR cone search and the rvs_two_body_orbit query did not finish; NED, Zenodo and X-ray archives not checked; no full literature search beyond one web search and the bow-shock papers.
+
+P(real) 0.85, P(unreported) 0.45
+
+## LS 948 (TYC 6562-3453-1)
+RA 121.03558, Dec -27.485787
+
+A fast-moving hot O-type star has a small smudge of warm dust shifted roughly toward the direction it is travelling, which may be an unlisted bow shock.
+
+**Skeptic:** not checked yet
+
+**Numbers:** G=9.43, listed type O8/9(Ib), DR4 Teff about 30,500 K, parallax 0.183+-0.015 mas, LSR tangential speed about 39 km/s at PA 131. W4 emission about 53 arcsec across, peak about 19 arcsec from the star at PA about 145; best blind template at PA 165 (34 deg from the motion). DR4 orbit: P=904+-18 d, e=0.63+-0.13, a0=0.214+-0.032 mas, but significance is only 6.7 and goodness of fit is a poor 9.5.
+
+**Evidence:** W4 score 5.3, in the only score range where the scan favours the motion direction (7 aligned vs 1 opposite). By eye it is an extended blob, not a resolved arc.
+
+**Null test:** At score >5 the scan gives 7 aligned vs 1 opposite, but this object misses the 30 deg cut by 4 deg and two of the 7 are already known.
+
+**Boring explanation:** A faint unrelated dust cloud or a blended 22 um source close to the star. W3 shows no matching arc, and the W4 signal is only about 1 image count at peak.
+
+**Already listed:** Star listed in the ALS/Reed and Tycho-2 spectral catalogues and as an official DR4 orbit. No entry within 150 arcsec in the bow-shock, runaway or WISE H II catalogues I loaded, nor in the skydex scan.
+
+**Failed checks:** The Peri 2015 main candidate table could not be read in the position list; SIMBAD offline; the full VizieR search timed out before reaching this star; no literature search by name; NED and X-ray not checked.
+
+P(real) 0.35, P(unreported) 0.7
+
 ## What finished hunters searched
 
 - Euclid DR1 wide survey. I streamed the public ECLIPSE score table (Zenodo 19654904): all 67,609,627 cutouts, of which 30,553 were seen by experts. - Cut: 299,438 cutouts were flagged by the networks, seen by volunteers or in the random sample. Of these, 269,393 were never graded by an expert. - Ranking: a classifier trained on the expert grades (cross-validated AUC 0.89 for A+B) ordered the ungraded ones. I dropped anything within 15" of an ECLIPSE entry or within 10" of the Q1 list or lenscat, and kept about 5,700. - Images viewed: Euclid VIS+Y+H cutouts of 200 objects graded blind (140 candidates, 60 hidden controls), then 60 more from the channel 'networks >0.97 but Space Warps <0.01'. That channel holds 1,472 objects among the top 6,000. I viewed about 4% of it, plus those already in the blind set. - Images came from the public NASA S3 bucket, because the IRSA cutout service refused cutout requests.
@@ -205,3 +289,7 @@ P(real) 0.7, P(unreported) 0.45
   - Problems: 1) Completeness is low. On the fields of the 18 published LoTSS rings, the final filter setting recovered 2 clearly (J1458+4534, J1633+1441); an earlier looser setting also matched J1150+2449. Bright rings are lost because the preview tiles saturate at 1.2 mJy/beam, and rings near cell edges are cut off. A non-detection here means little, and no upper limit on ring numbers should be drawn. 2) The filter score does not separate real from flipped images, so selection rests on my visual inspection, which is subjective and was not done blind. 3) The filter thresholds were adjusted while looking at the known rings. 4) About three quarters of LoTSS DR3 was not scanned. 5) RACS fluxes assume beams of 25 and 11 arcsec; RACS-mid came out brighter than RACS-low, so treat RACS as detections, not calibrated fluxes. 6) The J1705 redshift is photometric, and membership of the arcs in that cluster is assumed. 7) SIMBAD, the VLASS and FIRST images, and part of the NED and VizieR checks failed. 8) The run took over an hour, longer than the 25-minute target.
 - Legacy Surveys DR10 (south), Data Lab tables ls_dr10.tractor joined to ls_dr10.apflux. 95 random sky chunks, about 760 deg2 nominal (some of it outside the footprint). SQL cut: non-stellar cores with r=16.5-19.3 and g-r=0.6-2, whose g surface brightness rises again outward between the 2-7 arcsec apertures. This gave 10,774 objects. Python cut: core at least 0.2 mag redder in g-r than the ring, ring g-r<0.75, core g-r>0.7, fracflux_g<1, and |b|>25 after the first ~1,100 objects. FITS cutouts were fetched for about 3,100 objects (3,233 profiles on disk, including early low-latitude ones) and scored in 12 azimuth sectors. 75 objects with contrast >0.05 over at least half the azimuth were looked at by eye; one was outstanding. Known lists compared by position (10 arcsec): JHMW ring atlas (1,735 objects, Nov 2026) and Zhang+2025 (about 8,050). Also searched by name only: COUGS-DESI polar-structure atlas. Euclid DR1 was not searched: the IRSA query on the wide catalogue ran about 35 minutes without returning.
   - Problems: p_real=0.93 is my estimate that the ring structure is real; that it is truly Hoag-type rather than a wound spiral or outer-ring galaxy is nearer 50%. The lead rests on one imaging survey and a photometric redshift. Data Lab was overloaded and accepted only short synchronous queries, so about 760 deg2 nominal was sampled, not the whole survey. IRSA was too slow for the Euclid DR1 cut; I stopped that job without a result. Some DR10 cutouts lack a band and show false colours. The run took about 55 minutes against the 25-minute aim. In tools.py, claims() asks NED for a column 'pretype' that does not exist (the real one is 'prefphytype'), so its NED check always fails; vizier_cone() also looked unreliable. I changed neither.
+- 1) AllWISE W4 (22 um) cutouts, plus W3 where W4 showed something, for 1,668 DR4 systems, scored with a crescent template that did not know the motion direction. Sample: 81 X-ray binaries (Neumann+2023, matched to DR4), all 126 rows of the Gaia black-hole table, 909 hot stars with DR4 orbits and LSR tangential speed >25 km/s, and 552 blue vari_compact_companion stars. 2) About 2,800 published bow-shock/runaway entries (Kobulnicky 2016/2022, Peri 2015, Jayasinghe 2019, Bodensteiner 2018, Chick 2020, Carretero-Castrillo 2025, 15 skydex objects) matched by position to 22,543 DR4 orbit rows of hot stars, 6,222 compact-companion rows and the 126 black-hole candidates. 3) A list of 99 nearby energetic pulsars with measured motions was made and queued for the same scan; I did not examine its results, so pulsars are NOT covered. NULL TEST: the blind image scan is mostly noise. Crescents pointing within 30 deg of the motion vs within 30 deg of the opposite direction: 78 vs 76 at score >0.7, 21 vs 15 at >1.5, 10 vs 5 at >3, 7 vs 1 at >5 (the last group includes the known Vela X-1 and 4U 1907+09). Only the strongest hits mean anything. Leads 1 and 2 come from the catalogue match, not from this scan. Prior work: a public GitHub entry (macrogrants/skydex PR 1430, merged 14 Dec 2026) already ran DR4 OB runaways against W4, so I did not repeat ordinary OB runaways.
+  - Problems: - Pulsars were not covered: the 99-object scan was queued but its results were never read. No Spitzer images were used; WISE only. - The general DR4 hot-star query failed for G<8 and for G=11-12, and an ordinary runaway sample from it was not scanned. - Some samples were cut before scanning: compact-companion stars redder than BP-RP 1.2 or fainter than G=15, and hot binaries slower than 25 km/s, were left out, so slow 'walkaway' binaries are missed. - W3 was only fetched when W4 scored above 0.7. The template score is crude and is fooled by point sources and Galactic dust. - Only five scan hits plus NSVS 5759590 were inspected by eye. - The alignment null test uses opposite and sideways directions, not a scrambled-sky or control-star sample. - SIMBAD was offline and the VizieR cone search timed out for leads 2 and 3. HEASARC needed VOTable output instead of the shared tool's CSV. - For lead 1, the text search covered 13 recent black-hole/binary papers, not every December 2026 paper, so someone may have noted the link elsewhere. The peculiar speed is relative to a smooth Galactic rotation model, not to the local gas. - Table proper motions in arXiv 2604.11988 appear to be in Galactic coordinates (I converted them; they then match DR3).
+- Gaia DR4 only: 92,662 metal-poor giants with radial velocities (XP [M/H]<-1, |b|>15, G 11-16.3, parallax<0.3; 82,174 after masking LMC/SMC, globular clusters and the Sgr core). For each star I integrated its orbit at 3 trial distances and counted other stars sharing sky track, proper motion, RV and distance. This blindly recovered GD-1, ATLAS, C-19, LMS-1, Orphan, Indus and Omega Cen debris. Follow-up of the best new feature used 13,714 RV stars with no metallicity cut, 73,720 proper-motion-selected stars at G 13-17.8, and 91,368 stars at G 15-20.3 along the predicted track. Compared against 217 galstreams tracks, the Hunt et al. DR4 cluster table (Zenodo 25562149) and arXiv papers up to 24 Dec 2026.
+  - Problems: Ran well over the 25 minute target. Of four sky chunks that failed at first, three and most of the fourth were re-downloaded in smaller pieces, but the blind search was started before the last pieces (healpix chunk 29 and part of 28) arrived, so about a thousand stars there were not searched. The search needs XP [M/H]<-1 and an RV, so very faint, metal-richer or low-latitude (|b|<15) streams were not covered. The Omega Cen mask was too small and dominates both real and shuffled score lists, so the raw seed counts understate the contrast; the feature-specific null tests are the meaningful ones. The orbit fit's individual parameter errors are strongly correlated because the starting point can slide along the track. Colour cuts for the faint stars were chosen by me to follow an old metal-poor population, not fitted. Stream length beyond RA 25-88 rests on sparse stars and the four catalogue fragments.

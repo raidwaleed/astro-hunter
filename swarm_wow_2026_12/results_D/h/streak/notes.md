@@ -3,3 +3,9 @@
 - Known: RBH-1 (2302.04888, 2512.04166; edge-on rebuttals 2304.12344, 2406.00102, 2602.10682). No Euclid streak search found on arXiv API (search done).
 - 06:0x pull.py reading 768 files (random order) -> sel/; ~92% of long thin NIR-detected sources are diffraction spikes of bright stars. De-spike: neighbour with same PA within 120", then image test that line ENDS.
 - 06:1x FULL: 888,152,165 MER wide rows scanned; 4.59M e>.7,A>0.6"; 306,635 long thin NIR-detected; 9,507 left after de-spiking (g.pkl). metr.py measures flatness/tips on VIS cutouts -> M*.pkl. Novelty: 2612.25535 "Anomalus" is a DR1 anomaly search to check.
+- recall inj: RBH-1-like uniform lines flat~.9 wid~1.5; galaxies flat~.36. cut flat>.5,L>50
+- 5275 measured, 814 flat>.5. First 240 seen. Interesting idx (s.pkl): 2957476 4585515 1565313 2435474 2031517 3164168 3495294 1551852 2900333 593160 3555025 3828983 1927800
+- 06:3x BEST: 2957476 = 68.461 -51.075: ~10" straight one-sided uniform streak from a compact galaxy, seen in VIS,Y,H. (asteroid trails 4585515,2062135,1997732 rejected: no NIR). Two-sided thin tails: 2031517 (54.908,-55.114), 2900333 (197.601,73.369)
+- 2957476: host obj -684582474510741422 at 68.4585,-51.0741 VIS 20.58 photz .32 [.21-.39 70%], VIS-H 1.2; streak objs -684613151510753381 (+ -684598485510746769) VIS 23.1+23.7, VIS-H ~0.1, photz .51/.40. ph.py = catalogue lookup on S3 parquet (fast). IRSA TAP/NED dropping out.
+- 2957476 measured: straight (rms .026"), offset of line from host nucleus .38+-.03", VIS FWHM .51", length to 11.5" from host, streak/host flux: g.13 r.14 i.14 z.09 VIS.11 Y.079 J.068 H.055 => g-r as host, r-H 1.0 bluer. width 2.4 kpc if z=.32 => tidal tail likely / RBH wake less so.
+- null.py: bright source at streak tip aligned vs rotated (>30sig): 51 vs 25.3+-3.5 of 809; excess partly star spikes
