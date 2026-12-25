@@ -1,6 +1,6 @@
 # Group D: leads so far (interim)
 
-13 of 18 hunters finished, 0 leads checked by a skeptic. Every object is an **unconfirmed candidate**; probabilities are the hunters' own guesses. RESULTS_D.md will replace this.
+16 of 18 hunters finished, 4 leads checked by a skeptic. Every object is an **unconfirmed candidate**; probabilities are the hunters' own guesses. RESULTS_D.md will replace this.
 
 ## WISEA J003015.70-222423.0 (LS DR10 ls_id 10995330203000033)
 RA 7.565438, Dec -22.406419
@@ -91,7 +91,20 @@ RA 256.431, Dec 17.365
 
 Three glowing radio arcs lie on one circle about 2 arcminutes across with nothing detected inside, apparently in a distant galaxy cluster; if they belong to it, the circle is about 2.5 million light-years wide.
 
-**Skeptic:** not checked yet
+**Skeptic:** weakened (key number reproduced: True). The radio emission is real and the geometry reproduces, but the likeliest reading is ordinary cluster radio sources, and the cluster was already catalogued.
+
+Reproduced from fresh LoTSS DR3 FITS cutouts with my own code:
+- 6 arcsec map: patches of 9.1 (E), 11.8 (S), 2.3 and 2.3 (NW) mJy, total 25.5 mJy.
+- Circle fit radius 58.7 arcsec, scatter 6.2 arcsec; 11 of 18 azimuth bins above 4 sigma; interior 3+-11 uJy/beam against ring 160.
+- 20 arcsec map gives a radius of 59.8 arcsec but twice the scatter (13 arcsec). There the S and NW pieces nearly join.
+- E and S arcs are visible by eye in RACS-low and RACS-mid, so they are not LOFAR artefacts. I did not re-measure those fluxes. NW was not evident to me there. Nothing is visible in the VLASS image.
+
+What weakens it:
+- The lead says the nearest catalogued cluster is 118 arcsec away. That is wrong. WHL J170547.5+172201 (Wen+2012 and Wen & Han 2015; photo-z 0.5125, 12 members) is centred on 256.44806+17.36707, the bright galaxy on the E arc. NED also lists WHL J170546.2+172155 (z 0.522) about 40 arcsec from the search centre.
+- In my radio-on-optical overlay that brightest cluster galaxy sits at the north tip of the E arc, which runs south and then bends west. That looks like a head-tail radio galaxy belonging to the central galaxy.
+- That leaves the S arc and faint NW patches as separate relic, tail or fossil emission. A single ring is not needed. I did not calculate the chance of three sources lying on one circle.
+
+Radius is 389 kpc at z=0.555, if the cluster association holds.
 
 **Numbers:** Circle fit to the arcs: radius 58.6 arcsec, flux-weighted radial scatter 6.5 arcsec. 144 MHz flux: E arc 9.0+-0.9, S arc 11.8+-1.2, NW arc 2.3+-0.3 plus 2.4+-0.3 mJy; total 25.6+-1.6 mJy; map rms 61 uJy/beam. Interior mean -11+-8 uJy/beam against ring mean 130 uJy/beam. Emission is above 4 sigma in 11 of 18 azimuth bins (20 deg each); the gap is on the north side. RACS-low (888 MHz) in 28 arcsec apertures: E 2.8+-0.5 mJy (5.4 sigma), S 2.0+-0.5 mJy (3.8 sigma), NW 2.9 sigma. Rough 144-888 MHz index -0.5 (E) and -0.8 (S), untrustworthy because beams differ. Likely redshift 0.55-0.58 (photometric only), giving radius about 390 kpc if the arcs are at that distance.
 
@@ -212,12 +225,48 @@ A kilometre-sized asteroid and a much smaller one that appear to have separated 
 
 P(real) 0.88, P(unreported) 0.75
 
+## Concentration of Barbara-like (L/Ld-type) asteroids around (234) Barbara: candidate old, dispersed family
+RA 268.169, Dec -14.444
+
+Asteroid Barbara is the prototype of a rare, odd class of space rock thought to be rich in some of the solar system's oldest solids, and it was thought to have no relatives nearby; Gaia DR4 colours show 38 small asteroids with nearly the same unusual colour crowded into the same narrow band of orbits.
+
+**Skeptic:** not checked yet
+
+**Numbers:** The RA/Dec given is Barbara's geocentric position on 2026-12-25 (it moves). Barbara's proper elements: a=2.3857 au, e=0.1735, sin i=0.2409; its DR4 spectrum has S/N 296, albedo 0.205. Selection for 'red': DR4 S/N>20, smooth spectrum, slope 480-690 nm >1.4 per micron, slope 730-970 nm >0.4 per micron, albedo >0.1 or unknown. In the box a=2.3-2.5 au, sin i=0.225-0.265, 39 of 229 asteroids pass (17%, Barbara included), against 37 of 2,137 (1.7%) at other inclinations (sin i 0.12-0.36) in the same distance range. The lower edge is sharp: 6 of 229 at sin i 0.21-0.23, 27 of 134 at 0.23-0.25. The 38 others have mean a=2.419 (scatter 0.037), e=0.175 (0.042), sin i=0.245 (0.008), diameters about 1.8-7.4 km, median albedo 0.265 (16-84%: 0.20-0.34). Brightest: (7133) Kasahara, (2642) Vesale, (68414), (122596), (52799), (74203).
+
+**Evidence:** (1) Of 385 same-size boxes across the main belt, the ones with the highest fraction of this spectral type are here (24 of 80 = 30% at a=2.35-2.45, sin i=0.24-0.28; median box 0%). (2) The median spectrum of the 38 follows Barbara's to about 1-3% from 400 to 930 nm; the red cut forces part of this likeness. (3) A different telescope agrees: with SDSS colours, 64 of 301 asteroids in the box look L-like against 22 of 317 in a control zone at lower inclination (Fisher p=1.7e-7). For asteroids with no DR4 spectrum at all it is 15 of 118 against 8 of 146 (p=0.03), so that fully separate sample is only weak support. (4) The excess is present at every S/N level (box against sin i 0.12-0.20: 15/119 vs 32/1171 at S/N 12-20; 9/65 vs 5/370 above S/N 50). (5) A 2015 paper on Barbara (arXiv 1502.00460) said no family was visible and that future spectroscopic surveys could reveal an anomalous concentration of L/Ld asteroids in this region.
+
+**Null test:** Shuffling the colour labels among the 2,366 asteroids at a=2.3-2.5 au, sin i 0.12-0.36, 2,000 times: the largest excess in any 0.04-wide sin i window was 15.6, against 33.1 observed. The box limits and the red cut were chosen after I had seen the cluster, so the shuffle test, which scans all windows, is the fair number. The test that would point to a true collisional family (smaller members lying farther from Barbara in distance from the Sun, the V-shape) is NOT significant: rank correlation 0.21, permutation p=0.10.
+
+**Boring explanation:** The grouping of colours looks solid, but it may not be one break-up. It could be a region where primordial L-type asteroids simply survived, or fragments of several parents. No standard clustering link exists: only 1 object lies within 100 m/s of Barbara, and the spread in eccentricity is far larger than a simple ejection from a body of about 45 km would give, so a family would have to be very old and stirred by resonances. Against pure background: other parts of the inner belt with the same distances lack these colours, and the sin i edge near 0.23 is sharp. The one known family in the box, (1892) Lucienne (450 members in my clustering), contains none of the red objects and is S-type.
+
+**Already listed:** No published Barbara family or inner-belt L-type concentration found. arXiv 1502.00460 states that no family is identified. Not mentioned in the DR3 L-type family paper (2407.08522), the Scania L-type family paper (2509.17642, which names Barbara only as the prototype), the DR4 family paper (2612.04578, which studies Eos, Koronis, Massalia and Scania/Henan), the DR3 primitive-asteroid paper (2601.13925), or 2612.31543, 2612.28291, 2612.26710 and 2603.29806 (text search for 'Barbara'). The individual asteroids carry DR4 class numbers (mostly 13 and 5), so they are listed but, as far as I found, not singled out as a group.
+
+**Failed checks:** Could not open A&A 705 A121 (2026, 'Two faces of L-type asteroids'), which discusses Barbara and is the paper most likely to pre-empt this, nor the JWST paper PSJ ae374e. The DR4 taxonomy paper (Galluccio & Delbo 2026) was not found online. SsODNet gave no usable family or taxonomy data for the members, and the AstDyS and Nesvorny family lists did not load, so catalogue memberships were not checked. SkyMapper and VISTA colours were not analysed. SIMBAD offline. 'claims' was not run (it is position-based and does not suit moving objects). Conference abstracts only partly checked.
+
+P(real) 0.7, P(unreported) 0.75
+
 ## J0114+0825 (radio core ILT J011446.9+082517)
 RA 18.69544, Dec 8.42146
 
 A distant galaxy firing two opposite jets that end in bright radio clouds spanning roughly 3 million parsecs (about 10 million light years), which would put it among the largest known galaxy-powered structures.
 
-**Skeptic:** not checked yet
+**Skeptic:** weakened (key number reproduced: True). A real, convincing giant double, but the headline size of more than 3 Mpc is not established.
+
+Reproduced from fresh LoTSS DR3 FITS cutouts:
+- Lobes of 190 and 184 mJy inside 3 sigma at 20 arcsec resolution, both with tails pointing inward (the claim's figures come from fitted catalogue components, so they differ).
+- Peaks about 363 arcsec apart on 4 arcsec pixels (claim 372). The 3 sigma edges reach 215 and 218 arcsec from the core, about 430 arcsec end to end (claim 417).
+- Compact central source of 4.9 mJy near the midpoint (claim 6.25).
+- Lobes are also visible in NVSS, TGSS, RACS-low and RACS-mid.
+
+Size with Planck18:
+- 417 arcsec is 2.76 Mpc at z=0.55, 2.99 at 0.655, 3.16 at 0.755 and 3.45 at 1.021.
+- 372 arcsec between peaks is 2.66, 2.82 and 3.08 Mpc at z=0.655, 0.755 and 1.021.
+
+Why it is weakened:
+- The only spectroscopic value, DESI z=1.0214, has a delta-chi2 of only 11.4, and its fibre sat on the neighbour 1.7 arcsec from the radio core.
+- The host's DR8 photo-z of 0.655+-0.114 is flagged unclean. So the source is safely above about 2.5 Mpc if the host is right, but 3 Mpc is close to a coin toss.
+- The rival compact source about 80 arcsec south-east of the centre is present in both LoTSS maps and RACS-mid, while the claimed core is barely visible at 1.4 GHz and absent from the VLASS picture. The core is therefore not secure.
 
 **Numbers:** Outer 3-sigma extent 417" (6.95'); peak-to-peak lobe separation 372"; arms 176" and 196"; bend 3.4 deg. 144 MHz flux (LoTSS DR3): lobes 212.3+/-3.0 and 148.0+/-2.2 mJy (a further 78 mJy component is fitted in the east lobe), core 6.25+/-0.39 mJy. NVSS 1.4 GHz lobes 17.9+/-1.1 and 13.3+/-1.0 mJy. Host redshift is not settled: photo-z 0.76+/-0.10 (LS DR9) or 0.66+/-0.11 (DR8, flagged unclean) for the galaxy 0.3" from the radio core; DESI DR1 z=1.0214 (ZWARN=0 but delta-chi2 only 11.4) for a blended neighbour 1.7" away. Projected size from the outer extent: 2.98 Mpc (z=0.655), 3.16 Mpc (z=0.755), 3.45 Mpc (z=1.021). From lobe peaks only: 2.8 Mpc at z=0.755 and 3.08 Mpc at z=1.021. Planck18 cosmology.
 
@@ -301,7 +350,19 @@ RA 273.00409, Dec 44.15224
 
 A quasar whose old radio clouds stretch about 2 million parsecs, while its centre is bright at high radio frequencies, as if the engine recently switched back on; an earlier catalogue recorded only half of it.
 
-**Skeptic:** not checked yet
+**Skeptic:** already_known (key number reproduced: True). It is already in a published giant radio galaxy catalogue, so it cannot be offered as a new giant. The lead named that table as the one it could not check.
+
+Published entry: Mostert+2024 (J/A+A/691/A185) lists ILTJ181213.89+440821.2 with this host position, 1.68+-0.38 Mpc, 3.64 arcmin, z=0.789+-0.446 (photometric), credited to Hardcastle et al. 2023.
+
+What may still be new is a correction to that entry: a secure redshift, and a second lobe to the north-west that doubles the angular size.
+
+Reproduced:
+- DESI DR1 z=0.33168+-0.00007, QSO, ZWARN 0, delta-chi2 105, fibre on the host. Seen in both NOIRLab and VizieR.
+- 144 MHz fluxes: SE lobe 52.5 mJy, core 8.7, NW patch 6.9 inside 3 sigma (claim 23.8 for the full diffuse lobe, which I did not recover).
+- Peaks at 201 arcsec on each side, almost exactly opposite; about 402 arcsec is 1.98 Mpc, and the claimed 428 arcsec outer extent is 2.11 Mpc.
+- Core is brighter at 1.4 GHz (NVSS peak 14.7 mJy/beam) than at 144 MHz, and is bright in the VLASS picture, so a rising spectrum is supported.
+
+Remaining doubt: the NW patch is faint, diffuse and invisible in NVSS, and it could be unrelated. The symmetry favours a real lobe. With the correct redshift and only the published 3.64 arcmin, the source would be about 1.07 Mpc, so the published size is wrong either way.
 
 **Numbers:** DESI DR1 z=0.33168+/-0.00007, type QSO, ZWARN=0, delta-chi2=105. Outer extent 428" (7.14') = 2.11 Mpc; peak-to-peak 403" = 1.98 Mpc; arms 199" and 204"; bend 0.9 deg. 144 MHz: SE lobe 56.2+/-0.8, NW lobe 23.8+/-1.8, core 9.5+/-0.3 mJy. Core at higher frequency: NVSS 17.2+/-0.6 mJy (1.4 GHz), VLASS 32.6+/-0.4 mJy (3 GHz, quick-look calibration), so flux rises with frequency. WISE W1-W2=1.21.
 
@@ -316,6 +377,48 @@ A quasar whose old radio clouds stretch about 2 million parsecs, while its centr
 **Failed checks:** The Mostert+2024 LoTSS DR2 giant table (over 11,000 objects, covering this area) was not available on the VizieR mirror, and that is the most likely place for it to be listed. The full TGSS candidate table (arXiv 2608.08410), NED, SIMBAD, Zenodo and the all-catalogue VizieR cone were not checked. There is no RACS coverage. No web search was made on this name.
 
 P(real) 0.85, P(unreported) 0.6
+
+## CWISE J030820.35-385201.2
+RA 47.085123, Dec -38.866599
+
+A very faint, very cold brown dwarf candidate, probably 400-500 K and roughly 25-30 light-parsecs-scale nearby (about 25-30 pc), seen by WISE at 4.6 microns and by Euclid as a point with methane colours.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Euclid AB (2 FWHM aperture): Y 23.31+-0.11, J 23.00+-0.08, H 23.35+-0.10, VIS 26.2 at only 2.4 sigma. CatWISE W2 16.67+-0.09, W1 19.47 (S/N 1.1, so W1-W2 about 2.8 is really a lower limit). J_E(Vega approx)-W2 = 5.42+-0.12. On the same scale known T8 = 4.07-4.5, T9 = 4.5-4.95, known Y0 WISEA J0302-5817 = 6.02. CatWISE motion (-0.03+-0.12, +0.33+-0.12) arcsec/yr. WISE-to-Euclid offset 1.74 arcsec, about 0.18 arcsec/yr for the assumed 9.6 yr baseline (Euclid observed 2025-01-18/19). Distance about 25-30 pc if its absolute W2 is about 14.3-14.8; this is an estimate from memory of the T9-Y0 sequence, not a parallax.
+
+**Evidence:** Clean point source in the Euclid Y, J and H images, almost nothing in VIS. Y-J=0.31 and J-H=-0.35 are near the colours of the recovered known late-T dwarfs. The offset from the WISE position is consistent with the CatWISE motion (1.7 sigma). It is the reddest source in J-W2 among those I consider clean and found in no list.
+
+**Null test:** Whole search: 95 real matches against 0-3 when Euclid positions were shifted by 1-2 arcmin (four shifts). For J-W2>4: 44 real against 0-3. Flipping the sign of the motion still gave 52 matches (19 with J-W2>4), because most objects move slowly, so motion alone is weak proof here.
+
+**Boring explanation:** An ordinary T9 dwarf near 500 K, or a WISE source that is a blend and only partly due to the Euclid source, which would make it look too red. The images show no other source within about 3 arcsec, but W2 has only S/N 12. J-H=-0.35 is at the weak end of the methane range.
+
+**Already listed:** Automatic CatWISE and Euclid catalogue rows only. Not found in: SPHEREx blind search catalogue and known list (it is fainter than their W2<16.5 limit), SPIFF table (16,917 objects), Backyard Worlds 2026 Table 1 (about 3,000 objects), UltracoolSheet, Euclid DR1 LTY paper names in the text (2611.35138), and VizieR tables of Meisner+2020a,b, Kirkpatrick+2021 and 2024, CatWISE motion list.
+
+**Failed checks:** SIMBAD not available. Full VizieR cone search timed out; only 7 specific tables were read. The full Euclid LTY table (to be put at CDS) was seen only as far as names printed in the paper. Unpublished Backyard Worlds lists cannot be checked. No SPHEREx or Euclid spectrum was examined.
+
+P(real) 0.85, P(unreported) 0.75
+
+## CWISE J094834.98+692622.4
+RA 147.146104, Dec 69.43973
+
+A slow-moving, very cold brown dwarf candidate at the T/Y boundary, the kind that motion searches miss.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Euclid AB: Y 23.18+-0.11, J 22.53+-0.06, H 23.08+-0.09, VIS not detected (S/N 0.6). CatWISE W2 16.45+-0.08, W1 19.12 (S/N 3.7), W1-W2 = 2.67. J_E(Vega approx)-W2 = 5.16+-0.10 (known T9 = 4.5-4.95, known Y0 = 6.02). CatWISE motion (0.08+-0.09, 0.01+-0.10) arcsec/yr, not significant; WISE-to-Euclid offset 0.76 arcsec, about 0.08 arcsec/yr. Distance about 23-30 pc if absolute W2 is about 14.1-14.6 (estimate from memory, not a parallax).
+
+**Evidence:** Point source in Euclid J and H, blank in VIS, with no neighbour within about 4 arcsec. Y-J=0.65 and J-H=-0.55 match late-T/Y methane colours. Brightest in W2 of the clean unlisted candidates redder than T9.
+
+**Null test:** Same search-wide test: 44 real against 0-3 shifted matches for J-W2>4.
+
+**Boring explanation:** A normal T9 dwarf. With no significant motion a compact galaxy is possible in principle, but blue J-H, red Y-J and no VIS light together are hard for a galaxy to produce.
+
+**Already listed:** Automatic catalogue rows only. Inside the nominal selection of the SPHEREx blind search (W2<16.5, W1-W2>=1.5) but absent from its published 976-object catalogue and known list, so it probably fell below their threshold there; that is a caution as well as an opportunity. Not in the SPIFF table, Backyard Worlds 2026, UltracoolSheet, or the 7 VizieR tables checked.
+
+**Failed checks:** SIMBAD not available; full VizieR cone search not completed; full Euclid LTY table not seen; the Euclid Y-band image cutout came back empty (the Y value is from the catalogue); no spectrum examined.
+
+P(real) 0.85, P(unreported) 0.75
 
 ## Compact [O III]-only nebula around Gaia DR4 3400710338530870272
 RA 81.217901, Dec 18.542528
@@ -337,6 +440,27 @@ A little-studied hot white dwarf candidate about 1,660 light-years away sits in 
 **Failed checks:** No independent confirmation: DESI DR1 has no data there and the nearest SDSS spectra are more than 0.5 deg away. HASH unreachable; SIMBAD offline; all-catalogue VizieR, NED, Zenodo and Gaia DR4 table checks not completed.
 
 P(real) 0.8, P(unreported) 0.6
+
+## J0823+4353 (SDSS J082311.26+435318.5 = PGC 2231560, plus companion nucleus SDSS J082311.52+435316.4)
+RA 125.79801, Dec 43.8879
+
+A disturbed galaxy known to hold one feeding black hole appears to have a second bright, independently flickering one 3.4 arcsec away; if both are in the same galaxy they are about 10 kpc apart and probably merging.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Separation 3.43 arcsec (about 10.5 kpc if both are at z=0.182). A: G=17.10, z=0.1824 (SDSS broad-line quasar). B: G=18.42, BP-RP=1.10, RUWE 1.13, parallax 0.06+-0.14 mas, proper motion (0.04+-0.07, 0.03+-0.04) mas/yr, DR4 quasar probability 0.9995. Gaia G over 34 visits: A 16.88-17.41, B 18.14-18.76; scatter within a visit 0.012 (A) and 0.015 mag (B); chi2 against constant 5203 and 5717 for 33 degrees of freedom. Spearman correlation of A with B is -0.33 (p=0.055).
+
+**Evidence:** 1) B has zero parallax and proper motion and is classed as a quasar and as a variable AGN in DR4. 2) Gaia resolves the two nuclei and both vary far above the within-visit scatter, with different histories: in 2014-15 A faded while B brightened. 3) ZTF, a separate survey, resolves both; B is brightest near MJD 58590 (r=17.57, g=18.04) and fainter by MJD 58780-58846 (r=17.74-17.84, g=18.37-18.33), matching Gaia (G=18.14-18.19 at MJD 58589-58640, 18.5-18.6 at MJD 58775-58827). 4) Legacy Survey model-subtracted image shows both points inside one lopsided, tidal-looking envelope. 5) The calibrated Gaia BP/RP spectrum of B has a blue continuum and a broad bump at about 775 nm, where H-alpha falls at z=0.182.
+
+**Null test:** For B's variability: scatter within single Gaia visits is 0.015 mag against 0.14 mag overall. Removing a scan-angle pattern only lowers the overall scatter from 0.142 to 0.127 mag, and brightness does not depend on scan direction relative to A (p=0.63), so this is not light leaking from A. No blank-field or shuffled-sky null was run for the pair itself. Rough chance-alignment estimate, not a measured null: about 6 quasars per square degree at G<18.7 gives about 2e-5 per target, or about 0.002 over the 112 images viewed.
+
+**Boring explanation:** The main worry is that B is an unrelated background quasar at z about 0.53-0.55. The DR4 redshift for B is 0.533, and my crude line fit prefers 0.55 over 0.182 (chi2 336 against 431 for 252 points). That fit is not reliable: the same model gives 421-464 for A at its true redshift, and the low-resolution spectrum of B may contain light from A. In favour of one system: the shared envelope and the low chance-alignment rate. A foreground star is ruled out by zero motion plus the variability.
+
+**Already listed:** A is a known quasar (SDSS DR16Q, Milliquas; radio source in FIRST, VLASS and LOFAR). B is only a separate SDSS photometric object classed as a galaxy in NED, a DR4 quasar candidate, and component 2 of a two-component system in the DR4 lens-search table, where is_quasar is False. Listed, not singled out. No match in eight papers read as full text (arXiv 2611.38152, 2504.06415, 2607.00093, 1910.02969, 2603.03042, 2612.05683, 2510.09059, 2612.02681) or in web searches. The low-redshift Gaia pair search 1910.02969 stopped at 3 arcsec, just inside this separation.
+
+**Failed checks:** DESI DR1 spectra and Legacy Survey catalogue at NOIRLab (service down); SIMBAD (offline); TNS; the VizieR cone search looked at only 133 catalogues, so I queried Milliquas and DR16Q directly; eight other VizieR tables returned no rows, but I did not confirm those queries were valid; X-ray archives and other dual-AGN compilations not checked; Zenodo search by name returned nothing.
+
+P(real) 0.5, P(unreported) 0.75
 
 ## Faint [O III]+[N II] halo around PG 0046+078
 RA 12.157895, Dec 8.045706
@@ -380,12 +504,43 @@ Three quasar-like points of light sit within 13 arcseconds of each other, and Ga
 
 P(real) 0.45, P(unreported) 0.7
 
+## CWISE J031836.34-593947.6
+RA 49.653332, Dec -59.662678
+
+A faint cold brown dwarf candidate that moved about 4 arcseconds between the WISE and Euclid pictures.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Euclid AB: Y 23.27+-0.11, J 22.61+-0.06, H 23.06+-0.08, VIS 25.7 (S/N 3.4). CatWISE W2 16.81+-0.08, W1 18.93+-about 0.17, W1-W2 = 2.12. J_E(Vega approx)-W2 = 4.88+-0.10, like known T9 dwarfs. CatWISE motion (0.48+-0.10, 0.26+-0.10) arcsec/yr. WISE-to-Euclid offset (3.47, 1.96) arcsec, i.e. 0.41 arcsec/yr for the assumed 9.6 yr baseline.
+
+**Evidence:** The motion fitted within WISE data predicts the Euclid position (1.2 sigma), so two datasets agree on the motion. Clean point source in Y, J and H with J-H=-0.45 and Y-J=0.65, methane-dwarf colours.
+
+**Null test:** Same search-wide test: 44 real against 0-3 shifted matches for J-W2>4.
+
+**Boring explanation:** An ordinary T8-T9 dwarf at about 25-30 pc, warmer than 400 K. W1-W2=2.12 is bluer than expected for T9, so W1 is probably contaminated by a nearby galaxy, or the type is earlier.
+
+**Already listed:** Automatic catalogue rows only. Fainter than the SPHEREx search limit. Not in the SPIFF table, Backyard Worlds 2026 Table 1, UltracoolSheet, names in the Euclid LTY paper, or the 7 VizieR tables checked.
+
+**Failed checks:** SIMBAD not available; full VizieR cone search not completed; full Euclid LTY table not seen; no spectrum examined.
+
+P(real) 0.9, P(unreported) 0.7
+
 ## J1132+3108 closed radio loop
 RA 173.0195, Dec 31.1485
 
 A small, nearly closed radio loop with a massive elliptical galaxy on its brightest side, most likely a jet tail that has curled round into a ring about 800,000 light-years across.
 
-**Skeptic:** not checked yet
+**Skeptic:** weakened (key number reproduced: True). The source is real, but this is an ordinary radio galaxy with a curled or bent tail, and its radio-host match was already published. Only the loop shape seems unremarked.
+
+Reproduced:
+- 144 MHz flux is 26.2 mJy within 45 arcsec (claim 23.5+-2.4).
+- Radius 19 arcsec is 119 kpc at z=0.4955.
+- The 6 arcsec contours show faint emission curving round from the bright south-west part.
+- The bright radio peak and a VLASS spot both lie on the brightest cluster galaxy.
+
+Weak points:
+- The hollow is marginal. My best circle (radius 16 arcsec) has its faintest 30 degree sector at 0.175 mJy/beam and its centre at 0.122, with rms 0.074 mJy/beam. The difference is less than 1 sigma per beam, so 'nearly closed' is generous. The contours look more like two streams joined at the galaxy, open or very faint to the east.
+- The other radio maps do not resolve the loop, so its shape rests on LOFAR alone.
 
 **Numbers:** Radius 19 arcsec, about 120 kpc at the host redshift 0.4955 (spectroscopic). 144 MHz flux 23.5+-2.4 mJy; ring mean 316 against interior 188 uJy/beam, so only partly hollow. All 18 azimuth bins are above 5 sigma, but the SW side is about 5 times brighter than the rest. NVSS 1.4 GHz 4.7+-0.4 mJy; RACS-low 4.0+-0.4 mJy; VLASS component 4.2+-0.9 mJy near the host.
 
@@ -513,3 +668,9 @@ P(real) 0.35, P(unreported) 0.7
   - Problems: - The Legacy Surveys check is incomplete. The Astro Data Lab service was slow and often refused connections. Of the 51 real seeds shortlisted by score, 21 (including Pegasus VIII) got a result, 5 had no usable Legacy Surveys data, and the rest were not finished. Those unfinished seeds are unchecked in imaging, but their Gaia scores are no higher than the null's. - DELVE and DES catalogues were not queried separately; Legacy Surveys DR10 was the only deep photometry used. - The search can only find systems that contain an RR Lyrae star in the DR4 table. It would miss ones like Hercules II, which has none. - Seeds within about 0.35 deg of known objects were excluded, so a new system next to a known one would be missed. - A few dozen seeds at most, in crowded fields, were lost to the Gaia archive's anonymous 50,000-row and 60-second limits. - Thresholds, the star-sequence shape and the Legacy Surveys filter are approximate, hand-set ridges, not fitted isochrones. - The three new candidates in arXiv 2612.17300 were not tested individually, and the CCATS cluster catalogue (arXiv 2612.39517, Zenodo) was read about but not cross-matched, because no lead needed it. - The run took well over the 25-minute target, mostly waiting on archives. - Working files: /tmp/claude-0/s/546954267046/scratchpad/wow/h/dwarfgal/ (notes.md, s.py, run.py, top.py, ls.py, rrl_clean.csv, pairs.csv, out/).
 - MPCORB of 2026-12-24 (1,603,985 orbits). I kept 1,327,543 with 3+ oppositions, the common epoch, a = 1.6-5.5 au and e < 0.6. The cut was a 5-D near-identity search in a, e, i, node and longitude of perihelion, since pairs younger than 20 kyr should still have aligned angles. It gave 185 pairs with distance D < 0.5, of which 73 already appear in the lists I checked. After removing likely duplicate designations (same mean anomaly, similar H), I took JPL orbits for 37 pairs with D < 0.13 and integrated them back 30 kyr (DE440 and ASSIST to the common epoch, then WHFast with the Sun and planets; Mercury merged into the Sun, no massive asteroids or relativity in the long run). Thirteen pairs, 11 of them candidates and 2 controls, were rerun with JPL covariance clones and Yarkovsky drift, and 2 of the leads plus 1 near miss got a close-encounter run. The Gaia DR4 table list I looked at showed no proper-element table, so osculating MPC/JPL elements were used instead.
   - Problems: - Kyrylenko 2024 (A&A 689, A291) returned a bot check. I had sent a browser-like user agent on that request; after the block I did not try another route and relied on Johnston's list, which has 40 rows tagged to that paper, matching its stated 40 new pairs. - The Kuznetsov group paper (CAOSP 51, 226) failed to download, and Wang & Xu 2025 and the 2026 ApJ near-Earth pair paper were not read in full. A pair in a conference abstract, thesis or MPML post could have been missed. - claims() was not run on any lead, so VizieR was not checked. - The convergence test alone has a 1.4-2.7% luck rate per pair. The pairings are much firmer than the individual ages. - The < 0.05 m/s convergence cut and the choice of leads were made after seeing the nominal results. - The long integrations omit massive asteroids and relativity and merge Mercury into the Sun. Yarkovsky drift was a uniform guess scaled by size, with sizes from an assumed albedo of 0.2. - Pair 164489 - 2026 RA137 was skipped because JPL gives no covariance for the secondary. - The planet and asteroid ephemeris files were read from another agent's folder (darkcomet/eph) and not changed.
+- (1) Main search: Euclid DR1 crossed with CatWISE2020. I queried CatWISE sources with W1-W2>1.9 (or no W1), 12<W2<17 and S/N>8 in 43 of 137 planned cones. That covers 7,953 of 10,925 Euclid tiles (73%) and gave 27,892 red sources. These were matched to 58,203 Euclid DR1 sources with methane-like colours (J-H about -0.5, Y-J about +0.4, very faint in VIS), requiring the Euclid position to be consistent with the CatWISE motion carried forward 9.6 yr. Motion itself was not required, so this goes fainter (W2 16.5-17) than the SPHEREx blind search (arXiv 2611.37777, W2<16.5, |b|>10). Result: 95 matches. It recovered known T5-T9 dwarfs and the known Y0 WISEA J0302-5817. (2) Galactic plane, |b|<12, 25 of 72 longitude slices of 5 deg: about 85,000 red CatWISE rows with formal motion. Only 78 clean outer-plane sources (l=120-170) were left; most sit in nebulous regions or have an optical star within a few arcsec. The inner plane (l<80) is dominated by blends. SPHEREx spectra were not extracted for any candidate. Euclid Y/J/H photometry was used instead.
+  - Problems: - IRSA was slow and dropped connections. The Euclid-CatWISE search covers 73% of DR1 tiles. The plane search covers 25 of 72 slices, with l=80-120 and 170-360 not done. The Spitzer GLIMPSE360 comparison was started and abandoned. - The IRSA multi-position upload never returned, NOIRLab rejected queries with a database error, and full VizieR cone searches timed out, so literature checks relied on downloaded tables plus 7 named VizieR tables. - SIMBAD was not checked. - SPHEREx spectra, which would settle the brightest lead, were not extracted. - J-W2 uses the broad Euclid J band with an approximate AB-to-Vega shift (0.92 mag). It runs redder than the usual ground-based J-W2, so compare it only with the calibrators quoted here. - Temperatures and distances are rough inferences from colour, not measurements. - The colour and position cuts were tightened after seeing the first results, using known dwarfs as a guide. The shifted-position null used the final cuts. - The run took well over the 25-minute target. - The first lead's plain-language line should read simply "about 25-30 pc away".
+- All 100,648 objects with a Gaia DR4 mean reflectance spectrum (gaiadr4.sso_reflectance_spectrum joined to sso_source), merged with JPL orbits, albedos and older spectral types, and with AstDyS proper elements (98% of the sample matched). Each spectrum was fitted to class templates built from DR4 itself (S, C, X, D, V, A, L, K, B, R and the very red Justitia type). I then looked for misfits near Earth (161 numbered near-Earth objects plus unnumbered ones), in the Hungarias and Mars-crossers, inner belt, Cybeles, Hildas and Trojans. Selected cases were compared with DR3 spectra. For the one lead I also used SDSS colours (Sergeyev+2021) for 664 asteroids. The corrected DR4 spectra of Mahlke+ (arXiv 2612.11155) are not public yet, so I used the published, slightly too red ones and compared asteroids only with each other.
+  - Problems: The published DR4 spectra are known to be too red beyond 850 nm; I handled this only by comparing asteroids with each other, and did not apply the correction. The probability 0.7 is for the group being a genuine old family linked to Barbara or a common parent; that the colour concentration itself exists I would put at about 0.97. Near-Earth coverage is small: 161 numbered objects, many with fewer than 8 observations. Metal-rich asteroids cannot be told apart from other X-types with these spectra, so that part of the topic was not tested. SDSS thresholds were hand-picked: of four settings tried, the objects without DR4 spectra gave p=0.03 to 0.17, and the full sample p=2e-7 to 9e-4. I ran past the 25-minute budget. Large intermediate files were deleted to stay under the size limit, so an.py, sel.py, sel2.py and fam.py need the downloads repeated (dl.py, sb.py, pe.py and the AstDyS file all_tro.syn); tests.py still runs from m6.pkl, while vs.py and plot.py also need m4.pkl from sel2.py.
+- Gaia DR4 qso_candidates joined to gaia_source for G<18.7: 71,894 objects from the first 12 of 48 sky slices (about a quarter of the sky). Later slices were rejected or timed out. - Jitter cut (excess noise >0.25 mas, RUWE >1.08, variability >0.06 mag, few double peaks, no significant motion or parallax): 965 quasars, of which 653 were not dominated by a low-redshift host. I ranked these and looked at Legacy Survey images of the top 112; roughly 15% had no usable image. - All 3,775 DR4 variability-induced movers (nss_vim_fl) crossed with quasar candidates gave 17 matches. All have stellar parallaxes, stellar motions or star-type variability classes. All 1,567 accelerating sources that are also quasar candidates left none with quasar class and near-zero parallax and motion. - Own test on DR4 epoch astrometry plus epoch photometry for 10 quasars, fitting the shift of the light centre against 1/flux. The planned run on hundreds was not possible because the archive took about 30-50 s per source per product. - Euclid images were not used.
+  - Problems: - Only about a quarter of the sky was selected, because later Gaia archive slices were aborted or timed out. The selection script can be resumed. - The planned test (does the light centre move with brightness?) ran on only 10 sources because epoch downloads were very slow, so it says nothing about how common such objects are. The g_mag column in EPOCH_ASTROMETRY is constant, so EPOCH_PHOTOMETRY has to be fetched as well. - The lead was found by eye among 112 images, not by the jitter statistic; its own jitter was not tested against its flux. - The redshift of nucleus B is unresolved, and that decides whether this is a dual quasar or a chance pair. My p_real of 0.5 is for a true dual in one galaxy; I put about 0.93 on B being a real, separate AGN. - NOIRLab was down, and several other services dropped connections. I installed GaiaXPy 3.0 in a private environment in my work folder to calibrate the DR4 spectra. I added working and suggested DR4 product names (MEAN_SPECTRUM_XP works) to the shared epoch_names.txt; the others in that line are untested.

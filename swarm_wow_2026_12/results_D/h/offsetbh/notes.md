@@ -16,3 +16,6 @@ C image: two nuclei in a common tidal host (LS dr9 residual). XP_SAMPLED datalin
 C: DR4 epoch photometry: BOTH nuclei vary (G 16.89-17.41, 18.18-18.65) with different patterns => two AGN. Need z of B: MEAN_SPECTRUM_XP (name from astroquery source).
 xp.png = calibrated XP of both (gaiaxpy 3.0 in ./v).
 C XP: A broad Ha at z=.182; B shows weaker (x0.2) broad bump at same wavelength 775nm on blue continuum -> same z AGN, or A light leaking into XP window (3.4in sep). Host common tidal.
+C: Gaia: in-visit scatter .015 mag; chi2 A 5203/33, B 5717/33 dof; Spearman(A,B)=-0.33 -> independent variability, no scan-angle dependence (std .142->.127 after harmonics). Milliquas lists only A. Star excluded. Open: B at z=.182 or background z=.533 (QSOC)?
+J1648+3022 (1311567877011972608) DROPPED: sign of Ky flips with number of scan harmonics and between halves => scan-angle artefact of extended host.
+C z-fit of XP inconclusive: z=.182 vs .55 (chi2 431 vs 336/252, A itself 421-464). GravLens lists pair as 2-component system (not singled out). 8 papers full text: 0 hits.
