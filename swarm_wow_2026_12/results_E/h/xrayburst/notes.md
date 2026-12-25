@@ -11,3 +11,10 @@
 - TOP: J140052.1-284419 (0883770701, 2022-08; single-bin burst, blank in LS DR10, b=+32), J152304.6-443741 (0904410401, b=10, no Gaia).
 - J140052.1-284419 REJECTED: 88 counts in one 20-s bin in PN only, nothing in either MOS -> detector event.
 - J152304.6-443741: real, 3 cameras, fast rise ~400 s, plateau, decay ~3 ks; 6 other XMM visits no detection; no Gaia DR3 within 8".
+- J152304.6-443741: field target eps Lupi (HD136504). DECaPS2 image blank, no VHS DR5 within 6", no Gaia. Listed as row EXOD J152304.62-443735.99 in EXOD DR1 (J/A+A/697/A50), not mentioned in that paper's text (arXiv 2503.14208).
+- J152304 5XMM spectrum: NH=4.76(+0.58-0.62)e21, Gamma=1.95+-0.12, flux 3.28e-13, p=0.87. Dust map E(B-V)=0.215 -> total Galactic NH ~1.5e21, so excess absorption. No GBM trigger in +-0.5 d.
+- J152304: peak PN 0.47+-0.07 ct/s (100 s bin) ~1.9e-12 cgs at 2022-08-17 08:29 UTC; T50~2.1ks, DECaPS2 5sig limits g22.6 r22.3 i22.5 z21.9 blank; pre-burst PN rate 0.0094+-0.0024 (check MOS).
+- Control: 11/60 Gaia-matched pass same burst cut (18%) vs 89/471 no-Gaia (19%).
+- Final checks on plane bursts J173348 J131230 J193024 J172712 J185705 then report.
+- J152304 pre-burst: first 6 ks PN 48.5+-11.1, but MOS1+2 3.4+-5.6 (expected ~28 from PN) -> PN background residual more likely than real precursor.
+- FINAL: one lead (J152304.6-443741). Near misses: J042851 (M dwarf r20.6 at 2.5"), J173348, J131230, J172712, J140052 (artefact).

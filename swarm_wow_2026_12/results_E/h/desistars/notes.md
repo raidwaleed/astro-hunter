@@ -2,3 +2,16 @@
 - Data: DESI DR1 rvpix_exp-*.fits (per-exposure rvspecfit) RVTAB streamed by range request; WD catalogues already mined by Swan+2609.04314, Amorim 2607.00430, 2607.14251
 - 7.50M good exposures, 4.46M stars, 1.44M multi; clean cut (err<8,SN_R>4,dchi>150,feh>-2.7) dv>170: 158 stars, mostly K/M dwarfs (a2.pkl). Next: Gaia rows from DESI file, ZTF periods, M2 min.
 - rvonly.py: RV-only orbits good. TOP: Gaia DR3 3076790673933684608 (128.419,+0.293; G16.46, MG5.8 K dwarf) 9 epochs, P0.7766 K149 -> M2min~0.95 (aliases higher). Second: 1900525884638089984 P0.408 K188 M2min 0.79. Many ordinary WD+dM.
+- A=3076790673933684608: RV aliases P .7766(chi7.8) .8467 .8191 -> M2min .87-1.1. Next see spectra. Also check 1315840437462118400 (blue subluminous, dv379, n2: pre-ELM?)
+- B=1315840437462118400 (243.740,+27.342, G17.80, BPRP .50, MG 6.15): DESI RV +217/-162; ZTF strong P 0.18604 d (2x0.09302): pre-ELM/stripped star + compact? check literature.
+- B confirmed physical: ZTF ellipsoidal 11.5% (g=r=i) P .1860430 d; RVs at quadrature-consistent phase, K~264, f=.354, M1~.18 (Roche density) -> M2min~.68. pre-ELM/evolved CV + WD (El-Badry 2021 class). CHECK whether in 2108.04255 list / VSX.
+- C=1900525884638089984 M dwarf P .4079344 (ZTF=RV), K186, M2min .77
+- B is KNOWN: listed in El-Badry+2021 (2108.04255). positive control.
+- D=4419161223168689920 is a 2-star blend in fibre (double CaT), rejected. A shows Halpha emission that looks near-stationary: measuring
+- A: Halpha emission v~+48..+89 (weakly in phase, K~17) while star swings -140..+135; both fibres. nebula? 3rd body? disentangling next
+- A: CaHK emission cores move with star (active, synchronised). static Halpha +70 not explained. Next: X-ray (eRASS1/4FGL), Gaia DR4 epoch phot
+- A: GALEX FUV 19.79+-.16 NUV 19.70+-.12 (1.0 arcsec) => hot WD companion likely; VSX lists star as RS (Gaia), no period; no eRASS/4FGL rows returned (cone 60"/1200")
+- A: XC in 4 bands confirms RVs. Gaia G range .17 mag. TESScut S7,61,88 next
+- A: TESS S88 LS peaks .7764 (1px) + harmonic .3888 = RV alias P .7766 -> M2min ~.9-.95 (M1 .75-.84). STRONG LEAD
+- A: TESS P .7758+-.0015; RV P .7766, K149.0+-1.2, f=.267. Halpha static +70 only on this star (not nebula)
+- C DR4 list: vari_rotation_modulation only; null test A: .5% of scrambles

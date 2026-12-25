@@ -1,1 +1,8 @@
 # notes desigal
+07:35 Data: desi_dr1.agngal/emfit via noirlab TAP. SPARCL blocked; spectra by HTTP range from data.desi.lbl.gov coadds.
+Cuts: off_agngal.csv (|broad Ha vshift|>1200, SNR>15) 684; nev.csv ([NeV]>0.7[OIII], SNR>8) 16199 (mostly OIII not covered)
+07:42 WOW-ish: nevsel #22 TARGETID 39627715002764037 = z~3.94 LoBAL quasar labelled GALAXY z=0.755 by DESI; check known
+07:47 nevsel #36 TARGETID 39627588729048779 = extreme overlapping-trough FeLoBAL z~2.5, DESI says GALAXY z=0.627. New search: bad chi2 in zpix for GALAXY/zwarn
+Known-list warning: GitHub macrogrants/skydex PR #1168 (Dec 2026) claims 5 misclassified DESI DR1 FeLoBAL/BAL quasars at z(DESI)=0.30-1.65. GitHub repo not enabled for this session (403-type refusal); IDs not compared. Only WebSearch used.
+chi2/npix for my two: 11.0 and 9.6 -> chi2 is a clean selector
+Offset/double-peaked broad Ha: 508 spectra fetched; top 14 are normal disk emitters, no lead pursued. Milliquas v8 (control 3C273 OK): neither F (165.2769-8.2745) nor B (164.1309-2.9973) listed.

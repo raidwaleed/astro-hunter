@@ -16,7 +16,8 @@ Gaia DR4 465093354131112960, RA 37.53152, Dec +59.84649. The object is a **known
 ### Gaia DR4 5380578244942648704, the fast blue star: no velocity obtained
 - DR4 has 50 visits for this star. All 50 velocities are flagged invalid, with a signal-to-noise near 1 per visit.
 - I added the 50 spectra together (about 9 per pixel) and fitted five hydrogen lines at one shared velocity. There is no detection: the improvement in chi2 is 20, while random line positions give a median of 38, and the two halves of the data disagree (+1000 and -720 km/s).
-- The method has **not** been validated on control stars, so this counts neither for nor against the star. Whether it is unbound still rests on the parallax.
+- **Control test:** the same code gives sharp velocities for two hot stars with catalogued velocities (+40 against +48 km/s, and +20 against +36). With this star's own noise added to them, it recovers the right velocity within 150 km/s in 85 of 96 trials, with a typical chi2 improvement of 75 to 130.
+- So the failure here says something: the hydrogen lines look weaker than in ordinary hot stars of this kind. The star may not be the normal 5-solar-mass star the distance check assumed. This is a hint from two control stars, not a measurement. Whether the star is unbound still rests on the parallax alone.
 
 ## Leads that skeptics have tested
 | Lead | Verdict | In short |
