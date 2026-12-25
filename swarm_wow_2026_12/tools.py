@@ -267,7 +267,7 @@ def claims(ra, dec, dr4_id=None, names=(), r_arcsec=5):
             res["failed"].append(f"gaia: {e}")
     try:
         r = r_arcsec / 3600
-        d = tap("ned", f"select prefname,pretype,ra,dec,z from NEDTAP.objdir where contains(point('J2000',ra,dec),circle('J2000',{ra},{dec},{r}))=1", budget_s=60)
+        d = tap("ned", f"select prefname,prefphytype,ra,dec,z from NEDTAP.objdir where contains(point('J2000',ra,dec),circle('J2000',{ra},{dec},{r}))=1", budget_s=60)
         res["ned"] = d.values.tolist()
     except ArchiveError as e:
         res["failed"].append(f"ned: {e}")

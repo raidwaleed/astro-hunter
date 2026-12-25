@@ -1,0 +1,13 @@
+# oddrock notes
+- DR4 mean reflectance spectra: 100,648 objects (arrays), pulled to spec.pkl; merged with JPL SBDB (m2.pkl).
+- 2013 UJ9 (H=26.5 NEO) spectrum is a mislabelled large main-belt asteroid G=12.2 on 2015-04-09 (not a find).
+- Corrected spectra of Mahlke+ (2612.11155) not public yet.
+- ARTEFACT: DR4 mean spectra of faint far objects (Trojans/Hildas/Cybeles 60383,14707,67368,20640,68900...) have unflagged one/few-band dropouts that mimic silicate bands; DR3 spectra of the same are smooth. Must require smoothness + DR3 agreement.
+- 11616 (A-type Cybele) known (DeMeo 2019); 22106/10393 red D/Z listed in 2601.13925 (DR3).
+- IDEA: inner-belt red "L/Ld-like, bright" objects cluster at a 2.35-2.47, i 12-16 -> near (234) Barbara (a2.385,i15.4), prototype Barbarian. Possible Barbara family? test with proper elements.
+- RESULT: a2.3-2.5,i14-16: 26/115 DR4 spectra are bright very red L/Ld-like, vs ~0.7% elsewhere. Checking if a Barbara family is published (A&A 705 A121 2026; JWST PSJ ae374e).
+- LEAD: ~45 bright L/Ld-red asteroids at pa 2.34-2.48, sinI 0.22-0.26 around (234) Barbara (2.386,.173,.241). all_tro.syn = AstDyS proper elements; fam.py. Older papers say NO Barbara family exists. Now testing (tests.py).
+- TESTS: box pa2.3-2.5 sinI .225-.265: 39/229 red vs 37/2137 outside; label shuffle max excess 15.6 (2000) vs obs 33; highest red-L fraction of 385 boxes across whole belt. MUST check known (1644) Lucienne family (a2.43,i14.5) overlap.
+- Lucienne = (1892), its HCM family (450 members) contains 0 of the red ones; S-type; separate. Red group is diffuse, no HCM family at 60-100 m/s. Next: independent SDSS colours (Sergeyev 2021 J/A+A/652/A59), SkyMapper J/A+A/658/A109.
+- SDSS (independent telescope): L-like colours 64/301 in box vs 22/317 control (p=1.7e-7); objects without any DR4 spectrum 15/118 vs 8/146 (p=0.03; 4 threshold sets tried p=.03-.17). Lit: Cellino 2014 and Tanga 2015-ish say no Barbara family.
+- FINAL: one lead, Barbara L-type concentration. arXiv 1502.00460 (2015) says no family seen, and predicted a future spectroscopic survey might show an L/Ld concentration there. V-shape NOT significant (perm p=0.10). Box limits chosen after seeing the cluster. SkyMapper/MOVIS colours, SsODNet and family lists NOT checked. members.csv, barbara.png.

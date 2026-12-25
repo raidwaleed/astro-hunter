@@ -1,0 +1,1 @@
+refute_D3 notes: HD75860 comoves with 33-star group (pm -5.48,4.32) -> not runaway; J0948 is in 2612.39478 Table 6 (23 Dec 2026); quasar pair: XP bump fit 774.4 nm; B XP flux excess 2.46 (contaminated).
