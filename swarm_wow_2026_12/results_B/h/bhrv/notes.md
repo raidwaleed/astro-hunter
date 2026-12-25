@@ -8,3 +8,12 @@ bhrv notes
 - 4070010004408140928 most promising: SED giant MK-4, MG0~-0.5; a 6 Msun B star would be as bright in G. Epoch astrometry pending.
 - *** 2020131304964980992: my joint epoch RV+epoch astrometry fit: chi2 14938 (single) -> 1176 (4 TI at fixed RV orbit), inc 99, photocentre a0/a1(K)=1.24+-0.16 => companion dark in G (F2/F1<~0.05, 2sigma). M2 6-11 for M1 1-7. plx 0.234+-0.029. No NSS astrometric solution. Missed by DR4 BH paper since FLAME M1=9.2 -> fails M2>2M1.
 - scripts: rvfit.py, astfit.py. Next: 4070010004408140928, control sample, SED/XP blue check, neighbours, literature
+- astfit on 9: ratio a0/a1: 2027101 0.75+-.02, 4286114 0.74+-.02, 5309453 0.44+-.02 (luminous comps; method discriminates). ~1: 2020131 1.24+-.16, 5612228 1.60+-.24(plx .065; zero point!), 2029696 1.115+-.064, 2014715 .94+-.04. 4070010 0.71+-.26 (excess .3 mas, weak)
+- 5612228: VPHAS u-g=0.53 => hot companion visible in UV => B star, KILLED. Need same blue test for 2020131, 2029696, 2014715.
+- 2020131: IGAPS U=18.73 g=15.79 rI=13.25 i=11.47 Ha=12.66 (V/165). B star of 6-10 Msun at 4 kpc AV~3.7 would be U~16. Fit XP+U.
+- SED(XP+Pickles): 2020131 is K3-5 giant with AV~6, MV~-4.8 => bright giant/supergiant (M1 5-9), so a 9-12 Msun B1-3 star is only ~10% of V light; XP fit prefers a 10% B star. Checking U excess.
+- 2020131 KILLED: U-g 2.94 vs 3.8-4.3 for a reddened K giant alone; needs B3V at ~10% V light, same as XP fit. K supergiant + B star.
+- 5545731836408967040: a0/a1 1.35+-.10, dark-ish by astrometry, but F bright giant (M1~6), M2~7.6; already followed up by DR4 BH paper (Fig 16 #5, not solid). XP prefers added B star.
+- Blue/U excess kills 2014715, 430640, 2165577, 4070010 too. 2029696 (1.115+-.064) and 251157 (0.91+-.09): no U data, unresolved, M1~M2 supergiants.
+- Null: random orbits 15/318 pass chi2 ratio<0.2 (4.7%) vs 6/10 real RV orbits.
+- 54 more objects: epoch request never answered. NO LEADS.

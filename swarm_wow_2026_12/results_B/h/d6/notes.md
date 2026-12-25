@@ -1,0 +1,11 @@
+# d6 hunter notes
+- Selection: DR4 pm>30, pm/plx>126.6 (vt>600), plx S/N>4 & bp_rp<1.2, or S/N>2 & bp_rp<0.5; all sky in source_id chunks (q2.py, q3.py)
+- XP product name MEAN_SPECTRUM_XP (DATAMODEL_STANDARD, csv); gaiaxpy in gx/
+- Known: El-Badry 2606.11293 Table 4 (92 DR3 sources), slopdealer AS-018 repo (J0220-6133, J1903-1404, 2745639242188524416, 5808675437975384320), ELG-59/60 (WDJ2212+1830, WDJ0412-1407), Hollands 2025, Raddi, Geier
+- First pass recovers all known D6/LP40-365 in covered sky. New interesting: 1202916027739283328 (bp_rp .447, MG 6.7, vt 552, S/N 3.7; between MS and WD), 1021962763431473280 (hot WD vt 583), 3528713077053554432 (hot sd, VARIABLE, vt 650, S/N 4.1)
+- 1202916027739283328 REJECTED: BP/RP from 2 obs (17.2/16.8 vs G=18.39), SDSS g-r=1.1: ordinary red halo star with bogus colour
+- LEAD 6762185287532572928 (J1907-2926) G16.37 MG3.17 bp_rp -.083 vt 749, plx S/N 5.8, CMD twin of J1825-3757; pm 36 (below El-Badry cut 50)
+- XP works via gaiaxpy (gx/, cal.py, plot.py). LEAD J1907-2926 KILLED: XP shows clear Balmer jump + Halpha..Hdelta dips = ordinary ~15 kK blue HB star; controls J1825-3757 and D6-1 look totally different. min galactocentric speed 538 (346-693) = can be bound.
+- J1247-1343 XP: near featureless blue, weak Halpha: hot subdwarf, vt 650+-157, Igoshev 2022 listed at 443 km/s, Culpan 2022 hot sd candidate. J0952+5607 XP too noisy (3 relevant bases), ordinary WD likely. J1907 = twin of BHB 3616860477575903616.
+- NEW LEAD 3948319763985443200 (189.500+19.775) G17.51 bp_rp -.117 MG 5.13 vt 562+-119 VARIABLE; in the gap between sdB/BHB and WD
+- 3948319763985443200 = known ELM WD binary J1238+1946 (Brown+, P=0.2227 d). Not a lead.
