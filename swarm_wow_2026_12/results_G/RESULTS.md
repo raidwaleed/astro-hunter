@@ -1,6 +1,6 @@
 # Round 2, group G (stars and planets): results
 
-**PARTIAL, written 08:10 UTC on 25 December 2026.** All 8 hunters have reported; the 4 skeptics are still checking.
+**PARTIAL, written 08:02 UTC on 25 December 2026.** All 8 hunters have reported; the 4 skeptics are still checking.
 Everything here is an **unconfirmed candidate**. Verdicts below are the hunters' own until a skeptic is named.
 
 ## Leads being checked
