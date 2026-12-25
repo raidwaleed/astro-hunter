@@ -23,3 +23,5 @@ Juenemann Zenodo 25384688 (18 Dec 2026) file 15 lists 4803.. and 5495.. as class
 !! 4803.. ALREADY PUBLISHED: Zenodo 25581101 (23 Dec 2026, dip catalogue v2) stars.csv row 1145: "brightened by about 8 to 9 percent, then faded slowly as its quick rhythm vanished". 5495.. row 13067 (listed, not examined), 2177.. row 1713 (described as dust crossing).
 TESS own reduction 4803: rms 2.86/2.64/2.37 in S5/6/7 vs .45/.44 S32/33, peaks .8-1.4 c/d.
 Zenodo 25581101 all_reports/01145.md: full analysis of 4803 (outburst 5-8%, TESS oscillation vanished 0.31->0.05%, ASAS-SN + NEOWISE W1 +2% confirm, peak ~8-9%). LEAD B2-1 = ALREADY KNOWN. Star 324 (5364049290948350464, F, G13.6) there = same phenomenon. V1129 Cen (Bruch 2017) F2+WD dwarf nova = possible class.
+Blind (vari_summary, G12.5-13.7, never used by hunter; mirrored cuts, no EB): box .42<BP-RP<.80,2.4<MG<3.3: 209 up/145 dip = 1.44; neighbours: MG1.4-2.4 71/135; MG3.3-4.2 127/165; redder 151/428. Fetching epochs for one-run test.
+NEOWISE W1 (mine): 4803 -22+-9,-13+-4; 5495 -15+-3 (58036), -14+-3 (58192); 5630/3021 no signal(+-15).  ASAS-3 2001-2009: no other clear event for 4803 (>40 mmag, 60-d bins, sig 16).
