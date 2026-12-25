@@ -1,0 +1,22 @@
+# coorbital hunter notes (started 07:23 UTC)
+- Selected from sbdb.parquet: Venus |da|<0.01: 74; Earth <0.02: 717; Mars <0.02: 1150 (nominal pass, MERCURIUS dt 4 d, Sun+8 planets with EMB; +-1000 yr V/E, +-5000 yr Mars).
+- Caught artefact: 495 objects have osculating epoch != 2461200.5; two-body propagation gave false QS for 2024 FQ5. Redone with full integration from own epoch ('fix' runs).
+- Controls OK on nominal: Kamo'oalewa QS, TK7 L4, XL5 L4, Zoozve QS (lambda offset ~ -14), 2023 FW13 QS, 2025 PN7 QS, SO16 HS, 2026 LO4 HS-QS etc.
+- Known-lists: Carruba 2024 RNAAS (Venus), Pan&Gallardo 2410.20015, 2605.27683 table 1, Wikipedia template.
+- Lead so far: 2025 FP4 (50/50 clones HS-QS over +-300 yr).
+- 07:37 2025 FP4: JPL Horizons (DE441, asteroids) reproduces the relative longitude 1660-2280 to <0.5 deg to 2280, turning points at 341 deg (~2045) etc. Not in lists/arXiv/Wikipedia template/Skydex PR search.
+- 2024 XP16 already on Skydex (PR 494). 2025 XN6, 2012 YY6 (Mars), 2026 RF64 (Mars L5) also Skydex.
+- Null: random mean anomaly, Earth: 80 co-orbital of 717 vs real 55 -> resonance follows from a alone (no phase excess); Venus null 16/74 vs real 14/74.
+- 07:39 DROPPED as leads: 2025 FP4 and 2022 YF4 (both already in arXiv 2604.13296 Table A.1 as "CP"), 2024 YM5 (arXiv 2612.00135), 2009 SH2 (known 2013). Earth: every well-determined co-orbital we recover is listed there.
+- Band null (0.025<|da|<0.045 Earth, 400 objects): 0 co-orbital.
+- 07:43 Mars screen (WHFast 6 d, +-1500 yr, 757 objects with current-epoch orbits; the 393 with old epochs, sigma_a>3e-4, NOT done): 34 listed objects recovered; unlisted best: 2025 ON9 (HS), 2010 XP69, 2024 WA14 (QS), 2017 XF62 (L5), 2019 EH (L4). Clone runs in mclones.jsonl.
+- 07:46 Mars clones (+-1500 yr, 50 each): 5261 L5 50/50; 2026 RF64 L5 50/50 (Skydex); 2025 ON9 HS 50/50 whole span, 18..341 deg; 2024 WA14 QS/QS-T 50/50 whole span; 2014 UM115 L4 43/50; 2010 XP69 L4 23/HS 14/circ 13; 2017 XF62 L5 38/50; 2024 TY11 40/50 mixed; 2024 JE 28/50; 2019 WH 0. 2012 YY6 (Skydex QS): my long-window classifier says circ (control miss, high e).
+- Mars null random phase: 72/757 vs real 63/757.
+- Horizons agrees ON9: 110 deg now, turn at 18 deg about year -240, crosses 180 in ~+190 yr.
+- Not listed: 2025 ON9/WA14/UM115 in Pan&Gallardo (July 2024), MPC Mars list (2026 May 30), WebSearch, Skydex PR titles for ON9.
+- 07:48 Massless-Mars control (50 clones each): Eureka 0/50, 2025 ON9 0/50, 2024 WA14 0/50 librate; 2014 UM115 38/50 still "librate" -> UM115 REJECTED (not Mars resonance).
+- 07:51 +-7000 yr, 50 clones: 2025 ON9 HS 50/50 throughout; 2024 WA14 QS 32 / QS-T 18, all resonant (5th pct start -5248..). IAS15 + Moon +-700 yr: ON9 20/20 HS. Mars band null (0.03<|da|<0.05): 0/400.
+- FINAL leads: 1) 2025 ON9 Mars horseshoe (turns at 18/341 deg, full period ~1740 yr; last turn ~1786, next ~2655; crosses L3 ~2220). 2) 2024 WA14 Mars quasi-satellite (24 d arc).
+- Failed/not done: 392 Mars objects with old-epoch orbits (sigma_a>~3e-4) not screened; original +-5000 yr Mars MERCURIUS pass abandoned (load), replaced by WHFast +-1500 yr; Skydex full index not read (only PR search and guessed page, 404); no GR/Yarkovsky; Carruba 2026 CMDA (10.1007/s10569-026-10275-5) full text not read.
+- Scripts src/: sel, pass1c, mscreen, cls2, clones, mclones, hzm.
+- WA14 IAS15+Moon: 12/20 counted QS; other 8 checked for turning points inside +-700 yr only (see range check in report).
