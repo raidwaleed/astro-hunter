@@ -17,3 +17,9 @@ FINISHED. Not done: spectra (SDSS/LAMOST), X-ray/radio, NEOWISE curve, PTF 2012 
 
 
 # BATCH 2 (brightonce) started Fri Dec 25 07:59:57 UTC 2026
+B2: Own epochs (bulk): all 9 brightenings reproduced (in-out dG -37..-88 mmag; BP>RP in all); 599 stars incl ~60 field comps each (G+-.8, colour+-.35, <1deg): simultaneous-transit medians within 0.3 mmag, sig 1-1.7: NOT calibration. Flags same in/out.
+TESS raw counts 4803: S5-S32 -58, S6-S33 -61/-35, S7-S33 -36/-47 mmag vs 7-9 comps (scatter 10-20): brightness excess confirmed independently.
+Juenemann Zenodo 25384688 (18 Dec 2026) file 15 lists 4803.. and 5495.. as class 'brightening'; 2177.. as dip TIER_B.
+!! 4803.. ALREADY PUBLISHED: Zenodo 25581101 (23 Dec 2026, dip catalogue v2) stars.csv row 1145: "brightened by about 8 to 9 percent, then faded slowly as its quick rhythm vanished". 5495.. row 13067 (listed, not examined), 2177.. row 1713 (described as dust crossing).
+TESS own reduction 4803: rms 2.86/2.64/2.37 in S5/6/7 vs .45/.44 S32/33, peaks .8-1.4 c/d.
+Zenodo 25581101 all_reports/01145.md: full analysis of 4803 (outburst 5-8%, TESS oscillation vanished 0.31->0.05%, ASAS-SN + NEOWISE W1 +2% confirm, peak ~8-9%). LEAD B2-1 = ALREADY KNOWN. Star 324 (5364049290948350464, F, G13.6) there = same phenomenon. V1129 Cen (Bruch 2017) F2+WD dwarf nova = possible class.
