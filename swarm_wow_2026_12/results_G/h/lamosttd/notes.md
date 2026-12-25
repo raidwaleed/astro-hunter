@@ -1,0 +1,9 @@
+# lamosttd notes (started 07:24)
+Data: LAMOST DR11 v2.0 open catalogues. MRS_mec (677,953 stars, per-exposure RVs), LRS_mec (2,214,133), LRS_wd (17,501 spectra, 13,818 WDs).
+Side route: WDs whose LAMOST class changes between visits (334 uids) -> wd_change.csv
+WD class changes: 53 WDs with H<->He<->DC/DZ label changes and SNRg>8, 143 spectra measured (wd_ew.csv): labels were wrong, line strengths constant. 0 real changes.
+MRS: 344,492 stars with >=3 visits; 227,348 with >=3 nights where blue and red arm RVs agree to 12 km/s. Median night-to-night swing (dv) 4.5 km/s; nn>=7,dv>45: ~4,600. After dropping the most extreme night still >35 km/s: 3,224 -> period search (per.py -> per.csv).
+LRS: 417,287 stars with >=3 RVs; 396 with dv>130. Biggest swings opened: 3798247254407321344 (352->66 km/s), 3800973768366250368 (252->-6), 3869513470655335168 (212->-36), 2701007904849277568 & 2700949596373091328 (+250 only on 56204 spectrograph 13) are all artefacts: Teff/logg change with velocity (other star/sky in fibre) or bad wavelength solution of one night/spectrograph.
+Period search (per2.py): 981 stars with Gaia-supported velocity scatter (DR4 sG/sd>0.4), dv2>38, no DR4 orbit (nss_two_body_orbit or rvs_two_body_orbit), not ECL/RR/ELL/CEP. 394 pass "good", 165 also unique alias. CONTROLS: 70 known DR4 SB1: period recovered 46/70; in "good" 34/45; good+unique 17/19. NULL (night means permuted) 150 stars: 14 good, 0 good+unique.
+Independent recoveries (found blind, then matched to arXiv 2602.05421 Table 3): G17463295621997 31.17d/44.9 (paper 31.2/44.8); G16453192139674 152.46/23.5 (152.0/23.4); G15629845428276 77.28/24.4 (77.1/25.7). Four others in 2405.09825. => KNOWN.
+Remaining candidate leads not in those tables: G16175333281616 (P53.45 K34.4 f0.226), G17536660598405 (P129.76 K24.7 f0.197), G17461000558356 (P49.7 K42.5 f0.39; only 9 nights).

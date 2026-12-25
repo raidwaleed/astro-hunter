@@ -1,0 +1,8 @@
+# sdssv notes
+- 07:23-07:29 access: data.sdss.org flaky but serves DR20 openly. Streaming (resumable) mwmAllVisit-0.8.1 (3,364,323 BOSS visit rows + APOGEE HDU), astraAllVisitBossNet, astraAllVisitCorv.
+- Overlapping papers: 2612.21534 (DR4+SDSS-V hot stars compact companions), 2610.17253 (OB+BH upper limit), 2607.27960 (eROSITA CVs DR20).
+- 07:35 BOSS: 3,364,323 visits, 2,086,349 stars; 2,468,467 good visits, 442,141 stars with >=2 good visits. APOGEE and LCO HDUs of this summary have 0 rows.
+- First selection: 1,359 stars; top of list dominated by whole-field-night wavelength failures (dv ~300/340/465 km/s shared by many stars in a field). XCSAO vs BossNet agreement does NOT protect. Shuffle null (BossNet offsets) = 0 but is blind to this. Added zp.py for field-night test.
+- 07:36 field-night test: 13,564 field-nights, 202 with |median|>15 km/s, ~12 with EVERY star shifted 80-520 km/s (e.g. field 100451 MJD 60214: 169/169 stars at +441). After dropping 4,481 poor/unverifiable field-nights and subtracting medians: 358,075 multi-visit stars, 490 pass (334 with n>=3). Shuffle null 0. No field-night supplies >4 of the extremes.
+- 07:40 Giants/MS: DR4 orbit or EB exists for 165 of 490 (control recovery in the reverse sense). WD branch (Corv RVs): 31,351 WDs, 3,613 multi-visit, 27 pass (14 with n>=3); null (residual swap, 20 trials) 0. 60477185 = RA 239.290 +28.390 is likely the known ELM binary J1557+2823 (control, to verify).
+- 07:43 Found public VAC DA_DWD_DR19-1.0.1 (5,817 DAs, 42,575 single-exposure RVs, variability eta; paper 2509.02906): cross-check of all WD candidates against it. Red-giant candidates kept for orbit test: 54780140, 96884061 (DR4 EB table P=13.13 d).
