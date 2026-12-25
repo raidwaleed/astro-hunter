@@ -92,6 +92,11 @@ A steady slowdown remains far better than a constant period. A changing rate is 
 - Searched, nothing on the star: Chandra, XMM-Newton (17 arcmin off), Swift (17 arcmin off), NuSTAR, NICER, Suzaku, ROSAT pointings, Gemini, SDSS, LAMOST, PTF, Rubin alerts (Fink and ALeRCE).
 - Could not be searched: SIMBAD (offline), ATLAS (needs a free account), NOIRLab, DESI, Keck and NEOWISE (connections failed), CRTS (server error), TNS (refused), unpublished data.
 
+## An earlier listing, found after report 4 was made
+The public GitHub project slopdealer/space-dealer-dr4-vst-harmonics-and-wd-pulsars (study AS-015, 6 December 2026, doi:10.5281/zenodo.25081522) lists this star as a possible white dwarf pulsar, without a pulse period. The session on the owner's computer read it and found no 244 s pulse or slowdown there. So the pulsar idea is theirs first; the pulse and the slowdown were still not found reported.
+
+The data, code and one-page note are archived: https://doi.org/10.5281/zenodo.25633656.
+
 ## What kind of star
 For a white dwarf pulsar:
 - The slowdown rate, and a power loss of about 10^33 erg/s (white dwarf of 0.6 to 1 solar mass), about 50 times the light in the Gaia band.
