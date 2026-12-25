@@ -6,8 +6,9 @@ Everything is an **unconfirmed candidate**.
 ## Best lead so far
 **SDSS J083112.1+041525 (RA 127.80058, Dec +4.25642): probable gravitational lens with two images.**
 An elliptical galaxy at redshift 0.1656 has two very red spots on opposite sides, 2.1" north and 0.8" south.
-The session lead re-fitted the public Legacy Surveys images separately: both spots are needed, both are invisible in g,
-and their brightness ratios agree within the errors in r, i and z, as two images of one source should.
+The session lead re-fitted the public Legacy Surveys images separately: both spots are needed and both are invisible in g.
+Their brightness ratio (south to north) is 0.97 in z and 0.90 in i, but 1.50 +- 0.18 in r. Two images of one source should give
+the same ratio in every band, so the r value counts against it, unless leftover light of the lens galaxy explains it.
 A separate template of the lead's own also gives redshift 0.896 for the north spot (improvement in chi-square 39, next best 21; so good, not certain).
 Still open: no spectrum of the south spot, and the check against older SDSS lens lists (SILO) is under way.
 
