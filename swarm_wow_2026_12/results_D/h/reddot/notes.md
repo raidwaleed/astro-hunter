@@ -1,0 +1,13 @@
+# reddot notes
+- DESI DR1 already mined (2604.14551, 2605.14233, 2605.21574), SDSS DR16Q (2606.26098), SDSS z<0.35 (2608.05267), Rubin DP2 (2612.29260). No paper found on SDSS-V DR20 -> niche. DESI DR2 is not public (HTTP 401).
+- Using DR20Q_prop v1.1.0 (243,258 quasars).
+- streaming spAll-lite (8.66M rows) -> spall.npy; then colour cut + spectra from daily/lite
+- 2322 spectra downloaded (sp/), meas.py -> v.csv 123 V-shaped; inspect #21 (65.03,-58.89 z.21 Ha/Hb 23), #41 (6.26,-22.12), #27, #61, #32, #25,#112,#33
+- Balmer absorption pair search: 3 real vs 1.75 shuffled at >3 sigma: nothing
+- bb.py: blackbody-like (both-side turnover, no CaK) list 54; look at #1142 (290.69,+79.07), #1760, #753, #1065, #1484, #805
+- WARNING: several "bumps" at rest 4800-6000 for z~0.23 are BOSS blue/red arm (observed ~6000 A) flux mismatch (e.g. #1142,#1484,#1126). Need photometry check.
+- shortlist for photometry: 65.03103-58.89382 z.209; 303.43307-54.74710 z.248; 83.41192-51.96088 z.276; 268.22558-72.44270 z.356; 6.25575-22.11670; 320.68353-71.14098 z.351; 79.39213-38.54188
+- compact(PSF/REX<.45) + photometric V: C.csv/CM.csv rows 200,300,283,388,314,291,71
+- Best compact: #283 (30.34703-60.05920 z.413), #388 (32.47790-40.72674 z.372, PSF, X-ray target, r=21.8), #291 (83.41192-51.96088 z.276, no UV). #21=spiral, #787=extended elliptical, #300 merging, #71 blend: rejected.
+- Euclid DR1 MER is on IRSA TAP (euclid_dr1_mer_catalogue_wide_survey): crossmatch DR20 broad-line z<1 -> VIS size + YJH turnover
+- NULL: photometric red slope confirmed in 30/86 spectral-V vs 66/207 non-V => spectral V not informative (BOSS arm calibration, 0.24 mag g-r scatter). No lead survives. IRSA Euclid DR1 queries failed/time out.

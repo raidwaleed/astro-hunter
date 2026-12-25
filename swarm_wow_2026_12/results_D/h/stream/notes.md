@@ -1,0 +1,2 @@
+plan: DR4 RV metal-poor giants (mh<-1,|b|>15,G 11-16.3,plx<0.3) -> 6D orbit tube counting; mask GCs+galstreams+LMC/SMC/Sgr; null= shuffled RV/PM.
+known DR4 papers: Sita 2612.39716, Beas 2612.06135, Wayfinding 2612.11672, Achelous 2612.35461, CapsGMM? Via Machinae 2612.27468, VelPCA 2612.28555, Euclid 2612.13301, AM-1 2611.35120, Sutlej 2611.29794, NGC5466 2611.02653, clusters 2612.39517, SpecCLIP RGB 2612.41003
