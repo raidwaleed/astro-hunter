@@ -55,6 +55,11 @@ Close behind: TIC 324851034 (4.5, one 11 h dip), TIC 138440897 and TIC 275414495
 with an unseen compact companion), 5XMM J152304.6-443741 (one-hour X-ray burst, 4.8), YZ Cep (infrared jump of 2015, partly published), asteroid (69235) 1978 VS3
 (one turn every 1.854 h), and fifteen F stars that brightened for months.
 
+Added 25 December, 18:30 UTC:
+- **TIC 324851034** passed its data check (`checks/reports_1/L3D.md`): the 11 h dip is real, 3.3% deep and on this star. A hidden eclipsing pair is still possible, and with one event there is no period.
+- **Fast-spinning asteroids, interim** (`results_I/s/fs2/`): five unconfirmed candidates, led by (28874) Michaelchen, one turn every 1.735 h at 3.0 km.
+  That is faster than the limit of about 2.2 h for a loose pile of rubble. No published period was found; web searches cover only it and (86464) 2000 CU62. The last 6,980 asteroids are still being searched.
+
 ## Rechecks by the main session
 
 **NVSS J145824-373010.** NVSS image peak 73 mJy (catalogue 77.8 +- 2.4), SUMSS 20 mJy (catalogue 19.1 +- 1.5), and 1.36 +- 0.21 mJy in the second RACS-low
