@@ -9,3 +9,6 @@ Coma-excess candidates off the galactic plane, near perihelion: 2004 BT1 (TJ 2.8
 det.py: detrended by 30d/mag; hot 6h windows masked; groups f<.25 vs f>.6 24 vs 22 => no perihelion excess. rec.py = object-level recurrence stat
 rec.py: 2004 BG42 z=6.9 (9 visits, 2 perihelia; null max 5.8) and 2004 BT1 z=5.8 (TJ 2.83) top. 2000 AG197, 3013 P-L next. Now archival images via SSOIS.
 !!! 2004 BT1 = (474560), a=3.67 e=.494 TJ=2.83 q=1.858: MPC mags 2010-12..2011-02 H~14.7-14.9 vs 15.2-15.5 at same rh/aspect in 2003, 2018, 2024-25 perihelia => ~0.5 mag brighter in 2010-11, back to normal by r=2.5. Check stations/bands, PS1 warps 2011-01-25 r, 01-28 g, 02-14 i; DECam 2018-05-05, 2025-01-28 for coma.
+RETRACTED: 2004 BT1 2010-11 brightening = two-body geometry error (Horizons r=1.87 vs mine 1.96, 0.5 mag). Only DR4 BP/RP excess remains; checking DECam images for coma (BT1 2018-05-05, 2025-01-28; BG42 2014-09-08, 2018-08-12, 2022-08-01)
+BG42 PS1 2014-09-12 i x4 (inside DR4 excess season): point-like, growth curve = stars within ~1% => no coma; near miss. Next BT1 PS1 2011-01-25/02-14
+BT1 PS1 2011 r,i: point-like (r one frame annulus +3%, single trailed frame). FINAL: no leads.
