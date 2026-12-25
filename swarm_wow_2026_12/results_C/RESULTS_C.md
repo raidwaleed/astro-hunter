@@ -1,6 +1,6 @@
-# Group C results, version 3 (interim)
+# Group C results, version 4
 
-Written 2026-12-25, about 07:45 UTC, from the hunters' notes, the skeptics' verdicts and my own rechecks. The final judge has not run yet.
+Written 2026-12-25, about 08:15 UTC, from the hunters' notes, the skeptics' verdicts and my own rechecks. The workflow's final judge has not run, because two of its hunters are paused; this file is my own summary, not the judge's.
 Every object here is an **unconfirmed candidate**. "Unreported" means only that our searches found no earlier report. Probabilities are judgements, not measurements.
 
 ## Best leads so far
@@ -61,6 +61,11 @@ Checked by a skeptic from fresh data; I have not rechecked these myself. No spec
 | Luhman 16 A and Gaia DR4 5353625164808386816 | Prediction: brown dwarf passes 50-90 mas from a background star in 2036.27-2036.51, shifting it by 1.5-2.7 mas | 0.85 | 0.85 | The background star's position is flagged unreliable; hard to measure |
 | Gaia DR4 5255084763758421504 (AllWISE J101726.62-593246.3) | Outburst in 2017, G 20.3 to 16.8, seen by NEOWISE too; probably a young star | 0.97 | 0.65 | Type not confirmed by a spectrum |
 | ASASSN-20hy | Very short brightness cycle, about 23.5 or 23.1 minutes | 0.95 | 0.75 | Two periods fit equally well (61.37 or 62.37 per day); known dwarf nova |
+| SDSS J155532.00+035038.0 | Quasar that flared about 2016, then faded about 2 mag and lost most of its broad H-beta light; infrared faded too. It may be brightening again in 2026 | 0.97 | 0.6 | Hundreds of this kind are known |
+| SDSS J144841.35+021233.2 | Quasar that dimmed strongly between 2001 and 2022 | 0.92 | 0.6 | Same; weak broad lines remain |
+| WISEA J215556.16+210052.0 | Galaxy centre that dropped 1.8 mag by 2019 and recovered by 2023; infrared followed about a year later | 0.9 | 0.7 | Only one spectrum, so no proven change of type |
+| M33 star J013459.47+303701.9 | Dusty blue supergiant with a steady 245-day cycle since 2009 | 0.92 | 0.78 | A companion is not shown; a pulsation fits equally well |
+| Gaia DR4 2204136882281518080 (J2205+6156) | Two long, slow outbursts; possible helium-exchanging white dwarf pair | 0.55 | 0.72 | No period and no spectrum |
 | LGGS J004459.11+412732.7 (M31) | Yellow supergiant fading for years | 0.97 | 0.6 | Not a failed supernova; already a row in a public project |
 
 ## Weakened, already known or refuted
@@ -75,6 +80,9 @@ Checked by a skeptic from fresh data; I have not rechecked these myself. No spec
 | WISEA J055702.42+335534.1 | Weakened | Known young star MGAB-V1763 |
 | WISEA J114908.79-650111.6 | Weakened | Known slow variable in VSX |
 | Gaia DR4 5350376142323594240 (Carina) | Weakened | Eruptive young star 0.45; bright nebulosity |
+| Quasar SDSS J145007.23+315050.6 | Weakened | The 586-day cycle reproduces, but quasars imitate cycles; poor evidence for two black holes (0.4) |
+| MASTER OT J013730.51-585139.8, helium-binary claim | Refuted | 82.45-minute period; see polar entry above |
+| Gaia DR4 6468640074023886592, helium-binary claim | Refuted | 81.39-minute period; see polar entry above |
 | 2MASS J22361477+3940194 | Weakened | Known young star; only the long fade seems undescribed |
 | OGLE-2017-BLG-1216 | Weakened | Dark-lens reading only 0.3 likely; published mass (0.32 solar) also looks wrong |
 | KIC 12103379 | Weakened | Unreported only 0.4 |
@@ -85,11 +93,11 @@ Checked by a skeptic from fresh data; I have not rechecked these myself. No spec
 
 ## Claimed by a hunter, not yet judged
 
-Treat these as raw claims.
+Treat these as raw claims; checks are running.
 
-- **Changing quasars (skeptic running):** SDSS J155532.00+035038.0, SDSS J144841.35+021233.2, WISEA J215556.16+210052.0.
-- **Periodic sources (skeptic running):** M33 star J013459.47+303701.9 (245 days), quasar SDSS J145007.23+315050.6 (about 588 days).
-- **Helium binaries (skeptic running):** Gaia DR4 2204136882281518080, MASTER OT J013730.51-585139.8, Gaia DR4 6468640074023886592.
+- **Possible R Coronae Borealis stars** (carbon-rich stars that puff out soot and fade): IRAS 17379-3557 (Gaia DR4 4041149301746324224), GDS_J1702257-450204, GDS_J1626273-462251.
+- **Possible triple system:** ASKAP J1745-5051, a known radio-pulsing binary, and its neighbour Gaia DR4 5946454411127231488, about 1 arcsec away.
+- **Two possible magnetic white dwarf binaries (polars):** MASTER OT J013730.51-585139.8 (82.45-minute period) and Gaia DR4 6468640074023886592 (81.39 minutes). Both came from a skeptic who refuted the original helium-binary claims.
 
 ## What each topic searched
 
@@ -110,8 +118,8 @@ Treat these as raw claims.
 | oldnova | Finished | 11,048 Gaia alerts and 746 light curves near the Galactic plane |
 | nuclear | Finished, partial | 6,629 galaxy light curves; infrared read for about 23 |
 | merger | Finished | 257,182 OGLE binaries |
-| wdpulsar | Still running | |
-| rcb | Still running | |
+| wdpulsar | **First hunter not finished**, replacement running | First hunter's command has been waiting since 06:48 UTC, probably for a permission |
+| rcb | Finished, partial | DR4 fading carbon stars; the light-curve and spectrum test passed 11 of 40 known stars and 1 of 185 controls |
 | longperiod | **Not finished** | Stopped at a permission prompt that only the owner can answer |
 
 Extra search: 7,352 stars tested for deep dips. Lasting dips were no more common than lasting brightenings (20 each), so a Gaia dip alone proves nothing.
