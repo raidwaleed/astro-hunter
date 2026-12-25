@@ -1,0 +1,46 @@
+# Handover: carrying this project on in a local session (25 December 2026)
+
+Branch: `claude/wave6-ffi-planet-hunt` (all hunt and check branches are merged into it; it is not merged into `main`).
+
+## What is done
+- Planet hunt: `swarm_tess_planets/wave6_hunt_2026_12/HUNT_RESULTS.md`. Two unconfirmed candidates, TIC 276217653 and TIC 410308061.
+- Rare-object hunt: `swarm_wow_2026_12/RANKED.md` (15 leads, all unconfirmed).
+- One-page reports on the top four: `swarm_wow_2026_12/reports/`. Four Gmail drafts to experts exist, one per report. **Not sent.**
+- GitHub release v1.1.0 is published and archived as DOI 10.5281/zenodo.25620483. **Do not publish it again.**
+
+## To do in the owner's browser (each needs the owner's yes)
+1. **GitHub release v1.0.0:** change only the title, from "Astro-Hunter v1.0.0 — 135 Verified Astronomical Discoveries" to "Astro-Hunter v1.0.0 (superseded, see v1.1.0)".
+2. **Zenodo record 24984305 (version 1.0.0):** Edit, replace only the description with the text below, Publish. The DOI stays the same.
+
+   > **Correction (December 2026): this version contains errors.** TIC 365356389, described here as a "4-sector-confirmed Warm Jupiter", is an eclipsing binary and not a planet. TIC 140889464 (HD 313350), called "submission-ready" in the files, is not a planet candidate either: its eclipses come from a neighbouring star. The total of "135 verified astronomical candidates" is withdrawn; every object listed is an unconfirmed candidate. Corrected files are at https://github.com/raidwaleed/astro-hunter and in any later version of this record.
+   >
+   > Astro-Hunter is open-source Python code that searches public survey data (TESS, Gaia DR3, DESI Legacy Surveys DR10, AllWISE, CatWISE2020 and Pan-STARRS1) for candidate objects and checks them for false positives.
+
+## Checks still open (read-only)
+Look up each position in SIMBAD, NED and the Transient Name Server (TNS), and note any earlier name, type or report.
+
+| Lead | RA, Dec (J2000, degrees) | Look in |
+|---|---|---|
+| NVSS J145824-373010 | 224.6014, -37.5030 | SIMBAD, NED, TNS |
+| 2CXO J184508.9-030446 | 281.2871, -3.0797 | SIMBAD |
+| GALEX J20530+0410 | 313.2543, +4.1764 | SIMBAD (also any spectrum) |
+| Gaia DR4 4223502720986764672 | 302.8994, -2.2280 | SIMBAD |
+| TIC 276217653 | 224.4347, -40.7054 | SIMBAD |
+
+TIC 410308061 needs the same SIMBAD check; its position is in its candidate file.
+If a lead turns out to be known, correct its report and `RANKED.md` before any email goes out.
+
+A public GitHub project, `slopdealer/space-dealer-dr4-vst-harmonics-and-wd-pulsars`, may already list the fourth lead.
+Access to it was refused in the cloud session, so it is unread. Opening it is the owner's decision.
+
+## Rules
+- Call nothing a discovery or a planet. Every object is an unconfirmed candidate.
+- Send, submit or publish nothing without the owner's yes for that item. No paid computing without a price and a yes.
+- ExoFOP takes community candidates only from accepted, refereed papers (read on 13 December 2026).
+- Keep the owner's name and contact details out of requests to archives. This repository is public: no email addresses or keys in it.
+- Do not pose as a browser from a script to get past a site that refuses scripts.
+- Two tests failed before this work: `test_live_workspace_isolation_intact` and the live-track test in `test_portals_and_dossiers`.
+
+## Setting up
+`git clone --depth 50 -b claude/wave6-ffi-planet-hunt https://github.com/raidwaleed/astro-hunter`
+Python packages used: numpy, scipy, pandas, astropy, matplotlib, reportlab, requests.
