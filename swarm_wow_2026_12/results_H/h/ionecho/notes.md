@@ -1,0 +1,19 @@
+# ionecho notes
+- Start 07:24 UTC. Streamed whole DESI DR1 AGN VAC (agngal_desi.fits, 18.0M rows) -> 7.4M z 0.004-0.45 rows; 317,616 with [OIII] S/N>8 & [OIII]/Hb>3.
+- 102,724 AGN-ionised (HeII/BPT/NeV); 585 have a >0.5 dex more massive DESI neighbour within 80 kpc, 700 km/s (null shift 0.1 deg: 76/52); logM<9.5: 89 vs 18/8.
+- Lead seen: 193.5510+27.6248 z=.0849 HeII/Hb .30 HbEW 122, 9 kpc from host, plus 2nd fibre 38 kpc away 193.5461+27.6316.
+- !! 193.55+27.627 = Coma A = 3C 277.3 (known since 1985, knots K1/K2 and halo) -> blind recovery of a famous one, a control, not a lead.
+- Other pairs to check: 266.4049+29.1399 z.112 (blank sky, 29 kpc), 217.5276+2.3232, 199.8284+1.5243 (HeII at far tip of companion), 271.2632+66.889, 193.947-3.651; compact HeII dwarf 247.9559+38.2250
+- imaging search img.py: g excess (z<.12) / r excess (z .12-.4)
+- LEAD D: 271.26324+66.88897 z=.42421, 22 kpc N of LINER radio galaxy (7C 1805+6653) z=.42391; cloud [OIII] 139 vs nucleus 23 (1e-17), HeII/Hb .24+-.03, EWHb 67
+- LEAD A: 266.40485+29.13989 z=.11172, 29 kpc from bright Sy2 266.40944+29.13950 z=.1112 ([OIII] 9654); cloud [OIII]118, r3 11, HeII/Hb .21+-.07, NeV 2.9s, EWHb 102
+- LEAD C: 199.82841+1.52428 z=.11155: tip of companion disc; HeII/Hb .30+-.02, NeV 13s, sig 36 km/s; companion centre HeII/Hb .22; big edge-on neighbour z=.110659 (NED) - cross-ionised?
+- Own fits to DESI coadds confirm A,C,D line ratios (D cloud HeII 9.7s, [OIII] 131 vs nucleus 26; A cloud HeII 3.9s NeV 3.1s; C tip HeII 14s NeV 12.7s, [OIII]4363 10s). Euclid Q1 VIS: D = merger with tidal plumes; cloud on N plume, bright in VIS, nearly absent in H.
+- Imaging hit k112: 183.7532+5.0142 z=.0786, blue arcs both sides of a red AGN host. k929 181.8513+51.7141 z.0826 blue blob NW. k379 164.8263+4.6858; k553 181.0665+56.0495
+- WISE: D host W1-W2=1.01 W3=9.36 -> hidden luminous AGN, not faded. C neighbour W1-W2 .26, W3 11.54, W4 snr1.7: no luminous AGN now.
+- C HSC gri: companion both ends green ([OIII] falls in HSC r at z .11); lies on minor axis of edge-on neighbour (199.82976+1.52003, SDSS 526-52312-242).
+- C neighbour nucleus SDSS: LINER/weak: [OIII] 95+-4, Hb 3+-3, NII/Ha 1.37, HeII none. C absent from Keel+2019 (1711.09936) 212 pair table, Keel 2012, TELPERION, 2312.01327 (texts read).
+- r-excess (z .125-.38) image sample: ~2300 hosts, top 56 viewed: all stars/artefacts. C companion ALLWISE W1-W2 .26, W3 11.4, W4 undetected. D NVSS 56+-2 mJy.
+- HSC grz map of C: r/(continuum) 1.41 at tip, ~1.5 at the S end, 1.15 centre, 1.01 neighbour -> line gas along whole companion (~27 kpc)
+- Image search independently re-found lead A host (k4, patch near cloud) and Coma A (k2920). Null sample: 1500 non-AGN galaxies running (parN.out).
+- Budget C: if neighbour ionises tip (32 kpc) needs Lbol 7e45-2e46 vs 1e44 now (fade x60-200); if own centre (8 kpc) 5e44-1e45 vs 2e44 (no strong fade needed). A: ample. D: nuLnu(12um) 9e44, hidden AGN, ample. VLASS: C none; D core + lobe NW 43"; A core.

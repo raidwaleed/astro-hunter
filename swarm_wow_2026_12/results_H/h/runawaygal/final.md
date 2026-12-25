@@ -1,0 +1,7 @@
+# runawaygal: hunter's final answer, condensed (unchecked)
+Old compact galaxies with no plausible host nearby ("thrown out" is interpretation only).
+1. WISEA J164851.15+165616.0, 252.2131 +16.9378, DESI 39628193988085827, z .0211 (NED lists z .034084, matches no line). Mr -19.4, g-r .75, logM* 9.7, r_e .49 (PSF-convolved, poor fit chi2 3) / .62 kpc (Tractor). Ha absorption 1.34+-.13 A, Mgb 3.25+-.23, D4000 1.71. Nearest galaxy with redshift 1.47 Mpc, nearest Mr<-20.5 3.95 Mpc. Faint envelope seen (argues against stripping).
+2. 73.2378 -9.9821, DESI 2842284408176640, z .0449, Mr -19.4, r_e .58-.66 kpc, Mgb 4.11+-.17, Ha abs 1.40. Nearest NED galaxy 1.27 Mpc, luminous 2.69 Mpc; coverage thin (3 galaxies/deg2 at z<.06).
+3. 36.9529 +29.8225, DESI 39628473391647085, z .0475, Mr -19.3, r_e .47-.58 kpc (barely resolved), Mgb 4.62+-.40, Ha abs 1.35. Nearest 1.77 Mpc in a z .047 structure; Mr -21.0 galaxy at 0.64 Mpc but dv 2835 km/s.
+Searched: 312,855 DESI + 156,770 SDSS + 42,361 2MRS redshifts; 2194 compact red; 196 isolated, spectra measured: 66 old; 27 without neighbour in 1 Mpc/1000 km/s (2 in CZ15). 54 fast ones on cluster sightlines: not followed up. Controls CZ15: old 35/35, cuts 35/69, false isolation 0/156, hostless recovered 4/18. Null: shuffled z 389-422/1384 isolated vs 73 real; normal-size red 47/1500 isolated (3% vs 5%).
+Prior art: arXiv 2607.21818 (701 compact galaxies, no public list). Failed: VizieR all-catalogue, NED for 2 and 3, HECATE 2 and 3, Kim 2020, Chen 2022 tables; AIMSS, Janz, Grebol-Tomas, Zenodo, GitHub not checked.
