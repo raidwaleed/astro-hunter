@@ -111,7 +111,7 @@ comparison group. The gates may not be called new either; most have precedents (
       runs on all 1,062, and up to 14% of them are not held out; the paper must say so.
 - [ ] Add those 150 to `lock.json`, with the H1 list.
 - [ ] Write the runner and the analysis script, and test them **on the 150 + 128 already-used stars only**.
-- [ ] The author reviews the four limits in section 4. They are proposals, and this is the last chance to change them.
+- [x] The author reviewed the four limits in section 4 and kept them as written (2026-12-25).
 - [ ] Commit, push, and archive on Zenodo or OSF for an independent timestamp. Record the DOI here.
 - [ ] Only then run H1-H4, once.
 
