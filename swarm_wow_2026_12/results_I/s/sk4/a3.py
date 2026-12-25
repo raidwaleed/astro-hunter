@@ -1,7 +1,7 @@
 from w import *
 import time
 d=pd.read_parquet('cmp.parquet');sel=pd.read_parquet('sel.parquet'); R=[]
-for num in sel.number_mp:
+for num in ([int(x) for x in sys.argv[1:]] or sel.number_mp):
     try:
         T,K,al,sun,sep=build(num,d,sel)
         if len(T)<30: continue
