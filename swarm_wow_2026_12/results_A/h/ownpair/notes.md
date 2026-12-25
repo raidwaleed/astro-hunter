@@ -1,0 +1,19 @@
+# ownpair notes (started 2026-12-25)
+- DR4 epoch RVs: EPOCH_PARAMETERS_RVS_SINGLE works. time = obs_time_rv (JD-2455197.5) + obs_time_bary_corr(ns)
+- 276 has new DR4 all_source neighbour G21.3 at 12.3" (too faint: max 0.25% of light) ; 410 has faint all_source entries G21-22.8 at 7-13" (likely spikes; too faint)
+- 410 pair: nss_resolved_pair ResolvedPairLinear, no acceleration, tuwe 1.23/1.36
+- RV fit at transit ephemeris (rv.py): 276 K=5.1+-3.8 (24 visits; 2 outliers at +45 km/s in) 99% Msini<72 MJup; clipped 22 visits K=-0.9+-2.7, <26 MJup. No blind period. 410A K .54+-.51 <5 MJup; 410B 1.31+-.56 <7 MJup (free phase dchi2 9.2)
+- No TESS sectors beyond S103/S104 (tesscut + QLP to S112 none)
+- 276 residual companion search: P 12.988 d dchi2 116 vs 52 flipped (det aperture), only 42 in sml -> CHECK
+- 13 d residual signal at 276 = scattered light at orbit starts (grows with aperture, S103 only). dead
+- 410: Gaia epoch photometry of the only two DR4 neighbours within 30" bright enough (G18.6 at 23.4", G19.2 at 29.7") has 6-7 visits in transit: none dims >4 % (would need ~80 %) -> field-star blend within 30" excluded, except hidden behind/bound to pair
+- 276: no Gaia visit in transit (nearest -0.97 h, +0.81 h)
+- 276 depth by sector own phot 1.15px: chi2 16.6/4 (p .002), 0.8px chi2 ~4/4 -> no solid depth change
+- 276 epoch astrometry: no acceleration (0.019+-0.020, 0.010+-0.015 mas/yr2); bound 0.16-0.3 Msun eclipsing pair excluded at 85-96+% inside 16 au, ~50-90% at 20 au; opens beyond ~0.15"
+- DR4 rotation: 276 segments 5.3-17.8 d, best 1.95 d, 10 mmag, not 3.233; 410A 21.1 d 21 mmag
+- 276 RV outlier-mixture fit: K<12 km/s, Msini<61 MJup at 99% (88 at 99.9%). Earlier "34 visits scatter" limit rested on scatter; 10-14 of 38 visits are noise peaks at +-900 km/s
+- Phase curves at P and P/2: nothing for either star
+- 410 epoch astrometry: acc A (.010+-.015,-.032+-.010) B (-.034+-.027,.043+-.018) mas/yr2 -> hidden 0.16 Msun pair excluded within 20 au of A (97%) / B (92%); B-A relative accel 0.087 vs .58 face-on => pair true separation ~70+ au
+- 276 own-photometry depth by sector: 0.8px chi2 4.1/4, 1.15px 16.6/4 (p .002, S38 2519 vs S102 6506), 1.6px consistent -> soft warning only
+- Novelty 2026-12-25: DR4 lists only vari_rotation_modulation (276, 410A). 410B DR4 list query timed out. arXiv to 12-23: no title match; 2612.26493 tables read, neither star. Zenodo/web: only our own record 25620483 and our own GitHub PRs.
+- VERDICT: neither dies. Both strengthened: 276 hidden bound pair excluded <16 au; 410 field stars within 30" excluded by Gaia in-transit photometry, bound hidden pair excluded <20 au. No companions, no TTV.

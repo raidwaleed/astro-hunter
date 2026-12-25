@@ -1,0 +1,12 @@
+# superflare notes
+- 05:45 UTC scan.py: all 55,701 cached stars, 10-min SAP, running median 1.2 d, 8 sigma peaks, both signs. Null = flipped light curve + time-reversed shapes.
+- TIC 442583304 (Gaia DR4 6011696343043299456, 137 pc, G 12.9, RUWE 5.9, Lupus direction): S65 BTJD 3080.697 flare, 200-s peak +138%, ED 11800+-800 s, main spike then second bump at +1.6 h (+50%) decaying ~15-20 h, wiggles at 1.6/4/6 h. QLP and TARS both show it. TESS-band energy ~2.2e36 erg with Seli Lq 1.92e32. Seli's own list (S1-69, 2-min only) has only its S12 flares.
+- QLP SAP in S99-S104 is badly normalised for faint stars (background high): 10-min "60x" flares are 0.5-0.8x in pixels (TIC 84416038, 430743061, 271946735, 442650314). Use TESScut for any S>=99 amplitude.
+- Pixels: TIC 442583304 S65 flare sits 2.4" from the star in both the spike and the late bump. TIC 243379962 S38: 6.1x, ED 15355 s in pixels, 1.7" off. TIC 218373634 S12: 2.9x, ED ~12-18 ks.
+- TIC 442583304 is a listed Lupus/Sco-Cen young star (Galli 2015, Schmitt 2022), VSX, and in the Wang 2025 2-min flare list (only S12 had 2-min). Next: energies with Gaia distances (en.py), then literature for the S65 flare.
+- Other multi-peak long flares: TIC 87263110 S93, 312532735 S93, 128453434 S38 (~1.3 h wiggles), 276099008 S38.
+- FULL SCAN DONE 55,701 stars, ~300k star-sectors. Clean flare-shaped events: 4449 vs 395 time-reversed shape vs 345 in flipped light curves. ED>3000 s: 115 / 17 / 14(+). Decay>5 h: 92 / 6 / 6. Decay>8 h: 26 / 2 / 1.
+- Energies (en.pkl, TESS band, 10-min SAP): TIC 218373634 S12 2.3e36, 374457616 S65 1.7e36, 442583304 S65 1.6e36 (2.0e36 with a rotation model), 382720578 S39 1.5e36 (already Seli's top cool dwarf, 1.03e36), 243379962 S38 8.7e35.
+- FINAL: amp>50% and >5 h above 10% of peak (S<99): only 442583304 S65, 382720578 S39 (Seli's), 87263110 S93, 312532735 S93. 442583304: excess >10% for 9.7 h, >5% for 12.3 h, ~2% to 17 h; ED 11,800-12,000 s with a P=2.848 d harmonic baseline (10,000-10,600 s with P=2.18 d, poor fit). WTTS M2.5 (Galli 2015), so not an accretor.
+- No significant pulsations: red-noise p = 0.85 (442583304), 0.21 (87263110), 0.70 (312532735), 0.55 (128453434).
+- 374457616 = HO Lup, classical T Tauri: could be accretion burst, dropped. ASAS-SN check impossible (port 9006 blocked; v1 needs a captcha).

@@ -82,12 +82,21 @@ def _save(path, data: bytes):
     os.replace(tmp, path)
 
 
+def _db_down(body: bytes) -> bool:
+    """VizieR answers HTTP 200 with an error page when its database is offline: a failure, not an empty result."""
+    head = body[:6000]
+    return b"#INFO" in head and any(m in head for m in (
+        b"database is not currently reachable", b"No server is available", b"-- no connection"))
+
+
 def get(url, params=None, host="web", tries=5, timeout=60, cache=True, ok404=False) -> bytes | None:
     """GET with queue, retries and disk cache. ok404=True returns None for a 404."""
     key = "GET " + url + repr(sorted((params or {}).items()))
     p = _cached(key, ".bin")
     if cache and os.path.exists(p):
-        return open(p, "rb").read()
+        old = open(p, "rb").read()
+        if not _db_down(old):
+            return old
     err = None
     for k in range(tries):
         try:
@@ -95,6 +104,10 @@ def get(url, params=None, host="web", tries=5, timeout=60, cache=True, ok404=Fal
                 r = requests.get(url, params=params, timeout=timeout, headers=UA)
             if r.status_code == 404 and ok404:
                 return None
+            if r.ok and _db_down(r.content):
+                err = "VizieR database not reachable"
+                time.sleep(min(20, 2 * 2 ** k))
+                continue
             if r.ok:
                 if cache:
                     _save(p, r.content)
@@ -128,6 +141,9 @@ def tap(service, adql, big=False, budget_s=240, cache=True) -> pd.DataFrame:
                 _save(p, raw)
             if service == "gaia" and not big and len(d) >= 2000:
                 print(f"NOTE: {len(d)} rows from a synchronous query, which may be capped: use big=True", file=sys.stderr)
+            if service == "gaia" and len(d) == 50000:
+                print("WARNING: exactly 50000 rows, the anonymous limit: this table is cut short, split the query",
+                      file=sys.stderr)
             return d
         except _BadQuery as e:
             raise ArchiveError(f"{service} rejected the query: {e}") from None

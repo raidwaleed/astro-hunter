@@ -1,0 +1,7 @@
+# statechange notes (2026-12-25)
+- 06:50 plan: use scallop/p1_*.jsonl (per-sector strongest 0.5-16 c/d peak for 55,701 cached stars) -> stars with a strong rotation signal in one sector; stage 2 measures the amplitude at that period in every sector (raw, small, large aperture), finds >10x changes, period jumps, switch-offs. Null = control on neighbours/shuffled + injected contamination tests.
+- SPI: flare times (superflare/fl.pkl) against orbital periods of known/candidate planets.
+- 06:52 s2 done: 6651 strong rotators/pulsators (SNR>15, >0.2%), amplitude at P and P/2 in every sector, 3 apertures. FIRST LESSONS: S>=99 QLP raw flux badly normalised (40-90% amplitudes are fake); sml:sap:lag = .49:1:1.42 = uniform background signal, not the star; TIC 243662765 (7%->0.06%) = bright eclipsing neighbour 5 px away (px.py) REJECTED.
+- 07:00 pixel maps (px.py, px_*.log) CONFIRM on-target amplitude collapses: TIC 92454108 P=.566 d 15.3 -> 0.9 e/s (S10 2019 -> S90 2025), 126702449 P=.3556 4.9 -> 0.6 (S67) -> 4.3 again, 130841705 P=.508 15.5 -> 1.6 (S101), 411428600 P=.374 11.1 -> 1.1 (S100), 383495406 8.2 -> .6. 79273999 = not on target, rejected. Distribution (502 clean fast rotators): median max/min ratio 1.5, 95% 4.4, 99% 8.4.
+- Flare clustering 67 stars >=7 big flares: 2 with fap<.05 vs 3.4 expected -> null.
+- Harmonic switches: 248145126 (fund 2.854 c/d; dominant harmonic 1 S37, 3 S64, 4 S101), 397429877 (1.389; 8th harmonic S90?), 296790810 (2.69; 5,3,2,3,5), 242254058 (1.438; 3 -> 4). To check.

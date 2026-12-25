@@ -1,0 +1,14 @@
+# scallop: working notes
+- 05:05 UTC: single pass over 55,701 cached QLP stars (p1.py), all sectors, SAP flux, harmonic count. Then folds and state-change test (p2).
+- 05:12 UTC BUG FOUND: fast.ana returned None when the top peak was in the lowest bin, and one such sector dropped the whole star (27% of stars, biased against stars with a quiet sector). Fixed (local maxima only, lo=0.5 c/d); affected stars are being redone.
+- 05:19 UTC pass 1 done: 55,701 stars, 0 failures after the fix; 17,749 with a strong 0.5-16 c/d signal; 2,240 with >=3 harmonics -> stage 2. Known CPVs in cache: 6, recovered 4 (missed 193831684 P=1.3d and 57830249 P=1.8d, both weak).
+- 05:35 stage 2 bug 2: one empty phase bin (NaN) dropped 117 stars; fixed, redone (redo.py).
+- sheets s1_*.png: rows are stars with >=3 dips. Good CPV shapes so far, not in Bouma+24: 162701166 435899024 185301642 143706101 59194168 392843486 147828926 405970436 449664562 406040223
+- 111 stars that failed stage 2 were dropped by redo.py and restored by redo2.py (missing = selection minus file).
+- join.py: true period (P/m reduction), Gaia DR4 kinematics, joined.csv
+- 05:36: clear CPVs nearly all v_tan 19-22 km/s = Sco-Cen; 14 in Stauffer+2021 (2011.01839), 3 in Bouma. TIC 405910532 (20% dips, P=1.582) = BLEND of known 405910546 (P=37.99 h). Best odd ones: 328468855 (P=1.870, narrow 6.5% dips come and go), 456152137 (vt 49, 4 stable dips).
+- 05:41: 456152137 REJECTED (EB, dips only on alternate cycles, P=1.158). No old CPV found: all v_tan>38 sharp cases are EBs/blends. LEAD: TIC 328468855 = DR4 5856567140866125440, P~1.87 d, LCC kinematics, T=12.26; dips move/appear between s100 and s101. Now vetting (blend, aperture, background, listed?).
+- 05:50 328468855: SPOC 2-min s100 TPF difference images: dips A(0.30), B(0.42), C(0.73, switches on ~BTJD 4095) and rotation all centred on target (3-6"; nearest similar star 36"). QLP small-aperture oddity = aperture issue. VizieR check FAILED (returned no catalogues at all) -> not a "not found".
+- 06:00 LISTED: Rebull+2022 (2205.13083) Table 5: TIC 328468855 "gold / high / flux dip". Object NOT new. New part = s99-101 (2026) state change: dip A 8.3+-0.4% at BTJD 4097.4, 0.26+-0.12% at 4103.0, regrows to 3.5% by 4123.5; B and C unchanged across the gap. The 4099.2 point sits on a data gap + quality flag: do not rely on it.
+- 06:20 lead 1 null: dip A changed 5.7 pts across s100->s101; 41 other phases max 0.93; 661 visit pairs at dip-free phases max 0.90. Neighbours jump <=0.5% across the 0.0375-d gap at 4099.24. Precedent: TIC 234284556 (2107.05649).
+- lead 2: TIC 404153857 = 1.0" pair of Sco-Cen M dwarfs (DR4 6084789677033482880 G14.39, 6084789677032636544 G14.91); 4.018 h complex signal (6 harmonics) + separate 8.62 h. Pixel-centred. Gaia epoch photometry does NOT confirm the period or say which star. VSX 504 (failed).

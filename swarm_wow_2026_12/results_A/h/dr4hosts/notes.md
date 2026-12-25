@@ -1,0 +1,33 @@
+# dr4hosts notes
+- 9586 gaia_exoplanet_candidates joined; 8242 not photometric origin; 7134 of those in QLP lists (105 sectors), files exo.csv, exo_tic.csv, all.csv
+- 43 TOI rows and 13 CTOI rows already sit on non-photometric Gaia candidates (controls / known combos).
+- Plan A: MC of conjunction times for near edge-on orbits, look for single dips in QLP. Plan B: BLS for inner planets on bright dwarfs.
+- conj2.py: MC conjunction windows (Campbell params order in correlations: Orbital idx 6=omega 9=e 10=P 11=Tp of 12; OrbitalAlternative 13,9,10,11 of 17). t_periastron ref J2017.5 -> BTJD = Tp+936.875 (checked HD 81040).
+- expected number of companion conjunction transits inside TESS data for P>20 d: ~14 (P>100 d: ~6) if companions are what Gaia says
+- run.py (res_*.jsonl): single-dip events + BLS for each star, running 2 procs
+- TIC 382377164 P=2.25 (depth grows small->large aperture = neighbour EB); TIC 74510850 P=3.05 same: rejected
+- TCE cross-match (SPOC 2-min + FFI TCEs from ExoMiner tables): 230 hosts have TCEs, none new and convincing. TIC 460172517 P=1.2647 (centroid 26" off = neighbour); TIC 257048637 (549 d pair) and TIC 307757953 (724 d pair) are flare/detrending artefacts.
+- run.py now on 30-min bins; modes ev (exp>0.0015) and bls (edge-on |i-90|<12, m2_lower<0.03, R<1.4, G<13.2)
+- Papers to beat: 2612.39110 (Gaia-15 B b, transiting BD found this way), 2612.39263 (Mulders TOI x Gaia giants), 2612.39291, 2612.15481, 2612.10883 (inner/outer), 2612.15775 (catalogue)
+- BLS vet v1: 345460453, 186540577, 329342320 deeper in large aperture = neighbours; 349307065, 401789773 variable stars; 237306206 (P=1.084, 0.15-0.25%), 88501240 (P=1.17383, 240 ppm, all apertures equal), 351361327 (P=10.837, 700-900 ppm, sml<lag) still open
+- !! TIC 202152386 (ASOI-01449, G=10.87, ra 4.5879 dec +49.5084): flux falls to ~0 for ~10 h at BTJD ~1767.1 (S17) and ~3593.8 (S84), separation 1826.67 d = 5.00 yr. Suspicious: check neighbours for instrumental cause.
+- TIC 155654558 (ASOI-07644): on-target 2-3% eclipses P~7.87 d, R*=1.19, Gaia outer 14-19 MJup 1839 d. check catalogues
+- 202152386's dips belong to bright neighbour TIC 202152389 (T=7.4, 7" away; CTOI 202152389.01, 2021); second event seen at 2460593.78, 1826.66 d later. Not the Gaia host. Near miss.
+- ev run complete (987 stars): "good" dips on 11 hosts vs 2 on flipped curves. Open: TIC 155654558 (P 7.87 d, 2%, on target), TIC 248988133 (10% 8-h single dip at BTJD 2117.74, Gaia P 209.65 d)
+- BLS on 1243 edge-on Gaia hosts (bvet.py, sel.py): all-test passers 26 real (16 are TOI/CTOI controls: TOI-677, WASP-132, TOI-3693, TOI-1736, TOI-1533, TOI-1416, HD 50554 ...) vs 0 from 310 flipped stars.
+- Non-TOI passers to check: 54141302 (P 1.59095, 1070 ppm, G 11.0), 157750853 (P 1.4488, 0.4-0.5%), 155654558 (P 7.87 EB with secondary), 399078352 (P 10.80, ratio .63), 460172517 (DV offset 26")
+- Neighbour check (Gaia DR3 via VizieR): 248988133 has NO other star within 60" -> its 15% 9.5-h V-shaped dip (BTJD 2117.74, S30) is on ASOI-07191 itself = long-period stellar eclipse, 1.1 sigma from Gaia conjunction (P 209.65 d). LEAD A.
+- 155654558: bound companion 3.3" G=12.38 (same plx, pm); EB P=7.8706 with secondary; RVS of A steady (0.26 km/s over 60 transits) -> EB likely in B. LEAD B.
+- 54141302: bound M dwarf 9.9" G=14.86 RUWE 3.26; dips P=1.59093 with secondary -> EB on companion. LEAD C (weak).
+- 157750853: neighbour 14.6" G 11.39 unrelated; 399078352, 111234793, 372101064, 135939981 = neighbours with secondaries.
+- wide run (1068 more stars, exp<0.0015): good dips 11 hosts vs 0 flipped. New: TIC 120433712 (ASOI-00100, Gaia m2 2-2.8 MJup, P 1031 d): one 3% 4-h dip BTJD 2288.07 (S36), sml .73 of lag - check.
+- 248988133 epoch RVs (24): scatter 6.7 km/s vs 2.2 err; pairs taken 1.7 h apart differ by 15-22 km/s = blended double lines. Next: epoch RVS spectra CCF for two peaks.
+- 120433712: dips repeat every ~2.95 d in all sectors; in S99/S100 they vanish in sml, stay deep in lag -> neighbour EB. REJECTED.
+- 235902467 dip = TOI-4103.01 (P 12.274 d): control. 468754960 = catalogued TESS EB: control.
+- 248988133: ep spectra: SB2 joint fit only dchi2 16 for 5 extra pars (unphysical values); split-vs-phase corr p=.09, Gaia vbroad-vs-phase p=.04 -> INCONCLUSIVE. RVs 24 epochs scatter 6.7 vs err 2.2 km/s, no fit at 209.65 d (chi2 168 vs 172 const).
+- 155654558: eclipses belong to companion B (DR4 5694568464854968320, 3.3"): 65 RVs, blind best P 7.8709 d, K 33 km/s, shuffle p<1/5000. B already in DR4 nss_two_body_orbit + vari_rotation_modulation.
+- 155654558: DR4 SB1 orbit of B (P 7.870639, e .175, w 241.2, K 34.7) predicts eclipse times within 0.06 d (0.5 sig) and secondary phase .446 (obs .44). m2 ~0.38-0.42 Msun for m1 .9-1.1. SETTLED: EB = companion B.
+- 248988133 eclipse fit (S30): tc BTJD 2117.752, T14 ~9.0 h, depth 14.6%; equal pair chi2/n 1.11, 0.8 R star 1.18, dark r=.5 1.29, dark r=.39 2.01. Gaia epoch phot 64 pts: no eclipse caught (faintest 0.9945). Tension: Gaia i 130+-15 vs ~90 needed (2.7 sig).
+- 54141302: companion RVs all flagged invalid; 1 in-eclipse Gaia photometry point; source of dips UNRESOLVED -> near miss.
+- Listing: B of 155654558 already SB1 in Gaia DR3 (I/357, P 7.872) -> only the eclipses may be unlisted. Control: TESS-EB query returns known EB 468754960; VSX returned 0 for that control, so VSX zeros are weak.
+- FAILED checks: claims() timed out x3, NED/IRSA/MAST-s3 proxy errors, arXiv API HTTP 429 (final queries), SIMBAD not done, ASAS-SN not tried.
