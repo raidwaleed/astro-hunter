@@ -1,0 +1,17 @@
+# skeptic3 notes
+A TIC 158406087 (08:1x): TESScut own photometry: spikes at S10,36,63,90,99 AND S111 (6th, not in claim). amp 0.68-0.74% (gaussian height), O-C to Gaia -0.013..-0.046 d; TESS linear P 39.54073(16). Difference-image centroid on star. No background coincidence. Tidally excited oscillation f=1.51733/d = 60.00 f_orb (680 ppm), plus N=31 (235 ppm), N=58 (100 ppm) - not mentioned by the hunter.
+D: RAVEN Zenodo 19661443 vet_table has the star; its own prob_positional = 0.55. No remark in arXiv 2605.19000, 2608.13895, 2603.22597 html text. ExoFOP: no notes/imaging/spectra.
+A, B ALREADY KNOWN: Zenodo 25583146 "New heartbeat stars at the periastron times predicted by Gaia DR4" (v3, 24 Dec 2026), catalogue rows A62 (TIC 158406087: P 39.541058, e 0.8148, tide 8860 ppm p-p, pulsation harmonic 60) and A48 (TIC 139103312 = HD 186200, tide 35751 ppm + eclipse 14168 ppm at phase 0.035, e 0.3416).
+D: my own depth from TESS-SPOC 871+-69 ppm (10.5 sigma vs phase nulls), QLP 920+-71, own TESScut aperture 894/769/731 for r=1.1/1.8/2.6 px; P 3.96945; odd/even 925/798; no secondary.
+C: TESScut own photometry: broad hump at BTJD ~2315 in S37 in all three apertures; no other sector covers a periastron (S64 starts 17 d after). 
+D: centroid injection tests conflict: covariance-weighted (2.6 px) favours A over the G16.9 star (0.07% of G16.9 injections as good), diagonal-weighted (3.5 px) favours G16.9 (1.4% of A injections). C (12.7") and G12.3 (47") excluded by both. No Gaia epoch falls in transit. Space velocity 304 km/s heliocentric / 298 LSR; Lz 154 kpc km/s, v_gal 164. B: 0.85", 307 au, dv 0.52 km/s vs v_esc 2.9: bound. C: 12.73", 4578 au, dv 0.45+-0.03 vs v_esc 0.88: bound-compatible; RV 224.1+-6.2 vs 216.2+-1.3.
+ Size: host A 4.7-5.7 Re (b~0.92-0.96, needs near-grazing); host B 9-10 Re (0.8-0.9 RJ, b 0.72-0.80); background G16.9 star 3.5-4.3 RJ (=EB).
+C survives: pulse pk-pk 2650-2740 ppm at the Gaia time (best offset 0.05-0.20 d), light omega 15-24 deg vs Gaia 27.2; same test 0/45 bright stars on the same CCD, 0/130 off-periastron windows of the same star; predicted 0.15-0.34%.
+E: dips S15, S41, S47 centred 1.8-2.7" from neighbour 1693818007850160896 and 12-15" from the halo star; S76 dip weak, centre not usable. Neighbour is a DR4 vari_eclipsing_binary (P 10.17 d, does not fit TESS).
+D empirical-image centroid: E 2.4-3.1+-1.6, N -1.0..-1.9+-1.7: A 1.3-2.0 sigma off, G16.9 star fits equally; C excluded.
+C = HD 110238; not in the Flanagan 183 (Zenodo 25091874), Canli (P<40 d only) or VSX. Companion at 6.2" in El-Badry 2021; Hipparcos-Gaia acceleration listed (Kervella 2022, snr 14).
+D: wide companion already listed: WDS 05202-5037 = SPM 17 (1980, 13.0") and El-Badry 2021. RAVEN positional probability 0.551 (cut 0.5; lowest 3% of their 2170). Close 0.86" companion only in DR4 nss_multiplicity.
+FAILED: skydex PRs 79, 1216 (also 285 seen as title); quantavane GitHub not opened; SIMBAD; VizieR all-catalogue cone for B and D.
+C prior work: Wittenmyer+2020 (PPPS VIII, arXiv 1911.11954): HD 110238 = "stellar-mass candidate" from 5 large-amplitude RVs, blamed on the 6.2" CPM companion. Binarity known; no pulse claim found.
+D prior work: Boettner+2024 (J/A+A/692/A150, allskytg and lops2tg) classes the star "Halo", [Fe/H] -0.896, in the PLATO LOPS2 special list. "Nobody remarked it is a halo star" is wrong.
+VERDICTS: A already_known; B already_known; C survives (one passage); D weakened; E hunter's refutation confirmed for 3 of 4 dips.

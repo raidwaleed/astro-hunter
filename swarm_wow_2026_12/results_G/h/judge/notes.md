@@ -1,0 +1,4 @@
+# Session's own checks
+- j1.py, giant 120581932685904128: 42 Gaia transits; no orbit chi2 1243; best period 129.70 d chi2 16.0, next 199. LAMOST only: P 129.76+-0.17, K 24.7+-0.7, e 0.13+-0.04, f(M) 0.197.
+- fold.py, TIC 275414495: P 0.2700685, primary 19.3+-0.7 ppt, secondary 6.6; null phases sd 1.1 max 2.2. TIC 138440897: P 0.2608474, primary 9.0+-0.5 ppt, secondary 1.7; null sd 0.9 max 1.4.
+- puls.py, phase.py, TIC 277565268: 5 to 8 of 16 peaks lie on the three combs in sectors 15, 16, 55, 56, 76 (about 2 by chance; sector 75 unusable for this test). Amplitude at 19.4933 c/d over the orbit: S16 0.57 to 2.0, S55 0.55 to 2.27 mmag, two minima; range against 60 random frequencies: S55 1.72 (max 1.27), S83 1.35 (max 1.36), S16 1.43 (max 1.49), so above all of them in S55 and level with the highest in the other two. Other pulsations were not removed first, hence the noise.
