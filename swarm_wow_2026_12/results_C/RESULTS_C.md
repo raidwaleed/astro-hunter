@@ -51,6 +51,9 @@ Gaia DR4 1306197930941817984, RA 253.9124, Dec +25.5620, 36.6 pc, about 1.27-1.2
 | 2MASS J22361477+3940194 | Weakened | Known young star; only the long fade seems undescribed |
 | OGLE-2017-BLG-1216 | Weakened | Dark-lens reading only 0.3 likely; published mass (0.32 solar) also looks wrong |
 | KIC 12103379 | Weakened | Unreported only 0.4 |
+| OGLE-BLG-ELL-020110 | Weakened | Its 1.31-day orbit really is shortening (0.95; -1.44e-5 days per year) and we found no earlier report (0.85). "Speeding up towards a merger" is not needed: steady shrinking plus an ordinary third star fits better |
+| OGLE-BLG-ELL-020666 | Weakened | Same, and the shrinking flattens after 2018 |
+| OGLE-BLG-ECL-268083 | Refuted as speeding up | Its period changed around 2016-18, then stayed constant |
 | K dwarf Gaia DR4 4267889936728497920, 2031 lensing | Weakened | Prediction only 0.65 likely to hold |
 
 ## Claimed by a hunter, not yet judged
@@ -58,7 +61,6 @@ Gaia DR4 1306197930941817984, RA 253.9124, Dec +25.5620, 36.6 pc, about 1.27-1.2
 Treat these as raw claims.
 
 - **Galaxy-centre flares (check running):** WISEA J080949.45-243409.9 (2015), WISEA J222635.27-303939.6 (2019), WISEA J115021.04-334344.9 (2017).
-- **Shrinking binaries (check running):** OGLE-BLG-ELL-020110, OGLE-BLG-ELL-020666, OGLE-BLG-ECL-268083.
 - **Possible missed novae (check running):** Gaia17ckr, Gaia17ajx, Gaia18bxi.
 - **Changing quasars (skeptic running):** SDSS J155532.00+035038.0, SDSS J144841.35+021233.2, WISEA J215556.16+210052.0.
 - **Periodic sources (skeptic running):** M33 star J013459.47+303701.9 (245 days), quasar SDSS J145007.23+315050.6 (about 588 days).
