@@ -23,7 +23,7 @@ after** the fix. No threshold changes.
 |---|---|---|
 | 1,213 planet and 911 false-positive TOI stars, catalog cuts | Yes, all | None left to hold out. Report as in-sample |
 | 150 planets and 128 false positives, light-curve stage | Yes. The 128 are **every** false positive that got that far | Excluded |
-| About 912 planets that pass the catalog cuts but were never sampled for the light-curve stage | No (light curves) | **Held out, H1** |
+| 811 planets that pass the catalog cuts and that no plausible draw sampled for the light-curve stage | No (light curves) | **Held out, H1** |
 | Eclipsing binaries and noise signals in the manifest | Not as labels; some were met in Wave 5 (section 3) | **Held out, H2, H3** |
 | Undecided TOIs (PC) | No | **Prospective set, section 6** |
 | Upside-down test, 3,000 stars | Gates were fixed beforehand | Enlarged, D1 |
@@ -57,7 +57,7 @@ Unit: one star, one signal.
 
 | | Measured | Previous (in-sample) | Claim holds if |
 |---|---|---|---|
-| **H1** Planets kept by the Gaia + light-curve stage | All ~912 unsampled planets | 115/150 = 76.7% | lower limit ≥ 70% |
+| **H1** Planets kept by the Gaia + light-curve stage | All 811 unsampled planets | 115/150 = 76.7% | lower limit ≥ 70% |
 | **H2** Eclipsing binaries that pass catalog, sibling, Gaia and light-curve stages | All 3,058 through the catalog stage, then the first 400 survivors in `run_order` | about 4.4% (TOI false positives) | upper limit ≤ 8% |
 | **H3** Noise signals that pass the same stages | All 11,195, then every catalog survivor | never measured | upper limit ≤ 1% |
 | **H4** Dips on a neighbour called ON-TARGET **without** the `NEIGHBOUR_NOT_EXCLUDED` warning | 40 stars (below) | 1/180 per neighbour, one star | upper limit ≤ 5% |
@@ -69,7 +69,7 @@ at least 0.05. (Changed before the freeze: the first draft used the bootstrap al
 nothing fails.) `run_holdout.py` runs the stages, `analyse_holdout.py` applies these rules, `tests/test_holdout.py`
 tests both.
 
-**Power.** H1 with 912 planets: 99% if the true rate is still 76.7%, 87% at 75%, 17% at 72%. H3: over 99% at a true rate
+**Power.** H1 with 811 planets: 98% if the true rate is still 76.7%, 81% at 75%, 14% at 72%. H3: over 99% at a true rate
 of 0.1%, 75% at 0.5% (computed for 3,000 stars, so conservative).
 
 **H4 stars.** From H1 stars that pass every gate, in an order shuffled with seed 20261225: the first 40 with a Gaia
@@ -110,13 +110,14 @@ comparison group. The gates may not be called new either; most have precedents (
 
 ## 8. Before locking
 
-- [ ] **Recover `lightcurve_stage_benchmark.csv` from the 2026-12-13 run.** It names the 150 planets to exclude from H1 and
-      is not in the repository. Labels have changed since, so the seed no longer redraws the same stars. If it is lost, H1
-      runs on all 1,062, and up to 14% of them are not held out; the paper must say so.
-- [ ] Add those 150 to `lock.json` as `h1_exclude` (or `[]`, with the caveat above). `run_holdout.py` refuses H1 without it.
+- [x] Which planets were used on 2026-12-13? The list was lost; `recover_used_planets.py` repeats the seeded draw. TOI 6105
+      became a confirmed planet only on 2026-12-21. Without it, the draw contains all 8 planets the roadmap names from that
+      benchmark. One star may since have lost its label, so H1 leaves out **251** stars: every one that any draw
+      consistent with those 8 would contain (`used_planets.csv`, `h1_exclude` in `lock.json`).
 - [ ] Find or rebuild the Wave 6 target table (sectors, radius, mass per star) that `false_alarms.py` reads, for D1. It is
       not in the repository either; `searched_stars.csv.gz` lacks those columns.
-- [ ] Write the runner and the analysis script, and test them **on the 150 + 128 already-used stars only**.
+- [ ] Write the runner and the analysis script, and test them **on the already-used stars only** (`used-FP`, `used-planet`). The
+      neighbour step is still untested on real data.
 - [x] The author reviewed the four limits in section 4 and kept them as written (2026-12-25).
 - [ ] Commit, push, and archive on Zenodo or OSF for an independent timestamp. Record the DOI here and in `lock.json`
       (`"frozen": {"archive_doi": ..., "date": ...}`). Until then `run_holdout.py` refuses every held-out star.

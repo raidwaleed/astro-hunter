@@ -73,9 +73,11 @@ def star_periods(which: str, tces: Path, lock: dict) -> dict[int, list[float]]:
     toi = pd.read_csv(tces / "toi.csv")
     disp = toi["TFOPWG Disposition"]
     want = toi[disp == "FP"] if which == "used-FP" else toi[disp.isin(["CP", "KP"])]
+    used = set(lock.get("h1_exclude", ()))
     out: dict[int, list[float]] = {}
     for t, p in zip(want["TIC ID"], want["Period (days)"]):
-        if p > 0 and not (which == "H1" and int(t) in set(lock["h1_exclude"])):
+        # "used-planet" is only the stars left out of H1: every other planet is held out.
+        if p > 0 and (which == "used-FP" or (int(t) in used) == (which == "used-planet")):
             out.setdefault(int(t), []).append(float(p))
     return out
 
@@ -143,6 +145,8 @@ def run_lightcurve(a, lock) -> None:
     from benchmark_lightcurve_stage import judge
 
     go = pd.read_csv(a.out / f"{a.set}_go.csv")
+    if strays := set(go.tic) - set(star_periods(a.set, a.tces, lock)):
+        raise SystemExit(f"{len(strays)} stars in {a.set}_go.csv do not belong to this set: rerun the catalog stage")
     if cap := LIGHTCURVE_CAP.get(a.set):
         go = go.head(cap)
     out = a.out / f"{a.set}_lightcurve.csv"

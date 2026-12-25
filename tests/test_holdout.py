@@ -10,6 +10,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "vetting_holdout"))
 import analyse_holdout as A  # noqa: E402
+import recover_used_planets as U  # noqa: E402
 import run_holdout as R  # noqa: E402
 
 
@@ -58,6 +59,26 @@ class TestLock(unittest.TestCase):
     def test_service_errors_are_not_verdicts(self):
         self.assertTrue(R.is_service_error("lightcurve", "LC_DOWNLOAD_FAILED(3)", ("LC_DOWNLOAD_FAILED",)))
         self.assertFalse(R.is_service_error("lightcurve", "SECONDARY(6)", ("LC_DOWNLOAD_FAILED",)))
+
+
+class TestUsedPlanets(unittest.TestCase):
+    def test_used_and_held_out_planets_never_overlap(self):
+        with TemporaryDirectory() as tmp:
+            pd.DataFrame({"TIC ID": [1, 2, 3, 4], "Period (days)": [1.0, 2.0, 3.0, 4.0],
+                          "TFOPWG Disposition": ["CP", "KP", "CP", "FP"]}).to_csv(Path(tmp) / "toi.csv", index=False)
+            sets = {w: set(R.star_periods(w, Path(tmp), {"h1_exclude": [2]})) for w in ("used-planet", "H1", "used-FP")}
+            self.assertEqual(sets, {"used-planet": {2}, "H1": {1, 3}, "used-FP": {4}})
+            self.assertEqual(R.star_periods("used-planet", Path(tmp), {}), {})
+
+    def test_recovery_covers_a_pool_with_one_star_since_gone(self):
+        pool = np.arange(1000, 2061)
+        truth = U.draw(np.insert(pool, 900, 5))            # star 5 has lost its label since
+        named = set(sorted(truth - {5})[:8])
+        if named <= U.draw(pool):
+            _, union = U.recover(pool, named, later=0)
+            self.assertLessEqual(truth - {5}, union)
+        with self.assertRaises(SystemExit):
+            U.recover(pool, {1}, later=0)
 
 
 class TestStatistics(unittest.TestCase):
