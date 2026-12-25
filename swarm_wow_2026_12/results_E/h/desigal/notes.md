@@ -6,3 +6,4 @@ Cuts: off_agngal.csv (|broad Ha vshift|>1200, SNR>15) 684; nev.csv ([NeV]>0.7[OI
 Known-list warning: GitHub macrogrants/skydex PR #1168 (Dec 2026) claims 5 misclassified DESI DR1 FeLoBAL/BAL quasars at z(DESI)=0.30-1.65. GitHub repo not enabled for this session (403-type refusal); IDs not compared. Only WebSearch used.
 chi2/npix for my two: 11.0 and 9.6 -> chi2 is a clean selector
 Offset/double-peaked broad Ha: 508 spectra fetched; top 14 are normal disk emitters, no lead pursued. Milliquas v8 (control 3C273 OK): neither F (165.2769-8.2745) nor B (164.1309-2.9973) listed.
+07:57 chi2/npix>2.2 QSO-target GALAXY misfits harvest running (chi.csv, ~4000 expected; spectra for >3). Weird: 39628041487384812 (17:11:47 +10:23) forest of emission-like peaks

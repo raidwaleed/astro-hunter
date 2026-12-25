@@ -15,6 +15,16 @@ RA 281.2871, Dec -3.0797. Unconfirmed candidate slow X-ray pulsar, possibly a ma
 - **Chance:** about 3e-8 for this one source over the 17,789 frequencies tried (oversampled about 4 times). It must still be multiplied by the number of sources searched; the hunter's overall estimate is 1e-4.
 - **Weak points:** one observation only. Times are not barycentred. The camera reads out every 3.24 s, so 5.076 s is a formal alias. A distant accreting pulsar fits as well as a magnetar. The hunter found it only as a row in the Chandra Source Catalog. One web search found no 8.97 s source here; AX J1845-0258 (6.97 s) is a different object, about 9 arcmin away. SIMBAD, ATNF and the McGill magnetar list were not checked by me.
 
+#### Follow-up on 2CXO J184508.9-030446
+- **Second analysis:** the owner's main session re-derived the pulse from the same Chandra files with separate code and got the same result (power 54.0; at most 26.3 in 60 scrambled sets). This is a check of the analysis, not a second observation.
+- **Period corrected to the Solar System's centre:** 8.96636 +- 0.00018 s, at MJD 55055.0 (TDB).
+- **Pulse strength:** first-harmonic amplitude 1.12 +- 0.11, or 1.5 after removing background and frame smearing. The limit for any pulse shape is 2, so the pulse must be narrow and nearly 100% deep.
+- **The 5.076 s alias:** it would need an amplitude of 2.7, above that limit by about 2.5 sigma. Disfavoured, not excluded.
+- **Pile-up:** negligible (0.009 photons per frame).
+- **Infrared:** several faint UKIDSS stars lie within the X-ray position error (0.95 x 0.81 arcsec, 95%) or close to it, the nearest with K = 16.4, and one faint GLIMPSE source lies 1.2 arcsec away ([3.6] = 14.2). Nothing within 5 arcsec is brighter than K = 15.3, and there is no 2MASS source. For comparison, a B0 star at 10 kpc behind 2 magnitudes of K-band dust would have K of about 13.7. A massive companion is therefore disfavoured unless it is farther or more reddened.
+- **Pulsar list:** the full ATNF catalogue (4,503 pulsars) has nothing near 8.97 s within 25 arcmin. Its J1844-03 (6.97 s) is AX J1845-0258, already ruled out as the same object.
+- **Why the CATS@BAR survey missed it:** not explained. That survey searched sources with more than 50 photons, and this one has about 80. The hunter's guess is that the peak fell just under their detection threshold.
+
 ### NVSS J145824-373010: the large radio fade holds in the images
 RA 224.6014, Dec -37.5030, at the centre of a small galaxy at redshift 0.0245 (redshift from the hunter, not rechecked). Unconfirmed candidate for a slowly fading explosion or jet, such as a star torn apart by a black hole.
 
