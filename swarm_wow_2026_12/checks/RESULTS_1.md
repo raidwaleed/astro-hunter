@@ -1,8 +1,17 @@
-# Results of check list 1 (PARTIAL, 08:02 UTC)
+# Results of check list 1 (FULL, except the lead 3 data check)
 
 Everything here is an **unconfirmed candidate**. Every lead was given two checkers working apart: D (new analysis of the raw data)
 and P (search for earlier reports). Full reports are in `reports_1/`; my own second look is in `reports_1/coordinator/`.
-Still running: lead 10 (D), lead 12 (D and P). Not done: lead 3 (D).
+23 of the 24 checks finished. Not done: lead 3 (D).
+
+## Short version
+
+| Lead | Result |
+|---|---|
+| 2, 6, 9, 11, 12b | Survive both checkers, no one found naming them |
+| 1, 4, 5, 7, 8 | Signal real, but partly or already listed in public |
+| 10, 12a | Weakened: an ordinary explanation fits as well or better |
+| 3 | No earlier report found; data check not done |
 
 ## Survived both checkers
 
@@ -15,6 +24,12 @@ eclipsing pair is not ruled out. No earlier report found, but the Planet Hunters
 one such star should be. Two stars together explain that, with a total of about 1.8 solar masses (1.6 to 1.7 for J1142). DESI spectra
 support the first two; J1142 has none. The conflicting numbers have been in public tables since 2019, but no one was found who names these stars as pairs.
 No orbit has been seen, so nothing can be said about a future merger. Real: 0.6 to 0.88 (the checkers differ). Unreported: about 0.75 to 0.9.
+
+**Lead 12b, J2205+6156: a good candidate for a helium-transfer binary.** This faint star brightened for months in 2014-15 (Gaia, and now also the NEOWISE
+infrared survey) and again in 2025 (ZTF, at least 198 days). Its rough Gaia spectrum and an earlier colour survey show no sign of hydrogen, like the known helium
+systems and unlike ordinary ones. It gets redder when bright, so "blue outbursts" was wrong. No short period was found. It is already listed as an
+erupting binary, but no one was found calling it a helium system. Outbursts real: 0.99. Helium system: 0.5 to 0.75. That idea unreported: 0.7 to 0.88.
+One ordinary spectrum would settle it.
 
 **Lead 11, Luhman 16 A: a close pass in front of a faint star in June 2036.** Both checkers get the same date. The distance is less certain than the hunter
 said: about 70 mas, with 20 to 130 mas possible depending on which published orbit is right. The expected shift of the star is 1 to 4 mas, and the glare
@@ -46,14 +61,28 @@ since October 2025, and Gaia DR4 gives a lower mass limit of 81 Jupiter masses. 
 three masses. The star 2179436456644102912 was named for exactly this idea in a public GitHub log on 23 December, and two tiny stars could explain it.
 For 4906032943405291776 and 6805951244786192768 a pair of brown dwarfs is a fair but unproven reading; no one was found naming them.
 
-## Only one check finished
+## Weakened or probably something ordinary
 
-**Lead 3, TIC 324851034: one 11 hour dip in April 2026.** No earlier report found (about 0.88 unreported), but several places could not be read. The
-data check **was not done here**: that checker is stopped at an approval prompt. The main hunt session reports that its own skeptic passed
-the dip, while also finding that dilution by another star of up to five times fits equally well.
+**Lead 10, two giants with hidden companions.** Both really have an unseen companion, but an ordinary close pair of dwarf stars explains them as well as
+a neutron star does. For 5229246244802032512 (about 1.55 solar masses, 23 to 42 years) TESS shows eclipses every 0.848 days, or possibly 1.696, which strongly favours
+the ordinary pair; I confirmed the eclipses in two sectors. For 5267765603155457408 (about 2.0 solar masses) the period could be anything from 25 to over 100 years, and the star has been listed as
+a binary since 2019, though not as a dark-companion candidate. Single compact object: about 0.05 for the first, about 0.2 to 0.25 for the second.
 
-**Lead 10, two giants with hidden companions.** The first, 5229246244802032512, is probably refuted as a dark companion: TESS shows eclipses every 0.848 days (or 1.696), which points to
-an ordinary close pair of stars. I confirmed the eclipses in two sectors. The second, 5267765603155457408, has been listed as a binary since 2019 but
-not as a dark-companion candidate. Data check still running.
+**Lead 12a, ASASSN-20hy: real 23.09 minute signal, probably not a helium binary.** The signal is solid (0 of 25 scrambled copies come close), and the
+right alias is now clear. But the rough spectrum hints at hydrogen (2.9 sigma) and the outbursts are too short and rare. A spinning magnetic white dwarf in an
+ordinary binary fits better (about 0.75, against 0.10 for a helium system). No earlier report of the period was found.
 
-**Lead 12, two possible helium-transfer binaries.** Both checks still running.
+## Data check not done
+
+**Lead 3, TIC 324851034: one 11 hour dip in April 2026.** No earlier report found (about 0.88 unreported), but the Planet Hunters forum and several large lists were
+not read. **The data check was not done here**: that checker stopped at an approval prompt at about 07:03 UTC and was left there for the owner. The main hunt session
+says its own skeptic passed the dip, but also found that dilution by another star of up to five times fits equally well; I have not seen or checked that work.
+The dip time may need a correction of some minutes, because a known fault in the QLP light curves covers this sector.
+
+## Limits of these checks
+
+- "No earlier report found" means not found in what could be opened. SIMBAD was offline; TNS, the Planet Hunters forum, parts of GitHub and some very large
+  tables were mostly not readable. Each report lists its own gaps.
+- The probabilities are the checkers' judgement, not calculations.
+- This repository is public, so these leads and the hunters' notes can already be read by anyone.
+- My own second look covers leads 1, 2, 6, 9 and the first star of lead 10. Lead 11 rests on the two checkers' separate calculations, and lead 12b on the data checker.
