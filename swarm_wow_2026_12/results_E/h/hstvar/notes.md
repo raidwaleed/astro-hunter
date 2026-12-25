@@ -8,3 +8,6 @@
 - Cut B false positives: ACS two-dither column cosmic rays/hot columns (2004 j8ph*, 2002 j8d6*), bleed trails, PM stars.
 - LEAD B1: 170.04795 +12.96546 (M66 field) 2014-02-08 real PSF in 5 WFC3 filters 24.98/23.42/22.52/22.45/22.17 (275,336,438,555,814 AB); absent 2013-11-28 (>27.0 F555W) and 2009, 2019. On edge of a background spiral: nova in M66 or SN in background galaxy.
 - NGC3621 169.56786-32.78397 = PM star (1.7" in 21 yr). M74 2021 = cosmic rays. GOODS 2002-03 hits = published GOODS SNe. M85 OT2006, SN2018ivc, SN2009hd, AT2019krl, SN2020jfo etc recovered (controls).
+- LEAD: NGC1566 64.97540-54.93221 2017-08-02 F555W 23.76 F814W 23.82, PSF, absent 2013 and 2024/25: nova-like M~-7.5.
+- LEAD: UGC4879 dwarf star 139.00372+52.84327: F814W 21.20 F606W 22.24 (2010-02-21) -> F814W 23.3-23.6, F475W 27.6 (2019-01): faded, very red: RCB/DYPer or dusty Mira.
+- NGC300 13.61177-37.73786: luminous LPV 22.86->20.75; NGC2403 114.30926+65.63273 2005 21.33->23.85.

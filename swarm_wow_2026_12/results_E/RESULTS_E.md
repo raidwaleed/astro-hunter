@@ -1,6 +1,6 @@
-# Hunt group E: interim (07:50 UTC, 25 December 2026)
+# Hunt group E: interim result (08:10 UTC, 25 December 2026)
 
-Still running. Every object is an **unconfirmed candidate**.
+Extra batch asked for by the owner. Fifteen of 18 hunters and 2 of 6 skeptics have finished. Every object below is an **unconfirmed candidate**.
 
 ## Rechecks by this session (own code, raw archive data, 25 December 2026)
 
@@ -45,3 +45,28 @@ RA 224.6014, Dec -37.5030, at the centre of a small galaxy at redshift 0.0245 (r
 - **Not a flux-scale error:** the two neighbours in the same images barely change (7.0 to 6.0 and 4.7 to 3.5 mJy). None of the other sources drops like this.
 - **Not an artefact:** it is compact at the galaxy position in NVSS, and a different telescope (SUMSS) sees it too, 8 arcsec south, within SUMSS's 45 x 74 arcsec beam.
 - **Weak points:** the modern residual is only about 5 sigma. I did not extract the observing dates, so the order of NVSS and SUMSS is not settled. A flaring ordinary black hole at the galaxy's centre could also do this. One web search found no report of this source, but similar faders are published (FIRST J141918.9+394036, FIRST J153350.8+272729). NED and SIMBAD did not answer, so earlier claims are not ruled out.
+
+## Leads that skeptics have tested
+"Real" is the skeptic's own estimate that the claim, as worded, is right.
+
+| Lead | Verdict | Real | In short |
+|---|---|---|---|
+| 2CXO J184508.9-030446 | survives | 0.93 | The 8.97 s pulse, reproduced a third time |
+| IGR J19149+1036 | survives | 0.98 | Known X-ray binary; a spin period of 64.64 s that two catalogues leave blank |
+| XMMU J195613.5+284155 | survives | 0.99 | 383 s pulse, probably a magnetic white dwarf. The team that took the data probably has it |
+| 5XMM J152304.6-443741 | survives | 0.80 | X-ray flash of August 2022 with no visible counterpart |
+| 4FGL J2347.9-5106 | survives | 0.88 | One gamma-ray source that is really two black-hole jets |
+| 4FGL J0059.4-5654 | weakened | 0.65 | Two sources likely, but their history is overstated |
+| 5XMM J150343.9-025205 | weakened | 0.30 | The X-rays do vary; that they repeat every 4.9 hours is not shown |
+| 4FGL J1419.5+2527 | weakened | 0.30 | The proposed quasar lies outside the error circle |
+| PSR J1951+4724 | already known | 0.55 | Singled out for the same reason in arXiv 2501.12143 |
+
+## Leads not yet tested by a skeptic
+- **Fading radio source** NVSS J145824-373010 (rechecked by this session, above). Radio sources that switched on: RX J0136.9-3510 and WISEA J091635.69-385820.6.
+- **RACS-LOW2 J094131.0-393356:** possible first precise position of the pulsar J0941-39.
+- **Heavy unseen companions:** J083340.66+001733.4 (18.6 hours) and J223003.91+301323.1 (9.8 hours).
+- **Odd quasars and galaxies:** DESI J257.9451+10.3956, J165.2768-08.2744 and J164.1308-02.9973; NEXUS NX10347 and NX8409.
+- **Possible repeating fast radio bursts:** FRB 20200814C + 20210829A, 20200919A + 20210111A, 20211116C + 20211129A.
+- **Planets with doubtful published values:** CoRoT-28 b, and K2-239 b, c and d.
+
+No lead: `ulx`, `gwcounter`, `ttvodd`. Still running: `hstvar`, `keplersingle`, `snrlost`.

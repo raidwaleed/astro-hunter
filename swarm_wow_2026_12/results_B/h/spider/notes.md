@@ -9,3 +9,4 @@
 - KNOWN PULSAR in 4FGL J1213.9-4416: TRAPUM table PSR J1213-4415, P=2.22 ms, DM 60.5, binary, found 2024-12-16 (UHF). Gaia star dec -44:15:25 matches name. Lead is now "optical companion + 5.815 h orbit of PSR J1213-4415", not in SpiderCat.
 - SCOOPED: github macrogrants/skydex PR 1811 + 3336 (24 Dec 2026) already claim the J1213-4415 companion at 5.8154 h with TESS+Swift. p_unreported ~0; keep as known/positive control.
 - NEW ANGLE: TRAPUM table (trapum.org/discoveries) lists unpublished binary MSPs in Fermi sources; match DR4 periodic variables to name boxes. First hit to check: PSR J0749-4421 (13.9 ms, binary) <-> DR4 5532139531921567360 G19.95 P=0.1588 d power .82 (4FGL J0749.8-4420).
+- J1215.5-5457/6076202559948311040 and J0641.4+3349/938737498511006592: RP amplitude > BP: hot WD/sdB + cool companion reflection, not spiders

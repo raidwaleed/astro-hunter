@@ -11,3 +11,4 @@ Offset/double-peaked broad Ha: 508 spectra fetched; top 14 are normal disk emitt
 LEAD B: 39627588729048779 overlapping-trough FeLoBAL z~2.50. LEAD C: 39627715002764037 LoBAL z~3.94.
 Eyeballed 107 of chi2/npix>3.5 set: a few bad-flux artefacts, WD+M, SNe-less; mostly ordinary BAL/narrow-absorber QSOs.
 08:15 A resembles SDSS J1535+0903 class (Wang+2016, 4 objects: J1005+4934 J2125+0044 J1632+3405). Crude line-list z test inconclusive (null p=0.125). Next: template xcorr with J1535 spectrum
+FINAL: A reproduced on 2 tiles/fibres/spectrographs (r=0.983), B on 2 tiles (r=0.846), C single exposure only. A z~2.04 weak (null p=0.078; crude other list p=0.125). chi2 harvest covered 12 of 20 random_id slices (2522 objs), ~165 looked at from it. VizieR lists (Milliquas v8, CatNorth, Ye24, Gaia qsocand) empty for B,C; A only a row in Gaia DR3 qso candidates. skydex PR#1168 overlap unchecked.

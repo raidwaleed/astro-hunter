@@ -1,6 +1,6 @@
-# Hunt group B: interim result (07:35 UTC, 25 December 2026)
+# Hunt group B: interim result (08:10 UTC, 25 December 2026)
 
-Fifteen of 18 hunters have finished, and 2 of 6 skeptics. Every object below is an **unconfirmed candidate**. The final ranking replaces this file when the run ends.
+Sixteen of 18 hunters and 4 of 6 skeptics have finished. Every object below is an **unconfirmed candidate**. The final ranking replaces this file when the run ends.
 
 ## Rechecks by this session (own code, raw archive data, 25 December 2026)
 
@@ -20,20 +20,26 @@ Gaia DR4 465093354131112960, RA 37.53152, Dec +59.84649. The object is a **known
 - So the failure here says something: the hydrogen lines look weaker than in ordinary hot stars of this kind. The star may not be the normal 5-solar-mass star the distance check assumed. This is a hint from two control stars, not a measurement. Whether the star is unbound still rests on the parallax alone.
 
 ## Leads that skeptics have tested
-| Lead | Verdict | In short |
-|---|---|---|
-| Wolf 489 (white dwarf, 8 pc) | survives | Moving away at about 125-160 km/s. The skeptic found the line shift was already noticed in 2021 and that DR4 lists the velocity, so only partly new |
-| WDJ092345.74-302148.46 (white dwarf, 47 pc) | survives | Its motion bends at 7.5 sigma. The cause is unknown; a giant planet or brown dwarf is one option |
-| Gaia DR4 4906032943405291776 (red dwarf, 69 pc) | survives | Dark companion of 0.126 +- 0.004 solar masses, probably two bodies; brown dwarfs are only one option |
-| Gaia DR4 5380578244942648704 (fast blue star) | weakened | Astrometry reproduced. The chance that it is unbound falls to 0.29-0.68 at the least favourable velocity |
-| HD 222029 | weakened | Orbits real, but two faint ordinary stars explain the companion. A public GitHub list already flags it as dark |
-| Gaia DR4 6805951244786192768 | weakened | Looks like an ordinary very-low-mass triple as easily as a brown dwarf pair |
-| Gaia DR4 2179436456644102912 | already known | Named in a public GitHub log |
+"Real" is the skeptic's own estimate that the claim, as worded, is right.
+
+| Lead | Verdict | Real | In short |
+|---|---|---|---|
+| Wolf 489 (white dwarf, 8 pc) | survives | 0.98 | Moving away at about 125-160 km/s. The line shift was noticed in 2021 and DR4 lists the velocity, so only partly new |
+| Gaia DR4 4906032943405291776 (red dwarf, 69 pc) | survives | 0.85 | Dark companion of 0.126 +- 0.004 solar masses, probably two bodies; brown dwarfs are only one option |
+| WDJ092345.74-302148.46 (white dwarf, 47 pc) | survives | 0.75 | Its motion bends at 7.5 sigma. The cause is unknown; a giant planet or brown dwarf is one option |
+| Wide companion of HIP 65426 (AllWISE J132457.94-513238.2) | survives | 0.35 | It moves with the star at the same distance. That it is bound, young or of planetary mass is not shown |
+| Gaia DR4 6805951244786192768 | weakened | 0.80 | Looks like an ordinary very-low-mass triple as easily as a brown dwarf pair |
+| Gaia DR4 5380578244942648704 (fast blue star) | weakened | 0.55 | Astrometry reproduced; the chance that it is unbound falls to 0.29-0.68 at the least favourable velocity |
+| HD 222029 | weakened | 0.33 | Orbits real, but two faint ordinary stars explain the companion. A public GitHub list already flags it as dark |
+| TYC 9224-2531-1 | weakened | 0.08 | Orbit solid; nothing favours a neutron star over a close pair of dwarfs |
+| Gaia DR4 5267765603155457408 | weakened | 0.05 | Same as above |
+| HD 253662 | already known | 0.80 | The planet candidate and the L-type companion are both published; only putting them together might be new |
+| Gaia DR4 2179436456644102912 | already known | 0.87 | Named in a public GitHub log |
 
 ## Leads not yet tested by a skeptic
-- SDSS J1700+4224, J1608+0745 and J1142+2201: possible pairs of heavy white dwarfs; the first two would total about 1.8 solar masses.
-- Gaia DR4 6000516440103015168 (eRASS J152318.8-441941): red giant with a 5.72-day companion and strong X-rays.
-- Wide companion of HIP 65426 (AllWISE J132457.94-513238.2), and HD 253662 with its known L-type companion.
-- Gaia DR4 5267765603155457408 and TYC 9224-2531-1: weak neutron star candidates.
+- **J0230+5950 in Stock 2** (rechecked by this session, above).
+- **Very stretched orbits:** TYC 2651-253-1, a giant whose unseen companion of about 0.75 solar masses passes within about two radii of it every 4.3 years; TYC 6320-363-1; TYC 3110-1502-1.
+- **White dwarfs:** SDSS J1700+4224, J1608+0745 and J1142+2201, possible pairs of heavy white dwarfs; the first two would total about 1.8 solar masses.
+- **Gaia DR4 6000516440103015168** (eRASS J152318.8-441941): red giant with a 5.72-day companion and strong X-rays.
 
-No lead: `nsastro`, `bhrv`, `d6`, `ejected`, `flyby`. Still running: `chem`, `extremeorbit`, `spider`.
+No lead: `nsastro`, `bhrv`, `d6`, `ejected`, `flyby`. Still running: `chem`, `spider`.

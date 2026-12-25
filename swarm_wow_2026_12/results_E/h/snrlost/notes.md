@@ -1,2 +1,3 @@
 snrlost notes: plan A) CCO search = eRASS1 pt sources near SNR centres w/o OIR counterpart; B) shell matched filter on eRASS1 HiPS (via CDS hips2fits; MPE host unreachable directly)+RACS
 first tile set was centred wrongly (hips2fits takes ICRS centre) - refetched
+CCO search: 740 SNR/cand (l>175), 46 colour-selected eRASS1 pts vs null 35.7 (30-43); recovers Vela Jr CCO, RCW103. No-bright-counterpart ones: G182.4 src= AGN(W1-W2=.8,hard 4XMM), G315.1 src= blue star G19.5 pm14 (CV?), G288.8 = G20.7 likely AGN, G283.9 src = 4XMM J101732.9-582502 = GDS_J1017329-582502 variable r15->19 (CV-like). No CCO.
