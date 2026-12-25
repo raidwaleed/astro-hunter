@@ -114,10 +114,12 @@ comparison group. The gates may not be called new either; most have precedents (
       became a confirmed planet only on 2026-12-21. Without it, the draw contains all 8 planets the roadmap names from that
       benchmark. One star may since have lost its label, so H1 leaves out **251** stars: every one that any draw
       consistent with those 8 would contain (`used_planets.csv`, `h1_exclude` in `lock.json`).
-- [ ] Find or rebuild the Wave 6 target table (sectors, radius, mass per star) that `false_alarms.py` reads, for D1. It is
-      not in the repository either; `searched_stars.csv.gz` lacks those columns.
-- [ ] Write the runner and the analysis script, and test them **on the already-used stars only** (`used-FP`, `used-planet`). The
-      neighbour step is still untested on real data.
+- [x] Wave 6 star table for D1, lost with its pickle: rebuilt by `build_wave6_table.py` for 55,538 of the 55,539 searched stars.
+      Radii agree with the published planet sizes to 0.35% on all 16,580 stars where that can be checked, and all 15
+      published upside-down passes come out again. `d1_stars.csv.gz` is the sample of 15,000.
+- [x] Runner and analysis script, tested **on already-used stars only** (`used-FP`, `used-planet`). False positives: 41 of 129
+      pass, against 40 of 128 published (the extra star also has a planet label). Recovered 150 planets: 114 pass, against
+      115. Neighbour step: 3 stars, 8 trials each; too few to say anything about H4.
 - [x] The author reviewed the four limits in section 4 and kept them as written (2026-12-25).
 - [ ] Commit, push, and archive on Zenodo or OSF for an independent timestamp. Record the DOI here and in `lock.json`
       (`"frozen": {"archive_doi": ..., "date": ...}`). Until then `run_holdout.py` refuses every held-out star.

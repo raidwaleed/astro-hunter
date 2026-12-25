@@ -73,6 +73,8 @@ def neighbour_leak(per_star: pd.DataFrame) -> dict:
     The larger of a bootstrap over stars and an exact limit at the effective number of independent trials.  The
     bootstrap alone gives zero when nothing fails.
     """
+    if (per_star.n == 0).any():
+        raise SystemExit(f"no neighbour trials for {per_star[per_star.n == 0].to_dict('records')}: not a result")
     k, n = per_star.k.to_numpy(float), per_star.n.to_numpy(float)
     rate = k.sum() / n.sum()
     rng = np.random.default_rng(SEED)

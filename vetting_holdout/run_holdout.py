@@ -4,9 +4,10 @@
     python vetting_holdout/run_holdout.py catalog    --set EB --tces DIR --out DIR
     python vetting_holdout/run_holdout.py lightcurve --set EB --tces DIR --out DIR     # run again to retry service errors
     python vetting_holdout/run_holdout.py neighbours --set H1 --tces DIR --out DIR
+    python vetting_holdout/run_holdout.py upside-down --set D1 --tces DIR --out DIR    # about 4 h on 4 cores
 
 Sets: ``used-FP`` and ``used-planet`` (TOIs the gates were tuned on, for testing this script), ``H1``, ``EB``,
-``NTP`` and ``PC``.  The last four stop unless lock.json says the plan is frozen.  Code, inputs and manifest are
+``NTP``, ``PC`` and ``D1``.  The last five stop unless lock.json says the plan is frozen.  Code, inputs and manifest are
 checked against the hashes in lock.json before every run.
 """
 from __future__ import annotations
@@ -18,7 +19,8 @@ import os
 import re
 import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import time
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
@@ -32,7 +34,7 @@ from discovery_pipeline.common import eb_guards, tce_cuts  # noqa: E402
 
 SEED = 20261225
 USED = ("used-FP", "used-planet")
-HELD_OUT = ("H1", "EB", "NTP", "PC")
+HELD_OUT = ("H1", "EB", "NTP", "PC", "D1")
 LIGHTCURVE_CAP = {"EB": 400}
 FACTORS = {"EB": (1.0, 0.5, 2.0)}          # SPOC period / catalogue period
 OVERRIDES = ("TPF_USE_FFI", "MAST_STATIC_FALLBACK", "EXOFOP_TOI_CSV", "EXOFOP_CTOI_CSV")
@@ -49,6 +51,8 @@ def check_lock(lock: dict, which: str, tces: Path | None, repo: Path = REPO, her
     bad = [f for f, h in lock["code_sha256"].items() if not (repo / f).exists() or sha(repo / f) != h]
     if sha(here / "holdout_manifest.csv") != lock["manifest_sha256"]:
         bad.append("holdout_manifest.csv")
+    if "d1_stars_sha256" in lock and sha(here / "d1_stars.csv.gz") != lock["d1_stars_sha256"]:
+        bad.append("d1_stars.csv.gz")
     if tces is not None:
         names = [n for n in lock["input_sha256"] if n.endswith("_dvr-tcestats.csv") or n == "toi.csv"]
         bad += [n for n in names if not (tces / n).exists() or sha(tces / n) != lock["input_sha256"][n]]
@@ -175,6 +179,14 @@ def run_lightcurve(a, lock) -> None:
     print(res.stage.value_counts().to_string())
 
 
+def usable_neighbours(inj, gaia: pd.DataFrame, ra: float, dec: float, gmag: float, depth_ppm: float) -> pd.DataFrame:
+    """The neighbours pixel_injection_test.py will use: positions moved to the TESS epoch first, as its main() does."""
+    now, label = eb_guards.gaia_at_epoch(gaia, ra, dec, inj.TESS_MID_YEAR)
+    if label is None:
+        return inj.neighbours_to_try(gaia, ra, dec, gmag, depth_ppm, 42.0, 2)
+    return inj.neighbours_to_try(now, float(now.loc[label, "ra"]), float(now.loc[label, "dec"]), gmag, depth_ppm, 42.0, 2)
+
+
 def run_neighbours(a, lock) -> None:
     import multisector_tce_rescue as m
     import pixel_injection_test as inj
@@ -185,15 +197,19 @@ def run_neighbours(a, lock) -> None:
     folder.mkdir(exist_ok=True)
     sess, chosen, band_n = m.requests.Session(), [], {}
     for r in lc.itertuples():
-        if len(chosen) == N_NEIGHBOUR_STARS:
+        if len(chosen) == a.stars:
             break
         band = int(np.searchsorted([500, 2000], r.pdc_depth_ppm, side="right"))
         if band_n.get(band, 0) == PER_BAND:
             continue
-        gaia = m.query_gaia_dr3(sess, r.ra, r.dec)
+        for wait in (0, 20, 60, 120):                    # an outage must not skip a star, nor end the run at once
+            time.sleep(wait)
+            gaia = m.query_gaia_dr3(sess, r.ra, r.dec)
+            if not gaia[5].empty:
+                break
         if gaia[5].empty:
             raise SystemExit(f"Gaia did not answer for TIC {r.tic}: stopped, so that no star is skipped in silence")
-        if inj.neighbours_to_try(gaia[5], r.ra, r.dec, gaia[2], r.pdc_depth_ppm, 42.0, 2).empty:
+        if usable_neighbours(inj, gaia[5], r.ra, r.dec, gaia[2], r.pdc_depth_ppm).empty:
             continue
         chosen.append(r)
         band_n[band] = band_n.get(band, 0) + 1
@@ -204,7 +220,7 @@ def run_neighbours(a, lock) -> None:
         if csv.exists():
             return r.tic, 0
         cmd = [sys.executable, str(REPO / "tools/pixel_injection_test.py"), str(r.tic), str(r.period_d), str(r.epoch_btjd),
-               str(r.duration_hr), str(r.pdc_depth_ppm), "--ffi", "--trials", str(TRIALS), "--out", str(csv)]
+               str(r.duration_hr), str(r.pdc_depth_ppm), "--ffi", "--trials", str(a.trials), "--out", str(csv)]
         return r.tic, subprocess.run(cmd, stdout=subprocess.DEVNULL).returncode
 
     with ThreadPoolExecutor(min(a.workers, 3)) as ex:
@@ -212,18 +228,58 @@ def run_neighbours(a, lock) -> None:
     print("not finished, run again:", failed)
 
 
+def upside_down(stars: pd.DataFrame, out: Path, cache: Path, workers: int) -> pd.DataFrame:
+    """D1: Wave 6's own search and gates on flipped and shifted light curves.  Finished jobs are not run again."""
+    sys.path.insert(0, str(REPO / "swarm_tess_planets/wave6_hunt_2026_12"))
+    import false_alarms
+    import gates
+
+    cache.mkdir(parents=True, exist_ok=True)
+    old = [json.loads(line) for line in out.read_text().splitlines()] if out.exists() else []
+    done = {(o["tic"], o["kind"]) for o in old if o["status"] != "ERROR"}
+    jobs = [(int(r.tic), list(r.sec), r.rad, r.mass, str(cache), 5000 + i, k)
+            for i, r in enumerate(stars.itertuples()) for k in ("flip", "shift") if (int(r.tic), k) not in done]
+    print(f"{len(stars)} stars, {len(done)} jobs done, {len(jobs)} to run", flush=True)
+    with ProcessPoolExecutor(workers) as ex, open(out, "a") as f:
+        for n, o in enumerate(ex.map(false_alarms.one, jobs, chunksize=4), 1):
+            f.write(json.dumps(o) + "\n")
+            if n % 500 == 0:
+                f.flush()
+                print(f"  {n}/{len(jobs)}", flush=True)
+    d = pd.DataFrame([json.loads(line) for line in out.read_text().splitlines()]).drop_duplicates(["tic", "kind"], keep="last")
+    good = gates.apply(d[d.status == "OK"])
+    good["passed"] = good.fail.str.len() == 0
+    good["passed_under_10d"] = good.passed & (good.p < 10)
+    print(d.groupby("kind").status.value_counts().to_string())
+    print(good.groupby("kind")[["passed", "passed_under_10d"]].agg(["sum", "count"]).to_string())
+    return good
+
+
+def run_upside_down(a, lock) -> None:
+    stars = pd.read_csv(HERE / "d1_stars.csv.gz")
+    stars["sec"] = stars.sec.map(lambda v: [int(x) for x in v.split()])
+    upside_down(stars, a.out / "D1.jsonl", a.out / "qlp_cache", a.workers).to_csv(a.out / "D1_results.csv", index=False)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("stage", choices=["catalog", "lightcurve", "neighbours"])
+    ap.add_argument("stage", choices=["catalog", "lightcurve", "neighbours", "upside-down"])
     ap.add_argument("--set", required=True, choices=USED + HELD_OUT)
     ap.add_argument("--tces", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--stars", type=int, default=N_NEIGHBOUR_STARS, help="neighbours stage, used stars only")
+    ap.add_argument("--trials", type=int, default=TRIALS, help="neighbours stage, used stars only")
     a = ap.parse_args()
+    if (a.stage == "upside-down") != (a.set == "D1"):
+        ap.error("the upside-down stage and the set D1 go together")
+    if a.set in HELD_OUT and (a.stars, a.trials) != (N_NEIGHBOUR_STARS, TRIALS):
+        ap.error("--stars and --trials are fixed by the plan for held-out sets")
     lock = json.loads((HERE / "lock.json").read_text())
     check_lock(lock, a.set, a.tces)
     a.out.mkdir(parents=True, exist_ok=True)
-    {"catalog": run_catalog, "lightcurve": run_lightcurve, "neighbours": run_neighbours}[a.stage](a, lock)
+    {"catalog": run_catalog, "lightcurve": run_lightcurve, "neighbours": run_neighbours,
+     "upside-down": run_upside_down}[a.stage](a, lock)
 
 
 if __name__ == "__main__":

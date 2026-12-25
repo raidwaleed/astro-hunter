@@ -20,7 +20,9 @@
   "swarm_tess_planets/wave6_hunt_2026_12/measure.py": "8a7f6c4caf975b7ec4e08de7827ea762cf36379d57a4e9deafc212e8851d294e",
   "swarm_tess_planets/wave6_hunt_2026_12/lc.py": "306ab7d77ab8c2e80511ef46128d6e5cfe9fc6598948104ee3221222ecae0ba7",
   "swarm_tess_planets/wave6_hunt_2026_12/survey.py": "cc4b6b12ed1adebb4ed0dc352e7266e85e0d26ac4c68d2b322fb43b8ec545827",
-  "swarm_tess_planets/wave6_hunt_2026_12/false_alarms.py": "ba6f1a64cf0ed3781d587de73c626b26b6cebf2d5f8f773da16d34175e7de8c2"
+  "swarm_tess_planets/wave6_hunt_2026_12/false_alarms.py": "ba6f1a64cf0ed3781d587de73c626b26b6cebf2d5f8f773da16d34175e7de8c2",
+  "vetting_holdout/run_holdout.py": "98fb9b5728c3d228a390821d0af567bc02114aa9bc44a618188d391e9fed9cba",
+  "vetting_holdout/analyse_holdout.py": "29c0efb72237f71bbb8eeb3b55455b76335a55d57d3ed74d15089990ae31167d"
  },
  "input_sha256": {
   "tess2018206190142-s0001-s0001_dvr-tcestats.csv": "0c8749091c304be6621ca863e2106e355a57ece507e4665dc94c8a8f7040e3f0",
@@ -415,5 +417,6 @@
   467179528,
   470381900
  ],
- "used_planets_sha256": "7a8c921348031fd12a0df6b32a182eb6c31ce1aeea87e73f5b46d7578c204d72"
+ "used_planets_sha256": "7a8c921348031fd12a0df6b32a182eb6c31ce1aeea87e73f5b46d7578c204d72",
+ "d1_stars_sha256": "beba069cce1b379d31a6736b056285a994f518f41d15dd51d18e9de8c7a83e65"
 }

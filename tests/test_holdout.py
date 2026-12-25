@@ -114,6 +114,10 @@ class TestStatistics(unittest.TestCase):
         self.assertGreater(lumped["high"], spread["high"])
         self.assertGreater(A.neighbour_leak(pd.DataFrame({"k": [0] * 40, "n": [100] * 40}))["high"], 0)
 
+    def test_h4_refuses_a_star_without_trials(self):
+        with self.assertRaises(SystemExit):
+            A.neighbour_leak(pd.DataFrame({"k": [0, 0], "n": [100, 0]}))
+
     def test_h4_coverage(self):
         rng = np.random.default_rng(1)
         a, b = 0.05 * 9, 0.95 * 9                          # true rate 5%, correlation 0.1
