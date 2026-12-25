@@ -11,3 +11,8 @@
 - LEAD: Ark 130 (111.0965,+49.3014, cz 5895 opt) is a giant ELLIPTICAL. Cloud A 3.9' S at 5857, cloud B 7' N at 6138, both empty in LS/PS1/DSS/unWISE; galaxy itself listed at 6064, W50 488. Two dark clouds on opposite sides with opposite velocities = giant HI ring / tidal debris? Merger 1.7' NE of A is background (cz 20039).
 - Smoothed LS photometry: A, B empty to 3 sigma g~27.3 / 28.3 mag/arcsec2 in 15" apertures (pixel calibration check pending); 2905 has 3 sigma smudge in both g and r (cirrus nearby); 2907 (60.4802,-2.9819, cz 7324, S/N 18, logM 9.12) empty
 - ALFALFA route: 42/20519 mismatches, 22 with no other galaxy; nearly all S/N 6-9; null shift gives 14 mismatches of 16 chance matches. No strong lead.
+- 20230040735 (103.0402,+60.6690) cz 9566 W50 93 S/N 22 logM 9.42 isolated (>25' from any FASHI at that cz): empty centre; blue/UV objects at 65-85" and spiral at 2.6' NW to check
+  -> 40735 rejected as lead: UV-bright compact galaxy r=17.6 at 65" (no z) can host it
+- 2905: r=19.11 g-r=0.33 galaxy 17" from HI centre inside the faint smudge (no z): MHI/Lr ~25. B: nearest blue galaxy r=18.99 at 119" S (no z). A: nothing plausible within 90" except background merger.
+- controls: Monaci 70 dark: 29 flagged (60" radius), 10 at 100". 
+- 2907 NOT empty: two spirals in beam (masked in smooth image). So 2905 is 7.6' from that pair (same cz).

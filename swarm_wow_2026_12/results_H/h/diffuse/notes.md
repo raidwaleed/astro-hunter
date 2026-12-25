@@ -6,3 +6,6 @@
 - 07:33 first 644: real 10 at p<1e-3 (1.55%) vs null 0.05%. Leads so far mostly Virgo/Fornax; field: 1112158+164515, 0132342-065851. KiDS paper 2611.27441 lists 24 GC-rich UDGs (exclude/controls)
 - 07:37 Images seen: FCC 224 (0339328-314732) recovered blindly = control. Good looking field ones: 0338435-231802, 1110550+185852 (3-5 GCs), 1221577+281437 (6), 0224034-212353 (3). Second fetch: Re 7.6-10 (1213 more).
 - 07:46 Best: SMDG1221577+281437 (6 vs 0.98 in 1.5Re; 8-10 compact by eye, seen in LS+PS1), SMDG1110550+185852 (4 vs .54), 2154099-500027 (4 vs .18, g20.2, DES too). 1232162+142010 Virgo (7 vs 1.6, may be bg clump). Now NED/VizieR/lit checks. 2347 of ~2560 done; null 7851 trials p<1e-3 1 vs real 14.
+- 07:52 1419418+030439 REFUTED (HSC, KiDS: chain members are elongated background galaxies). 2321394-125945: tadpole LSB, compact knot at tip with r excess (g-r .54, r-z -.15) - checking.
+- Paudel+2023 lists 122157+281436, 111055+185851, 033843-231802 as (early-type) dwarfs; Lambert+2024 tab3 rows: no NSC for them. HI/opt z .0015 for KK98 121927.0+283109 = SMDG1221577 (Coma I).
+- 07:55 report.md written; done

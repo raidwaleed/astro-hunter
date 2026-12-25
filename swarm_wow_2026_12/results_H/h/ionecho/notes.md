@@ -16,3 +16,4 @@
 - r-excess (z .125-.38) image sample: ~2300 hosts, top 56 viewed: all stars/artefacts. C companion ALLWISE W1-W2 .26, W3 11.4, W4 undetected. D NVSS 56+-2 mJy.
 - HSC grz map of C: r/(continuum) 1.41 at tip, ~1.5 at the S end, 1.15 centre, 1.01 neighbour -> line gas along whole companion (~27 kpc)
 - Image search independently re-found lead A host (k4, patch near cloud) and Coma A (k2920). Null sample: 1500 non-AGN galaxies running (parN.out).
+- Budget C: if neighbour ionises tip (32 kpc) needs Lbol 7e45-2e46 vs 1e44 now (fade x60-200); if own centre (8 kpc) 5e44-1e45 vs 2e44 (no strong fade needed). A: ample. D: nuLnu(12um) 9e44, hidden AGN, ample. VLASS: C none; D core + lobe NW 43"; A core.

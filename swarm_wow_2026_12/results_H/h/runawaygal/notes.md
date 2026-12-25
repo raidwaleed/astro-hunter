@@ -7,3 +7,6 @@ Spectra by range read from DESI coadds: spec.py -> iso_sp.pkl
 07:46 fin.pkl: 40 old, isolated (<=1 neighbour in 1 Mpc/1000km/s). HECATE env check done (some cones returned nothing = failed check). CZ15 controls: 35/35 pass old-spectrum test.
 Short list: 252.213+16.938, 183.112+31.618, 140.573-8.585, 191.736+56.533, 73.238-9.982, 36.953+29.823, 110.903+74.203
 07:50 env control: 156 CZ15 cEs with hosts <1 Mpc: 0 called isolated by my test (0/156 false); 4/18 hostless ones isolated. Null: shuffled redshifts -> 389-422 of 1384 isolated vs 73 real. normal-size red 47/1500.
+07:55 own PSF-convolved fits: 73.238-9.982 Re .58-.66 kpc; 36.953+29.823 .47-.58 kpc; 191.736 unstable .3-.86. Prior art to read: arXiv 2607.21818 (compact galaxies SDSS+DESI DR1; full catalogue "in prep"), 2601.02579.
+07:55 Best: 252.213+16.938 z.0211 (nearest any galaxy 1.47 Mpc; nearest Mr<-20.5 3.95 Mpc; no NED redshift). 73.238-9.982 coverage only 3 gal/deg2 (weak). 36.953+29.823 n1=0, nearest 1.77 Mpc along a z=.047 structure.
+Prior art: arXiv 2607.21818 has 701 compact galaxies z<.05 SDSS phot + DESI DR1 z, no public list; finds compact ones favour isolation.

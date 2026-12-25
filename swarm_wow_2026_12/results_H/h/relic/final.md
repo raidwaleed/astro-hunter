@@ -1,0 +1,9 @@
+# relic: hunter's final answer, condensed (unchecked)
+Candidates from public LoTSS DR3 images; all in the 3822-cluster input table of Stuardi+26 (arXiv 2605.06400), none in its curated 357.
+1. PSZ2 G084.62-15.86, centre 327.4323 +33.1728, z .367, M500 5.7e14. N relic 327.4436 +33.2231: 0.97 Mpc, PA 11, 0.70 Mpc long, 21.3+-2.6 mJy. S patch 327.4315 +33.1140: 1.11 Mpc, PA 181, 0.39 Mpc, 7.9+-1.1 mJy. XMM 0783110601 elongated PA 179, axis ratio 0.32. RACS-low 0.2+-1.4, NVSS 0.5+-0.8 mJy => alpha < -1.0 (2 sigma). Against: Stuardi quality 2, never scored; S patch weak; central radio source.
+2. PSZ2 G200.82+27.42, 123.3944 +22.0689, z .382. N arc 33+-4 mJy 0.98 Mpc; SW arc 30+-4 mJy 1.05 Mpc; RACS-low 2.8+-1.7, 3.3+-1.5. Arcs 130 deg apart; tailed radio galaxy 1' from N arc.
+3. PSZ2 G205.48+18.70 = 1eRASS J074629.0+144626, 116.6209 +14.7740, z .42-.45. Relic 116.583 +14.827 12.6+-1.6 mJy, 1.34 Mpc, 0.81 Mpc long; RACS-low 0.6+-0.7; halo 4.5+-0.7 mJy.
+Rejected: ACT-CL J0135.2+0847 (radio galaxy + tail at 6"), PSZ2 G162.33+25.03 (in Stuardi curated list), ACT-CL J0233.2+0448 (likely dead giant radio galaxy), 1eRASS J092617.2-712903 (perhaps giant radio galaxy; literature not searched).
+Searched: 2550 clusters LoTSS DR3, 1989 RACS-low; ~410 viewed. Controls 14/26 relic clusters; 1/7 double relics (subset). Null (shift 1.2 deg): massive 94 real/49 shifted tangential, 11/0 pairs; others 120/80, 10/7. The code flagged none of the leads as pairs; found by non-blind eye.
+Failed/not done: arXiv full text, NED, SIMBAD, positional match in Botteon/Jones/Hoang tables, VLASS, FIRST, RACS null.
+Late update: no positional match within 10' in Botteon+22, Jones+23, Hoang+22, but all three clusters are outside LoTSS DR2, so those tables could not have listed them. arXiv name search 0, Zenodo 0. P(unreported) lowered to 0.65. WENSS 330 MHz lead 1: N 2.7 sigma peak, S 1.6: inconclusive. NED, SIMBAD, VLASS, FIRST not done.

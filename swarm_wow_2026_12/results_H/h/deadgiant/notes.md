@@ -11,3 +11,8 @@ Plan: FastSpecFit VAC (VDISP, LOGMSTAR, DN4000) + LS sizes -> relic candidates.
 - 07:42 cand.pq: 1376 sized; only 3 have sigma>330 & rc<1.2 (A,B,C), 0 known; null 0/30; templates/wavelength ranges stable (rob.py). Blind recovery 21 known.
 - 07:43 part 2: streaming main-dark for PSB z .45-1.1 -> MgII outflow
 - two.py: superposition test: A improves dchi2 13 (3 dof) with two comps separated ~420 km/s (hint: rotation or blend); C dchi2 5, B none -> C first
+- 07:48 mg.pq: 260 compact PSB-ish: 8 blueshift<-700 MgII vs 0 mirror redshift; interesting non-AGN 39627688951942606 (49.50,-3.98,z.78,v-850), 39628499178227152 (-2200)
+- 07:51 PSB1 39627688951942606 = WISEA J031800.78-035858.6 (49.5033,-3.9829) z_star .7817, MgII EW 10.5+-1.0 A at -860 (10% at -1580) km/s, [OII] EW .8+-.5 none, no FeII2600 abs, PSF/0.2" size, W1-W2 non-AGN; not in NED w/ z. strong lead.
+- PSB1 profile: near-black MgII core, blue edge ~-1200 km/s rel 2796; Balmer H10..Hg seen
+- mgall.pq: 601 PSB-colour compact objs dark; 31 blueshifted vs 2 redshifted; most are BAL QSOs typed GALAXY. check 39627722124693651(228.69,-2.72,z.73,v-1800),39627843344270572(253.78,2.24,z.78,v-1950)
+- 07:58 PSB4 39628517834491113 (232.2598,31.6916) best outflow lead; SDSS BOSS spec exists, LoTSS 2.2 mJy
