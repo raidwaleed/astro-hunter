@@ -1,0 +1,14 @@
+Written before any of the new images was measured.
+Pulse phase = f*x + 0.5*fd*x^2, x = barycentric TDB mid-exposure time - T0, with f, fd, T0 fixed from the 2018-2025 fit (pd.npz).
+Prediction A (steady slowdown): maximum light at phase 0.61. Prediction B (constant period, best constant f of the same fit): its phase from oc.py, about 0.83 to 0.94 for 2018/2025 and later still for 2026.
+Test: fit the new images alone with an orbit term and one pulse, with nothing else tuned, and compare the phase of maximum with A and B.
+Fri Dec 25 11:30:46 UTC 2026
+A slowdown: phase of max 0.105
+B constant: f shift*span 0.06999999999999995 phase of max 0.183
+61000 B predicts the pulse at phase 0.779 on the clock A
+61118 B predicts the pulse at phase 0.712 on the clock A
+61200 B predicts the pulse at phase 0.663 on the clock A
+61280 B predicts the pulse at phase 0.612 on the clock A
+61330 B predicts the pulse at phase 0.579 on the clock A
+Correction, still before measuring: 0.61 above is the phase of MINIMUM light in oc.py. The phase of maximum light is 0.105 (A). The B values printed above are for maximum light too.
+Fri Dec 25 11:31:27 UTC 2026

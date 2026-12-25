@@ -29,6 +29,41 @@ For comparison: AR Sco -4.74 +- 0.08 and J1912-4410 -4.05 +- 0.08 (arXiv 2611.34
 | Gaia G and BP together | 1.6 sigma: BP and RP are too noisy to help |
 | Pan-STARRS, 64 points, 2009 to 2014 | 1.5 sigma: does not decide |
 
+## Added the same day: newer images, and a burst
+**Out-of-sample test 1.** A slowing clock fitted to 2018-2022 only predicts the pulses of 2023-2025 to -0.028 cycle (own error 0.009, prediction error 0.053).
+A constant clock fitted to the same years misses by +0.185 +- 0.018 cycle. The rate from 2018-2022 alone is (-4.9 +- 1.0) x 10^-17 Hz/s.
+
+**Out-of-sample test 2: mixed, then clearer.** 377 usable public ZTF images from October 2025 to October 2026, not used before and measured here from the images (401 measured in all; two of 406 could not be measured and three could not be downloaded).
+The prediction was written down before measuring (`scripts/slowdown/PREDICTION.txt`).
+- *The test as written* (one 244 s sine, new images alone) does not confirm the slowdown: the main tone is weak (improvement 8) and brightest at phase 0.28 +- 0.06. The slowdown predicts 0.105, a constant period 0.65.
+- *Why:* the pulse changed shape. The main tone fell from 0.22 to about 0.06 mag, but the half-period tone (122.1 s) kept two thirds of its strength (0.095 mag, improvement 22). It is the strongest period in the new images in a blind search from 108 s to 1.1 h.
+- *Tests chosen afterwards:* the half-period tone arrives 0.05 +- 0.03 of its own cycle from the slowdown prediction and 0.14 +- 0.03 from the constant-period prediction. The full 2018-2025 pulse shape is present at 0.23 +- 0.07 on the slowdown clock
+  and -0.00 +- 0.07 on the constant clock; about 1 in 1,500 unrelated clocks does as well.
+
+Images with a blur above 4 arcsec and the night of the burst were left out; both rules were set after a first look at part of the data, and neither uses the pulse.
+
+**Two tones, one rate** (x 10^-17 Hz/s, errors from 16 resamplings each):
+
+| Tone fitted alone | 2018-2025 | 2018-2026 |
+|---|---|---|
+| Main, 244 s | -4.75 +- 0.31 | -5.75 +- 0.55 |
+| Half-period, 122 s | -4.75 +- 0.30 | -4.75 +- 0.25 |
+
+**Could brightness mimic the slowdown?** The pulse arrives latest in the years when the star is faintest (2018 and 2025), so a steady clock whose pulse shifts with brightness was tested. It explains over 90% of the signal:
+improvement 620 to 628 over a plain constant clock, against 665 to 670 for a slowdown with the same number of free parameters (brightness smoothed over 90 or 200 days). The slowdown is better by 37 to 50. In 24 simulations of a
+brightness-driven clock it was always worse, by 13 to 63. A curved brightness law still loses by 24 to 51. With both effects allowed, the slowdown stays (0.97 to 1.22 of its value). So the slowdown is preferred, but a slow drift
+of the pulse for some other reason, as seen in some intermediate polars, cannot be excluded with eight years of data.
+
+**The pulse changes strength.** Relative to its average it was 0.8 in 2018, 1.15 from 2020 to 2023, 0.9 in 2024, 0.7 in 2025 and 0.23 in 2026. It was strongest when the star was brightest:
+the star was about 0.07 mag brighter than average in 2021-2023 and about 0.1 mag fainter in 2018 and 2025.
+
+**A burst on 17 August 2026.** Three images in 90 minutes (05:43 g, 06:35 i, 07:12 r, UTC) are 1.4 to 1.55 mag above the usual level at that point of the orbit: about four times brighter,
+in all three filters alike. ZTF's own alerts (ZTF18absvfac) agree. The star was normal 23 hours before and back near normal 23 hours later. It is the only such burst found in the ZTF data since 2018. (One red image on 4 April 2026 also looks bright, but it is badly blurred, at 6.4 arcsec, and is not trusted.)
+Bursts of this length and brightness are known from accreting magnetic white dwarfs ("magnetic gating", arXiv 2402.00553). J1912-4410 has also shown a possible accretion flare (arXiv 2611.34642).
+
+**What this does to the interpretation.** The measured drift is firmer for 2018-2025; that it is a lasting spin-down is not proven. The white dwarf pulsar reading is weaker: the burst, the wide lines and the changing pulse all suggest that gas reaches the white dwarf at least
+sometimes. An intermediate polar is now at least as likely as a white dwarf pulsar.
+
 ## What kind of star
 For a white dwarf pulsar:
 - The slowdown rate, and a power loss of about 10^33 erg/s (white dwarf of 0.6 to 1 solar mass), about 50 times the light in the Gaia band.
@@ -40,6 +75,7 @@ Against, or open:
 - The hydrogen lines are about 500 km/s wide (Ca II 8542: 250), against under 70 km/s in J2306+2440, so gas may still be flowing.
 - Some intermediate polars also slow down for years at a time (arXiv 2001.07288).
 - A distant third star could imitate part of the curve.
+- The burst of August 2026 and the changing pulse strength (above).
 - 244 s may be the spin or the beat between spin and orbit.
 - No deep radio or X-ray data and no polarimetry. Two XMM-Newton pointings at WASP-80, 17 arcmin away, miss the star.
 

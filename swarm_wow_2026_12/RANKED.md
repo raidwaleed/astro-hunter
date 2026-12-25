@@ -21,7 +21,8 @@ Added 25 December, 11:00 UTC, after a deeper paper search for numbers 2 to 4 ([d
 
 Added 25 December, 11:30 UTC ([details](reports/SLOWDOWN.md)):
 - **Number 4 is now the strongest lead.** Its 244.2 s pulse is slowing down, by (-4.9 +- 0.3) x 10^-17 Hz/s, close to the two white dwarf pulsars with published rates.
-  No earlier report of this was found. It is still an unconfirmed candidate, and an accreting white dwarf is not excluded. The scores below were set before this.
+  No earlier report of this was found. It is still an unconfirmed candidate. The slowdown passed new tests on the 2018-2025 data, but the pulse has since faded and the star burst on 17 August 2026,
+  which makes an accreting magnetic white dwarf (intermediate polar) at least as likely as a white dwarf pulsar. The scores below were set before this.
 - Number 3: a third data set, ZTF, also shows the fade, by about 3 mmag a year from 2018 to 2025.
 
 Eleven groups (A to I, plus two checking groups), about 220 agents. **Every object here is an unconfirmed candidate.**

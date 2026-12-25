@@ -1,6 +1,7 @@
 # One-page reports on the four strongest leads (25 December 2026)
 
-All four objects are unconfirmed candidates. Report 1 was emailed to one expert on 25 December; reports 2 to 4 have not been sent.
+All four objects are unconfirmed candidates. Reports 1 and 4 were each emailed to one expert on 25 December; reports 2 and 3 have not been sent.
+Report 4 was updated after it was sent: the emailed version (commit 6841a11) does not mention the August 2026 burst.
 Reports 2 to 4 were updated on 25 December after a deeper paper search: see [PAPER_SEARCH.md](PAPER_SEARCH.md).
 
 1. `1_NVSS_J145824-373010.pdf`: radio source that faded about 80 times in a nearby galaxy
