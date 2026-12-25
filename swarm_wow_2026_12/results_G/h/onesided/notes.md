@@ -12,3 +12,4 @@
 - 07:46 dil.txt: comb power at true forb vs wrong forb: TIC 277565268 0/562, CY Cam 0/603, VV UMa S47 0/871 but S74 31/881. RR Lep already published as candidate TTP (Kahraman Alicavus+ 2023 MNRAS 527 4076). Failed: MIT thesis (DSpace served a challenge page), ADS abstract, BRITE archive.
 - 07:49 FINAL SEARCH COUNT: 1793 stars done; 422 light curves with >=2 usable peaks; 129 pass p<0.01 at the true P, 2 pass at a wrong P. 42 stars pass in both sectors.
 - 07:52 LEADS: (1) TIC 277565268 = BD+53 2479; (2) TIC 274348764 = TYC 3154-3692-1, P=0.83205 d, comb 25.998+k*forb, amplitude 0.5 mmag at primary min and 1.6 at phase 0.5, 6 sectors 2019-2024 (v5.txt); (3) CY Cam = TIC 428942240. Reserve: HD 149420, VV UMa. SW PsA (54001270) shows eclipse dilution only -> rejected. RR Lep published. n2.txt = null for leads.
+- 08:01 TIC 277565268 = V0366 Cyg (GCVS EB/KE, P=1.0960183 d), found after the report; also Gaia DR3 vari_eclipsing_binary. CY Cam GCVS EB:, Gaia DR3 ECL.

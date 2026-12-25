@@ -34,7 +34,8 @@ tm=Time(l.lmjm/1440-8/24,format='mjd',scale='utc',location=loc); l['b']=(tm.tdb+
 V=[]
 for n,q in l.groupby('mjd'):
     bl,re_=q.rv_b1.dropna(),q.rv_r1.dropna(); v=np.r_[bl,re_]; vv=[np.median(z) for z in(bl,re_) if len(z)]
-    V.append((q.b.mean(),np.mean(vv),max(.7,abs(np.ptp(vv))/2 if len(vv)>1 else 1),*(vv+[np.nan])[:2],len(q)))
+    if not vv: continue
+    V.append((q.b.mean(),np.mean(vv),max(.7,np.ptp(vv)/2 if len(vv)>1 else 1),np.median(bl) if len(bl) else np.nan,np.median(re_) if len(re_) else np.nan,len(q)))
 V=np.array(V); print(np.round(V,2)); tv,v,sv=V.T[:3]
 def kep(t,P,e,tp):
     M=np.mod(2*np.pi*(t-tp)/P,2*np.pi); E=M+e*np.sin(M)
