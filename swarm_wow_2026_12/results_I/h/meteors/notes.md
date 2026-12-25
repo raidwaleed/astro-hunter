@@ -37,3 +37,9 @@ CNEOS cross-match done with leads (30+ km/s). shift null earlier. CBET index (to
 PERM null (sol permuted in 20 deg blocks): unmatched merged S>5: 0 (real 39, >=3yr 32); all merged S>5 36 vs 445. SHIFT null (each year moved): unmatched S>5 & >=3yr 3; S>6 1.
 MDC orbit check D_SH: A XHE .364, B OCU .233, C BUM .334, D M2025-P1 .331, E ORP .292, G PAN .48, J STH .40.
 CNEOS: 363 with velocity, 22 fast, 0 hits. Leads: D, A, B (then C,E,G,J,K).
+CONTROL: labels of weak showers (30-200 members) removed: recovered at S>5: 3/12 (30-60), 11/25 (60-100), 33/57 (100-200) =47/94; at sol shifted +-40: 3 and 1 of 94.
+CAMS 2018 lookup table: no assignment within 3deg/3d/8% of A-G,J. 
+Boot errs: A 240.3(.15) +45.9(.16) 42.5(.2); D 32.7(.15) -28.0(.2) 56.2(.26); B 156.9(.35) +67.2(.2) 51.5(.14).
+NOT DONE: scale m/b searches (stopped, CPU), CAMS post-2016 and SonotaCo post-2020 data, EDMOND, eMetN GMN report full text, GMN team contact, orbit integration (no parent to integrate).
+FINAL: D, A, B; also C,E,G,J.
+clean.parquet trimmed to the columns final.py/lead.py need; final.py re-run OK

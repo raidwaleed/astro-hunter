@@ -26,6 +26,6 @@ for off,name in((0,'ON'),)+tuple((o_,'off%+d'%o_) for o_ in(-60,-45,45,60)):
         q=[t[j].query([r[0]*c,r[1]]) for j in(1,2)]
         if max(x[0] for x in q)*3600>1.: continue
         s=np.sqrt(r[2]**2+L[1][q[0][1],2]**2+L[2][q[1][1],2]**2);dd=Rt.query([r[0]*c,r[1]])[0]*3600
-        if dd>1.5: res.append((r[0].round(5),r[1].round(5),round(s,1),round(np.mean([r[3],L[1][q[0][1],3],L[2][q[1][1],3]]),2),round(dd,1),round(strip(r[0],r[1]-off/3600),1),round((r[0]-P[0,0])*3600,1)))
+        if dd>1.5 and s<40: res.append((r[0].round(5),r[1].round(5),round(s,1),round(np.mean([r[3],L[1][q[0][1],3],L[2][q[1][1],3]]),2),round(dd,1),round(strip(r[0],r[1]-off/3600),1),round((r[0]-P[0,0])*3600,1)))
     print(name,len(res));
-    if off==0: [print(x) for x in sorted(res,key=lambda x:-x[2])]
+    if 1: [print(x) for x in sorted(res,key=lambda x:-x[2])]

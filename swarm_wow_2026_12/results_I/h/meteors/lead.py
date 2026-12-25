@@ -38,7 +38,7 @@ def rep(sol,scl,bet,vg,r=2.,dv=.05,hw=3.,verbose=True):
     off=core&(ds.abs()>hw+3)&(ds.abs()<hw+15); roff=ref&(ds.abs()>hw+3)&(ds.abs()<hw+15); ron=ref&(ds.abs()<=hw)
     for y in range(2019,2027):
         k=d.yr==y; e=max((off).sum()/roff.sum()*(ron&k).sum(),.01); n=(on&k).sum(); print(f' {y}:{n}/{e:.1f}(p{poisson.sf(n-1,e):.0e})',end='')
-    print(); print(' sun-centred',f'{cm(m.scl.astype(float)):.1f} {m.bet.median():.1f} vg {m.vg.median():.2f}+-{m.vg.std():.2f} radiant scatter {np.sqrt((sep(scl,bet,m.scl.values.astype(float),m.bet.values.astype(float))**2).mean()):.2f} ra {cm(m.ra.astype(float)):.1f} dec {m.dec.median():.1f} N/S sites {(m.lat>0).sum()}/{(m.lat<0).sum()} stations {len(set(",".join(m.sta).split(",")))} err {m.er.median():.2f} hb {m.hb.median():.0f} pk {m.pk.median():.1f}')
+    print(); print(' sun-centred',f'{cm(m.scl.astype(float)):.1f} {m.bet.median():.1f} vg {m.vg.median():.2f}+-{m.vg.std():.2f} radiant scatter {np.sqrt((sep(scl,bet,m.scl.values.astype(float),m.bet.values.astype(float))**2).mean()):.2f} ra {cm(m.ra.astype(float)):.1f} dec {m.dec.median():.1f} N/S sites {(m.lat>0).sum()}/{(m.lat<0).sum()} stations {len(set(",".join(m.sta).split(",")))} err {m.er.median():.2f} pk {m.pk.median():.1f}')
     print(f' orbit a {np.median(m.a):.2f} q {m.q.median():.3f} e {m.e.median():.3f} i {m.i.median():.1f} w {cm(m.peri.astype(float)):.1f} O {cm(m.node.astype(float)):.1f} TJ {m.tj.median():.2f}')
     print(' MDC:',match(sol,scl,bet,vg,k=5,rad=10,dv=.2,ds=25))
     return m

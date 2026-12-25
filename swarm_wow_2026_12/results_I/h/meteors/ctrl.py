@@ -2,7 +2,7 @@ import sys; sys.path.insert(0,'.')
 import pandas as pd,numpy as np
 from match import merge,sep
 from lead import data,cm
-d=data(); A=merge(pd.read_csv('out_all_n_x.csv')); A=A[A.S>5]
+d=data(); A=merge(pd.concat([pd.read_csv('out_ctl_n_0.csv'),pd.read_csv('out_ctl_n_1.csv')])); A=A[A.S>5]
 g=d[d.iau>0].groupby('code'); T=[]
 for k,m in g:
     if not 30<=len(m)<=200: continue

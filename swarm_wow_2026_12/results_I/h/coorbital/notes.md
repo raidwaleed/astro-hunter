@@ -14,3 +14,9 @@
 - Mars null random phase: 72/757 vs real 63/757.
 - Horizons agrees ON9: 110 deg now, turn at 18 deg about year -240, crosses 180 in ~+190 yr.
 - Not listed: 2025 ON9/WA14/UM115 in Pan&Gallardo (July 2024), MPC Mars list (2026 May 30), WebSearch, Skydex PR titles for ON9.
+- 07:48 Massless-Mars control (50 clones each): Eureka 0/50, 2025 ON9 0/50, 2024 WA14 0/50 librate; 2014 UM115 38/50 still "librate" -> UM115 REJECTED (not Mars resonance).
+- 07:51 +-7000 yr, 50 clones: 2025 ON9 HS 50/50 throughout; 2024 WA14 QS 32 / QS-T 18, all resonant (5th pct start -5248..). IAS15 + Moon +-700 yr: ON9 20/20 HS. Mars band null (0.03<|da|<0.05): 0/400.
+- FINAL leads: 1) 2025 ON9 Mars horseshoe (turns at 18/341 deg, full period ~1740 yr; last turn ~1786, next ~2655; crosses L3 ~2220). 2) 2024 WA14 Mars quasi-satellite (24 d arc).
+- Failed/not done: 392 Mars objects with old-epoch orbits (sigma_a>~3e-4) not screened; original +-5000 yr Mars MERCURIUS pass abandoned (load), replaced by WHFast +-1500 yr; Skydex full index not read (only PR search and guessed page, 404); no GR/Yarkovsky; Carruba 2026 CMDA (10.1007/s10569-026-10275-5) full text not read.
+- Scripts src/: sel, pass1c, mscreen, cls2, clones, mclones, hzm.
+- WA14 IAS15+Moon: 12/20 counted QS; other 8 checked for turning points inside +-700 yr only (see range check in report).

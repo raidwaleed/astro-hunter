@@ -13,3 +13,4 @@
 - 2026 SK30 = P/2013 T2: T2 propagated to JD2461200.5: q 1.7465 e .5001 i 9.447 node .776(.0009) w 345.579(.0018), T diff 0.95 d vs sd .38; SK30 q 1.7466 e .5001 i 9.448 node .778 w 345.575. Same comet; recovery known (CBET 5749), SK30 designation not linked at MPC/JPL.
 - Clone results (Mercurius, 51 clones each, to 2800 yr; IAS15 13 clones to 3000 yr agree): OC2-DA54 100% of clone pairs min D<.02, median D .014-.05 throughout; both approach 169P/2003 T12 (D .03-.05 at ~2700-2960 yr). a-shifted OC2 clones (+-.004 au, stand-in for non-grav) same. 169P-2003T12 control min D .002. 2020 BX14 drifts away (D .3 at 1400-2400 yr).
 - Failed checks: groups.io comets-ml thread (HTTP 402); CBET 5688 text not read.
+- IAS15, 51 clones each, back 2000 yr: OC2-DA54 min D .0100 [.0081 .0114], 100% <.02, 100% of clones. FINAL: no unreported pair survived; best = OC2+DA54 (link already suggested, clone test appears new).

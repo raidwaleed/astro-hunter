@@ -8,7 +8,7 @@ D=SB.diameter[n];
 for rho in (1.3,2.0,2.7,3.5):
     aa=(6.674e-11*rho*1e3*np.pi/6*(D*1e3)**3*(P*86400)**2/39.478)**(1/3)/1e3; k=np.linspace(.02,.6,500); fs=k**2/(1+k**2)-k**3/(1+k**3); i=np.argmin(abs(fs-abs(a)/aa)); print('  rho',rho,'sep %.0f km sep/R1 %.1f'%(aa,2*aa/D),'shift %.3f'%(abs(a)/aa),'size ratio ~%.2f'%k[i] if abs(a)/aa<fs.max() else 'too large')
 b_=SB.loc[n]; sb=pd.read_parquet(H+'/../../shared/sbdb.parquet',columns=['pdes','i','om','w']); q=sb[sb.pdes==str(n)].iloc[0]; i,O,w=np.radians([float(q.i),float(q.om),float(q.w)])
-for jd in np.arange(2458200,2462200,100):
+for jd in np.arange(2459150,2459500,25):
     M=np.radians((b_.ma+b_.n*(jd-b_.epoch))%360); E=M
     for _ in range(30): E=E-(E-b_.e*np.sin(E)-M)/(1-b_.e*np.cos(E))
     nu=2*np.arctan2(np.sqrt(1+b_.e)*np.sin(E/2),np.sqrt(1-b_.e)*np.cos(E/2)); th=nu+w; v=np.array([np.cos(O)*np.cos(th)-np.sin(O)*np.sin(th)*np.cos(i),np.sin(O)*np.cos(th)+np.cos(O)*np.sin(th)*np.cos(i),np.sin(th)*np.sin(i)])
