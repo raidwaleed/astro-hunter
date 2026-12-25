@@ -1,14 +1,15 @@
 # Held-out test of the vetting gates: frozen plan
 
-**Status: DRAFT, not frozen.** Being in the repository does not freeze it. It becomes frozen when every box in section 8
-up to the archive timestamp is ticked. No held-out star may be scored before that. Written 2026-12-25.
+**Status.** This version is frozen from the publication date of the archive (Zenodo) that contains it. Without that archive
+it is a draft: being in the repository freezes nothing. No held-out star had been scored when it was written, 2026-12-25.
+The scripts for diagnostics D2 and D3 were not yet written; neither can change the verdict on H1-H4.
 
 **Question.** Do gates tuned after four withdrawn candidates work on stars that played no part in the tuning, and
 what does passing them mean?
 
 ## 1. What is frozen
 
-- **Code:** commit `164637ddd9802f5240aa293b85675c4ecfa34e61`. `lock.json` holds the SHA-256 of the 13 files that contain
+- **Code:** commit `164637ddd9802f5240aa293b85675c4ecfa34e61`. `lock.json` holds the SHA-256 of the 15 files that contain
   thresholds, search or benchmark logic, and of all 138 input files.
 - **Settings:** `DEFAULT_CUTS`, the sibling check, and every constant as in that commit. Environment overrides unset.
 - **Stars:** `holdout_manifest.csv`, SHA-256 `b2d3963600385126a5928708e534fca5750591f60a88f9b18b835f9d2e969be9`, drawn by
