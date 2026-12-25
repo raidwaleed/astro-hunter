@@ -6,3 +6,6 @@
 - Direct Gaia joins on gaia_source rejected/timed out (failed).
 - 07:41: 1920 stars searched; null (shuffled) >22: 2 of 215 vs 257 of 1146 real; ~50 known short-period CVs/AMs/AM CVns recovered (VSX), plus many ZZ Ceti-like pulsators.
 - candidates under check: Gaia DR3 1846405001739893376 (35.66 min), 2058001302926573568 (8.969 min), 4463278341254993920 (24.40), 5125012679920173952 (40.21), 2405493294227579392 (33.27), 3061997947577041536 (6.92), 1824704383125363328 (12.73), 4220524281429040128 (18.28), 4565606963576569088 (29.59x2=59.2 CV)
+- 07:48 BUG FOUND AND FIXED: SNAD times are hmjd; first pass applied barycentric correction twice (smears P<16 min). Search re-run on all stars with corrected times (T_*.csv, null 1/5); old_* files are the first pass.
+- After fix J1539 = 6.913175 min in both bands. LEAD A: WDJ202252.04+374419.77 8.857992 min, ZTF g/r + Gaia DR4 blind top peak. LEADS B-D: WDJ162009.53+125646.75 (24.40), WDJ035315.71+095633.81 (29.13), WDJ232029.82-175734.43 (34.06), each also blind top peak in Gaia G. WDJ2101+2935 already on Zenodo 23303713 (rejected as known).
+- Listed: Zenodo 25558495 (blind sweep of 48,487 WDs, 23 Dec 2026) has rows for A,B,C in its metrics table; not singled out there. ZVAR API needs credentials: not done.
