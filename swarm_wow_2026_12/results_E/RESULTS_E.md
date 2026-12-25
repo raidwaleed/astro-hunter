@@ -24,6 +24,12 @@ RA 281.2871, Dec -3.0797. Unconfirmed candidate slow X-ray pulsar, possibly a ma
 - **Infrared:** several faint UKIDSS stars lie within the X-ray position error (0.95 x 0.81 arcsec, 95%) or close to it, the nearest with K = 16.4, and one faint GLIMPSE source lies 1.2 arcsec away ([3.6] = 14.2). Nothing within 5 arcsec is brighter than K = 15.3, and there is no 2MASS source. For comparison, a B0 star at 10 kpc behind 2 magnitudes of K-band dust would have K of about 13.7. A massive companion is therefore disfavoured unless it is farther or more reddened.
 - **Pulsar list:** the full ATNF catalogue (4,503 pulsars) has nothing near 8.97 s within 25 arcmin. Its J1844-03 (6.97 s) is AX J1845-0258, already ruled out as the same object.
 - **Why the CATS@BAR survey missed it:** not explained. That survey searched sources with more than 50 photons, and this one has about 80. The hunter's guess is that the peak fell just under their detection threshold.
+- **Other X-ray observations (separate agent, not rechecked by me): no second detection of the source or the period.** The 2009 Chandra observation is still the only one.
+  - Chandra, April to November 2007 (19.9 ks in four pointings): 5 photons, 6.0 expected; at least about 4 times fainter than in 2009.
+  - XMM-Newton MOS, 14-16 April 2010: 92 counts, 98.5 expected; at least about 4 times fainter, assuming similar sensitivity to Chandra.
+  - ASCA 1993-1999, Chandra 2002-2003, XMM 2003 and Swift 2006-2019: no detection, but these are too shallow or uncertain to say more.
+  - No observation had enough source photons for a fair period search, so the 5.076 s alias is not settled by independent data. XMM 0656580101 has no usable data and Chandra 8163 misses the position.
+  - So the source was faint in 2007, bright in August 2009 and faint again by April 2010. Settling its nature needs a new observation during another bright spell, with timing well under 1 s.
 
 ### NVSS J145824-373010: the large radio fade holds in the images
 RA 224.6014, Dec -37.5030, at the centre of a small galaxy at redshift 0.0245 (redshift from the hunter, not rechecked). Unconfirmed candidate for a slowly fading explosion or jet, such as a star torn apart by a black hole.

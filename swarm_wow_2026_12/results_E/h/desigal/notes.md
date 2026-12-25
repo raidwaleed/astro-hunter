@@ -7,3 +7,7 @@ Known-list warning: GitHub macrogrants/skydex PR #1168 (Dec 2026) claims 5 miscl
 chi2/npix for my two: 11.0 and 9.6 -> chi2 is a clean selector
 Offset/double-peaked broad Ha: 508 spectra fetched; top 14 are normal disk emitters, no lead pursued. Milliquas v8 (control 3C273 OK): neither F (165.2769-8.2745) nor B (164.1309-2.9973) listed.
 07:57 chi2/npix>2.2 QSO-target GALAXY misfits harvest running (chi.csv, ~4000 expected; spectra for >3). Weird: 39628041487384812 (17:11:47 +10:23) forest of emission-like peaks
+08:05 LEAD A: 39628041487384812 = Gaia DR4 4539916260215448832 (257.94514,+10.39564) G=19.0 VARIABLE pm=0. Emission forest consistent with FeII/CrII/TiII/NiII/MgII at z~1.81 (MgII 7865). Not in Milliquas v8.
+LEAD B: 39627588729048779 overlapping-trough FeLoBAL z~2.50. LEAD C: 39627715002764037 LoBAL z~3.94.
+Eyeballed 107 of chi2/npix>3.5 set: a few bad-flux artefacts, WD+M, SNe-less; mostly ordinary BAL/narrow-absorber QSOs.
+08:15 A resembles SDSS J1535+0903 class (Wang+2016, 4 objects: J1005+4934 J2125+0044 J1632+3405). Crude line-list z test inconclusive (null p=0.125). Next: template xcorr with J1535 spectrum
