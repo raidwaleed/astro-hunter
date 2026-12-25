@@ -21,7 +21,7 @@ Look up each position in SIMBAD, NED and the Transient Name Server (TNS), and no
 
 | Lead | RA, Dec (J2000, degrees) | Look in |
 |---|---|---|
-| NVSS J145824-373010 | 224.6014, -37.5030 | SIMBAD, NED, TNS |
+| NVSS J145824-373010 | 224.6014, -37.5030 | SIMBAD, TNS, NED reference list (NED objects done; its PMN entry is now in report 1) |
 | 2CXO J184508.9-030446 | 281.2871, -3.0797 | SIMBAD |
 | GALEX J20530+0410 | 313.2543, +4.1764 | SIMBAD (also any spectrum) |
 | Gaia DR4 4223502720986764672 | 302.8994, -2.2280 | SIMBAD |

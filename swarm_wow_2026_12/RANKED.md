@@ -2,6 +2,11 @@
 
 One-page reports on the top four, with figures: [reports/](reports/README.md).
 
+Added 25 December, 10:05 UTC, for NVSS J145824-373010: the 1990 PMN map at 4.85 GHz (SkyView) peaks at 88 mJy, 5.7 sigma, 26" from the
+galaxy. The PMN map catalogue (Gregory+ 1994) lists it as 88 +- 14 mJy, 35" away with an error of about 23" per axis; the main PMN catalogue
+(VizieR VIII/38) does not. The session on the owner's computer found the entry in NED. It makes the fade more secure, and the similar
+brightness at 4.85 and 1.4 GHz may also fit an active nucleus. SIMBAD was still offline.
+
 Eleven groups (A to I, plus two checking groups), about 220 agents. **Every object here is an unconfirmed candidate.**
 Nothing has been submitted anywhere, and nobody outside has checked any of it.
 

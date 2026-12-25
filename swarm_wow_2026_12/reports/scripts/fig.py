@@ -14,10 +14,10 @@ for k,(n,t) in enumerate((('nvss','NVSS 1.4 GHz, 1990s'),('sumss','SUMSS 0.84 GH
     for s in a.spines.values(): s.set_visible(True)
     if k==2: a.plot([20,80],[22,22],color=INK,lw=1.2); a.text(50,32,"1′",ha='center',fontsize=7)
 a=f.add_axes([.475,.09,.505,.80])
-L=[(1994.5,1.5,77.8,2.4,'NVSS 1.4 GHz',1,(2,9)),(2002,5,19.1,1.5,'SUMSS 0.84 GHz',0,(2,9)),(2019.33,0,1.58,.32,'RACS 0.89 GHz',0,(-7,2)),(2021.07,0,.94,.16,'RACS 1.37 GHz',1,(-7,-6))]
+L=[(1990.4,0,88,14,'PMN 4.85 GHz',0,(1,-10)),(1994.5,1.5,77.8,2.4,'NVSS 1.4 GHz',1,(2,9)),(2002,5,19.1,1.5,'SUMSS 0.84 GHz',0,(2,9)),(2019.33,0,1.58,.32,'RACS 0.89 GHz',0,(-7,2)),(2021.07,0,.94,.16,'RACS 1.37 GHz',1,(-7,-6))]
 for x,ex,y,e,t,s,o in L:
     a.errorbar(x,y,yerr=e,xerr=ex or None,fmt='o',ms=7,color=B if s else INK2,mfc=B if s else 'white',mew=1.4,elinewidth=1.2); a.annotate(t,(x,y),xytext=o,textcoords='offset points',fontsize=7.5,color=INK,ha='left' if o[0]>0 else 'right',va='center' if abs(o[1])<5 else ('bottom' if o[1]>0 else 'top'))
-a.set_yscale('log'); a.set_ylim(.5,150); a.set_xlim(1991,2025); a.set_yticks([1,10,100]); a.set_yticklabels(['1','10','100']); a.minorticks_off(); grid(a); a.set_title('Brightness in mJy (log scale)'); f.savefig('out/f1.pdf'); f.savefig('out/f1.png',dpi=300)
+a.set_yscale('log'); a.set_ylim(.5,150); a.set_xlim(1988,2025); a.set_yticks([1,10,100]); a.set_yticklabels(['1','10','100']); a.minorticks_off(); grid(a); a.set_title('Brightness in mJy (log scale)'); f.savefig('out/f1.pdf'); f.savefig('out/f1.png',dpi=300)
 # 2 xray
 j=json.load(open('out/puls.json')); z=np.load('out/puls.npz'); f=plt.figure(figsize=(W,2.35)); g=f.add_gridspec(1,4,width_ratios=[1.9,1.35,.9,.9],wspace=.28,left=.045,right=.995,top=.88,bottom=.17)
 a=f.add_subplot(g[0]); per=1/z['f']; a.plot(per,z['z'],color=B,lw=.5); a.set_xscale('log'); a.set_xticks([10,100,1000]);a.set_xticklabels(['10','100','1,000']);a.minorticks_off(); a.set_xlim(6.4,2000);a.set_ylim(0,62); a.axhline(j['null'],color=INK2,lw=.9,ls=(0,(4,3))); a.text(1900,j['null']+1.3,'highest of 20 random sets',ha='right',fontsize=7,color=INK2); a.annotate('8.967 s',(j['P'],j['Z']),xytext=(5,0),textcoords='offset points',va='center',fontsize=8); a.set_title('Pulse strength (Z²) by period'); a.set_xlabel('Period (s)'); grid(a)
