@@ -1,3 +1,7 @@
 # x_j0944 notes, start 06:52
 - PRIOR so far: id is a row in Frostbyrne pathwayA preselection (12,269 ids, line 1185, not in 955 all_candidates; their classifier flags events starting t<1730 as EPSL); YourKey allsky_meta & ir_steps_meta (input lists; not singled out); Zenodo 25107130 (Mathur) S2_classified.parquet 1 of 6238 rows; Zenodo 25127493 (rpinho) tap input tables 1 of 1611. Zenodo id/J-name searches 0. WebSearch 0.
 - DR4: ESP-ELS Halpha pEW -0.117 (nm), spectype K; ESP-CS accretion fit log Mdot -9.69 (given to 42M stars, need control)
+- !! Ryze-ai/gaia-dr4-allsky-variable-discovery (Zenodo 25037381) lists our star in allsky_clean_unclassified_catalog.csv as LOW_LAT_DIPPER, with its own gaia+NEOWISE light-curve files. Checking how singled out.
+- !!! KEY PRIOR CLAIM: Ryze-ai allsky_gold_uncataloged_discoveries.csv = 39 stars; ours is there: forensic_tier GOLD_DISCOVERY, proposed_vsx_type DIP:, nw_dw1 0.542, nw_dw2 0.26 (NEOWISE dip already noted). => already flagged as a named candidate, no text about it.
+- Zenodo 25037381 published 2026-12-10, "39 Gold, 18 Silver verified uncataloged". Our star not in its report text or figures. So: SINGLED OUT as 1 of 39 gold dipper candidates (Gaia+NEOWISE dip recorded); not discussed; no SkyMapper, no youth.
+- B1 local: 695 random stars G15-16.8 within 0.6deg with same EPSL scans, 8264 EPSL transits: median shift +0.002, scatter .003; 2 stars with a single >1 mag transit, 0 with sustained; target 12/12 transits, dim in G,BP,RP. No special proc flags on target.
