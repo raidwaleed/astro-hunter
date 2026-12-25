@@ -25,12 +25,17 @@ twenty weak ones, and "nothing survived" is a good, useful answer. Do not pad.
   skymapper, lofar, euclid.
 - `claims(ra, dec, dr4_id, names)`: first pass at "already listed?". `vizier_cone`, `vizier_rows`,
   `dr4_lists` are its parts. SIMBAD is offline; VizieR works only through the CfA mirror used here.
-- `epoch(ids, kind)`: DR4 epoch products (light curves, velocities, astrometry). Test on one source first.
+- `epoch(ids, kind)`: DR4 epoch products as CSV. Known to work: `EPOCH_PHOTOMETRY`, `EPOCH_ASTROMETRY`.
+  `EPOCH_RV` and `EPOCH_RADIAL_VELOCITY` are not valid names; if you find the right one for velocities or
+  spectra, append it to `$WOW_WORK/epoch_names.txt`, and look there first. Slow: allow a minute or more.
 - `qlp(tic)`: TESS light curves of 55,739 nearby K/M dwarfs, only on the machine that has the cache
   (returns None elsewhere). Star list: `swarm_tess_planets/wave6_hunt_2026_12/searched_stars.csv.gz`.
   `lc.py` beside it fetches any other TIC from MAST. TESScut works for any position.
 - `cutout(ra, dec, layer)`: Legacy Surveys / unWISE / GALEX images; open the JPEG with Read and look.
-- Papers: arXiv API (`https://export.arxiv.org/api/query`), and the alphaXiv and Consensus tools through ToolSearch.
+- Papers: the arXiv API (`https://export.arxiv.org/api/query`, through `get(...)`), ar5iv or arxiv.org/html for
+  full text, and WebSearch. **Use no connector tools (`mcp__...`, such as alphaXiv, Consensus or Gmail)**: each
+  call waits for the owner's approval, and the owner is away, so you would hang. If any other tool
+  asks for approval, do not wait for it or look for a way round it: note the check as not done and go on.
 
 ## What has fooled us before
 1. **Passing your own cuts proves little.** On our last hunt the false-alarm test (same search on
