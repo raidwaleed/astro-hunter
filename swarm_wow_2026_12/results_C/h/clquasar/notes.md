@@ -10,3 +10,4 @@
 - 1355075204229745152 z1.595 flare w CIV x3 (ZTF returned to faint by 2022); 2444169543447699328 z.485 quasar->type1.9 (novelty vs Guo DR1 list unverified)
 - Guo+2025 VizieR J/ApJS/278/28 (guo.tsv, 561 obj): only 13 of our 1930 in it. 2444169543447699328 is in it (known). NOT in it: 4425228401346783360 (z.139 off), 4004948701625301120 (z.255 off), 3652412528929472000 (z.21 off), 2817129904839185920 (z.72 on), 1781052916800650880
 - BEST: J1555+0350 (4425228401346783360) & J1448+0212 (3652412528929472000), J1143+2424: broad Hb vanished SDSS->DESI, [OIII] same; ZTF: first two stay off to 2025. Checking lists.
+- J1555 (4425228401346783360): broad Hb/[OIII] 8.9+-0.8 (2008) -> 0.47+-0.11 (2022), fixed-width limit factor >=6; ZTF flat at host level 2018-2025. J1448 (3652412528929472000): 1242->213 (5.8x). Neither in Guo DR1 table, Gaia alerts, Zenodo, CLAS+, SDSS/LAMOST/DESI 45. Null (nul.py) and NEOWISE (nw.py) running.
