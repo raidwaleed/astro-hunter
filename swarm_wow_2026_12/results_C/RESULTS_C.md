@@ -1,6 +1,7 @@
 # Group C results, final version
 
-Written 2026-12-25, about 09:00 UTC, from the hunters' notes, the skeptics' verdicts and my own rechecks. The workflow's final judge has not run, because two of its hunters are paused (one at a permission prompt, one probably so); this file is my own summary, not the judge's.
+First written 2026-12-25, about 09:00 UTC, and updated about 19:15 UTC. All 25 agents have now finished. **The judge's own report is in `RESULTS_C_judge.md`**, with its ranking of all 39 leads, the refuted ones and what each topic still needs. It agrees with the top three below. Where the two files differ, the judge's is newer, except for lead 1, which is most complete here.
+Changes the judge made to this file's leads: **Gaia17ckr and Gaia17ajx are very probably already known** (their brightnesses match unnamed nova candidates plotted in arXiv 2511.11541 to 0.01-0.02 mag; an inferred match), and the possible triple ASKAP J1745-5051 moves up to fourth.
 Every object here is an **unconfirmed candidate**. "Unreported" means only that our searches found no earlier report. Probabilities are judgements, not measurements.
 
 ## Best leads so far
@@ -16,7 +17,10 @@ Gaia DR4 4223502720986764672, RA 302.89939, Dec -2.22795, G about 18.5, about 44
 - **Earlier claim (checked 2026-12-25, after the first final version):** the public project `slopdealer/space-dealer-dr4-vst-harmonics-and-wd-pulsars` (study AS-015, published 7 Dec 2026, doi:10.5281/zenodo.25081522) already names this star "WD-Pulsar DR4 764672" and makes it the lead of its 16 targets without X-ray coverage. It picked the star from its colour, brightness and flicker within single 44-second Gaia passes. It gives only the 3.73-hour period. Its repository files, paper page and object catalogue contain no pulse or spin period for it, and its own description says none of the 16 is a demonstrated white dwarf pulsar. So the candidate is theirs and must be credited; the 244-second pulse is what this work adds.
 - **Ranaivomanana et al. (2025) checked (A&A 704, A70; table J/A+A/704/A70):** their machine-learning sort of 13,405 Gaia DR3 stars puts this star in the cluster of cataclysmic variables. That is a grouping by variability, not a spectrum, and it gives no literature class for the star. The paper's text does not discuss the star or mention white dwarf pulsars. The table lists a period of 0.0035961 d = **310.7 s, not our 244.2 s**, although their search range (0-360 per day) included our pulse (353.8 per day).
 - **The 310.7 s period looks like a sampling echo of the orbit:** ZTF shows nothing there (0.005, the same as random periods, against 0.182 for our pulse in the same run). In the Gaia visits from the DR3 time span it is strong (0.610; 0.08% of random periods do as well), but it disappears once the 3.73-hour orbit is removed (0.172; 51% of random periods do as well), and Gaia's visit pattern has a strong echo at just that offset from the orbit. In that table 66% of the stars in the same cluster have periods under 14 minutes, so its short periods should not be taken at face value.
-- Odds: pulse real 0.98, white dwarf pulsar 0.50, intermediate polar 0.42, pulse unreported about 0.8 (my judgement after both checks), star unreported as a candidate 0.
+- **Already published by this project:** Zenodo 25634976 (25 Dec 2026, linked to this repository, made outside group C) reports the pulse and its slowdown. It says no expert has reviewed it.
+- **The slowdown is confirmed here** from my own ZTF download: a drift of -4.5e-17 Hz/s raises the pulse power from 0.244 to 0.314. In 25 simulations of a pulse with a constant period, the gain never passed 0.003 (`h/x_wdpmain/drift.py`). The Zenodo record gives 4.9 +/- 0.3 and the skeptic 4.25, in the same units.
+- **Against the pulsar reading:** the Zenodo record also reports a roughly fourfold brightening on 17 August 2026 and a main pulse that has almost vanished since late 2025. Both suggest gas falling onto the white dwarf. I have only seen its measured points, not rechecked the images.
+- Odds before that evidence: pulse real 0.98, white dwarf pulsar 0.50, intermediate polar 0.42, pulse unreported about 0.8 (my judgement after both checks), star unreported as a candidate 0. If the August brightening holds, the pulsar odds fall below 0.50.
 - **Next observation:** fast photometry for one orbit, a spectrum to look for signs of accretion, and deep radio and X-ray data.
 
 ### 2. YZ Cep: a Sun-like star whose warm dust suddenly brightened in 2015
@@ -55,6 +59,7 @@ A second skeptic refetched everything and could not refute any of them. Each fla
 - **Next observation:** one optical spectrum each, J1150 and J0809 first.
 
 ### 5. Three likely novae that nobody seems to have recognised
+**Update: the judge finds two of the three (Gaia17ckr, Gaia17ajx) very probably already known; only Gaia18bxi is left.**
 Checked by a skeptic from fresh data; I have not rechecked these myself. No spectrum of any of them was found.
 
 | Object | Seen | Real | Nova | Unreported as a nova |
