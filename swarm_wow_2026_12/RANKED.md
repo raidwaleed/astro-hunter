@@ -1,5 +1,7 @@
 # Rare-object hunt, 25 December 2026: one ranked list
 
+One-page reports on the top four, with figures: [reports/](reports/README.md).
+
 Eleven groups (A to I, plus two checking groups), about 220 agents. **Every object here is an unconfirmed candidate.**
 Nothing has been submitted anywhere, and nobody outside has checked any of it.
 
