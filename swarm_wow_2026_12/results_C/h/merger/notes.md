@@ -1,3 +1,6 @@
 # merger notes
 - OGLE bulge ECL catalogue was replaced Nov-Dec 2026 (Soszynski 2026): 698,939 ECL + 34,120 ELL, OGLE-IV photometry now 2010-2024. Streaming phot tar through s.c -> per-season phase of harmonic 2 (o3.bin, o4.bin; struct i4 id,i2 seg,i2 n,5f4 t,m,a2,ph,e) for C+ELL.
 - O3 quadratic preselect -> 663 individual O4 files (sub4.bin); fin.py/sel2.py: 508 clean, |Pdot|>2e-6: 21 neg vs 8 pos. Next: O3 slope-vs-catalogue-P preselect (catches acceleration), then full stream o4.bin.
+- acc.py: accelerating shrink 77 vs accelerating growth 77 (null = mirror sign) -> population symmetric. Best: ELL-020110 (P1.314), ELL-020666 (1.553), ELL-012661 (1.275), ELL-017420 (1.040), ECL-161150 (0.873), ELL-015581, ECL-299993. LTT needs f(m) 15-100 Msun; Applegate too weak. To check: spots/Ap star, DR4 timing, V vs I amplitude, common clock error.
+- lc.py: ELL-020110/020666/012661/017420/015581 shape perfectly stable 22 yr, V and I amplitude equal -> ellipsoidal/contact not spots. Not in Pietrukowicz17, Hong22, Hong24 lists. ECL-161150 is in Hong24 (Pdot -6.2e-6, LTT 17 yr). Excess: 0.5<P<2 d, |Pdot/P|>5e-6: 34 neg vs 4 pos. g.py = DR4 lookups.
+- next: python fin.py o4 (all 257k), acc.py, population by period.

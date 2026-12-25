@@ -11,3 +11,6 @@
 - 1908310667480617344: AllWISE W4=6.07 (SNR 21), W3 10.06, 2MASS K excess => pre-existing inner-hole disc in 2010; l=96.6 b=-16.4 plx1.96 (Lac OB1 direction) => probably young transition disc, checking
 - !!! 1908310667480617344 (WISE J223741.67+393108.4, G13.6, 510 pc, Teff 5075 logg 4.0): ZTF flat r=13.57+-0.03 in 2018-19H1, then deep irregular dips (0.3-1 mag) from late 2019 on; NEOWISE W1-W2 -0.03 (2014-18) -> +0.45 (2023), W2 10.95->9.62. IR glow + dimming. BUT W4 excess in 2010 (6.07, SNR21), AllWISE var flag 89. Lead 1.
 - 1908310667480617344 ALREADY SINGLED OUT: GitHub gaia-dr4-anomalies README l.222 (copy in h/x_j1655lit/yk) = Gaia21ajl = AT 2021azd, Lac OB1. That repo covers DR4-dimmer+NEOWISE thoroughly. My independent edge: branch A (IR only).
+- Branch A finished (179/180 slices). Check 2198490988845341184
+- !!! 2198490988845341184 (334.50508 +57.28817, G11.42, bp_rp .85, 255 pc, MG 4.4): NEOWISE W2 9.58 -> 9.06 between MJD 57025 and 57384, slow decay to 9.32 by 2024 = textbook collision afterglow. Check blend: ef 1.378, ruwe 1.6, AllWISE nb=2 cc h0p0, W3 7.4
+- 2198490988845341184: AllWISE 2010 W3=7.43(SNR69) W4=6.61(17) centred 0.15" => already an extreme warm debris disc in 2010; W1/W2 step in 2015 with slow decay, no centroid shift. ipd multi peak 67 -> close pair. Checking literature.

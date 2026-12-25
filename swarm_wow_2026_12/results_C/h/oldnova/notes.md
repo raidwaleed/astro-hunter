@@ -7,3 +7,5 @@ oldnova notes, start Fri Dec 25 06:20:39 UTC 2026
 - some vx chunks truncated (rerun)
 - Gaia19eca (272.2020,-24.8825): achromatic 3.1 mag Aug 2019 (BP,RP,W1 same) => high-mag MICROLENSING of red giant, near miss
 - smooth sample: 746 -> 38 known novae recovered (vsx N/gray/mukai); plots sm.png. flat-top = blend swap. Curious non-alert: 5861099430867828608 (2017 outburst 4 mag), 5940969020672051840, 4058548729611185280, 4060858769126041344, 5644451109952588800, 4315928974105091840
+- BUG: g.pkl src ids float-rounded; correct ids in alerts.csv. 2511.11541 has 40+14 WISE nova cands: check table for 17ajx/17ckr/18bxi
+- 17ckr W1-W2=2.5 at 2018.22 & 2018.67 (dust ~600K), pos match 0.3"; G 17.8 on 2017-09-24 only, not 50 d before nor 137 d after. 17ajx NEOWISE pos match 0.2". 18bxi 2019.10 & .55 only. Leads order: 17ckr, 17ajx, 18bxi. arXiv TeX of 2511.11541: no positions of their 54 cands given.

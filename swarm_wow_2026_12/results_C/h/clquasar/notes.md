@@ -6,3 +6,7 @@
 - STRONG: 1021790316200448256 = J094746.6+544955 z=.619: SDSS 2012 passive galaxy, DESI 2022 luminous broad-line quasar, Gaia +1.7 mag monotonic rise 2016-2020. [OIII] nearly absent in 2022
 - J0947+5449 KNOWN (Wang+2024 ApJ ad94ed 'fresh quasar'). dropped; good recovery test
 - Leads to vet: 3663023851224876288 (z .299 galaxy 2000 -> G=17.45 flare 2015 -> galaxy again DESI 2022: ANT/TDE-like?), 1781052916800650880 (z .185 post-starburst host, sudden 1.1 mag drop 2018), 1429644323344688256 (z .193 2.3 mag fade), 1202249002140094336 (z .42 rise), 2444169543447699328
+- 3663023851224876288 KILLED: 125-139 mJy radio, no broad lines = BL Lac/LINER. 1781052916800650880: ZTF shows re-brightening 2022-25
+- 1355075204229745152 z1.595 flare w CIV x3 (ZTF returned to faint by 2022); 2444169543447699328 z.485 quasar->type1.9 (novelty vs Guo DR1 list unverified)
+- Guo+2025 VizieR J/ApJS/278/28 (guo.tsv, 561 obj): only 13 of our 1930 in it. 2444169543447699328 is in it (known). NOT in it: 4425228401346783360 (z.139 off), 4004948701625301120 (z.255 off), 3652412528929472000 (z.21 off), 2817129904839185920 (z.72 on), 1781052916800650880
+- BEST: J1555+0350 (4425228401346783360) & J1448+0212 (3652412528929472000), J1143+2424: broad Hb vanished SDSS->DESI, [OIII] same; ZTF: first two stay off to 2025. Checking lists.
