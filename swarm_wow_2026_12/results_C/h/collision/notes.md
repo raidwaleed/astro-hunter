@@ -7,3 +7,7 @@
 - Gaia20cmg: Gaia alerts LC: 15.2-16.6 erratic 2014-2020, 18.8 flat since 2021; 2MASS J15.3 K14.4, AllWISE W1 14.07 (2010) => 2014-2020 OUTBURST of low-mass young star, not collision. Near miss / off-topic lead.
 - Gaia20cmg is in KYSO, Pismis 5 cluster member lists, VMR Halpha star list (1994): known young star. A-branch at 1/3 sky: 22 picks, NEOWISE flat for all.
 - Branch B: longeclipse/q1.csv (DR4 vari_summary dimmers) cut to FGK MS -> dimr.csv, NEOWISE via run5.py, table: v/bin/python tb.py dimr.csv 40
+- !!! 1908310667480617344 (dimr): NEOWISE W1 -0.9, W2 -1.3 mag brightening peak ~2023, DR4 dimmer. 2780875776655685120 (branch A, clean, W2 +0.13 redder)
+- 1908310667480617344: AllWISE W4=6.07 (SNR 21), W3 10.06, 2MASS K excess => pre-existing inner-hole disc in 2010; l=96.6 b=-16.4 plx1.96 (Lac OB1 direction) => probably young transition disc, checking
+- !!! 1908310667480617344 (WISE J223741.67+393108.4, G13.6, 510 pc, Teff 5075 logg 4.0): ZTF flat r=13.57+-0.03 in 2018-19H1, then deep irregular dips (0.3-1 mag) from late 2019 on; NEOWISE W1-W2 -0.03 (2014-18) -> +0.45 (2023), W2 10.95->9.62. IR glow + dimming. BUT W4 excess in 2010 (6.07, SNR21), AllWISE var flag 89. Lead 1.
+- 1908310667480617344 ALREADY SINGLED OUT: GitHub gaia-dr4-anomalies README l.222 (copy in h/x_j1655lit/yk) = Gaia21ajl = AT 2021azd, Lac OB1. That repo covers DR4-dimmer+NEOWISE thoroughly. My independent edge: branch A (IR only).
