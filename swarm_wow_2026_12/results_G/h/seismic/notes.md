@@ -8,3 +8,6 @@
 KIC 8845313: also widest APOGEE CCF (FWHM 22.95 vs twins 20.6, 95% 22.1), DR4 vbroad 16.5+-1.4 vs 10.8 expected; m2=0.70+-0.05; low oscillation amplitude (lowest 3% of 638 twins).
 KIC 11615984: APOGEE CCF NOT broad, so vsini 6.9 in APOKASC-3 is doubtful; orbit stands.
 Ensemble: a-rich M>1.35: 30/170 DR4 orbits (17.6%) vs 99/1739 (5.7%) for M<1.2; median m2 0.51, median e 0.15 vs 0.33 (P=4e-6).
+(07:51) FINAL. KIC 2442382 DR4-parallax mass (calibrated on 842 RGB stars, e6.py/m4.pkl) 1.25+-0.06, still the lowest of the high-DPi1 stars (others 1.45-1.85). Halves of Kepler data: DPi1 96.95 / 97.70. RV gof 4.89 = ~96th pct of twins (weak). Neighbour G=18.3 at 3.5" unrelated (PM differs). KIC 8694617: own DPi 72.2 not 67 -> alias, dropped. KIC 8845313: photocentre a0=.714 AU vs SB1 a1=.72 AU -> dark companion; DR3 had only Acceleration7. DR4 nss_masses: M1 1.17, m2 .62, fluxratio .038(+-.016).
+FAILED checks: tools.claims() did not return for either star (timeout); arXiv API empty/limited; GALEX AIS no row (coverage not checked); no LAMOST/GALAH Li check; K2/TESS lists downloaded (K2GAP) but not searched.
+(07:53) claims(): came back late for KIC 2442382 (NED part failed; the journal-table part of the VizieR list was cut by my own print limit); a repeat VizieR cone search timed out for both stars. So the VizieR claim check is NOT done.

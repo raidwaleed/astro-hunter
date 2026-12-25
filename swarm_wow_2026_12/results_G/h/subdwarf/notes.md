@@ -3,3 +3,11 @@
 - LCs: SPOC 2-min PDCSAP from public S3, <=4 sectors a star, 4-min bins (lc/*.npz).
 - search.py: harmonic-summed FFT (1 h-2 d), BLS 1-13 d, single dips. Known variables from VSX in vsx.pkl. Results res/.
 - 07:44: all 5423 stars downloaded; periodogram stage done for 4895+; HW Vir (VSX EA/HW) recovered 44/46. On-target by difference image: TIC 91035708 (known, stac2088), 339688931 (P .478), 111494999 (P .446), 258379678 (P .174). Blends (off-target): 31627825, 426264139, 623842756, 56086670, 95190770, 129923314.
+- 07:48: shallow (1-2%) ~10 min on-target eclipses, WD-companion like: TIC 162583323 (true P .24907, odd/even 1.39/.57%), 275414495 (true P .27008, 2.2/.8%), 138440897 (P .26085, 1.2%), 345449417 HS0349+0700 (P .13114, 1.6%, listed in Schaffenroth 2022 A.4 under HW Vir). ecl.py -> ecl_wd.csv
+- 07:50: TIC 162583323 is on Zenodo 25314674 (2026-12-17) as an unclassified eclipsing/reflection-like hsd candidate, P .2490915. BLS 1-13 d on 823 brightest: real 45 vs flipped 43 passing (21 vs 10 in two sectors) -> nothing usable.
+- 07:51: fin.py -> fin.txt: primary/secondary eclipses, ellipsoidal (cos2<0) and beaming-sign sin1>0 in all four. Leads: 275414495, 138440897, 162583323.
+- 07:53: Gaia DR4 epoch G photometry repeats the eclipses at the TESS period (gph.py): 275414495 11.8 sigma (flipped 2.6), 162583323 6.2 (2.5), 138440897 4.5 (2.2), 345449417 6.9 (2.4).
+- FINAL 07:54. 5423 stars. Controls: VSX EA/HW 57/60 recovered (53 at listed P within 1%); known sdB+WD eclipsers PG0941+280 and PG2345+318 also recovered by the same shallow-dip statistic (narrow.py). Null: narrow dips >10 sigma, G>12.5 (5087 stars): 95 (10 shallow <5%) vs 2 flipped.
+- ephem.txt: linear ephemerides + Gaia DR4 shuffle p: 275414495 0.0010, 138440897 0.0025, 162583323 0.027. (gnull.txt used a too wide period range: p 0.05-0.09.) ecl_nb.csv: 275414495 vs 12.7" neighbour, dchi2 170 for the target.
+- HW Vir extras, on target: 339688931 (P .47826, VSX has VAR P .0826), 111494999 (P .44606; a row in I/358/veb and ATLAS table4).
+- Not done: ZTF (IRSA timed out twice), full VizieR cone, SIMBAD, DR4 id mapping, stars beyond the brightest 823 in the 1-13 d BLS.

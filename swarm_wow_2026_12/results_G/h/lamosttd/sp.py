@@ -7,7 +7,7 @@ def fetch(o,mrs=False):
     if not os.path.exists(p):
         for t in range(4):
             try:
-                r=requests.get(f"https://www.lamost.org/dr11/v2.0/{'medcas/' if mrs else ''}spectrum/fits/{int(o)}",timeout=60)
+                r=requests.get(f"https://www.lamost.org/dr11/v2.0/{'med' if mrs else ''}spectrum/fits/{int(o)}",timeout=60)
                 if r.ok and r.content[:2]==b"\x1f\x8b" : open(p,"wb").write(r.content);break
             except Exception as e: pass
             time.sleep(1+t)
