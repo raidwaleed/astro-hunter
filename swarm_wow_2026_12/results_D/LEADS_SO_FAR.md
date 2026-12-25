@@ -1,6 +1,6 @@
 # Group D: leads so far (interim)
 
-18 of 18 hunters finished, 20 leads checked by a skeptic. Every object is an **unconfirmed candidate**; probabilities are the hunters' own guesses. RESULTS_D.md will replace this.
+18 of 18 hunters finished, 27 leads checked by a skeptic. Every object is an **unconfirmed candidate**; probabilities are the hunters' own guesses. RESULTS_D.md will replace this.
 
 ## WISEA J003015.70-222423.0 (LS DR10 ls_id 10995330203000033)
 RA 7.565438, Dec -22.406419
@@ -125,7 +125,7 @@ RA 132.721797, Dec -43.751485
 
 A blue supergiant pushing a glowing arc of dust ahead of it is also one of Gaia's 'uncertain' black-hole candidates, and Gaia DR4's orbit shows its true motion is slower than published and points close to the arc.
 
-**Skeptic:** not checked yet
+**Skeptic:** weakened (key number reproduced: True). The orbit survives, but the 'runaway pushing its arc' story does not. Reproduced from fresh archive rows: P=1888.6 d, e=0.751, a0=2.032 mas and parallax 0.366 mas. The mass function is 4.10 Msun only after Gaia's own tentative parallax shift of -0.059; the raw parallax gives 6.4. The dark-companion mass is 23.2 (+2.7/-2.7) Msun for M1=32+-6, or 15.9 for M1=15.5. The orbit's fake motion over the DR3 window comes out at (-1.17,+0.44) mas/yr against (-1.17,+0.47) observed. INDEPENDENT SUPPORT the lead lacked: the 25-year Hipparcos-Gaia motion (Brandt HGCA) is (-5.473+-0.026,+4.380+-0.025), far closer to the DR4 orbital motion (-5.505,+4.323) than to DR3 (-6.68,+4.79). NEW PROBLEM: the star is not moving relative to its neighbours. Within 0.5 deg, 33 stars (G<15, parallax 0.3-0.5 mas) lie within 0.3 mas/yr of its motion, against 0, 0, 1 and 3 at four control motions. The group median is (-5.484,+4.320), parallax 0.386, a difference of about 0.02 mas/yr or well under 1 km/s. A G=10.5 star 1.9 arcsec away shares the motion too. The DR4 motion in Galactic terms (-6.84,-1.50) also agrees within 1 sigma with the paper's own motion for cluster Cl 1594 (-6.50+-0.45,-1.20+-0.59). So it looks like a resident of its birth group, not a star ejected from it. The 10-20 km/s 'toward the arc' (PA 258-282, I reproduce it) is the whole group's motion plus the assumed Galactic rotation. The arc is real and striking in W3 and W4 (I re-downloaded both), on the west side, but is more likely gas flowing past inside the Gum 18 H II region. Safe statement: one of Gaia's 'uncertain' black-hole candidates sits inside a published infrared arc, and the published ejection story fails. The companion is probably an ordinary O star. I did not re-derive the 4-5% light estimate.
 
 **Numbers:** Orbit (DR4): P=1888.6+-36.7 d, e=0.751+-0.013, a0=2.032+-0.035 mas, i=115.1+-0.7 deg, significance 57, astrometric mass function 4.10 (3.77-4.46) Msun. Star: G=7.35, B2-3 I, Teff=21800+-1100 K, M=32+-6 Msun, L=6.3e5 Lsun (Kobulnicky 103-star paper). My unseen-companion mass: 23.2 (+2.4/-2.6) Msun for M1=32+-6, or 15.9+-1.7 for the older M1=15.5; assumes the companion gives no light. Proper motion: DR3 (-6.680+-0.043, +4.792+-0.048) with RUWE 2.50; DR4 orbital solution (-5.505+-0.013, +4.323+-0.018) mas/yr. LSR tangential speed: DR3 22+-4 km/s at PA 277; DR4 11-17 km/s at PA 251-274, depending on parallax zero point (0.366 or 0.425 mas) and rotation speed (225-240 km/s). Published arc: PA 260, standoff 59 arcsec.
 
@@ -416,7 +416,7 @@ RA 47.085123, Dec -38.866599
 
 A very faint, very cold brown dwarf candidate, probably 400-500 K and roughly 25-30 light-parsecs-scale nearby (about 25-30 pc), seen by WISE at 4.6 microns and by Euclid as a point with methane colours.
 
-**Skeptic:** not checked yet
+**Skeptic:** survives (key number reproduced: True). It holds as an unlisted cold brown dwarf candidate. Re-queried numbers match: Euclid J=23.00, Y-J=0.31, J-H=-0.35, VIS only 2.4 sigma; CatWISE W2=16.67+-0.09 (S/N 12) and W1 undetected (S/N 1.1); J minus W2 = 5.42. The images show a clean isolated point in Y, J and H and almost nothing in visible light. The nearest catalogued Euclid sources are about 4-5 arcsec away and faint, so a blend is unlikely to explain the W2 light, though I did not model it. Weak points: its motion is not firmly detected. The WISE-to-Euclid offset is 1.73 arcsec, which implies about 0.18 arcsec/yr and agrees with CatWISE only at 1.0 and 1.4 sigma. The methane colour is the mildest of the three. The temperature and the 25-30 pc distance are estimates from colour, with no spectrum or parallax. T9 to Y0 is a fair guess and an ordinary T9 is the likely outcome.
 
 **Numbers:** Euclid AB (2 FWHM aperture): Y 23.31+-0.11, J 23.00+-0.08, H 23.35+-0.10, VIS 26.2 at only 2.4 sigma. CatWISE W2 16.67+-0.09, W1 19.47 (S/N 1.1, so W1-W2 about 2.8 is really a lower limit). J_E(Vega approx)-W2 = 5.42+-0.12. On the same scale known T8 = 4.07-4.5, T9 = 4.5-4.95, known Y0 WISEA J0302-5817 = 6.02. CatWISE motion (-0.03+-0.12, +0.33+-0.12) arcsec/yr. WISE-to-Euclid offset 1.74 arcsec, about 0.18 arcsec/yr for the assumed 9.6 yr baseline (Euclid observed 2025-01-18/19). Distance about 25-30 pc if its absolute W2 is about 14.3-14.8; this is an estimate from memory of the T9-Y0 sequence, not a parallax.
 
@@ -437,7 +437,7 @@ RA 147.146104, Dec 69.43973
 
 A slow-moving, very cold brown dwarf candidate at the T/Y boundary, the kind that motion searches miss.
 
-**Skeptic:** not checked yet
+**Skeptic:** already_known (key number reproduced: True). The object holds up, but it was published two days ago. arXiv 2612.39478 (Kiwy, 23 Dec 2026, 'A Search for Late-type Brown Dwarfs in Euclid DR1-Foundation') lists it in Table 6 as E094835+692623, with the identical Euclid id 1471461035694397302 and position 147.146104 +69.439730. It is there as a T-dwarf candidate with an inconclusive spectrum (formal best fit T0) and no known counterpart. Reproduced: J=22.53, Y-J=0.65, J-H=-0.55, no visible light, W2=16.45+-0.08, J minus W2 = 5.16. NEW: the Spitzer source list has a detection 1.5 arcsec away, 7.85 uJy at 3.6 um and 34.8 uJy at 4.5 um. That is a colour of about 2.1 mag, an independent sign of a very cold object and typical of T8-T9 rather than Y. The paper does not single it out as especially cold, so the WISE and Spitzer evidence for a late type may still be a small new point. Caution: a fainter Euclid source sits only about 1.8 arcsec away and nearly on the Spitzer position, so the infrared match is not perfectly clean.
 
 **Numbers:** Euclid AB: Y 23.18+-0.11, J 22.53+-0.06, H 23.08+-0.09, VIS not detected (S/N 0.6). CatWISE W2 16.45+-0.08, W1 19.12 (S/N 3.7), W1-W2 = 2.67. J_E(Vega approx)-W2 = 5.16+-0.10 (known T9 = 4.5-4.95, known Y0 = 6.02). CatWISE motion (0.08+-0.09, 0.01+-0.10) arcsec/yr, not significant; WISE-to-Euclid offset 0.76 arcsec, about 0.08 arcsec/yr. Distance about 23-30 pc if absolute W2 is about 14.1-14.6 (estimate from memory, not a parallax).
 
@@ -483,7 +483,7 @@ RA 125.79801, Dec 43.8879
 
 A disturbed galaxy known to hold one feeding black hole appears to have a second bright, independently flickering one 3.4 arcsec away; if both are in the same galaxy they are about 10 kpc apart and probably merging.
 
-**Skeptic:** not checked yet
+**Skeptic:** survives (key number reproduced: True). Survives as a dual-quasar CANDIDATE; the companion's distance is still not measured. Reproduced from fresh DR4 data: separation 3.43 arcsec; B has parallax 0.06+-0.14 and motion (0.04+-0.07,0.03+-0.04) mas/yr, so it is not a nearby star. Over 33 visits A varies by 0.133 mag and B by 0.150 mag, against 0.012 and 0.016 mag within a visit, with different histories. DR4 calls B a quasar at 0.9995 and a variable AGN. The images show two points in one lopsided envelope. Redshift, the key issue: the bump in B's low-resolution spectrum is centred at 774.4+-0.4 nm with the same width as A's H-alpha (777.8+-0.2 nm; 775.8 expected at z=0.182). DR4's z=0.533 for B would put [O III] near 766 nm, about 9 nm off, and would need H-beta near 745 nm, which I do not see. That redshift also carries warning flags. A background quasar at z about 0.55 would fit the position but needs very strong [O III] (about 115 A rest) with no H-beta. As H-alpha at z=0.182 the strength (about 150 A rest) is normal. WARNING: the bump cannot be trusted alone. B's BP+RP light is 2.46 times its G light, where about 1.2-1.3 is normal, so roughly half of B's 'spectrum' is host galaxy or neighbour light. Subtracting 18% of A's spectrum removes most of the bump. The excess barely depends on scan direction, which argues for host light more than direct leakage from A, but emission from the shared galaxy could still make the bump. The low chance of an unrelated quasar this close (about 2e-5 per target) favours one system.
 
 **Numbers:** Separation 3.43 arcsec (about 10.5 kpc if both are at z=0.182). A: G=17.10, z=0.1824 (SDSS broad-line quasar). B: G=18.42, BP-RP=1.10, RUWE 1.13, parallax 0.06+-0.14 mas, proper motion (0.04+-0.07, 0.03+-0.04) mas/yr, DR4 quasar probability 0.9995. Gaia G over 34 visits: A 16.88-17.41, B 18.14-18.76; scatter within a visit 0.012 (A) and 0.015 mag (B); chi2 against constant 5203 and 5717 for 33 degrees of freedom. Spearman correlation of A with B is -0.33 (p=0.055).
 
@@ -578,7 +578,7 @@ RA 49.653332, Dec -59.662678
 
 A faint cold brown dwarf candidate that moved about 4 arcseconds between the WISE and Euclid pictures.
 
-**Skeptic:** not checked yet
+**Skeptic:** survives (key number reproduced: True). It has the best motion evidence of the three. Reproduced: CatWISE motion (+0.483+-0.103,+0.258+-0.095) arcsec/yr, and the Euclid source sits (3.47,1.95) arcsec from the WISE position. That implies (0.36,0.20) arcsec/yr, agreeing within 1.1 and 0.5 sigma, so two data sets support the same motion. Euclid J=22.61, Y-J=0.65, J-H=-0.45, almost no visible light, a clean point in the images; W2=16.81, J minus W2 = 4.88. Weak point: the WISE position is crowded. CatWISE lists a brighter source (W2=15.84) about 7 arcsec away and others at about 5 and 9 arcsec, and W1-W2=2.12 is bluer than a T9 should be, so W1 and perhaps W2 are partly contaminated. Most likely an ordinary T8-T9 dwarf at roughly 25-30 pc (an estimate, no parallax). Real but not remarkable.
 
 **Numbers:** Euclid AB: Y 23.27+-0.11, J 22.61+-0.06, H 23.06+-0.08, VIS 25.7 (S/N 3.4). CatWISE W2 16.81+-0.08, W1 18.93+-about 0.17, W1-W2 = 2.12. J_E(Vega approx)-W2 = 4.88+-0.10, like known T9 dwarfs. CatWISE motion (0.48+-0.10, 0.26+-0.10) arcsec/yr. WISE-to-Euclid offset (3.47, 1.96) arcsec, i.e. 0.41 arcsec/yr for the assumed 9.6 yr baseline.
 
@@ -672,7 +672,7 @@ RA 312.959174, Dec 43.324935
 
 A star catalogued as the driver of an infrared bow shock is a tight pair of massive stars, probably trading gas, with an unseen-in-the-spectrum partner that Gaia puts at 15 or more Suns.
 
-**Skeptic:** not checked yet
+**Skeptic:** weakened (key number reproduced: True). A real massive eclipsing pair, but nothing exotic, and the nebula is doubtful. Reproduced: K=192.5 km/s and P=8.2328 d give a mass function of 6.06 Msun. My own fold of the 94 DR4 brightness points shows two dips per orbit (G about 12.33 at maximum, 12.76 and 12.85 at the binned minima, full range 12.30-12.94). The dips are similar in BP and RP. My blind period search prefers the half period, 4.116 d, as expected for two nearly equal dips, and 8.233 d is also strong. Two dips of similar depth mean the companion is large and blocks light, so it is not a black hole. For M1=9.95 the companion is 16-17 Msun; if the visible star has been stripped to 3-6 Msun it is 10-14 Msun. 'Unseen in the spectrum' only means Gaia's narrow red spectrum gave one set of lines. In W3 and W4 the emission is an elongated smear merging the star with a second source about 25-30 arcsec to the east, on a bright filament. I see no arc.
 
 **Numbers:** DR4 single-lined orbit: P=8.23278+-0.00094 d, K=192.5+-6.6 km/s, e=0.05+-0.03, spectroscopic mass function 6.06 Msun, 37 velocities. DR4 mass table: M1=9.95 (9.50-9.99) Msun, M2 lower limit 15.1 Msun. G=12.52, Teff about 17,100 K, A_G about 4.5 mag, parallax 0.239+-0.006 mas. LSR tangential speed only about 7-8 km/s.
 
@@ -693,7 +693,7 @@ RA 121.03558, Dec -27.485787
 
 A fast-moving hot O-type star has a small smudge of warm dust shifted roughly toward the direction it is travelling, which may be an unlisted bow shock.
 
-**Skeptic:** not checked yet
+**Skeptic:** weakened (key number reproduced: True). There is a real warm-dust blob, but no bow shock is shown. Reproduced from the raw W4 image: compact excess emission, strongest toward PA about 120-210 (about +0.48 counts on a background scatter of 0.06). It is centred slightly south-east of the star with a faint extension, and there is no arc in W3. The star's speed is 34-40 km/s toward PA 129-132 for any reasonable parallax. In its favour, I also measured the motion against 46 local blue stars: about 50 km/s toward PA 134. So the blob does lie roughly ahead of the star, and it really is fast. Against it: AllWISE breaks the W4 light into several pieces of similar brightness (W4 = 7.1-7.9), the brightest 25 arcsec from the star, and marks the entries, the star included, with halo or diffraction contamination flags. An unrelated dust knot stays the simplest reading. The 904-day orbit should be ignored: significance 6.7, goodness of fit 9.5, and added jitter. The scan's 7-against-1 null result includes two known objects, and this star missed its own direction cut.
 
 **Numbers:** G=9.43, listed type O8/9(Ib), DR4 Teff about 30,500 K, parallax 0.183+-0.015 mas, LSR tangential speed about 39 km/s at PA 131. W4 emission about 53 arcsec across, peak about 19 arcsec from the star at PA about 145; best blind template at PA 165 (34 deg from the motion). DR4 orbit: P=904+-18 d, e=0.63+-0.13, a0=0.214+-0.032 mas, but significance is only 6.7 and goodness of fit is a poor 9.5.
 
