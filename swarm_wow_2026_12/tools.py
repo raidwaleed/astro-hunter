@@ -82,6 +82,9 @@ def _save(path, data: bytes):
     os.replace(tmp, path)
 
 
+_VIZIER_DOWN = re.compile(rb"#INFO\s+Error=.*(no connection|not currently reachable|connect error|No server is available)")
+
+
 def get(url, params=None, host="web", tries=5, timeout=60, cache=True, ok404=False) -> bytes | None:
     """GET with queue, retries and disk cache. ok404=True returns None for a 404."""
     key = "GET " + url + repr(sorted((params or {}).items()))
@@ -95,6 +98,11 @@ def get(url, params=None, host="web", tries=5, timeout=60, cache=True, ok404=Fal
                 r = requests.get(url, params=params, timeout=timeout, headers=UA)
             if r.status_code == 404 and ok404:
                 return None
+            if r.ok and host == "vizier" and _VIZIER_DOWN.search(r.content):
+                # VizieR answers HTTP 200 with an empty table when its database is down
+                err = "VizieR database not reachable"
+                time.sleep(min(20, 2 * 2 ** k))
+                continue
             if r.ok:
                 if cache:
                     _save(p, r.content)
@@ -128,6 +136,8 @@ def tap(service, adql, big=False, budget_s=240, cache=True) -> pd.DataFrame:
                 _save(p, raw)
             if service == "gaia" and not big and len(d) >= 2000:
                 print(f"NOTE: {len(d)} rows from a synchronous query, which may be capped: use big=True", file=sys.stderr)
+            if service == "gaia" and len(d) == 50000:
+                print("WARNING: exactly 50000 rows, the archive's anonymous limit: this table is cut short, split the query", file=sys.stderr)
             return d
         except _BadQuery as e:
             raise ArchiveError(f"{service} rejected the query: {e}") from None
