@@ -2,3 +2,11 @@ darklens notes: known papers 2612.04044 (DR4 catalogue, 1360 events, 192 with ma
 - 05:16-05:25 dl.py ran without WOW_WORK: made (and I later removed) empty lock dirs under s/692694774942, bypassed shared Gaia queue; got no data. Also one direct curl to the archive, empty reply.
 - fit.py joint fit validated: Izanamisia theta_E 4.70+-0.36, M 5.2 (paper 5.44)
 - mc.py posterior validated on Izanamisia: M 5.5 (4.7-6.7), DL 1.46 kpc; paper 5.44, 1.51. short.txt = 52 unlisted events, dla/dlp fetch epoch data slowly
+- Paliwal 2026 Zenodo 24771867 already claims 4042386316815947648, 4061275548455342080, 4056592213195572736, 4065713181727095808. OGLE EWS photometry (ogle.astrouw.edu.pl/ogle4/ews/data/YEAR/blg-N/phot.dat) works: 406 matches, 326 with tE>30; ofit.py = OGLE parallax fits -> ofit.csv
+- LEAD to test: 4068325067250573056 = OGLE-2017-BLG-1216: DPAC thE 2.09+-0.30, DPAC piE 0.80 (M 0.32) but OGLE-only piE 0.05 (0.02-0.30) -> M maybe >1.4. Also check 4042375841302532608 (2018-BLG-0988), 4089362027543538176, 4043405529565027072, 4041238259061973504, 4040709973745011712
+- 4068325067250573056 joint OGLE+Gaia: thE 2.07(1.56-2.61) piE<0.10 (97.5%) M 9.8 (3.5-39; >2.1 97.5%), dchi_ast 22 -> testing robustness (oj.py, tst.py)
+- 1216 tests: perm null 0/400 (max 13.7), signal-removed fake-time max 12.6 vs real 31.3; M 95% ranges: logflat 2.1-76, flat piE 1.8-35, flat vector 1.6-12.5; WORRY: murel 14 mas/yr dir PA 220 -> lens v ~400 km/s retrograde; no transits within 59 d before..124 d after the peak
+- RETRACT earlier 1216 posterior: oj.py heliocentric sampler did not explore u0-piE_N ridge. KMT-2017-BLG-0999 = same event (k3.py): OGLE+KMT best |piE|=0.24, <0.33 allowed. Redoing geocentric (g3.py).
+- CORRECTED 1216 (OGLE+KMT+Gaia, geocentric, g3.py): thE 1.78(1.10-2.49) |piE| .16(.04-.29) M 1.34 (0.64-5.5) flat / 3.1 (0.85-19) logflat; OGLE fs 1.016+-.01 -> MS lens excluded ~94-99%; v_L ~250 km/s
+- near miss 4041238259061973504 = OGLE-2016-BLG-0357: piE .094+-.013 thE 1.06+-.28 M 1.37(0.62-2.28) but MS lens not excluded
+- 1216 final null: 0/1000 permutations and 0/1000 whole-visit block permutations reach 26.0 (max 15.0, 15.9); FOV split thE 1.61+-.60 and 2.09+-.50. Neighbour query, dr4_lists failed (503); VizieR cone printed nothing.

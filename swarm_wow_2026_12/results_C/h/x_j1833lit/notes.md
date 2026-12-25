@@ -1,0 +1,18 @@
+# x_j1833lit notes (started)
+- 6733428488637673984: Frostbyrne all_candidates lists it with ev_depth 6.26, tier X (no flag True, never vetted: grade/note empty), 5th deepest of 955, deepest with known=False. 
+- Repos tarballs scanned (repos1.log): 16; hits in Frostbyrne and wintermute422/gaia-dr4-fgk-dimming-search (check).
+- Gaia DR4 RV 5.10+-2.45, 14 transits, renormalised_gof 5.5 -> RV scatter? check epochs
+- Frostbyrne tier X only because Tier 2 needs >=5 visits & rms<0.02 (it has 3 visits, rms .029, no ZTF south). Depth 6.26 is printed in their row, never vetted/graded/mentioned.
+- IDs: 2MASS 18330620-3607130, TIC 313603515, UCAC4 270-173449, SMSS 216697615, AllWISE J183306.20-360713.1; not in Tycho-2. No rows in VSX, ASAS-SN II/366, GALEX AIS, MDW Halpha (VizieR). wintermute hit = other star (false).
+- KEY colour insight: Gaia ingress transits 57833: dBP .745 dRP .345 dG .54 => A_BP/A_RP ~2.1 (small grains, NOT grey); at min colour = normal => 0.33% residual is scattered/unocculted light, not transmitted. W1/W2 also chromatic (tau ratio 1.8-2.7).
+- phys.py: Gaia ingress slope 0.948/d => knife edge v>=12-14 km/s => circular a<=~6 AU, P<=~10-16 yr (hunter excludes P<10.4) ; bound orbit r<=~12 AU. chord 0.5-1 AU. Needs >~2-30 MJ holder if disc in 0.5 Hill.
+- DR4 epoch RV: 14, constant chi2 62/12 (excl. dip epoch), pre +11.7+-2.4 post -3.8+-2.0; same-day pairs scatter too. gof 5.5. weak.
+- Post-event IR excess ~1 mJy W2, L_IR/L* ~0.3-0.5% if 500-1000 K; none before 2017.
+- Gaia Alerts csv: none. web searches all ids: none. 179 GitHub repos tarball scan 0 hits (gz/parquet inside not decoded).
+- Compilation 2507.03080 Table 6 (41 systems): deepest = KH15D up to 5 (I), TYC2505 4.5 V, Gaia17bpp 4.5 G, 24fw 4.12 g.
+- !! gastrom.py (DR4 epoch astrometry, 5p fit excluding dip, rms 0.06 mas): deep-epoch residual light sits at -0.73+-0.83 (PA145), -0.79+-0.46, -0.35+-0.74 mas (PA208) from the star => no mismatch/neighbour/background star; photocentre within ~1-2 mas = <~0.4-0.8 AU. Acceleration 0.030+-0.021, 0.014+-0.015 mas/yr2 => companion <~20 MJ at 5 AU (~x r^2) roughly 2 sigma.
+- NEOWISE last ingress point leaves 0.40/0.97 mJy (W1/W2); post-event excess ~0.2-0.6/1.0-1.2 mJy: same size => warm dust may already have been there in ingress. Pre-event none.
+- Ca II triplet mean RVS in absorption (cores ~0.5-0.65), no emission_lines flag.
+- Failed checks: Gaia TAP result tables (NSS, vari_yso, ap_emission, all_source_rvs, spurious_signal) busy; SIMBAD, TNS, ASAS-SN web, NED see p1.log. Final verdict: listed (Frostbyrne row w/ depth), not singled out; P(unreported as an event) ~0.85
+- !!! CORRECTION: Zenodo 24780128 (created 2026-12-04) = dedicated release on THIS star "A Sun-like star's three-month occultation and later 4.6um brightening" + Research Note. ALREADY SINGLED OUT. P(unreported)~0.
+- Kadar archive (zk/probe.md, zk/cause.md) already contains: Gaia+NEOWISE+SkyMapper+ATLAS+ASAS-SN V3 light curve (>99.5% loss, normal to MJD 57828-31, <80% 57837-39 -> 57923-27, normal 57927-29), W2 step, SPHEREx excess (396 K; WISE 620 K), v>=13.7-14.9 km/s, P<=10.95 yr circular, repeat limits, DASCH null, DR4 companion limits (19 MJ@5yr, 38@10, 99@20), in-eclipse offset <1 mas, Halpha normal, no eRASS1, 31 DR4 tables no row, RVs not variable vs controls. My independent numbers agree. The lead is a REDISCOVERY.

@@ -9,3 +9,4 @@
 - q1.csv: 4873 stars from 403M vari_summary cut. ASAS-3 2001-2009 & DASCH 1889-1989: no previous event for 673342. No Gaia alert, VSX, ASAS-SN cat, 4 GitHub repos by id. ASAS-SN web needs reCAPTCHA (not done), v2 API port closed.
 - !!! NEOWISE caught the ingress of 673342: MJD 57839.88->57840.86 W1 12.2->14.71 (normal 11.06), W2 11.5->13.12 (normal 11.09). Normal 58007. From 58204 to 60402 W2 is 10.90 (0.19 mag brighter), W1 11.01 (0.05 brighter): warm dust after the event? Check controls.
 - DR4: Teff 6050 logg 4.32 [M/H] 0.0 d 432 pc RUWE 1.04 AG .21, class ECL, var. Recurrence: P<10.4 yr excluded, 80% of P<50 yr excluded by DASCH+ASAS3+Gaia+NEOWISE+SkyMapper (per.py). SkyMapper controls: 34 neighbours normal same night.
+- 2 NEOWISE controls: no post-2018 step (+0.01). KIC 12103379: W1/W2 dim 0.1 with optical dip. q1.csv leftovers (12 ids in t13.py) not inspected: Gaia busy.
