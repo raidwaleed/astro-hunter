@@ -1,6 +1,6 @@
 # Group D: leads so far (interim)
 
-17 of 18 hunters finished, 20 leads checked by a skeptic. Every object is an **unconfirmed candidate**; probabilities are the hunters' own guesses. RESULTS_D.md will replace this.
+18 of 18 hunters finished, 20 leads checked by a skeptic. Every object is an **unconfirmed candidate**; probabilities are the hunters' own guesses. RESULTS_D.md will replace this.
 
 ## WISEA J003015.70-222423.0 (LS DR10 ls_id 10995330203000033)
 RA 7.565438, Dec -22.406419
@@ -336,6 +336,27 @@ A long, thin blue streak curves around a massive red galaxy seen about 8 billion
 
 P(real) 0.8, P(unreported) 0.5
 
+## WISEA J025555.04+472219.9
+RA 43.97949, Dec 47.37212
+
+An apparently ordinary Sun-like star 247 light-parsecs (about 800 light-years) away shines ten times too brightly at 12 microns, as if surrounded by a large amount of warm dust like the debris of a recent planetary collision.
+
+**Skeptic:** not checked yet
+
+**Numbers:** DR4: G=12.27, BP-RP=1.02, parallax 4.051 mas (247 pc), RUWE 1.02, Teff 5476 K, logg 4.50, [M/H] +0.28, RV 14.3+-0.5 km/s, speed relative to local standard of rest 46 km/s (U,V,W = -37,-27,-2). AllWISE W1 10.404+-0.060, W2 10.272+-0.021, W3 7.913+-0.019, W4 6.980+-0.105. Observed/photosphere: W1 1.06, W2 1.20, W3 10.3, W4 23.8. Excess 19.5+-0.4 mJy at 12 um and 12.9+-1.3 mJy at 22 um. Single blackbody: about 396 K, dust/star luminosity about 1.8% (chi2 1.9). DR4 rotation period 9.05 d. NEOWISE W2 range 0.11 mag over 21 visits (reduced chi2 6.0).
+
+**Evidence:** W3 centroid is 0.2 arcsec from the Gaia position moved to 2010.5 (peak/rms 114). The NEOWISE W1/W2 position moves at (32.1+-1.3, -16.2+-1.3) mas/yr against Gaia (32.9, -17.0); this mostly tracks the starlight, so it does not prove that the 12 um source moves too. The nearest other DR4 source is 15.9 arcsec away and 6 mag fainter. No H-alpha emission in the DR4 XP spectrum. W2 scatter exceeds all control stars.
+
+**Null test:** W3 centroid test: contaminating galaxies should be spread evenly in area. Of 34 stars with 12 um excess above 7 mJy whose centroid was measured, 14 lie within 0.35 arcsec and only 1 lies at 1-3 arcsec, which predicts about 0.02 chance alignments inside 0.35 arcsec. Variability control: 23 similar normal stars gave W2 ranges up to 0.11 mag and reduced chi2 up to 3.0, against 0.11 mag and 6.0 here, so the variability is only mildly significant.
+
+**Boring explanation:** Most likely a genuine warm debris disc around a star of a few hundred Myr, which is rare but a known class. By my rough estimate a 9-day rotation at this temperature means about 0.5-0.7 Gyr, so it is NOT shown to be old. A dusty background galaxy exactly behind the star is possible but unlikely from the centroid test. A close binary is not excluded: DR3 lists an RV amplitude of 11.9 km/s, with a constancy p-value of only 0.04.
+
+**Already listed:** Listed, not singled out: it is a row in the automatic WISE YSO-candidate catalogue of Marton et al. 2016 (J/MNRAS/458/3479). A LAMOST DR7 spectrum exists (Teff 5532, logg 4.61, [Fe/H] +0.34). Not in Contardo and Hogg 2024, the 25-star list of arXiv 2612.25147, or the VizieR tables queried for the Assef AGN, Hunt clusters, ASAS-SN and VSX lists. No hit by Gaia id or WISE name in Zenodo or web search, nor in local copies of the AstroSolver files, the skydex and oddstar repositories and the W3-screen repository. Not in the NVSS or VLASS catalogues.
+
+**Failed checks:** SIMBAD offline; NED did not answer; ZTF light curve query failed; GitHub code search was not done, only web search and cloned repositories; no Legacy Survey image could be loaded (unWISE and W3 images only); LAMOST spectrum not inspected; nearby comoving stars not searched; alpha Per membership not formally tested, though proper motion and distance do not match as I remember them.
+
+P(real) 0.88, P(unreported) 0.6
+
 ## 2010 LU108
 RA 270.2202, Dec -38.7416
 
@@ -531,6 +552,27 @@ Three quasar-like points of light sit within 13 arcseconds of each other, and Ga
 
 P(real) 0.45, P(unreported) 0.7
 
+## WISEA J072335.79-331006.4
+RA 110.89912, Dec -33.1684
+
+A small orange star about 850 light-years away gives off seven times more 12-micron light than it should, consistent with hot dust, and its infrared brightness appears to flicker.
+
+**Skeptic:** not checked yet
+
+**Numbers:** DR4: G=14.35, BP-RP=1.59, parallax 3.834 mas (261 pc), RUWE 0.98, Teff 4492 K, logg 4.65, RV 39.1+-1.6 km/s, speed relative to local standard of rest 52 km/s (U,V,W = -47,-21,-10). AllWISE W1 11.414, W2 11.154, W3 9.388+-0.032, W4 8.04+-0.20. Observed/photosphere: W1 1.13, W2 1.51, W3 7.2, W4 25. Single blackbody about 532 K, dust/star luminosity about 2.7% (chi2 6.4, so more than one temperature is likely). NEOWISE W2 range 0.18 mag, reduced chi2 19.8 over 20 visits; W1 range 0.11 mag, chi2 8.3.
+
+**Evidence:** W3 centroid is 0.15 arcsec from the Gaia position at 2010.5 (peak/rms 35). Excess is seen in W2, W3 and W4. No other DR4 source within 13 arcsec, and all neighbours within 18 arcsec are at least 3.3 mag fainter in G. W1 and W2 vary by more than any control star.
+
+**Null test:** 23 similar normal stars gave W2 ranges up to 0.11 mag and reduced chi2 up to 3.0, against 0.18 mag and 19.8 here. W3 centroids of all 75 measured stars: 19 within 0.35 arcsec and 16 at 1-3 arcsec, so for fainter excesses like this one contamination is more common; that predicts about 0.25 chance alignments among the 19.
+
+**Boring explanation:** A dusty galaxy or AGN aligned behind the star (galactic latitude -8, crowded field), or a young star not recognised as such. Several W2 visits alternate high and low from one half-year to the next, which can come from scan-angle dependent blending with neighbours rather than real change. DR4 found no rotation signal, and the space motion is not typical of a young group, but its age is not measured.
+
+**Already listed:** One VizieR row in the automatic WISE YSO-candidate catalogue of Marton et al. 2016. No hit by Gaia id or WISE name in Zenodo or web search, nor in local copies of the AstroSolver files, skydex, oddstar and the W3-screen repository (those files mostly cover higher latitudes). Not in Contardo and Hogg 2024 or the Hunt cluster members.
+
+**Failed checks:** SIMBAD offline; NED not checked; full VizieR cone not done; no radio or optical image check; proper motion of the infrared source not tested; H-alpha equivalent width -0.147+-0.023 in the DR4 XP spectrum not interpreted; scan-angle test of the variability not done.
+
+P(real) 0.65, P(unreported) 0.65
+
 ## CWISE J031836.34-593947.6
 RA 49.653332, Dec -59.662678
 
@@ -703,3 +745,5 @@ P(real) 0.35, P(unreported) 0.7
   - Problems: - Only about a quarter of the sky was selected, because later Gaia archive slices were aborted or timed out. The selection script can be resumed. - The planned test (does the light centre move with brightness?) ran on only 10 sources because epoch downloads were very slow, so it says nothing about how common such objects are. The g_mag column in EPOCH_ASTROMETRY is constant, so EPOCH_PHOTOMETRY has to be fetched as well. - The lead was found by eye among 112 images, not by the jitter statistic; its own jitter was not tested against its flux. - The redshift of nucleus B is unresolved, and that decides whether this is a dual quasar or a chance pair. My p_real of 0.5 is for a true dual in one galaxy; I put about 0.93 on B being a real, separate AGN. - NOIRLab was down, and several other services dropped connections. I installed GaiaXPy 3.0 in a private environment in my work folder to calibrate the DR4 spectra. I added working and suggested DR4 product names (MEAN_SPECTRUM_XP works) to the shared epoch_names.txt; the others in that line are untested.
 - Gaia DR4 sso_observation, the full public bulk table (80 files, about 60.5 million CCD rows). I collapsed it to 8.28 million transits; 7.15 million of these have G magnitudes, covering up to 434,238 asteroids. DR4's 314 comets served as a positive control where they had photometry.  THREE CUTS (A) Brightness outliers, corrected for distance and phase angle. I tested 647,983 apparitions (>=4 transits, >=6 elsewhere) and 1.75 million short visits. (B) Light spread beyond a point source, measured as BP+RP flux in the wide window against the G profile-fit flux. This used 1.80 million asteroid transits, grouped into 222,104 apparitions of >=3 transits. It works as a coma detector: known comets have a median excess of 0.85 mag (237P 1.43, 64P 1.71, 77P 2.13) against 0.00 for asteroids, and 53 of 74 comet groups pass. It is weak for faint activity: Gault, active in early 2019, showed only 0.0-0.27 mag per transit and would be missed. (C) A per-object comparison of near-perihelion and near-aphelion excess, for 29,363 asteroids.  INDEPENDENT CHECKS - Minor Planet Center photometry for 169 brightness candidates and 150 random controls, plus 20 short-visit outliers. - Pan-STARRS single exposures for the two best coma candidates.  NULL TESTS - (A) Bright apparitions (>0.5 mag after a phase-slope allowance) are no commoner near perihelion: 31 of 120,386 (2.6 per 10,000) against 45 of 92,946 near aphelion (4.8 per 10,000). Known comet-like brightening would do the opposite. - (A) In the Minor Planet Center data the candidates were indeed brighter at the Gaia epoch (median +0.13 mag, controls -0.01). Once I required the same brightness at the same place in the orbit, which is what a tilted, elongated body gives, the median leftover fell to -0.01 mag (controls -0.01). Only 3 of 185 candidates kept more than 0.3 mag, each resting on 1-2 nights. - (B) After removing time trends and bad 6-hour windows, strong excess groups number 24 near perihelion and 22 near aphelion. - (C) Four objects exceed z=5 near perihelion against one in the swapped (aphelion) version; the highest are 6.9 and 5.8.
   - Problems: - The DR4 phase_angle column is in radians, although the documentation says degrees. Other users of this table should know. - Archival images were barely tested. The NOIRLab archive reset every connection and its image search timed out on one query and returned nothing for another, so no DECam frames were examined. ZTF images at IRSA were not reachable (connection dropped) and I did not search Legacy Surveys images. Only Pan-STARRS was used, for two objects. - My Minor Planet Center comparison used simple unperturbed orbits. That is adequate for most main-belt objects but wrong for Jupiter-crossing or close-approach objects (2004 BT1, 2011 YA), so results for other objects on such orbits are less reliable. - The query for Gaia stars near every flagged transit was too slow and was stopped. Contamination by background stars was handled only through Galactic latitude and by eye, plus two direct checks. - Single-transit flares and activity adding less than about 0.3 mag would be missed. Gaia's faint limit (G about 20.7) also means faint asteroids are seen only when bright, which adds false outliers. - The 1,957 unidentified DR4 moving objects were not searched for activity. About 5,400 asteroids did not match the JPL orbit table and were left out of the perihelion tests. - Cuts B and C were devised after cut A failed, and thresholds were chosen while looking at the data. - Literature: I made four web searches, including one for recent active-asteroid papers. They found activity on (6993) 1995 BJ4 (arXiv 2610.31910) and a paper on P/2026 N2 (arXiv 2610.22354). I did not run the shared claims() check, because nothing survived to need it. - Working folder peaked at 1.1 GB, over the 300 MB limit, before I cleaned it to 123 MB. The intermediate transit tables were deleted; the scripts in /tmp/claude-0/s/546954267046/scratchpad/wow/h/activeast/ can rebuild them. Notes are in /tmp/claude-0/s/546954267046/scratchpad/wow/h/activeast/notes.md. The run also went over the 25-minute target.
+- Gaia DR3 x AllWISE, joined inside the Gaia archive. DR3 was used because I used no DR4-AllWISE match table; the 13 best stars were then mapped to DR4. Cuts: parallax over error >20, MG>2.5, W1-W3>0.7, W3 error <0.12; for distance 100-400 pc also G<14.7 and |b|>6, and within 100 pc G<15.5. This gave 4,019 red matches. I did not count the parent sample of stars that were tested (my rough guess is a few million). Clean WISE flags, a main-sequence cut and removal of star-forming regions and the LMC left 104 stars. Of these, about 60 had NEOWISE light curves built and 75 had their W3 centroid measured. About 20 were searched for by Gaia id or WISE name in Zenodo (metadata and some downloaded files), GitHub (web search plus three cloned repositories) or the web; two were also checked in individual VizieR tables. The search recovered known extreme debris discs (TYC 4209-1322-1, TYC 5940-1510-1, TYC 8830-410-1, J1044-4516, J2043+1043), so the cut works.
+  - Problems: Neither returned lead is shown to be old, so they only partly meet the topic; the clearly old cases I checked were already claimed or rejected. This topic is very crowded this month: most of the best stars were posted on Zenodo or GitHub in December 2026, so treat 'unreported' with caution. SIMBAD was offline, and NED did not answer for the one lead I tried. IRSA TAP timed out and Gator dropped connections; my planned count of background 12 um sources gave unusable output, so the null test rests on the W3 centroid spread instead. The CfA VizieR all-catalogue cone prints large catalogues whether or not they contain the star, so I checked rows in individual tables. Photospheres came from approximate K-dwarf and G-dwarf colours, not model fits, so dust temperatures and luminosities are rough. Dust variability was compared with 23 control stars only.
