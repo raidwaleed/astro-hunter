@@ -8,9 +8,10 @@ Files are in `recheck/`. All three objects are unconfirmed candidates.
 - Every clone pair crosses in orbital longitude: median 2,190 years ago (5-95%: 1,990-2,630). Nominal crossing: 2,230 years.
 - Separately from that, the node, perihelion and orbit-shape differences shrink to their minimum at the same time:
   the orbit difference falls from 1.95 m/s today to 0.039 m/s at 2,330 years, then grows again.
-- **Null test:** 60 fake partners with offsets of the same size as the real one. 47 cross in longitude within
-  6,000 years, and none does so with an orbit difference below 0.2 m/s (median 2.6 m/s). The real pair: 0.08 m/s.
-  With 0 of 60, the chance of a coincidence is below about 5% at 95% confidence; more fakes would tighten this.
+- **Null test:** 660 fake partners in two batches (60, then 600), with offsets of the same size as the real one.
+  499 cross in longitude within 6,000 years, and none does so with an orbit difference below 0.2 m/s. In the batch of 600 the
+  closest is 0.23 m/s and the median 2.4 m/s. The real pair: 0.08 m/s. So an accidental match this good happens in
+  fewer than about 0.5% of cases (95% confidence).
 - **Already listed?** Neither name appears in the Johnston pair list, Pravec et al. 2019 (paper and supplement) or
   arXiv 2107.10345. The control pair (63440) was found in the first two sources but not in 2107.10345, so that last
   one is a weaker check. One web search found nothing.
