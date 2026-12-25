@@ -3,3 +3,11 @@
 - Plan: clean flags, point-like, own Gaia cone via NOIRLab, then PPS light curves, burst shape, null.
 - Gaia via IRSA TAP upload (gaia_dr3_source), 8" cone. 4396 clean point-like variable sources; 617 have no Gaia DR3 source within max(2.5",3 sigma+0.5"). nog.pkl. Fetching PPS light curves (f.py -> lc/).
 - LSXPS transient list saved (lsx.pkl): 51 "Needs follow-up", 73 confirmed.
+- Task says one process at a time: run things one after another.
+- J042851.3-000808 (0903991101): beautiful FRED flare, b=-31, but M dwarf (r20.6 i18.8 z18.0) 2.5" away + galaxy r21.7 at 3.2": check astrometry.
+- Hard plane bursts: J172712.3-335148 (0916810301), J173348.5-322836 (0934201001, WISE red star). J175015.0-311704 (0924220101).
+- 471 light curves analysed (an_nog.pkl), sel.pkl: 89 isolated bursts (z>6, ratio>7, not at edge): 61 fast-rise, 12 reversed (time-reversal null).
+- Recovers known: 4XMM J181330.1-175110 SFXT, J164806-451206. M dwarfs: J184718, J201422, J042851.
+- TOP: J140052.1-284419 (0883770701, 2022-08; single-bin burst, blank in LS DR10, b=+32), J152304.6-443741 (0904410401, b=10, no Gaia).
+- J140052.1-284419 REJECTED: 88 counts in one 20-s bin in PN only, nothing in either MOS -> detector event.
+- J152304.6-443741: real, 3 cameras, fast rise ~400 s, plateau, decay ~3 ks; 6 other XMM visits no detection; no Gaia DR3 within 8".

@@ -10,3 +10,7 @@ clusterdark notes
 - After plx-bias correction best MS case: 465093354131112960 in Stock 2 (M1~1.05, M2~1.22, e .73, P 1035 d, signif 67, GAMS p_tr 0) -> NS / ultramassive WD candidate in ~0.3-0.4 Gyr cluster. Others to look: delta_Sco 6243302076522733056 (P 34 d, M2 1.6), Ruprecht 147 4183934046291267200 (P33,e0,M2 .89), Pleiades 64943758103791104 (signif 6).
 - *** 465093354131112960 = J0230+5950, a KNOWN El-Badry+24 NS candidate (2405.00089; M2 1.40+-.03). New angle: CCATS DR4 puts it in open cluster STOCK 2 (p=1.0); paper does not mention Stock 2 (checking). Test membership: pm, plx, RV, Fe/H, rotation, chance rate.
 - J0230+5950 systemic RV from El-Badry+24 = 9.4+-0.4 km/s; Stock 2 mean RV (CCATS) 9.35+-0.07: independent match. vsini 15 km/s => young, like Stock 2.
+- s3.py: 3D velocity offset from Stock 2 (perspective-corrected) dv=(0.8,-0.6,-0.8+-0.4) km/s, 24 pc from centre, sits on cluster CMD sequence (MG 5.15 vs 5.13 at its colour). 87% of members are nearer the centre.
+- TESS S18, S58: 2.9-3.0 d signal at target pixel (vsini 15 and R=1.0 needs P<3.4 d); S85 weaker 3.34 d. ZTF pending.
+- Zenodo 25361513 (Dec 17 note on this object) does not mention Stock 2; follow-up papers neither. Field stars in pm circle: 95 at cluster pm, 0 in 8 control circles. LEAD 1.
+- Stopped: q3 (full SB1 / supp / multiple pull) never finished, only GAMS astrometric orbits searched. Bulk files deleted (re-fetch with getm.py; needs pyarrow). FINAL: 1 lead (J0230+5950 in Stock 2).
