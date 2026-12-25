@@ -13,14 +13,14 @@ for s,(tb,fb,*_) in D.items():
     k=np.round((tb-T0)/P0); o=abs(tb-T0-P0*k)>0.8
     tr=np.array([np.median(fb[abs(tb-a)<1.0]) for a in tb]); r=fb-tr; g=o&(abs(r)<0.0025)
     T.append(tb[g]);Y.append(r[g])
-T=np.concatenate(T);Y=np.concatenate(Y); fr=np.arange(0.3,8,1/3000/8)
+T=np.concatenate(T);Y=np.concatenate(Y); fr=np.arange(0.3,3.2,1/3000/5)
 def ls(T,Y,fr):
     out=[]
     for i in range(0,len(fr),500):
         a=2*np.pi*np.outer(fr[i:i+500],T); e=np.exp(1j*a)@Y; out.append(4*abs(e/len(T))**2)
     return np.sqrt(np.concatenate(out))
 Yc=Y.copy();comp=[]
-for i in range(6):
+for i in range(4):
     A=ls(T,Yc,fr);f0=fr[A.argmax()];a=2*np.pi*f0*T;M=np.c_[np.cos(a),np.sin(a)];c=lstsq(M,Yc,rcond=None)[0];Yc=Yc-M@c
     comp.append((f0,np.hypot(*c)*1e6)); print('f=%.6f/d P=%.5f amp=%.0f ppm  f/forb=%.4f  noise %.0f'%(f0,1/f0,np.hypot(*c)*1e6,f0*P0,np.median(A)*1e6),flush=True)
 # pulse time fits w/ asymmetric free shape: gaussian + linear + sinusoid at f1,f2

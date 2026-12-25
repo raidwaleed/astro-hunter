@@ -17,9 +17,11 @@ def design(t,fs,trend=6):
 def lsq(A,y): 
     G=A.T@A; return np.linalg.solve(G+1e-12*np.trace(G)/len(G)*np.eye(len(G)),A.T@y)
 def spec(t,r,f):
-    n=len(t); o=np.zeros(len(f),complex); dt=t-t[0]
-    for i in range(0,len(f),200): o[i:i+200]=np.exp(-2j*np.pi*np.outer(f[i:i+200],dt))@r
-    return 2*np.abs(o)/n
+    if len(f)<100:
+        return 2*np.abs(np.exp(-2j*np.pi*np.outer(f,t-t[0]))@r)/len(t)
+    dt=0.0025; k=np.rint((t-t[0])/dt).astype(int); N=2**18
+    x=np.bincount(k,r,minlength=N)[:N]; F=2*np.abs(np.fft.rfft(x))/len(t)
+    return np.interp(f,np.fft.rfftfreq(N,dt),F)
 def bin5(t,y,m=3):
     n=len(t)//m*m; tt=t[:n].reshape(-1,m); yy=y[:n].reshape(-1,m); g=np.ptp(tt,axis=1)<0.01
     return tt[g].mean(1),yy[g].mean(1)
