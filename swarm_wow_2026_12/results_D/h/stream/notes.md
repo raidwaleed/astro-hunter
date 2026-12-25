@@ -1,2 +1,6 @@
 plan: DR4 RV metal-poor giants (mh<-1,|b|>15,G 11-16.3,plx<0.3) -> 6D orbit tube counting; mask GCs+galstreams+LMC/SMC/Sgr; null= shuffled RV/PM.
 known DR4 papers: Sita 2612.39716, Beas 2612.06135, Wayfinding 2612.11672, Achelous 2612.35461, CapsGMM? Via Machinae 2612.27468, VelPCA 2612.28555, Euclid 2612.13301, AM-1 2611.35120, Sutlej 2611.29794, NGC5466 2611.02653, clusters 2612.39517, SpecCLIP RGB 2612.41003
+92,662 stars downloaded (some of 29 missing chunks subdivided OK); search2.py real/null1 running -> res_real0.pkl,res_null1.pkl; group.py lists groups
+Search recovers GD-1, ATLAS, C-19, LMS-1, Orphan, Indus. TOP: 'A' long stream RA 325->25->106, dec -54..-74..-46, D 16->10, E~-100e3 Lz~-1000 Lp~2900, pm smooth, ~41 stars (A.pkl). Check if = Indus extension (2603.09305 / Ibata24 track)
+A = INDUS (known, ~90deg, Ibata24 track runs to RA 113). BUT 5-6 stars at RA 42-88, dec -70..-75 sit 6-9 deg south of the Indus track with coherent pm/rv, Lz~-750: possible SPUR/branch near LMC (2603.09305 masked LMC there). Checking with full DR4 pm+RV query (reg_*.csv).
+2603.09305 (MNRAS 547 stag488) already shows a photometric/PM "spur" below Indus near phi1~10 (5 STREAMFINDER stars, no RVs). Our branch probably = this spur; new = DR4 RVs + extension behind their LMC mask. r2a/r2b.log = region downloads reg_{phi1}_{phi2}.csv

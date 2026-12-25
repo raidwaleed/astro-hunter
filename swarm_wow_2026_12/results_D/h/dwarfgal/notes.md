@@ -4,3 +4,4 @@ Gaia async limits: 60 s, 50,000 rows.
 Validation (s.py, known centres): Peg VIII T=8.6, Her II 3.6; ~27/38 known MW dwarfs T>5. Query form: literal source_id ranges (upload joins time out).
 Search (run.py): field RRL dm>17.6 seeds + null = same seeds shifted 0.8 deg in Dec. out/*.pkl
 RRL pair excess overall: none over expectation (pairs.csv).
+Blind run recovered Pegasus VIII as the top hit (RRL seed, T=7.6). Rest similar to null; LS check via ls.py/ls_top.py
