@@ -1,0 +1,2 @@
+# skeptic2 notes
+08:00 A: ALREADY A ROW in OpenOrbit v2.4 (arXiv 2612.30798, table opened on caltech.box.com by range requests; control Gaia BH1 found, P 185.44): 120581932685904128 flag ok, P 129.800+-0.084, e .112, i 50.8, a0 .4796+-.0119, plx fitted 1.261, bias-corrected 1.3255, f_m .375 (.436 uncorrected). Not among the 45 BH candidates. E (3379522027909476352): NOT in OpenOrbit (bracket verified).
