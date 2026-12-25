@@ -12,3 +12,4 @@
 - J1142 SDSS g glitch is only in Kepler table; SDSS DR17 psf g=16.673 (clean). No eclipse/variability: ZTF 755 pts std 0.018/0.026, Gaia 68 transits no period above null. ZTF J1700, J1608 quiet too. None in CloseDWDbinaries 2026-12-18 (300 of 318 rows parsed).
 - no He I 4471/5876/6678 (EW<0.3 A): rules out hidden He raising the apparent gravity.
 - LEADS: J1700+4224, J1608+0745, J1142+2201 (super-Chandrasekhar total mass ~1.7-1.85, period unknown)
+- J1700 Gaia G scatter 0.8% vs 0.4% err, best P 1.2617 h only marginally above shuffles (0.281 vs 0.264), not in ZTF/BP/RP: not claimed. VizieR all-catalogue cone FAILED/returned nothing (check not done). gaia eb/short-timescale/nss bulk joins FAILED: photometric short-period channel not searched.

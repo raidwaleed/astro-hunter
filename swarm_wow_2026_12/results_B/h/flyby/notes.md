@@ -7,3 +7,7 @@
 - ESA archive aborts my big no-RV scan; NOIRLab, AIP, CDS all down; GAVO gaia.dr4lite async job running (flyby_gavo.py -> gavo_c2.csv).
 - GCNS (DR3, 100 pc, VizieR) substitute: 113 stars with d_min*|RV|<40; many w/o RV. LEAD to check: DR3 729885367894193280 (162.3677 +25.6231, G20.4, plx 20.7, ultracool) SDSS RV -90 => ~0.3 pc in ~0.5 Myr. WD 1281410781322153216 (SDSS RV 36, needs grav. redshift).
 - 729885367894193280 = SDSS J104928.24+253723.1, L1/L2 dwarf (Schmidt 2010): DR7 RV -90 not supported; DR17 z=+13+-7, Kiman 2019 RV +7.6, my line fits scatter around 0. => ~2-3.5 pc, not a lead.
+- LAMOST/SDSS velocities for no-DR3-RV GCNS stars recover 3600338081985998080, 3372104035275483392 (both ~0.5 pc, both in Taylor grade C, BJ22, StePPeD), 418338821185634048 (BJ22), 1251059445736205824 (StePPeD). Method works, everything it finds is listed.
+- RESULT: no leads.
+- 1563260687202320256 WD, DESI z -275/-183 km/s => formal 0.12-0.18 pc, but it is type DC (no lines; MWDD): template velocity meaningless.
+- final: no leads

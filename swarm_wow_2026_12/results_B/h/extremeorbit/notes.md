@@ -2,3 +2,11 @@
 - q1.py pulls; espec.csv = 7121 spectroscopic-type nss orbits with e>0.8 (ecc.csv capped at 50000!). rank.py: radius from SB, m2min -> periastron q', fill=R/(Roche lobe at periastron).
 - OpenOrbit 2612.30798 already has giant e=.966 BH40. DR4 SB1 paper 2612.07386.
 - first interest: 2113549115692123008 e=.987+-.002 P2819 G9.5 (record eccentricity?); giants with fill .7-1 & e>.9: 637791858793489664, 2093785630403206656
+- t_periastron zero point: obs_time_rv = T0 + 2739.375 (T0 from J2017.5). fit.py uses it; epoch RVs agree with catalogue orbits.
+- RV-only support for extreme e: 6462329706208638464 (e.9926 cat), 6868696383360601984 (.9725), 2113549115692123008 (.9872, RV-only e>.8 strongly), 6355120691072279040 (.985, giant, P=1095 = 3 yr suspicious, fill 1.1)
+- next: joint epoch astrometry + RV fits
+- Records (arXiv 2504.17858): spectroscopic binary record e=.97608 (GJ586A); overall WDS05354-3316 .985+-.002; BE Lyn .9989 (2601.12999, disputed O-C). So 2113549115692123008 (.987, G9.5, 132 pc) would be record for spectroscopic.
+- joint.py = AST-only, RV-only, joint e profiles
+- *** 2113549115692123008: linked fit (link.py) of epoch astrometry (83 transits) + 30 epoch RVs: chi2 single 84605 -> 52 total; e=.986 (dchi2=1 ~ +-.0015), .975 excluded by 50. M1 1.2 M2 .44 peri ~14 Rsun, d 132 pc.
+- 2113.. = TYC 3110-1502-1; not in SB9, WDS, VSX, DR3 NSS (rows checked). q sensitivity e .983-.986; injections e=.9/.95/.97/.986 recovered 6/6 each.
+- *** 6462329706208638464 linked fit e=.995 (>=.985 at 2sig), P~6290 d (> baseline; one periastron, Apr 2019, seen in both), K45, peri ~9-13 Rsun.

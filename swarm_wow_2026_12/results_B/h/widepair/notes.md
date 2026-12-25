@@ -12,3 +12,8 @@
 - ASOI-01200 B known (WDS CRC 49, M4V+M8V); orbit gof 20.8 -> drop.
 - ASOI-00544 = HD 253662; its companion is KNOWN: WDS 06139+1514 DEA 70, G8IV+L0.5 (Deacon+2014). Only the combination with the DR4 8 MJ candidate is new.
 - Competitors: Zenodo 24956918 (23 wide cool-WD/L0 systems DR4), skydex PR 535, arXiv 2612.17138 (Euclid UCD+WD).
+- *** HIP 65426 (imaged-planet host, LCC ~14 Myr) + DR4 6070033333337454976: 248.7", 27,000 AU, M_G 15.48 (~15 MJ if 14 Myr), plx 9.17+-.85 vs 9.18, dv .36+-.23 km/s. Caveat: LCC member chance alignment. CHECK.
+- HIP65426 cand: DR3 source had no parallax/PM -> DR4-new. 2MASS J15.89 H15.09 K14.47, VHS J15.78 Ks14.54, CatWISE W1 14.10 W2 13.83 pm(-37,-20) agrees. M_K 9.28 M_J 10.7. AllWISE J132457.94-513238.2. Next: chance-alignment within LCC, prior art, DR4 row of HIP 65426.
+- HIP65426 cand: dpm(DR4)=0.58+-0.33 mas/yr -> 0.30+-0.17 km/s, v_esc 0.36. BHAC15 at 15-20 Myr: M_J10.65/M_K9.3 = 0.015 Msun (~16 MJ). GBMS: banyan GRSCOS26 .9993, not in gbms_multiples. NOT the same as 2MASS J13242119-5129503 (142", rejected in arXiv 2011.03980).
+- Photometry also fits a field M9-L0 (M_J10.7,M_K9.3,W1-W2 .27): youth not shown. Local LCC star density: 0.7/deg2 with dpm<1.5 -> 0.011 stars, ~1e-3 substellar within 249". 2MASS(1998)->Gaia PM (-31,-22)+-5 agrees.
+- DONE; sweep stopped at ~100/240 chunks (+ capped partial pulls). Leads: HIP 65426 wide BD; HD 253662 (planet cand + known L0.5).

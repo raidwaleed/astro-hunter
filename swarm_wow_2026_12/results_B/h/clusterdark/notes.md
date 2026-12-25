@@ -1,0 +1,12 @@
+clusterdark notes
+- CCATS DR4 cluster catalogue (arXiv 2612.39517, Zenodo 25562149): mem4.pkl (1,548,239 member rows; 19,592 use NSS orbit astrometry). Ages: Cavallo+24.
+- GAIA ASYNC CAPS AT 50,000 ROWS: split queries (tools.py does not warn).
+- GAMS TAP (tap.gams-triage.org/tap/sync, gams_dr4.catalog_default): 215,469 orbits f>0.125, signif>5 -> 1445 sources matched to clusters. r1.py/r2.py. Null (clusters shifted 4,8 deg): 125-352 chance kin matches, 0 with M2lo>Mto.
+- TOP: Ruprecht 79 5308892530675338752 (f 6.6,P186,e0,M2~12), Ruprecht 45 5718365293786173056 (M2 2.7 vs Mto 1.4), Ruprecht 63 5515403251270675840 (4.5 vs 2.4), NGC6819 2076299856476070784 (2.7 vs 1.75), FSR1424 5523827331394385536 (14, G7.35), FoF676 5256648754655714304
+- *** 2076299856476070784 = NGC 6819 WOCS 1001 (2MASS 19411873+4011427): independent WIYN/CfA RV orbit (Milliman+2014, J/AJ/148/38) P 653.4+-.5 e .226+-.011 K 21.49+-.23 f=.621+-.020; Gaia DR4 astrometry P 652.2 e .25 f_astro=.99+-.07. M2~2.7. Tests: inner binary of 2 F stars? -> NUV (GALEX CAUSE/UVOT), a0 vs a1sini. Not XMM source.
+- BH table already has Rup79 (BHOI-094), FSR1424 (BHOI-104), CCATS183 (074), SAI113 (086, refuted)
+- WOCS 1001 KILLED: XMM-OM UVM2=19.99, UVW1=16.60 vs 21.6-22.4 / 17.7 for sibling giants of same G: UV excess = two turn-off stars (each ~20.9) => hidden 1.3+1.3 pair (triple). om.py
+- Raw parallaxes were used in r1.py; must apply tentative_parallax_bias (~-0.04) -> f falls. r3.py redoes it with 2*Mto criterion for giants.
+- After plx-bias correction best MS case: 465093354131112960 in Stock 2 (M1~1.05, M2~1.22, e .73, P 1035 d, signif 67, GAMS p_tr 0) -> NS / ultramassive WD candidate in ~0.3-0.4 Gyr cluster. Others to look: delta_Sco 6243302076522733056 (P 34 d, M2 1.6), Ruprecht 147 4183934046291267200 (P33,e0,M2 .89), Pleiades 64943758103791104 (signif 6).
+- *** 465093354131112960 = J0230+5950, a KNOWN El-Badry+24 NS candidate (2405.00089; M2 1.40+-.03). New angle: CCATS DR4 puts it in open cluster STOCK 2 (p=1.0); paper does not mention Stock 2 (checking). Test membership: pm, plx, RV, Fe/H, rotation, chance rate.
+- J0230+5950 systemic RV from El-Badry+24 = 9.4+-0.4 km/s; Stock 2 mean RV (CCATS) 9.35+-0.07: independent match. vsini 15 km/s => young, like Stock 2.

@@ -1,0 +1,8 @@
+- 95 4FGL-DR4 unassoc |b|>10 V>27.69 (varunassoc.csv); LCR monthly light curves in lcr.pkl
+- J2317.7+2839: LCR giant flares 2022.84 (8.7e-7) and 2025.14 (9.3e-7), quiet before 2022. CHECK neighbour confusion.
+- J2317.7+2839 REJECTED: 1.43 deg from FSRQ 4C +27.50, whose ATel'd flares (15746 Nov 2022, 16718 2024, 17035 2025) match exactly. LCR artefact.
+- VizieR CfA mirror answered HTTP 403 "your request has been discarted" once (not retried hard). Using HEASARC/IRSA instead.
+- 1FLAT.fits (arXiv 2510.06962 source) in src1/: tells which of my 95 already have a published blazar counterpart (~46 "BLAZAR new"); ~49 are noC. Focus on noC. X-ray list: arXiv 2512.10023 table (J1106.7 -> J110636.6+362651 QSO).
+- J1514.8+4448 (sig 24, V163): Swift src J151451.0+444954 (published X-ray cp in 2110.04100, 2512.10023), no VLASS -> radio-quiet variable gamma source? J2347.9-5106 XRT J234804.2-510748. J0059.4-5654 XRT J005945.0-565306. J1535.9 = known QSO z=.6255 (2402.12081).
+- cp0.pkl HEASARC cones; neo.py queue does NEOWISE for noC V>35
+- VizieR CfA mirror 403 'request discarded' again at 07:1x: treat VizieR as FAILED check. RACS via CASDA TAP works (AS110.racs_mid_components_v01).
