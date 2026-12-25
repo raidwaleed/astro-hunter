@@ -46,7 +46,7 @@ and, more weakly, (88889) at 2.236 h.
 **Likely but not confirmed:** (51635) 2001 HA48 at 2.189 h and (132398) 2002 GN99 at 2.260 h. The main search is strong (-21 and -20),
 but the separate code did not pick either as its best period.
 **Not confirmed by the separate code:** 27673, 99660, 136906, 7079, 32671, 126202, 94682, 27327, 85347, 89519, 34404, 142526 and 68670.
-Eleven more signals between 2.26 and 2.34 h and four weak ones shorter than 1.1 h passed the scrambled-data bar but were not checked further.
+Twelve more signals between 2.26 and 2.34 h and five shorter than 1.1 h (two of them mostly TESS data) passed the scrambled-data bar but were not checked further.
 
 *To settle any of these:* one night of continuous brightness measurements on a 1 to 2 m telescope. Michaelchen first.
 
