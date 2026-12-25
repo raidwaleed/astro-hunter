@@ -1,0 +1,5 @@
+Idea: Gaia DR4 orbits of late M/L primaries (M_G>10.8, plx>4) with photocentre orbit too big for a dark brown dwarf (<0.075) companion.
+AMRF A=(a/plx)^3/P^2/M1 ^1/3. Standouts first pass: 4906032943405291776 (M7, dark 0.125), 1754992189121825664, 6805951244786192768, 4930283707442911872, 6079352901264334208 (M6 + dark 1.08, P127d e0.3)
+Shortlist: 2179436456644102912 (M_G13.15, dark .122, 45 sig above BD limit), 6805951244786192768, 4906032943405291776, 1754992189121825664, 4930283707442911872, 6079352901264334208 (dark ~1.08, P127 e.3)
+05:40 GAMS triage TAP (tap.gams-triage.org, gams_dr4.catalog_best) lists all orbits; the M_G>13.5 ones have status no_m1 = never classified. 2179436456644102912: AMRF .465(FLAME M1 .22), p_ms 0, p_tr 1.
+Best "binary BD" set: 4906032943405291776, 6805951244786192768, 1754992189121825664, 2179436456644102912. M dwarf + >1 Msun dark: 1416559074116556032 5476577876477650944 45715567475322496 4864723329476755968 (in GAMS, p_ms=p_tr=0).
