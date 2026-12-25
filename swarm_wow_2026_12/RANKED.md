@@ -57,10 +57,10 @@ with an unseen compact companion), 5XMM J152304.6-443741 (one-hour X-ray burst, 
 
 Added 25 December, 18:30 UTC:
 - **TIC 324851034** passed its data check (`checks/reports_1/L3D.md`): the 11 h dip is real, 3.3% deep and on this star. A hidden eclipsing pair is still possible, and with one event there is no period.
-- **Fast-spinning asteroids, interim** (`results_I/s/fs2/`): five unconfirmed candidates, led by (28874) Michaelchen, one turn every 1.735 h at 3.0 km.
-  That is faster than the limit of about 2.2 h for a loose pile of rubble. No published period was found; web searches cover only it and (86464) 2000 CU62. The last 6,980 asteroids are still being searched.
-  Rechecked by the main session with separate code (`checks/spin_recheck/`): 1.73515 h for Michaelchen (log10 p -64, scrambled data -5) and 2.10833 h for 2000 CU62 (-54, scrambled -5).
-  SsODNet lists a spin-axis estimate for Michaelchen (Carry et al. 2024) but no period for any of the five. Newer lists were then checked (`checks/spin_recheck/PRIOR_PERIODS.md`): Gaia DR4, ALCDEF, 17 Minor Planet Bulletin issues, the 2026 survey catalogue and 13 papers have no period for any of the five. A few full tables could not be opened.
+- **Fast-spinning asteroids, search complete** (`results_I/RESULTS.md`): seven unconfirmed candidates from 8,845 asteroids searched with the final method.
+  Fastest is (28874) Michaelchen, 1.735 h at 3.0 km, then (69235) 1978 VS3, 1.854 h. The usual limit for a loose pile of rubble is about 2.2 h.
+  The main session found the same period for all seven with separate code, and no earlier period except a conflicting 6.46 h for 2004 RE100 (`checks/spin_recheck/`).
+  A few full tables could not be opened. A telescope check confirmed only 4 of 14 earlier candidates of this kind (arXiv 2509.06533), so these need one too.
 
 ## Rechecks by the main session
 

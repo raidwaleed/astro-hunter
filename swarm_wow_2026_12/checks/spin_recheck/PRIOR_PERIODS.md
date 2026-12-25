@@ -19,3 +19,9 @@ The TESS list of Vavilov and Carry (2025) reuses the Pal et al. light curves, an
 **Not opened:** full tables of McNeill et al. 2023 (TESS), Gowanlock et al. 2024 (ZTF and TESS) and the Euclid survey (CDS and its mirrors did not serve them),
 the full Rubin DP2 table (published separately from the paper), and the Fink ZTF service (connection failed).
 So "unpublished" is likely, not proven.
+
+## Four more, checked the same evening
+
+(69235) 1978 VS3, (157240) 2004 RE100, (230476) 2002 TA3 and (89518) 2001 XH62 were put through the same sources (Gaia DR4, SsODNet, LCDB file, ALCDEF,
+17 bulletin issues, the 2026 catalogue and the same papers). The only period found is for 2004 RE100: 6.46 h, from Gaia DR3 (Cellino et al. 2024, in SsODNet),
+which conflicts with our 2.022 h.
