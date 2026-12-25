@@ -82,12 +82,19 @@ def _save(path, data: bytes):
     os.replace(tmp, path)
 
 
+def _db_down(body):
+    """VizieR answers HTTP 200 with an error page when its database is offline: a failure, not an empty result."""
+    return b"database is not currently reachable" in body[:4000]
+
+
 def get(url, params=None, host="web", tries=5, timeout=60, cache=True, ok404=False) -> bytes | None:
     """GET with queue, retries and disk cache. ok404=True returns None for a 404."""
     key = "GET " + url + repr(sorted((params or {}).items()))
     p = _cached(key, ".bin")
     if cache and os.path.exists(p):
-        return open(p, "rb").read()
+        old = open(p, "rb").read()
+        if not _db_down(old):
+            return old
     err = None
     for k in range(tries):
         try:
@@ -95,7 +102,7 @@ def get(url, params=None, host="web", tries=5, timeout=60, cache=True, ok404=Fal
                 r = requests.get(url, params=params, timeout=timeout, headers=UA)
             if r.status_code == 404 and ok404:
                 return None
-            if r.ok:
+            if r.ok and not _db_down(r.content):
                 if cache:
                     _save(p, r.content)
                 return r.content
