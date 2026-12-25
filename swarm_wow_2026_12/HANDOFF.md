@@ -28,6 +28,10 @@ Look up each position in SIMBAD, NED and the Transient Name Server (TNS), and no
 | TIC 276217653 | 224.4347, -40.7054 | SIMBAD |
 
 TIC 410308061 needs the same SIMBAD check; its position is in its candidate file.
+
+SIMBAD's main site is offline because of a cybersecurity incident in Strasbourg (notice dated 7 December 2026 on https://cds.unistra.fr/, no return date).
+Official copies: https://simbad.cfa.harvard.edu/simbad/ (data to 14 October 2026) and https://simbad.idia.ac.za/. On 25 December at 10:27 UTC neither answered.
+Test with Vega first: a blank reply means the service failed, not that the object is unlisted.
 If a lead turns out to be known, correct its report and `RANKED.md` before any email goes out.
 
 A public GitHub project, `slopdealer/space-dealer-dr4-vst-harmonics-and-wd-pulsars`, may already list the fourth lead.
