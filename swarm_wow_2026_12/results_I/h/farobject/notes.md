@@ -1,0 +1,12 @@
+# farobject notes
+- 8484 objects q>28 from shared SBDB; barycentric elements via bary.py/pop.py/rec.py. 2877 designated 2024+, only 26 with arc>200 d.
+- Controls recovered in table: 2012 VP113, Sedna, 2015 TG387 (541132), 2017 OF201, 2023 KQ14, 2015 BP519 (768325).
+- 2021 LA58 (5:1, q=56.6) already in LiDO paper 2610.19865 as 5:1: known. 2025 LS2 in 2608.04287: known.
+- Own orbit fits (fit.py: barycentric Kepler, MPC ADES astrometry with floor 0.03") to 52 recent Rubin-era objects with 55-140 d arcs. Lead: 2026 DE92 q=52.1 [50.4,53.7] 1/a 0.99-3.07e-3 (95%), i=24.0, r=59; arc 126 d, 10 obs. JPL has no covariance (MPC orbit a=575). NOT named in 2611.38833, 2611.14330, 2612.01499, 2608.04287.
+- CFHT MegaPrime gri 40 s x3 2016-04-05 covers 2026 DE92 predicted position 163.2854 +2.0098, 1-sigma 198" long axis (cadc.py). Full machine-readable table of 2611.38833 not obtained (404) = failed check.
+- astroarchive.noirlab.edu: connection reset = failed check. Data Lab SIA works.
+- Rubin sample precautions: 2608.04287 says 2 of 3 single-season a>100 collapsed.
+- 07:37 DECam frames covering 2026 DE92 (Data Lab SIA): HiTS 2014-03-01..05 20x160 s g (field 161.43+1.68, 1-sigma long axis 252"), 2014-02-18 g,i 160 s, 2018-05-06/07/13 g,r,i 100-200 s; CFHT gri 2016-04-05 3x40 s. Table sia2.pkl. Attempting shift search.
+- 07:42 stack.py/search.py: HiTS strips differenced against other nights and stacked along clone tracks; nulls = same search with flipped/rotated motion. valid.py/valid2.py: calibration of my short-arc fits on Rubin seasons of well-known objects. libr.py resonance test: 2021 LA58 5:1 93% of 30 clones librate 1 Myr (control ok). Screen stopped at ~24 of 184 objects.
+- Calibration of short-arc fits: 4 multi-opposition 2025+ objects + 16 known TNOs using only Rubin seasons 60-135 d: all |z|<2, std(z_q)=0.8-1.0. So DE92 q=52.1+-0.84 is credible.
+- HiTS CCD46 stack (20 epochs) clip 12: best 9.48 vs null max 12.64: nothing. Expected object S/N ~5/exposure, ~20+ stacked. Redo with clip 5, CCD45 pending.

@@ -1,0 +1,11 @@
+# fastspin notes
+- Gaia DR4 sso_source.spin_period: pipeline discards P<2.4 h by construction (arXiv 2612.05482, 2612.40184). So P<2.4 h is unsearched in DR4. We search gaiadr4.sso_observation (per transit).
+- Sample (sample.csv): 9242 asteroids with DR4 spin_period NULL, no LCDB (Oct 2023) or JPL rot_per period; H>=15 with n_obs>=330 or H>16 with 230<=n_obs<330.
+- Method: ps2.py: single sinusoid at 2f_rot with phase corrected for PAB longitude, both senses; nuisance const, phase slope, cos/sin 2*lambda_PAB; P 0.48 h..4800 h.
+- Controls (ctl2.py): LCDB P<2.3 objects; many LCDB U=2 fast periods turn out to be half periods (1.42->2.84).
+- Second dataset: MPC get-obs magnitudes (ATLAS, PS1/2, ZTF, CSS), mpc.py. Confirms 60716, 2565, 35834, 102605.
+- Failed checks: Fink ZTF API (connection reset).
+- Ordinary controls (ord.py): 128 LCDB U=3/3- asteroids H>13.8, P 2.3-30 h: 76 recovered (62/77 with A>0.3); with peak gap>3 dex, 57/59 correct, 0 false fast.
+- Two-stage test (st2.py): top 15 Gaia peaks at P 0.48-2.34 h checked in +-0.003 c/d windows on MPC magnitudes. Controls 16635 (A 0.20), 13920 (0.17), 102605 recovered with log10 p_MPC -66,-97,-84; nulls -7 to -9.6 total.
+- Stage-1 alone hits at P 0.27,0.44,0.71,1.2,4.0 h are window aliases (106.5 min / 6 h) of slow rotation; rejected.
+- lead being checked: 161553 P~2.187 h (Gaia+MPC). 334684 rejected (slow rotator alias).
