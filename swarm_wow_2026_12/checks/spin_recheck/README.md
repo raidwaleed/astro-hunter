@@ -7,14 +7,14 @@ Run: `python3 -I spin.py <number> <empty folder> <period in hours>`. Results are
 | Asteroid | Points | Period found | log10 p | Next best period | Scrambled data |
 |---|---|---|---|---|---|
 | (28874) Michaelchen | 2323 | 1.73515 h | -64 | -26 | -5 |
-| (86464) 2000 CU62 | 875 | 2.10833 h | -54 | -36 at 2.10850 h, the other sense; else -25 | -5 |
-| (69235) 1978 VS3 | 1104 | 1.85419 h | -39 | -20 | -7 |
+| (86464) 2000 CU62 | 875 | 2.10833 h | -54 | -25 | -5 |
+| (69235) 1978 VS3 | 1104 | 1.85419 h | -39 | -11 | -7 |
 | (157240) 2004 RE100 | 852 | 2.02186 h | -26 | -17 | -5 |
 | (230476) 2002 TA3 | 578 | 2.05229 h | -38 | -25 | -6 |
-| (89518) 2001 XH62 | 1232 | 2.08710 h | -21 | -9 | -5 |
+| (89518) 2001 XH62 | 1232 | 2.08710 h | -21 | -6 | -5 |
 | (64185) 2001 TT67 | 1357 | 2.11393 h | -25 | -15 | -5 |
 
-"Next best" is the strongest rival period in either sense of rotation; "scrambled" is the strongest of three shuffles.
+"Next best" is the strongest rival period for the same sense of rotation as the best one; "scrambled" is the strongest of three shuffles.
 
 ## When each is best placed in 2027 (JPL Horizons)
 
