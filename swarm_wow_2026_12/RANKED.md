@@ -59,6 +59,8 @@ Added 25 December, 18:30 UTC:
 - **TIC 324851034** passed its data check (`checks/reports_1/L3D.md`): the 11 h dip is real, 3.3% deep and on this star. A hidden eclipsing pair is still possible, and with one event there is no period.
 - **Fast-spinning asteroids, interim** (`results_I/s/fs2/`): five unconfirmed candidates, led by (28874) Michaelchen, one turn every 1.735 h at 3.0 km.
   That is faster than the limit of about 2.2 h for a loose pile of rubble. No published period was found; web searches cover only it and (86464) 2000 CU62. The last 6,980 asteroids are still being searched.
+  Rechecked by the main session with separate code (`checks/spin_recheck/`): 1.73515 h for Michaelchen (log10 p -64, scrambled data -5) and 2.10833 h for 2000 CU62 (-54, scrambled -5).
+  SsODNet lists a spin-axis estimate for Michaelchen (Carry et al. 2024) but no period for any of the five. The copy of the asteroid lightcurve database searched ends in October 2023, so a newer listing is possible.
 
 ## Rechecks by the main session
 

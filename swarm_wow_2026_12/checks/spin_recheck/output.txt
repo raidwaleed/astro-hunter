@@ -1,0 +1,8 @@
+28874 points 2323 years 26.1 rms 0.24
+ sense 1 best P 1.73515 h power 0.119 log10p -64.1 | next P 1.80036 -25.8 | amp p-p 0.191
+ sense -1 best P 1.73505 h power 0.096 log10p -50.7 | next P 1.6744 -18.5 | amp p-p 0.171
+ scrambled [np.float64(-5.1), np.float64(-4.7), np.float64(-5.0)]
+86464 points 875 years 25.2 rms 0.305
+ sense 1 best P 2.1085 h power 0.172 log10p -35.8 | next P 2.20558 -17.2 | amp p-p 0.319
+ sense -1 best P 2.10833 h power 0.248 log10p -54.0 | next P 2.01945 -25.3 | amp p-p 0.383
+ scrambled [np.float64(-5.1), np.float64(-4.4), np.float64(-4.7)]
