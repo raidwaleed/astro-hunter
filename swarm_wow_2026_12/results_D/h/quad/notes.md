@@ -11,3 +11,4 @@ T1 ALREADY CLAIMED: github.com/macrogrants/skydex PR #1822 (three-image naked cu
 T2 = J2037-6022 (309.358545 -60.378978) three z~2.8 QSOs 3.8/10.1/12.7": no claim found so far.
 A: 368,993 systems n3-8 -> 156,895 >=3 clean comps -> 43,933 |b|>12 etc -> 1,800 compact(<5.2") hes>.6 -> 44 star-free (10 known) -> 34 to view (W.pkl)
 A: viewed 34, no quad (stars, galaxy fragments); rest outside LS coverage
+T2 checks: LS DR10 g-r .32/.39/.48, W1 excess all; A G var chi2r 23.5, C 6.0, B 1.8; no bright galaxy between (z>22) => triple quasar more likely than lens; B weakest (flags 2076, alt z 1.575, dz A-B 1.5 sigma). Chance triples expected 0.0027 (smooth), VizieR/IRSA/NED unreliable today.

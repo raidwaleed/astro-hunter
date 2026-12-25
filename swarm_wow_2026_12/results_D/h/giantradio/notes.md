@@ -6,3 +6,5 @@ LEAD #2783: core/host 18.69544+8.42146 DESI DR1 z=1.021, two tailed lobes 148+21
 Known recovered: J0048+0210,J1526+2620,J2223+1831,J1113+2100,J1636+5417,J2236+2512
 #55 rejected: SW "lobe" centred 3" from z=0.42 bright elliptical (own bent RG). #2783 caveat: DESI z=1.0214 (dchi2 11) is for blend neighbour 1.7" S of core; radio core on component with photoz .66-.76 -> 3.0-3.45 Mpc for LAS 417". alt core FIRST/VLASS 18.71246+8.40798.
 #1927: DESI QSO z=0.3317, LAS 428" -> ~2.1 Mpc, core inverted 9.5(144) 17.2(1400) 32.6(3000): restarted giant quasar?
+FINAL leads: J0114+0825 (#2783), J1812+4409 (#1927; in Hardcastle23 as ILTJ181213.89+440821.2 LAS 216", no z, NW lobe missed). Near misses: 55, 2073 (309.479+13.152), 2371 (75.276+1.620, bent tail, no z), 1557, 883 (1.9 Mpc z .186).
+Mostert+24 table, TGSS 2608.08410 full table, NED, vizier_cone(all): NOT CHECKED (failed).

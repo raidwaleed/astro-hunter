@@ -5,3 +5,4 @@
 - 05:30 pipeline: dl.py (Data Lab sync chunks) -> sel.py -> ring.py (FITS sector profiles, scored.csv) -> sheet.py. Null: null.py scrambled sectors.
 - first real ring: ls_id 10995330203000033, 7.56544 -22.40642, r_core 19.28, core g-r 1.46, faint ring radius ~7-8", complete. NOT in JHMW/Zhang25.
 - 05:45 o1 = 7.56544 -22.40642 (ls_id 10995330203000033): photo-z 0.216+-0.010 (DR10), core g-r 1.45, ring g SB 25.7 at r=7-8", gap 26.7 at 4", ring g-r 0.52, S/N>25 in g,r; faint plume to SE to ~15-18". viz cone 6" empty (suspicious), PS1 cutout failed.
+- 05:50 o1 companion: 18.2" NE, r=19.86, photo-z 0.210 (0.175-0.250) vs core 0.216 (0.196-0.233). Gaia DR4 2360609167997211776 G=21.28 (core extended). NED: only WISEA J003015.70-222423.0, no z. Not in COUGS atlas names, JHMW, Zhang25. VizieR all-catalogue cone unreliable = failed.
