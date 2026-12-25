@@ -1,0 +1,95 @@
+# Group C results, version 1 (interim)
+
+Written 2026-12-25, about 07:30 UTC, from the hunters' notes, the skeptics' verdicts and my own rechecks. The final judge has not run yet.
+Every object here is an **unconfirmed candidate**. "Unreported" means only that our searches found no earlier report. Probabilities are judgements, not measurements.
+
+## Best leads so far
+
+### 1. YZ Cep: a Sun-like star whose warm dust suddenly brightened in 2015
+TYC 3990-1258-1, Gaia DR4 2198490988845341184, RA 334.50508, Dec +57.28818, about 260 pc.
+
+- **What we see:** between MJD 57212 and 57384 (July 2015 to January 2016) it became 0.49 mag brighter at 4.6 microns (W2) and 0.16 mag brighter at 3.4 microns (W1). It has faded slowly since; W2 was still 9.38 in mid-2024, against about 9.55 in 2010. In visible light it began irregular dips of up to 0.5 mag at about the same time.
+- **Rechecked from raw data:** 28 comparison stars near it changed by -0.007 +/- 0.007 mag in W2 over the same step. In Gaia, none of 32 visits up to MJD 57290 was more than 0.05 mag faint; 57 of 71 from MJD 57305 were. A separate skeptic reproduced this.
+- **Simplest reading:** new warm dust (about 735 +/- 49 K, about 1.9% of the star's light), perhaps from a collision between large bodies in a debris disc that was already there. Rough odds: collision 65%, existing dust stirred up 25%, young-star activity 7%, artefact 2%.
+- **Already known:** the star, its older dust, its 1924-40 fading and a November 2015 dip (arXiv 2612.10405). One bulk table (J/ApJS/278/10) lists its infrared change as a number, labelled "Drop". We found nobody describing the infrared jump.
+- **Weak points:** the authors of 2612.10405 say a separate paper on the present-day dust is coming, so this may be reported soon. Small dips (0.08-0.15 mag) also appear in 2011-12, so 2015 was not the first activity. Its age is uncertain; it was long listed as an irregular variable. Similar events are known (ASASSN-21qj, and Zenodo 25568712 this week).
+- Real 0.98, infrared jump unreported 0.75-0.85.
+- **Next observation:** a 10-micron spectrum, and new 3-5 micron brightness.
+
+### 2. WD J1655+2533: a very heavy white dwarf that dimmed for months in 2017
+Gaia DR4 1306197930941817984, RA 253.9124, Dec +25.5620, 36.6 pc, about 1.27-1.29 solar masses.
+
+- **What we see:** it dimmed by about 8% in mid-2017 and took months to recover (roughly 100 days e-folding).
+- **Rechecked from raw data:** Gaia gives 0.915-0.923 of normal brightness at MJD 57971. My own photometry of ATLAS survey images gives 0.929 +/- 0.013 (MJD 57942-60) and 0.945 +/- 0.007 (57960-85), with about 1.00 before and after. The skeptic's separate ATLAS measurement gives 0.91-0.92.
+- **Simplest reading:** a cloud of dust from a broken-up body crossing in front (about 65%). A change in the star itself is about 25%.
+- **Weak points:** no metals in its spectra, no infrared excess, and no colour information on the dip. ATLAS and Gaia disagree by 2-3 sigma at MJD 57912-57928. The star is a row in three public bulk tables of variable white dwarfs, but we found no description of the fade. SIMBAD, NED and the Montreal white dwarf database could not be reached.
+- Real 0.98, unreported 0.83-0.88.
+- **Next observation:** a high-resolution or ultraviolet spectrum to look for metals.
+
+## Other leads that survived a skeptic
+
+| Lead | What it is | Real | Unreported | Main weakness |
+|---|---|---|---|---|
+| Gaia DR4 4868782971222165632 (WISEA J041527.14-370120.7) | Galaxy centre that flared in late 2017; W1 +1.8 and W2 +2.0 mag, still bright in 2024 | 0.98 | 0.7 | No distance; may already have held a weak active nucleus. Second check running |
+| Luhman 16 A and Gaia DR4 5353625164808386816 | Prediction: brown dwarf passes 50-90 mas from a background star in 2036.27-2036.51, shifting it by 1.5-2.7 mas | 0.85 | 0.85 | The background star's position is flagged unreliable; hard to measure |
+| Gaia DR4 5255084763758421504 (AllWISE J101726.62-593246.3) | Outburst in 2017, G 20.3 to 16.8, seen by NEOWISE too; probably a young star | 0.97 | 0.65 | Type not confirmed by a spectrum |
+| ASASSN-20hy | Very short brightness cycle, about 23.5 or 23.1 minutes | 0.95 | 0.75 | Two periods fit equally well (61.37 or 62.37 per day); known dwarf nova |
+| LGGS J004459.11+412732.7 (M31) | Yellow supergiant fading for years | 0.97 | 0.6 | Not a failed supernova; already a row in a public project |
+
+## Weakened, already known or refuted
+
+| Object | Result | Why |
+|---|---|---|
+| Gaia DR4 6733428488637673984 (J1833-3607) | Already known | Six-magnitude eclipse is in Zenodo 24780128 (4 Dec 2026) |
+| Gaia DR4 5306025068751509760 (J094405.8-572716) | Real, already flagged | Deep 2014 dimming (up to 2.3 mag in Gaia), but it is on the "gold" list of Zenodo 25037381 |
+| Gaia DR4 3005677354228593024 | Already known | Zenodo 24845834 |
+| UGPS J0521+3640, 2030 lensing | Refuted | Bad CatWISE position; the true shift is under 0.1 mas |
+| WISEA J054648.84+250411.9 | Refuted | It only returned to its old brightness |
+| WISEA J055702.42+335534.1 | Weakened | Known young star MGAB-V1763 |
+| WISEA J114908.79-650111.6 | Weakened | Known slow variable in VSX |
+| Gaia DR4 5350376142323594240 (Carina) | Weakened | Eruptive young star 0.45; bright nebulosity |
+| 2MASS J22361477+3940194 | Weakened | Known young star; only the long fade seems undescribed |
+| OGLE-2017-BLG-1216 | Weakened | Dark-lens reading only 0.3 likely; published mass (0.32 solar) also looks wrong |
+| KIC 12103379 | Weakened | Unreported only 0.4 |
+| K dwarf Gaia DR4 4267889936728497920, 2031 lensing | Weakened | Prediction only 0.65 likely to hold |
+
+## Claimed by a hunter, not yet judged
+
+Treat these as raw claims.
+
+- **Galaxy-centre flares (check running):** WISEA J080949.45-243409.9 (2015), WISEA J222635.27-303939.6 (2019), WISEA J115021.04-334344.9 (2017).
+- **Shrinking binaries (check running):** OGLE-BLG-ELL-020110, OGLE-BLG-ELL-020666, OGLE-BLG-ECL-268083.
+- **Possible missed novae (check running):** Gaia17ckr, Gaia17ajx, Gaia18bxi.
+- **Changing quasars (skeptic running):** SDSS J155532.00+035038.0, SDSS J144841.35+021233.2, WISEA J215556.16+210052.0.
+- **Periodic sources (skeptic running):** M33 star J013459.47+303701.9 (245 days), quasar SDSS J145007.23+315050.6 (about 588 days).
+- **Helium binaries (skeptic running):** Gaia DR4 2204136882281518080, MASTER OT J013730.51-585139.8, Gaia DR4 6468640074023886592.
+
+## What each topic searched
+
+| Topic | Status | Searched |
+|---|---|---|
+| wddust | Finished | 140,440 white dwarfs in Gaia DR4 |
+| ultracompact | Finished, smaller sample than planned | 1,570 white dwarf candidates with ZTF data; the DR4 table holds no period under 4.8 h |
+| longeclipse | Finished, partial | 4,873 DR4 stars selected but not inspected; leads came from a public 955-star list |
+| failedsn | Finished, partial | 14,218 stars in M31 and M33; other galaxies not done |
+| vanished | Finished, partial | Short or strongly changing DR4 light curves; no steady star was found to have vanished |
+| darklens | Finished | 1,359 DR4 microlensing events, 326 fitted with OGLE data |
+| futurelens | Finished | 8,055 bright stars, plus pulsars, brown dwarfs and three black holes, 2027-2037 |
+| outburst | Finished, partial | 895 candidates, 37 with DR4 light curves read |
+| collision | Finished | About 1.28 million Sun-like stars (estimate); NEOWISE read for about 90 of the best, plus two smaller lists |
+| clquasar | Finished | 1,924 DR4 light curves; 187 sources with both SDSS and DESI spectra |
+| smbhb | Finished | 10,611 DR4 light curves, 795 tested jointly with ZTF |
+| amcvn | Finished | 1,564 DR4 variables, 933 spectra measured |
+| oldnova | Finished | 11,048 Gaia alerts and 746 light curves near the Galactic plane |
+| nuclear | Finished, partial | 6,629 galaxy light curves; infrared read for about 23 |
+| merger | Finished | 257,182 OGLE binaries |
+| wdpulsar | Still running | |
+| rcb | Still running | |
+| longperiod | **Not finished** | Stopped at a permission prompt that only the owner can answer |
+
+Extra search: 7,352 stars tested for deep dips. Lasting dips were no more common than lasting brightenings (20 each), so a Gaia dip alone proves nothing.
+
+## Known problems
+
+- The VizieR server was offline for part of the night and `tools.py` read its error page as "nothing listed". This is fixed on this branch only (commit c5e7d7e). Any "not listed" result from groups A, B or D that relied on VizieR should be run again.
+- The Gaia archive queue was slow, so several topics read only part of their candidate lists.

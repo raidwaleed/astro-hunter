@@ -13,3 +13,9 @@
 - !! OMC vs neighbours: dips 0.08-0.15 mag on ~6 nights May 2011-Apr 2012 (comps flat 0.02), none 2003-07 (42 nights), none mid2012-Jan2015 (~20 nights). So 2015 not first activity.
 - Period test: DR4 table P=33.57 d; ASAS-SN post-2015 independent best 32.4 d (FAP<0.5% by shuffling; resolution +-1.4 d) -> hint, checking. NEOWISE residual sd 0.018-0.019 mag, no significant period (>1 yr only testable).
 - GitHub/Zenodo/arXiv v2: none. Semantic Scholar citations 429 (failed)
+- Neighbours DR4 4 deg: 3 other stars within 1 mas/yr, all >2.6 deg away => no moving group.
+- Undimmed primary G 11.40, A_G~.27 => M_G 4.05; ~0.5 mag above ZAMS at 5900-6000 K => several Gyr (hand estimate; MIST/PARSEC web failed: blank reply / TLS chain). PMS 15-20 Myr alternative excluded by Li 33-72 mA (would be ~200).
+- Zenodo 25581101 + 25384688 (18,585-star and 17,929-row dip lists): star absent. Near-twin published: Zenodo 25568712 (Gaia DR4 6055847232492977408, 2019 IR jump 9.5% Lstar 830 K + dips).
+- Period: ASAS-SN 32.4 d shuffle p .006 (.016 without deep dips); Gaia 33.6 window p .018 but overall not significant => hint only.
+- Failed: ASAS-SN Sky Patrol v2, KWS, NSVS, VSX API, Semantic Scholar citations, all-VizieR cone, MIST/PARSEC. WASP, TESS not re-measured.
+- VERDICT: survives; IR jump unreported ~0.85, real 0.98, mature 0.9
