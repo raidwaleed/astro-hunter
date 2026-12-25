@@ -144,9 +144,9 @@ Gaia DR4 5946454415417964032 (the binary) and 5946454411127231488 (the neighbour
 | oldnova | Finished | 11,048 Gaia alerts and 746 light curves near the Galactic plane |
 | nuclear | Finished, partial | 6,629 galaxy light curves; infrared read for about 23 |
 | merger | Finished | 257,182 OGLE binaries |
-| wdpulsar | Finished by a replacement hunter, partial | 743,075 Gaia sources cut to 9,619; 2,642 light curves analysed; all three known systems recovered. The first hunter is still paused |
+| wdpulsar | Finished by a replacement hunter, partial | 743,075 Gaia sources cut to 9,619; 2,642 light curves analysed; all three known systems recovered. The first hunter has since finished too; see the judge's report |
 | rcb | Finished, partial | DR4 fading carbon stars; the light-curve and spectrum test passed 11 of 40 known stars and 1 of 185 controls |
-| longperiod | **Hunter not finished** | Paused since 07:13 UTC at a permission prompt that only the owner can answer; its one lead (ASKAP J1745-5051) was checked separately |
+| longperiod | Finished late | 28 radio transients and 45 X-ray sources; eROSITA, 4XMM and EXTraS lists not covered |
 
 Extra search: 7,352 stars tested for deep dips. Lasting dips were no more common than lasting brightenings (20 each), so a Gaia dip alone proves nothing.
 
