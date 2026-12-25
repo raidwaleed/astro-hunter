@@ -15,8 +15,10 @@ def tx(): return vizier_rows('B/vsx/vsx',ra,de,10)[-500:]
 def zen(): return [(q,[(h['id'],h['metadata']['title'][:80]) for h in requests.get('https://zenodo.org/api/records',params=dict(q=f'"{q}"',size=5),timeout=30,headers=UA).json()['hits']['hits']]) for q in (str(S),'233190203')]
 def ep():
     b=epoch([S],'EPOCH_PHOTOMETRY');open('ep.zip','wb').write(b);return len(b),b[:300]
+from concurrent.futures import as_completed
 with ThreadPoolExecutor(6) as e:
-    F={f.__name__:e.submit(f) for f in (pos,li,ztf,tx,zen,ep)}
-    for k,f in F.items():
+    F={e.submit(f):f.__name__ for f in (pos,li,ztf,tx,zen,ep)}
+    for f in as_completed(F):
+        k=F[f]
         try: print('##',k,f.result(timeout=85),flush=True)
         except Exception as x: print('##',k,'FAILED',repr(x)[-200:],flush=True)
