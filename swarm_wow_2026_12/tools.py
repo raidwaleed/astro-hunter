@@ -268,13 +268,13 @@ def claims(ra, dec, dr4_id=None, names=(), r_arcsec=5):
 DATALINK = "https://gea.esac.esa.int/data-server/data"
 
 
-def epoch(source_ids, kind="EPOCH_PHOTOMETRY", release="Gaia DR4", fmt="csv"):
+def epoch(source_ids, kind="EPOCH_PHOTOMETRY", release="Gaia DR4", fmt="csv", structure="DATAMODEL_STANDARD"):
     """Raw bytes (a zip or a table) of DR4 epoch products for up to 200 sources a call.
 
     kind: see BRIEF.md for the product names that work.
     """
     ids = ",".join(str(int(s)) for s in np.atleast_1d(source_ids))
-    return get(DATALINK, {"ID": ids, "RETRIEVAL_TYPE": kind, "RELEASE": release, "DATA_STRUCTURE": "INDIVIDUAL",
+    return get(DATALINK, {"ID": ids, "RETRIEVAL_TYPE": kind, "RELEASE": release, "DATA_STRUCTURE": structure,
                           "FORMAT": fmt, "VALID_DATA": "false"}, host="gaia", timeout=180)
 
 
