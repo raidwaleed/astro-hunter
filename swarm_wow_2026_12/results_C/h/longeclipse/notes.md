@@ -1,0 +1,11 @@
+# longeclipse notes
+- Prior art: Frostbyrne/gaia-dr4-fading-stars (955 cands, 76 gold), Zenodo 24912343 (six dimmings, 787 strong), Zenodo 25581101 (dip catalogue 18585/46337), ELG-64, arXiv 2612.21476. Crowded topic.
+- Working services: DASCH API (starglass), SNAD ZTF mirror. Down: ASAS-SN SkyPatrol v2 port, IRSA (tunnel resets).
+- Edge tried: bright stars + DASCH century history; stars in classes others excluded.
+- To watch: 2133724844824871296 (TYC 3553-908-1, giant w/ warm dust), 6733428488637673984 (6.3 mag grey 2017, suspect cross-match), 5871219095396562048
+- !! 6733428488637673984 (J183306.2-360712, G=12.45, Sun-like, 432 pc): DR4 epochs MJD 57832.87-57833.04 ingress 0.27->0.54 mag (within 4 h), 57867-57883 at G=18.67 (6.2 mag, grey), normal by 58055. Listed in Frostbyrne all_candidates tier X, not singled out.
+- KIC 12103379 = 2133724844824871296: warm dust giant, 0.4 mag dip MJD 58414-58571. Frostbyrne tier X too.
+- !!! CONFIRMED BY 2nd DATASET: SkyMapper DR4 MJD 57898.6 same position g=18.58 r=18.30 i=18.31 v=19.1-19.65 (normal g=12.70 r=12.43 i=12.29 v=13.70); neighbour 4.4" away (Gaia G=19.0) separately detected in same images. Normal at 57952.57. No VSX/ASAS-SN catalogue entry.
+- q1.csv: 4873 stars from 403M vari_summary cut. ASAS-3 2001-2009 & DASCH 1889-1989: no previous event for 673342. No Gaia alert, VSX, ASAS-SN cat, 4 GitHub repos by id. ASAS-SN web needs reCAPTCHA (not done), v2 API port closed.
+- !!! NEOWISE caught the ingress of 673342: MJD 57839.88->57840.86 W1 12.2->14.71 (normal 11.06), W2 11.5->13.12 (normal 11.09). Normal 58007. From 58204 to 60402 W2 is 10.90 (0.19 mag brighter), W1 11.01 (0.05 brighter): warm dust after the event? Check controls.
+- DR4: Teff 6050 logg 4.32 [M/H] 0.0 d 432 pc RUWE 1.04 AG .21, class ECL, var. Recurrence: P<10.4 yr excluded, 80% of P<50 yr excluded by DASCH+ASAS3+Gaia+NEOWISE+SkyMapper (per.py). SkyMapper controls: 34 neighbours normal same night.
