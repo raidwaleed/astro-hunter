@@ -1,6 +1,6 @@
 # Group D: leads so far (interim)
 
-17 of 18 hunters finished, 16 leads checked by a skeptic. Every object is an **unconfirmed candidate**; probabilities are the hunters' own guesses. RESULTS_D.md will replace this.
+17 of 18 hunters finished, 20 leads checked by a skeptic. Every object is an **unconfirmed candidate**; probabilities are the hunters' own guesses. RESULTS_D.md will replace this.
 
 ## WISEA J003015.70-222423.0 (LS DR10 ls_id 10995330203000033)
 RA 7.565438, Dec -22.406419
@@ -146,7 +146,16 @@ RA 63.0605, Dec -73.9636
 
 A long, very narrow ribbon of stars about 10 kpc away, probably the shredded remains of a star cluster, passes in front of the Large Magellanic Cloud, and pieces of it had been catalogued as clusters belonging to the Magellanic Clouds.
 
-**Skeptic:** not checked yet
+**Skeptic:** survives (key number reproduced: True). I pulled Gaia DR4 again (level-4 HEALPix pixels over RA 20-96, Dec -78 to -66) and used no orbit and none of their code. I fitted smooth curves in position and proper motion through the 8 RV stars, then counted other stars along that curve in 0.5 deg strips.
+
+G 19-20.3: 162 stars within 0.5 deg of the track, against 24-31 per strip just outside it, so about 107 excess. Four proper-motion offsets of 1.2 mas/yr gave 23-74 in the same place, with no comparable narrow peak.
+G 18-19: 27 stars, against about 4-9 per neighbouring strip.
+G 11-16.5: 9 stars, against 0-2 in the offset tests.
+The excess is present in every 2 deg bin along about 17 deg (5, 11, 14, 19, 22, 19, 21, 24, 29). LMC contamination only appears more than 0.5-1 deg off the track at the eastern end.
+
+RVs: all 8 match a straight-line trend from 111 to 165 km/s within 9 km/s. Of the stars with matching proper motion and RV within 10 km/s, 9 lie within 0.3 deg of the track and only 4 are scattered elsewhere. The ninth on-track star is 4639758925402603392 (RV residual -3 km/s). The RV is about 40-50 km/s higher than the published Indus track at the same RA (about 73 km/s at RA 51, against about 122).
+
+What is weaker than claimed: separateness from Indus. The angular momentum depends strongly on the assumed distance. I get (-1108,1304,-454) at 9 kpc, (-1655,1638,-588) at 10.3 kpc and (-2247,1961,-764) at 11.5 kpc, and its direction is within about 7 deg of one published Indus track. So it is a real, narrow, cold structure, but it could be Indus debris and not a separate cluster stream. I did not redo the orbit fit (chi2, pericentre, apocentre), the metallicities or the colour-magnitude diagram.
 
 **Numbers:** Followed from about RA 25, Dec -74 to RA 88, Dec -70.5; the track is still visible to the edge of my data, and four catalogue fragments on the same orbit span RA 0-93. The single orbit fitted to 8 RV stars gives chi2 = 23 for 26 degrees of freedom. Reference star (G=12.9): RA 63.060, Dec -73.964, pm (7.14, 1.02) mas/yr, RV 125.2+-0.5 km/s. RV rises from 111 km/s (RA 42) to 165 km/s (RA 88). Fitted distance 10.3+-0.8 kpc. Rms width of the RV stars 0.22 deg (about 40 pc). Pericentre 9.7 kpc, apocentre 13.3 kpc in a static Milky Way potential without the LMC. Angular momentum (kpc km/s) = (-1696, 1647, -578) with star-to-star scatter (23, 21, 42), against (-1530, 2368, -987) with scatter (137, 157, 73) for Indus stars in the same region. XP [M/H] of the 8 stars is -0.7 to -1.4; RVS [M/H] of the two brightest is -1.45 (-1.75 to -1.13) and -0.81 (-1.07 to -0.35). RV stars, DR4 ids: 4640317408590535424, 4641036008159041920, 4629358193944150144, 4653355932868798592, 4652627162819320832, 4651313413932750592, 4657085304569528192, 4657308367947707264.
 
@@ -287,7 +296,10 @@ RA 57.130571, Dec 0.771175
 
 A very hot dying star about 1,300 light-years away sits at the centre of a faint glowing cloud of oxygen, wider than the full Moon looks, that I could not find in any list I checked.
 
-**Skeptic:** not checked yet
+**Skeptic:** already_known (key number reproduced: True). The nebula is real, but it is already published, with the same star named as its source.
+
+Reproduced from fresh NSNS cutouts: [O III] excess 1.52, 1.30, 0.98, 0.72, 0.42, 0.22 R in their rings. The inner 6 arcmin give 1.41 R, against at most 0.18 R in 200 offset positions.
+Reproduced from 254 SDSS spectra that I downloaded and measured with my own code (sky positions of the fibres came from the earlier agent's list): 5007 = 6.94+-1.94 (under 6 arcmin), 2.74+-0.52 (6-12), 0.44+-0.27 (12-18), -0.14+-0.25 (25-45), and 4959 = 1.44+-0.85 and 1.53+-0.38. Three line-free wavelengths show no positive signal.
 
 **Numbers:** Star: DAO white dwarf, G=15.72, DR4 parallax 2.510+-0.030 mas (398+-5 pc), published Teff about 84,000-87,000 K. NSNS [O III] 5007 above background: 1.55, 1.35, 1.02, 0.78, 0.47, 0.27 Rayleigh at 0-3, 3-6, 6-9, 9-12, 12-15, 15-20 arcmin (scatter of nearby patches 0.08 R). Half-brightness radius about 9-12 arcmin (1.0-1.4 pc); traced to about 18 arcmin (2 pc). Emission centroid 0.4 arcmin from the star. SDSS fibres, 5007 flux in 1e-17 erg/s/cm2 per fibre: 6.78+-1.10 (<6 arcmin, 13 fibres), 2.87+-0.37 (6-12 arcmin, 44), 0.72+-0.37 (12-18 arcmin, 82), 0.17+-0.22 and -0.12+-0.13 further out. 4959 line: 1.67+-0.80 and 1.03+-0.35.
 
@@ -425,7 +437,11 @@ RA 81.217901, Dec 18.542528
 
 A little-studied hot white dwarf candidate about 1,660 light-years away sits in a small round patch of oxygen glow that does not show up in hydrogen light.
 
-**Skeptic:** not checked yet
+**Skeptic:** survives (key number reproduced: True). Reproduced, but from the same survey images only. Fresh NSNS cutouts give [O III] excess 1.52, 1.04, 0.54, 0.23, 0.10 R in their rings. The inner 6 arcmin give 1.28 R, against at most 0.44 R (scatter 0.10) in 200 offset positions in the same field. Centroid 0.8 arcmin from the star. The H-alpha excess (0.38 R) is far inside its 1.1 R scatter, and [S II] shows nothing.
+
+Artefact test: bright stars do leave [O III] blobs in this survey. My search of the 2.5 deg field found three blobs. The other two sit at the positions I remember for the naked-eye stars 111 Tau and 115 Tau (from memory, not looked up). The third is this one, and it has no Tycho star brighter than V 9.5 within 6 arcmin. The nearest star brighter than V 8.5 is V 7.5 at 20 arcmin and shows no obvious blob of its own. So a stellar ghost is unlikely.
+
+Gaia DR4 confirms the star's numbers: G=16.57, BP-RP=-0.154, parallax 1.963+-0.045 mas, RUWE 1.03. There is still no second dataset and no spectrum of the star, so its temperature is a photometric guess. It ranks below PG 0046+078 on evidence.
 
 **Numbers:** Star: G=16.57, BP-RP=-0.15, DR4 parallax 1.963+-0.045 mas (509+-12 pc), catalogue Teff about 64,000 K from photometry only. NSNS [O III] excess: 1.49, 0.98, 0.52, 0.23, 0.11 Rayleigh at 0-3, 3-6, 6-9, 9-12, 12-15 arcmin (patch scatter 0.11). Half-brightness radius roughly 5-6 arcmin (about 0.8 pc). H-alpha excess 0.13 R at the centre, but the H-alpha scatter there is 1.7 R. Centroid about 1 arcmin from the star.
 
@@ -467,7 +483,18 @@ RA 12.157895, Dec 8.045706
 
 A hot helium-rich white dwarf about 860 light-years away is surrounded by an extremely faint glow of oxygen and nitrogen gas; an earlier search around this same star recorded no nebula.
 
-**Skeptic:** not checked yet
+**Skeptic:** survives (key number reproduced: True). I downloaded the DESI DR1 spectra again (8 coadd files) with my own reader and line measurement, in 1e-17 erg/s/cm2 per fibre.
+
+5007: 1.19+-0.15 (under 6 arcmin, 38 fibres), 0.32+-0.08 (6-12), 0.02+-0.05 (12-21), 0.00+-0.03 (21-45).
+4959: 0.49+-0.13 under 6 arcmin, close to the expected 1:3 ratio.
+[N II] 6585: 0.70+-0.08, 0.65+-0.05, 0.36+-0.04, -0.07+-0.02.
+H-alpha: 0.94+-0.14, 1.01+-0.09, 0.50+-0.05, -0.10+-0.02.
+Line-free wavelengths (5030, 4982, 6610) are consistent with zero.
+Fresh NSNS cutouts: [O III] excess 0.56, 0.37, 0.23 R; the inner 6 arcmin give 0.47 R, against at most 0.18 R in 200 offset positions.
+
+Correction to the lead: a star of about V 4.6 lies 28 arcmin south, and its halo makes the bright H-alpha and [S II] blob there. The claim that the H-alpha patch is 'brighter to the south' is therefore at least partly a stellar artefact. It does not affect the DESI lines.
+
+The likely nature is interstellar gas ionised by the star, a known type of object (PG 0108+101 and PG 0109+111 are published examples). It is real but scientifically modest.
 
 **Numbers:** Star: DO white dwarf, G=15.54, DR4 parallax 3.781+-0.027 mas (264+-2 pc). DESI DR1, 1e-17 erg/s/cm2 per fibre: 5007 = 1.22+-0.13 (<6 arcmin, 38 fibres), 0.35+-0.07 (6-12 arcmin, 111), 0.06+-0.05 (12-21 arcmin), -0.01+-0.03 beyond; 4959 = 0.51+-0.12 (<6 arcmin); [N II] 6585 = 0.71+-0.07, 0.67+-0.05, 0.35+-0.04, -0.05+-0.02 in the same rings. NSNS [O III] excess: 0.55, 0.37, 0.23 Rayleigh at 0-3, 3-6, 6-9 arcmin (patch scatter 0.07).
 
