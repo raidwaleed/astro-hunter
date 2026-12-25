@@ -1,11 +1,14 @@
 # Text of the Zenodo record
 
-Published on 25 December 2026: https://doi.org/10.5281/zenodo.25633656. The description was edited the same day to credit an earlier listing; `note.pdf` in the record still says that project was not checked.
+Published on 25 December 2026: https://doi.org/10.5281/zenodo.25633655 (always opens the newest version).
+
+- Version 1.0: doi:10.5281/zenodo.25633656. Its description was edited the same day to credit an earlier listing; its `note.pdf` still says that project was not checked.
+- Version 1.1: doi:10.5281/zenodo.25634976. Only `note.pdf` changed: it now credits the earlier listing. The files in this folder are version 1.1.
 
 - **Upload type:** Dataset
 - **Title:** A 244-second optical pulse that is slowing down in Gaia DR4 4223502720986764672: data, code and a one-page note
 - **Creator:** Waleed, Raidh Shaaz
-- **Version:** 1.0
+- **Version:** 1.1
 - **Licence:** Creative Commons Attribution 4.0 (text and tables); the script is MIT
 - **Keywords:** white dwarfs; cataclysmic variables; white dwarf pulsars; intermediate polars; photometry; period changes; ZTF; Gaia DR4
 - **Related:** this repository (https://github.com/raidwaleed/astro-hunter); ZTF public data (DOI 10.26131/IRSA539)

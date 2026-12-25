@@ -8,7 +8,7 @@ Branch: `claude/wave6-ffi-planet-hunt` (all hunt and check branches are merged i
 - One-page reports on the top four: `swarm_wow_2026_12/reports/`. The email with report 1 was sent to Dr Goodwin on 25 December at the owner's request. Report 4 was sent to Dr Pelisoli on 25 December, also at the owner's request, before the August 2026 burst was found; a follow-up with the burst and the SkyMapper result was sent the same day at the owner's request. Two Gmail drafts, for reports 2 and 3, are **not sent**. Plan: hold them until 4 January 2027, look up SIMBAD if a copy answers, then send with the owner's yes.
 - Paper search for reports 2 to 4 is done: `swarm_wow_2026_12/reports/PAPER_SEARCH.md`. The three reports and drafts were corrected.
 - The fourth lead's pulse was found to be slowing down (`swarm_wow_2026_12/reports/SLOWDOWN.md`). Reports 3 and 4 and their drafts were updated again on 25 December, about 11:30 UTC. Number 4 is now the strongest lead.
-- The slowdown record is published: https://doi.org/10.5281/zenodo.25633656 (owner's yes, 25 December). **Do not publish it again**; changes to its files need a new version.
+- The slowdown record is published: https://doi.org/10.5281/zenodo.25633655 (newest version, now 1.1, which corrects `note.pdf`; owner's yes, 25 December). **Do not publish it again**; changes to its files need a new version.
 - GitHub release v1.1.0 is published and archived as DOI 10.5281/zenodo.25620483. **Do not publish it again.**
 
 ## Done in the owner's browser on 25 December, 10:10 UTC (both checked live)
@@ -37,8 +37,8 @@ Official copies: https://simbad.cfa.harvard.edu/simbad/ (data to 14 October 2026
 Test with Vega first: a blank reply means the service failed, not that the object is unlisted.
 If a lead turns out to be known, correct its report and `RANKED.md` before any email goes out.
 
-A public GitHub project, `slopdealer/space-dealer-dr4-vst-harmonics-and-wd-pulsars`, may already list the fourth lead.
-Access to it was refused in the cloud session, so it is unread. Opening it is the owner's decision.
+The public GitHub project `slopdealer/space-dealer-dr4-vst-harmonics-and-wd-pulsars` (study AS-015, 6 December 2026) listed the fourth lead first, as a possible white dwarf pulsar without a pulse period.
+The session on the owner's computer read it; the record and `RANKED.md` credit it. The emails to Dr Pelisoli say only that it was unread.
 
 ## Rules
 - Call nothing a discovery or a planet. Every object is an unconfirmed candidate.

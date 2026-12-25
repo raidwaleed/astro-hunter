@@ -95,7 +95,7 @@ A steady slowdown remains far better than a constant period. A changing rate is 
 ## An earlier listing, found after report 4 was made
 The public GitHub project slopdealer/space-dealer-dr4-vst-harmonics-and-wd-pulsars (study AS-015, 6 December 2026, doi:10.5281/zenodo.25081522) lists this star as a possible white dwarf pulsar, without a pulse period. The session on the owner's computer read it and found no 244 s pulse or slowdown there. So the pulsar idea is theirs first; the pulse and the slowdown were still not found reported.
 
-The data, code and one-page note are archived: https://doi.org/10.5281/zenodo.25633656.
+The data, code and one-page note are archived: https://doi.org/10.5281/zenodo.25633655.
 
 ## What kind of star
 For a white dwarf pulsar:
