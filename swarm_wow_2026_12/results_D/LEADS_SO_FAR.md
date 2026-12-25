@@ -1,6 +1,6 @@
 # Group D: leads so far (interim)
 
-8 of 18 hunters finished, 0 leads checked by a skeptic. Every object is an **unconfirmed candidate**; probabilities are the hunters' own guesses. RESULTS_D.md will replace this.
+13 of 18 hunters finished, 0 leads checked by a skeptic. Every object is an **unconfirmed candidate**; probabilities are the hunters' own guesses. RESULTS_D.md will replace this.
 
 ## WISEA J003015.70-222423.0 (LS DR10 ls_id 10995330203000033)
 RA 7.565438, Dec -22.406419
@@ -22,6 +22,69 @@ A small, round, red galaxy sits in the middle of a faint, bluer, complete ring a
 **Failed checks:** VizieR all-catalogue cone gave unreliable output (empty at 6 arcsec although AllWISE and GALEX rows exist), so treat as not done. SIMBAD offline. Pan-STARRS cutout failed, so there is no second imaging survey confirming the ring. COUGS table not on the CfA mirror (atlas names only). Galaxy Zoo and strong-lens candidate lists not checked. Gaia DR4 result tables and parallax error not checked. Euclid DR1 coverage of this position not checked.
 
 P(real) 0.93, P(unreported) 0.8
+
+## (883607) 2016 TA56
+RA 319.7733, Dec -4.0062
+
+A roughly 1 km 'asteroid' on a comet-like orbit is being pushed off its gravity-only path about as hard as the best-known 'dark comet' (2003 RM), and I found no paper that mentions it.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Position is my prediction for 2026-12-25 (V~24.8). a=2.694 au, e=0.782, q=0.588 au, i=32.3 deg, T_J=2.69, H=18.13 (D~0.8 km for albedo 0.14, larger if dark). My fit: A2=(-3.46+-0.18)e-12 au/d^2 (about -7e-11 m/s^2). JPL: (-3.19+-0.36)e-12. chi2 falls from 477 to 117 for one extra parameter (~193 dof). Rough Yarkovsky maximum for this size is ~3.6e-14, so the push is ~90 times too large. Water-ice force law: -3.64e-12+-0.19e-12, equally good fit.
+
+**Evidence:** An independent orbit fit to raw MPC data reproduces the JPL value. Hold-out tests: without 2007 data, the A2 fit predicts the 2007 position to ~1 sigma along-track and 0.12+-0.07 arcsec cross-track, while gravity-only misses by 3.45 arcsec. Without 2025-26 data, A2=(-3.58+-0.93)e-12 predicts those positions to 0.2 arcsec, while gravity-only misses by 5.1 arcsec. The value is stable when the 2020, 2022, 2025 or 2026 data or NEOWISE is dropped. I checked the key 2007 precovery myself: a trailed source lies on the predicted line in CFHT frames 942303, 942307 and 942312, with no obvious coma by eye. No planet came closer than 0.14 au (Venus) or 0.21 au (Jupiter) during the arc.
+
+**Null test:** 20,000 simulated gravity-only data sets with white noise plus an equal-size bias shared by each station-night gave A2 scatter 4.0e-13 and a largest value of 1.65e-12. Observed is 3.46e-12 (8.6 sigma, 0 of 20,000 exceed). In 142 refitted control asteroids A2/sigma had a robust width of 1.04. Control 2003 RM: I get 3.26e-12, JPL gives 3.29e-12.
+
+**Boring explanation:** A wrong link to the 2007 precovery. That data is essential: without it A2=(-2.1+-2.3)e-12 is unconstrained. I doubt a wrong link because the 2007 position matches to 0.1 arcsec cross-track, the motion over the night matches, and the 2025-26 data independently ask for the same A2. Yarkovsky is ~90 times too weak.
+
+**Already listed:** Listed, not singled out: JPL SBDB carries the A2 value (solution of 2026-06-17). NEODyS has no non-gravitational term. Not mentioned in the text of arXiv 2212.08115, 2407.01839, 2412.07603, 2311.10175, 2410.06874, 2611.31643, 2611.10275 or 2612.04628. arXiv and web searches on the name returned nothing.
+
+**Failed checks:** The Farnocchia et al. 2026 Nature Astronomy paper on 1998 SH2 could not be opened (503/403), so its tables may name this object. The ESA NEOCC Yarkovsky list was unreachable. Only ~2.5 kB of arXiv 2411.09750 text beyond the abstract page was available. No quantitative coma limit was measured. MPEC/CBET notices were not checked. Size and albedo are unmeasured.
+
+P(real) 0.92, P(unreported) 0.7
+
+## 2010 MA151 - 2017 BD92
+RA 54.4835, Dec -17.6872
+
+Two small asteroids of nearly equal brightness on almost exactly the same orbit, which may have parted only a few thousand years ago.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Position is geocentric for 2026-12-25; 2017 BD92 is at 52.076, -18.349. H = 19.23 +/- 0.28 and 19.22 +/- 0.36, or roughly 0.4-0.5 km each for an assumed albedo of 0.2 (not measured). a = 1.88999 au, e = 0.0662, i = 24.18 deg. Differences: da = -9.2e-6 au, de = -5.2e-6, di = -4e-5 deg, dnode = -5e-5 deg, dperi = 0.0014 deg, dM = 1.38 deg. Longitude crossing: median 2.8 kyr (5-95%: 2.3-14.3), found in 86% of clone combinations. Orbit-difference minimum: median 2.0 kyr (1.0-16.8). Current orbit difference is only 0.07 m/s.
+
+**Evidence:** Sixth-closest match among 1.33 million orbits. The nominal orbits converge to about 0.01 m/s with a longitude crossing at 2.85 kyr. They are certainly two bodies: Pan-STARRS measured both on 5 common nights, for example about 2 deg apart on 2023-07-23. Near-equal sizes are unusual, because spin-up fission is expected to release a clearly smaller secondary.
+
+**Null test:** Pairing: 0 pairs with D < 0.3 in four jittered catalogues, against 127 real. Convergence: 8 of 592 random-direction fakes passed the < 0.03 m/s test, against 3 of 37 real pairs, one of which is the known 458271-796785.
+
+**Boring explanation:** A real pair that is older than it looks. The present orbit difference is so small that convergence is easy, and Yarkovsky drift lets the crossing move from 2 to 14 kyr. No close-encounter run was done for this pair. Equal brightness could also hide different albedos or shapes.
+
+**Already listed:** Not found in Johnston's list or in the text search of the same 11 arXiv papers. Web searches on both names found nothing.
+
+**Failed checks:** Same as lead 1: Kyrylenko 2024 not read directly, the Kuznetsov paper failed to download, Wang & Xu 2025 and the ApJ 2026 paper not read in full, SIMBAD offline, claims() not run, MPML only through web search.
+
+P(real) 0.95, P(unreported) 0.75
+
+## (48514) 1993 FN22 - 2014 QS487
+RA 331.2336, Dec -10.4495
+
+Two asteroids, one about 2 km wide and one several times smaller, that seem to have been a single object or a bound pair until about 2,200 years ago.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Position is geocentric for 2026-12-25; the secondary is at 332.150, -10.165. H = 15.72 and 18.76 +/- 0.31. JPL lists a primary diameter of 1.85 +/- 0.32 km and albedo 0.355 +/- 0.087. a = 2.5451 au, e = 0.238, i = 3.81 deg. Osculating differences: da = -6.3e-5 au, de = 6.8e-5, di < 1e-5 deg, dnode = 0.005 deg, dperi = -0.010 deg, dM = -0.86 deg. Age from longitude crossing: 2.24 kyr (5-95%: 2.10-2.46). Age from the minimum of the orbit difference: 2.33 kyr (2.10-2.48). JPL observation counts are 1774 and 81, both condition code 0.
+
+**Evidence:** Two partly independent clocks agree: the four eccentricity and orbit-plane differences shrink to about 0.01 m/s at 2.33 kyr, and the along-track separation crosses zero at 2.24 kyr. In the close-encounter run all 1,600 clone combinations came within 10 Hill radii (one Hill radius is about 430 km). Closest approach was 16 km at best and 1,540 km in the median; relative speed was 0.017-0.13 m/s (5-95%), against an escape speed of about 1.1 m/s. The same code gives 7.0 kyr for 87887-415992 and 18.4 kyr for 5026-2005 WW113, near the published values (about 7-8 and 18 kyr).
+
+**Null test:** Pairing: jittering nodes and perihelia by 3 or 10 deg gave 0 pairs with D < 0.3 in four trials, against 127 real ones, so chance alignment is very unlikely. Convergence: 592 fake secondaries with same-size offsets in random directions passed the < 0.05 m/s plus longitude-crossing test 9 times (1.5%), against 6 of 37 real pairs. About 0.6 of the 37 would pass by luck, so the age is less certain than the pairing. The fakes did not go through the clone or close-encounter runs.
+
+**Boring explanation:** A genuine but older pair whose orbits happen to line up again about 2.2 kyr ago. This is unlikely because every clone converges and the encounter is slow, but a 1.5% luck rate applies. They are not one object listed twice: JPL has both observed on 13 common nights and they are now about 1 deg apart.
+
+**Already listed:** Not found in Johnston's list (updated 2026-09-20), which carries 40 rows tagged to Kyrylenko 2024, 10 to Kyrylenko 2021 and 47 to Nesvorny 2024. Not found in a text search of arXiv 1901.05492, 2009.04523, 2107.10345, 2208.06207, 2310.17985, 2407.18221, 2508.00753, 2602.20382, 2606.25772, 2612.04628 or 2601.03990. Web searches on both names found nothing.
+
+**Failed checks:** The A&A page of Kyrylenko 2024 returned a bot check and was not read; its 40 pairs were checked only through Johnston's list. A Kuznetsov group paper (CAOSP 51, 226) failed to download. Wang & Xu 2025 (Astron. Nachr.) and the 2026 ApJ near-Earth pair paper were not read in full. SIMBAD is offline, the claims() helper was not run, and the MPML archive was only reached through web search.
+
+P(real) 0.93, P(unreported) 0.75
 
 ## J1705+1721 broken radio ring (three arcs)
 RA 256.431, Dec 17.365
@@ -86,6 +149,69 @@ A long, very narrow ribbon of stars about 10 kpc away, probably the shredded rem
 
 P(real) 0.98, P(unreported) 0.55
 
+## EUCL streak at J043349.98-510426.9 (host WISEA J043349.97-510426.7)
+RA 68.45825, Dec -51.07414
+
+A small galaxy with one perfectly straight, thin, bluish streak about 11 arcsec long (roughly 50 kpc if the rough distance is right) sticking out of one side only, with no counterpart on the other side.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Host: VIS 20.58, photo-z 0.32 (70% range 0.21-0.39, 90% 0.18-0.48). Streak: main catalogue object -684613151510753381 at 68.46132 -51.07534, plus -684598485510746769 nearer the host; host object -684582474510741422. The streak runs to about 11.5 arcsec from the host nucleus, position angle about -54 deg. Straight to 0.026 arcsec rms over 3-10 arcsec. VIS FWHM 0.51+-0.02 arcsec (not deconvolved), so resolved, about 2.4 kpc at z=0.32. The fitted line misses the host nucleus by 0.38+-0.03 arcsec. Flux in a 1.7 arcsec wide box from 3 to 11 arcsec: g 24.7+-0.2, r 23.47+-0.08, i 23.1+-0.13, z 23.2+-0.2, VIS 23.14+-0.05, Y 22.8+-0.1, J 22.7+-0.1, H 22.7+-0.1. Streak r-H = 0.77+-0.13 against 1.77 for the host in the same kind of box; g-r = 1.26+-0.2 against 1.18. Surface brightness is nearly uniform along the length. The same box on the opposite side (4-6 arcsec) shows nothing positive. Streak photo-z is loose: median 0.51 (70% range 0.43-3.66) and 0.40 (0.15-0.50) for the two pieces.
+
+**Evidence:** Seen in two independent telescopes' data: Euclid VIS (23 sigma), Y, J, H (11-12 sigma each) and the ground-based DES r (14 sigma), i (8 sigma), g (6 sigma), taken years apart. That rules out a satellite, asteroid, cosmic ray or detector artefact. It is not a diffraction spike: it ends, is resolved, and starts at a galaxy.
+
+**Null test:** Among 809 flat, narrow streaks, 51 have a bright source (>30 sigma) just beyond a tip, against 25.3+-3.5 when the search direction is rotated at random (ten rotated sets). So about half of all 'streak pointing at a source' cases are chance, and part of the excess is leftover star spikes. Alignment alone therefore proves little. This object rests on its one-sided shape and on joining the host in the image, not on that statistic.
+
+**Boring explanation:** A one-sided tidal tail seen nearly edge-on, like the Tadpole galaxy; I think this is by far the most likely answer. Points for it: the streak is about 2.4 kpc wide where a runaway black hole's wake should be much thinner, it misses the nucleus by 0.38 arcsec, it blends into the host's lopsided outer light, and its g-r matches the host. Points against a plain tail: it is very straight and uniform, no opposite tail or merging partner is visible, and it is 1 mag bluer than the host in r-H. A lined-up edge-on galaxy or a background lensed arc is also possible. A synchrotron jet looks unlikely because the light drops from r to g.
+
+**Already listed:** Listed, not singled out: automatic rows in the Euclid DR1 MER and photo-z catalogues, and AllWISE. NED has only the WISE source, with no redshift. RACS-low radio catalogue (J/other/PASA/38.58) returned no rows within 60 arcsec. arXiv searches found no Euclid streak or runaway black hole search and no paper naming this position. The Anomalus paper (2612.25535) covers spectra in the northern deep field only.
+
+**Failed checks:** VizieR all-catalogue cone timed out twice (partial answer only, not read for matches). Gaia DR4 cone gave no answer. IRSA TAP failed. Data Lab query for the Legacy Surveys photo-z failed; the Legacy photo-z catalogues tried on VizieR printed no rows, not confirmed as empty. SIMBAD offline, TNS not checked. VLASS does not reach this declination. No spectrum looked for in Euclid NISP or DESI beyond NED.
+
+P(real) 0.97, P(unreported) 0.85
+
+## 2002 GJ8
+RA 155.8783, Dec 10.1606
+
+A ~0.5 km near-Earth asteroid that a 2014 study flagged as a possible dead comet from its unstable orbit also seems to be getting a comet-like push that neither JPL nor NEODyS includes.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Position is my prediction for 2026-12-25 (V~27). a=3.223 au, e=0.684, q=1.018 au, i=30.4 deg, T_J=2.605, H=19.57. A2=(-3.25+-0.44)e-12 au/d^2 formal; realistic error with night-correlated noise ~0.85e-12, so 3.8 sigma. chi2 falls from 169 to 116 (245 dof). Roughly 50 times the Yarkovsky limit; similar size and strength to 2003 RM.
+
+**Evidence:** Data span 2002, 2007, 2012 and 2023. Hold-outs: without 2007, A2=(-3.05+-0.58)e-12 predicts 2007 to 0.3 arcsec, while gravity-only misses by 2 arcsec. Without 2012, A2=(-3.60+-0.60)e-12 predicts 2012 to 0.3 arcsec, while gravity-only misses by 2 arcsec. Without 2023, A2=(-3.1+-1.4)e-12. All agree. The result survives shifting all 2002 positions by 0.4 arcsec, doubling the 2002 errors, or using only good 2002 stations (-3.0 to -3.5e-12). Water-ice force law: (-3.14+-0.43)e-12.
+
+**Null test:** 20,000 gravity-only simulations with night-correlated errors: 4 reach the observed A2. Among 340 comet-like-orbit asteroids refitted the same way, this is one of 3 with formal |A2/sigma|>5; the others (2010 HY22, 2019 PA) are weaker cases, so the search does have non-Gaussian tails.
+
+**Boring explanation:** Bad old astrometry combined with a close pass by Jupiter (0.052 au on 2015-06-02) that magnifies small errors. I added the missing Jupiter plus Galilean-moon quadrupole kick (~1.3 cm/s) and random kicks of equal size: A2 stayed between -3.1 and -3.5e-12. The 2007 epoch is only 3 Spacewatch positions; dropping all station-291 data leaves (-2.8+-0.7)e-12, 3.9 sigma formal.
+
+**Already listed:** The push itself: not found. The JPL solution of 2025-03-27 has no model parameters and NEODyS has none. Fernandez et al. 2014 (arXiv 1405.1448) names it among 8 near-Earth asteroids on unstable comet-like orbits that 'might be inactive comets', from dynamics only.
+
+**Failed checks:** No star-catalogue debiasing was applied and station weights are my own approximations. Pan-STARRS z warps of 2012-10-30 show nothing at either predicted position (V~21.1, too shallow, inconclusive); the 2012-11-11 g frames miss the target. The Farnocchia 2026 paper and ESA NEOCC list were unreachable. No image was checked for coma.
+
+P(real) 0.65, P(unreported) 0.88
+
+## (51498) 2001 FW80 - 2016 EF349
+RA 166.2693, Dec 19.7272
+
+A kilometre-sized asteroid and a much smaller one that appear to have separated about 3,500 years ago.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Position is geocentric for 2026-12-25; the secondary is at 164.200, 21.195. H = 15.16 and 18.48 +/- 0.35; primary about 2.8 km for an assumed albedo of 0.2. a = 2.41775 au, e = 0.139, i = 12.96 deg. Differences: da = -9.4e-5 au, de = -5.5e-5, di = 2e-5 deg, dnode = -0.0019 deg, dperi = 0.0018 deg, dM = 1.65 deg. Orbit-difference minimum: 3.42 kyr (5-95%: 3.26-5.37). Longitude crossing: 3.94 kyr (3.21-5.27). JPL condition codes 0 and 1; the secondary has 22 observations.
+
+**Evidence:** All clone combinations have a longitude crossing. In the close-encounter run, limited to 3-5 kyr ago, 1,235 of 1,600 combinations came within 10 Hill radii (one Hill radius is about 555 km) at a median 3.4 kyr and a median 0.12 m/s, against an escape speed of about 1.5 m/s. The best approach was 49 km.
+
+**Null test:** Same tests as lead 1: 0 jittered pairs with D < 0.3 against 127 real, and 9 of 592 fakes against 6 of 37 real pairs at < 0.05 m/s.
+
+**Boring explanation:** The longitude difference crosses zero several times in the nominal run (about 0.3, 3.5, 7.5, 9.3 and 11.1 kyr), so the 3.5 kyr match has more chances to be luck than in lead 1. The pairing itself is secure; the age is the weak part, helped little by a secondary with only 22 observations.
+
+**Already listed:** Not found in Johnston's list or in the text search of the same 11 arXiv papers. Web searches on both names found nothing.
+
+**Failed checks:** Same as lead 1: Kyrylenko 2024 not read directly, the Kuznetsov paper failed to download, Wang & Xu 2025 and the ApJ 2026 paper not read in full, SIMBAD offline, claims() not run, MPML only through web search.
+
+P(real) 0.88, P(unreported) 0.75
+
 ## J0114+0825 (radio core ILT J011446.9+082517)
 RA 18.69544, Dec 8.42146
 
@@ -106,6 +232,27 @@ A distant galaxy firing two opposite jets that end in bright radio clouds spanni
 **Failed checks:** NED did not answer. SIMBAD is offline. The all-catalogue VizieR cone returned nothing even though DESI and other catalogues do have entries there, so I count it as failed. The full table of the TGSS giant-candidate paper (arXiv 2608.08410, 5,595 candidates) was not accessible, and that is the most likely place for it to be listed. The VLASS image cutout failed, so only the VLASS catalogue was used. Zenodo was not checked.
 
 P(real) 0.92, P(unreported) 0.65
+
+## [O III] halo around KUV 03459+0037 (WD 0345+006, SDSS J034831.33+004616.3)
+RA 57.130571, Dec 0.771175
+
+A very hot dying star about 1,300 light-years away sits at the centre of a faint glowing cloud of oxygen, wider than the full Moon looks, that I could not find in any list I checked.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Star: DAO white dwarf, G=15.72, DR4 parallax 2.510+-0.030 mas (398+-5 pc), published Teff about 84,000-87,000 K. NSNS [O III] 5007 above background: 1.55, 1.35, 1.02, 0.78, 0.47, 0.27 Rayleigh at 0-3, 3-6, 6-9, 9-12, 12-15, 15-20 arcmin (scatter of nearby patches 0.08 R). Half-brightness radius about 9-12 arcmin (1.0-1.4 pc); traced to about 18 arcmin (2 pc). Emission centroid 0.4 arcmin from the star. SDSS fibres, 5007 flux in 1e-17 erg/s/cm2 per fibre: 6.78+-1.10 (<6 arcmin, 13 fibres), 2.87+-0.37 (6-12 arcmin, 44), 0.72+-0.37 (12-18 arcmin, 82), 0.17+-0.22 and -0.12+-0.13 further out. 4959 line: 1.67+-0.80 and 1.03+-0.35.
+
+**Evidence:** Two independent datasets: narrowband images and SDSS spectra of unrelated galaxies, quasars and stars that happen to lie around the star. Both show [O III] peaking at the star and fading outward, and the spectra put it at the rest wavelength of 5007. The weaker 4959 line is present at a ratio consistent with 1:3. It has the highest [O III] score of the 588 white dwarfs in the wide scan (13.3). No matching round H-alpha or [S II] feature; H-alpha there is patchy (scatter 0.7 R). No Gaia star brighter than G=9 lies within 0.35 deg, so a bright-star ghost is unlikely.
+
+**Null test:** Images, wide scan, [O III] score > 5 with all 8 sectors positive: 18 of 588 real positions against 2 of 588 positions shifted by 2.2 deg; score > 8: 9 against 0. Small scan, score > 5: 21 of 588 against 3 of 588, and one of those 3 false positions is this same nebula seen off-centre; score > 8: 11 against 0. These counts include already-known nebulae. SDSS spectra: 126 random centres in the same field gave at most 0.93 (1.3 sigma) within 9 arcmin, against 5.36+-0.67 at the star.
+
+**Boring explanation:** Most likely ordinary interstellar gas lit up by the star's ultraviolet light, like the haloes around PG 0108+101 and KPD 0005+5106, and not a true planetary nebula shell. That is still a real star-centred nebula. A chance patch of [O III] is unlikely given the centring and the null tests. The shape is a filled, smooth glow, not a ring.
+
+**Already listed:** The star is well known (B/wd, Kleinman 2013, Kiso survey). No nebula listed there in: planetarynebulae.net full list (about 1,300 entries, updated 23 Dec 2026; nothing within 2.5 deg), Chornay & Walton 2021, Acker V/84, MASH, Lynds and Green catalogues, Yuan & Liu 2013 (faint planetary nebulae in SDSS spectra; text search only), Frew 2008 thesis (text search for the star name), arXiv 2612.34184 and 2604.20280, and web and arXiv searches. The emission itself is visible in the public NSNS DR0.2 map, so its authors or amateurs may already know of it.
+
+**Failed checks:** HASH planetary nebula database (server unreachable); SIMBAD (offline); the all-catalogue VizieR cone never returned; NED and Zenodo not queried. DESI DR1 has no fibres within 0.45 deg of the star; DESI DR2 needs a login and was not used. The SDSS spectrum viewer refused bulk requests (403), so spectra came from the public SDSS file server.
+
+P(real) 0.96, P(unreported) 0.6
 
 ## EUCL J031846.8-324940 (blue giant arc near a z~1.13 cluster)
 RA 49.69486, Dec -32.82783
@@ -128,6 +275,27 @@ A long, thin blue streak curves around a massive red galaxy seen about 8 billion
 
 P(real) 0.8, P(unreported) 0.5
 
+## 2010 LU108
+RA 270.2202, Dec -38.7416
+
+A very dark 0.8 km near-Earth asteroid that has just been re-observed drifts about 10 times faster than sunlight-driven heating should allow, much like the listed 'dark comet' 2001 ME1.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Position is my prediction for 2026-12-25. a=2.229 au, e=0.823, q=0.394 au, i=9.5 deg, T_J=3.07, H=19.95, D=0.825 km, albedo 0.026 (NEOWISE). My fit: A2=(+6.11+-0.35)e-13 au/d^2; JPL: (+5.56+-0.57)e-13. chi2 falls from 409 to 111 (311 dof). About 15 times a nominal Yarkovsky value, ~9 times even for a density of 0.5 g/cc.
+
+**Evidence:** My independent fit reproduces the JPL value over four epochs (2010, 2016, 2020, 2026). Without 2016 data, A2=(6.8+-0.5)e-13. Without 2010, (5.3+-1.9)e-13. Without 2026, it is not significant: (2.3+-2.3)e-13. The low albedo and orbit fit a dormant comet.
+
+**Null test:** 20,000 gravity-only simulations with night-correlated noise: scatter 7.5e-14, maximum 3.0e-13; observed 6.1e-13 (8.2 sigma, 0 exceed).
+
+**Boring explanation:** An unusually strong Yarkovsky effect on a small-density body, or biased 2010 astrometry (with 2010 held out, its positions are off by 0.5 arcsec in the well-constrained direction). It would need a density well below 0.5 g/cc to be Yarkovsky, but the margin is much smaller than for 2016 TA56.
+
+**Already listed:** Listed, not singled out: JPL SBDB carries the A2 value (solution of 2026-12-01). It is absent from the dark-comet papers checked on arXiv, and name searches found nothing.
+
+**Failed checks:** The Farnocchia 2026 paper and ESA NEOCC list were unreachable. NEODyS was not checked for this object. No images were inspected for coma. My Yarkovsky limit is a scaling from Bennu, not a thermal model.
+
+P(real) 0.75, P(unreported) 0.7
+
 ## J1812+4409 (ILT J181213.89+440821.2, extended)
 RA 273.00409, Dec 44.15224
 
@@ -148,6 +316,48 @@ A quasar whose old radio clouds stretch about 2 million parsecs, while its centr
 **Failed checks:** The Mostert+2024 LoTSS DR2 giant table (over 11,000 objects, covering this area) was not available on the VizieR mirror, and that is the most likely place for it to be listed. The full TGSS candidate table (arXiv 2608.08410), NED, SIMBAD, Zenodo and the all-catalogue VizieR cone were not checked. There is no RACS coverage. No web search was made on this name.
 
 P(real) 0.85, P(unreported) 0.6
+
+## Compact [O III]-only nebula around Gaia DR4 3400710338530870272
+RA 81.217901, Dec 18.542528
+
+A little-studied hot white dwarf candidate about 1,660 light-years away sits in a small round patch of oxygen glow that does not show up in hydrogen light.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Star: G=16.57, BP-RP=-0.15, DR4 parallax 1.963+-0.045 mas (509+-12 pc), catalogue Teff about 64,000 K from photometry only. NSNS [O III] excess: 1.49, 0.98, 0.52, 0.23, 0.11 Rayleigh at 0-3, 3-6, 6-9, 9-12, 12-15 arcmin (patch scatter 0.11). Half-brightness radius roughly 5-6 arcmin (about 0.8 pc). H-alpha excess 0.13 R at the centre, but the H-alpha scatter there is 1.7 R. Centroid about 1 arcmin from the star.
+
+**Evidence:** Clear round [O III] patch on the star in NSNS, scores 9.0 (small scan) and 10.6 (wide scan); nothing matching in H-alpha, [S II] or the continuum image. ONE DATASET ONLY.
+
+**Null test:** No shifted position scored above 8 in [O III] in either scan (0 of 588 and 0 of 588). At real positions 11 and 9 did, most of them already-known nebulae.
+
+**Boring explanation:** Interstellar gas ionised by the star, or an unrelated [O III] patch or image artefact in a crowded, dusty region (galactic latitude -9.6).
+
+**Already listed:** No nebula in planetarynebulae.net (nothing within 2.5 deg), Chornay & Walton 2021, V/84, Lynds or Green catalogues. The star is not in B/wd, B/mk or the hot-subdwarf list; it is a row in the Gaia white dwarf catalogue.
+
+**Failed checks:** No independent confirmation: DESI DR1 has no data there and the nearest SDSS spectra are more than 0.5 deg away. HASH unreachable; SIMBAD offline; all-catalogue VizieR, NED, Zenodo and Gaia DR4 table checks not completed.
+
+P(real) 0.8, P(unreported) 0.6
+
+## Faint [O III]+[N II] halo around PG 0046+078
+RA 12.157895, Dec 8.045706
+
+A hot helium-rich white dwarf about 860 light-years away is surrounded by an extremely faint glow of oxygen and nitrogen gas; an earlier search around this same star recorded no nebula.
+
+**Skeptic:** not checked yet
+
+**Numbers:** Star: DO white dwarf, G=15.54, DR4 parallax 3.781+-0.027 mas (264+-2 pc). DESI DR1, 1e-17 erg/s/cm2 per fibre: 5007 = 1.22+-0.13 (<6 arcmin, 38 fibres), 0.35+-0.07 (6-12 arcmin, 111), 0.06+-0.05 (12-21 arcmin), -0.01+-0.03 beyond; 4959 = 0.51+-0.12 (<6 arcmin); [N II] 6585 = 0.71+-0.07, 0.67+-0.05, 0.35+-0.04, -0.05+-0.02 in the same rings. NSNS [O III] excess: 0.55, 0.37, 0.23 Rayleigh at 0-3, 3-6, 6-9 arcmin (patch scatter 0.07).
+
+**Evidence:** DESI fibres and NSNS images independently show [O III] peaking at the star. [N II] fades more slowly outward than [O III], the layering expected around a hot ionising star.
+
+**Null test:** 25 random centres in the same DESI field gave at most 0.22 (2.0 sigma) within 7 arcmin, against 1.09+-0.11 at the star. A line-free wavelength (5030) gave -0.11+-0.12. In the images alone it is marginal (small-scan score 4.9, wide-scan 5.4), a level where shifted positions also give a few false hits.
+
+**Boring explanation:** Interstellar gas ionised by the star. The H-alpha patch is off-centre and brighter to the south, so the star may simply be lighting part of a larger cloud.
+
+**Already listed:** The star is in Table 2.4 of Frew's 2008 thesis (targeted H-alpha nebula search around hot white dwarfs) with nebula 'no'. No nebula there in Chornay & Walton 2021 (matched by star id) and no hit in one web search. I did not run the wider catalogue cones I ran for the first lead.
+
+**Failed checks:** HASH unreachable; SIMBAD offline; no VizieR cone, NED or Zenodo check made for this star; SDSS query for this field not completed.
+
+P(real) 0.93, P(unreported) 0.6
 
 ## J2037-6022 (candidate compact triple quasar at z~2.8)
 RA 309.358545, Dec -60.378978
@@ -293,3 +503,13 @@ P(real) 0.35, P(unreported) 0.7
   - Problems: - Pulsars were not covered: the 99-object scan was queued but its results were never read. No Spitzer images were used; WISE only. - The general DR4 hot-star query failed for G<8 and for G=11-12, and an ordinary runaway sample from it was not scanned. - Some samples were cut before scanning: compact-companion stars redder than BP-RP 1.2 or fainter than G=15, and hot binaries slower than 25 km/s, were left out, so slow 'walkaway' binaries are missed. - W3 was only fetched when W4 scored above 0.7. The template score is crude and is fooled by point sources and Galactic dust. - Only five scan hits plus NSVS 5759590 were inspected by eye. - The alignment null test uses opposite and sideways directions, not a scrambled-sky or control-star sample. - SIMBAD was offline and the VizieR cone search timed out for leads 2 and 3. HEASARC needed VOTable output instead of the shared tool's CSV. - For lead 1, the text search covered 13 recent black-hole/binary papers, not every December 2026 paper, so someone may have noted the link elsewhere. The peculiar speed is relative to a smooth Galactic rotation model, not to the local gas. - Table proper motions in arXiv 2604.11988 appear to be in Galactic coordinates (I converted them; they then match DR3).
 - Gaia DR4 only: 92,662 metal-poor giants with radial velocities (XP [M/H]<-1, |b|>15, G 11-16.3, parallax<0.3; 82,174 after masking LMC/SMC, globular clusters and the Sgr core). For each star I integrated its orbit at 3 trial distances and counted other stars sharing sky track, proper motion, RV and distance. This blindly recovered GD-1, ATLAS, C-19, LMS-1, Orphan, Indus and Omega Cen debris. Follow-up of the best new feature used 13,714 RV stars with no metallicity cut, 73,720 proper-motion-selected stars at G 13-17.8, and 91,368 stars at G 15-20.3 along the predicted track. Compared against 217 galstreams tracks, the Hunt et al. DR4 cluster table (Zenodo 25562149) and arXiv papers up to 24 Dec 2026.
   - Problems: Ran well over the 25 minute target. Of four sky chunks that failed at first, three and most of the fourth were re-downloaded in smaller pieces, but the blind search was started before the last pieces (healpix chunk 29 and part of 28) arrived, so about a thousand stars there were not searched. The search needs XP [M/H]<-1 and an RV, so very faint, metal-richer or low-latitude (|b|<15) streams were not covered. The Omega Cen mask was too small and dominates both real and shuffled score lists, so the raw seed counts understate the contrast; the feature-specific null tests are the meaningful ones. The orbit fit's individual parameter errors are strongly correlated because the starting point can slide along the track. Colour cuts for the faint stars were chosen by me to follow an old metal-poor population, not fitted. Stream length beyond RA 25-88 rests on sparse stars and the four catalogue fragments.
+- Targeted search for symmetric emission centred on hot stars, not a blind sky search. STARS: 588 hot white dwarfs (Gentile Fusillo 2021, H-model Teff > 45,000 K, G < 18.5, Dec > -25) and 882 hot subdwarfs / O-type pre-white dwarfs (Culpan 2022). IMAGES: Northern Sky Narrowband Survey DR0.2 calibrated [O III] and H-alpha maps. 505 of 588 and 830 of 882 stars had usable [O III] images. SCORE: 8-sector disc-minus-annulus step at 8 radii. The white dwarfs were scanned at two scales (0.5-8 arcmin and 3-47 arcmin), the subdwarfs only at the small scale. It recovered 10 of 12 test positions chosen in advance as expected (A39, A21, A31, A33, A7, Sh2-176, EGB 6, WDHS1 and others), with no detection at TK 1 or PG 1034+001. FOLLOW-UP: public fibre spectra of unrelated targets around the stars, about 0.6-1 deg fields. DESI DR1 for PG0108+101, Fr 2-18, WPS 54, PG 0046+078, 1104547326608944384, 1342294485364832512 and 1884281768566348928; SDSS DR17 (800 spectra) for KUV 03459+0037. NOT DONE: no systematic search in WISE or GALEX (only a few cutouts viewed); no VPHAS, IPHAS or SHS search, so the southern sky and most dusty-plane stars are uncovered. My own Gaia DR4 selection of hot stars failed in the archive, so the published lists were used instead.
+  - Problems: - HASH, the main planetary nebula database, was unreachable. It is the most likely place for any of these to be already listed, so check it first. - SIMBAD offline. The all-catalogue VizieR cones hung or broke. The shared claims() check was not run. - All leads are most likely interstellar gas lit by the star; none shows a ring or shell, and no expansion was measured. - The score thresholds were chosen after seeing the first results, and the leads were picked by eye from the images. The DESI and SDSS checks came afterwards and use separate data. PG 0046+078 was one of seven fields checked in DESI; two others showed nothing. - Per-fibre fluxes use point-source calibration, so do not convert them directly to surface brightness. - The image null shifts positions by 0.4 or 2.2 deg, so it can land on the same real nebula (it did once). - WISE, GALEX, southern H-alpha, nova shells and hidden supernova remnants in the topic were not searched. - SDSS: I started a 500-spectrum download through the web viewer, which reset connections and then answered 403. I stopped it and took 800 spectra from SDSS's public file server instead. - Working files: /tmp/claude-0/s/546954267046/scratchpad/wow/h/nebula/ (notes.md is there; the image cutout cache was deleted to save space and can be re-fetched with the scripts).
+- 1) JPL SBDB: all 651 asteroids that carry a fitted A1, A2 or A3, ranked by size relative to the Yarkovsky or radiation-pressure limit and compared with the published dark-comet lists. 2) SBDB near-Earth asteroids with T_J<3.3 and arc >2500 d (1785 objects). Of these, 1281 have no JPL non-gravitational term, 30-350 observations and H>16. I refitted 340 of the 1281, in order of increasing T_J, before stopping. I used my own ASSIST/REBOUND orbit fitter (DE440 plus 16 asteroids) on raw MPC astrometry; another 64 attempts failed (service, parsing or timeout errors). 3) CADC SSOIS archive search for 2016 TA56, 2002 GJ8 and 2010 HY22. I inspected CFHT images for 2016 TA56 and Pan-STARRS warps for 2002 GJ8. Not used: Gaia DR4 sso_observation residuals. None of the leads turned up in a name/number search of gaiadr4.sso_source, and MPC astrometry was the substitute. I did not run a separate search for hyperbolic or interstellar-origin orbits.
+  - Problems: Coverage: only 340 of 1281 eligible asteroids were refitted before I stopped, starting from the most comet-like T_J, so the batch is worth finishing. The interstellar-origin part of the topic was not searched, and Gaia DR4 residuals were not used. Method limits: no star-catalogue debiasing, approximate station weights, and formal errors about 2 times too small when errors are correlated within a night; the sigma values quoted under null_test allow for this. Novelty is the weakest point: the Farnocchia et al. 2026 Nature Astronomy paper (doi 10.1038/s41550-026-02913-7) and the ESA NEOCC Yarkovsky list could not be read. Check both before calling 2016 TA56 or 2010 LU108 unreported. 2016 TA56 and 2010 LU108 were picked from JPL's own fitted values, so the push is JPL's measurement; what may be new is recognising them as dark-comet candidates. Only 2002 GJ8 came from my own fits. CFHT photometry of 2016 TA56 in 2007 was too rough (trailing, a blended star) to say whether it was unusually bright. Side effects: I pip-installed rebound and assist into the shared Python environment. My work folder is 199 MB.
+- Euclid DR1 MER wide-survey catalogue, read column by column from the public S3 parquet copy (IRSA TAP was failing): 888,152,165 catalogue rows in all 768 partitions, so the whole wide survey.  Cuts: - Detected in VIS, NISP stack S/N > 4, ellipticity > 0.84, semi-major axis 0.9-6 arcsec, VIS mag 20-25.5: 306,635 objects, mostly diffraction spikes of bright stars. - Spike removal (parallel neighbours within 150 arcsec, plus the spike angles common within 0.6 deg): 9,507 left. - Narrow and faint: 5,275 objects, for which I cut out the 0.1 arcsec/pixel VIS mosaic; 5,219 could be measured for brightness profile, straightness, width and a source at the tip. - Flat profile (ends more than half as bright as the middle), bounded and narrow: 814.  I looked at about 400 of these by eye (the 240 flattest, 110 of the longest, all 29 with a bright source at the tip, all 32 blue ones). About 20 were checked in Y and H, a few in g, r, i and J as well.  Recall test on 40 synthetic streaks (8 arcsec long, uniform, about 0.12 arcsec sigma) put into real cutouts: 74% recovered at 2 sigma per pixel, all at 4 and 8 sigma. That tests only the image step, not the catalogue cuts or spike removal, which also loses real objects whose angle matches a spike.  RBH-1, the published runaway black hole candidate, is about 21 deg from the nearest selected source, so it could not be used as a check.
+  - Problems: - About 400 of the 814 flat streaks were not looked at by eye; they are the less flat ones (roughly 0.50-0.58) without a bright source at the tip. - Spike removal discards real streaks whose angle matches the local spike angles. I did not measure that loss. - A streak split into several catalogue pieces, or merged with its host, would be missed. The lead itself was split in two. - Streaks fainter than NISP S/N 4 were dropped to get rid of asteroids, so very blue faint wakes are lost. - The lead's size in kpc depends on a rough photo-z; there is no spectroscopic redshift. - Legacy Surveys images were used only for the lead, through DES mosaics inside Euclid DR1 and one viewer cutout. I ran no separate Legacy Surveys search. - IRSA TAP, Data Lab and the VizieR all-catalogue cone were unreliable throughout, so the novelty check is incomplete. - The run took a little longer than the 25-minute target.
+- The two systems announced on 21 Dec (arXiv 2612.35461) were checked first. Hercules II: Gaia DR4 score 3.6 at its published position; Legacy Surveys filter only +2.4 sigma within 2 arcmin (9 of 300 control apertures as high). Pegasus VIII: Gaia score 8.6; Legacy Surveys +3.3 sigma at the published distance modulus 18.8.  New search: RR Lyrae stars as seeds. That paper used XP red giants as seeds; I did not find a published DR4 search that starts from RR Lyrae. - Pulled 154,829 DR4 RR Lyrae with mean G > 17.2; 35,609 passed quality, latitude, extinction and Magellanic Cloud cuts. - 13,488 seeds were searched: distance modulus > 17.6 (beyond about 33 kpc) and more than about 0.35 deg from known systems in the Local Volume Database. - Around each seed, counted Gaia DR4 stars (G < 20.8) that share its proper motion and lie on an old metal-poor sequence at its distance, within 2, 4 and 8 arcmin, against a 9-15 arcmin ring. Score = -log10 of the Poisson probability, best of the three radii. - Also counted RR Lyrae pairs with matching distance and motion among 32,404 field stars. There was no overall excess at small separations.  Sensitivity: at the catalogued positions and motions of known Milky Way satellites, 24 of 36 scored above 5 (e.g. Bootes II 26, Hydra II 17, Segue 2 12). This was not a blind test. In the blind run Pegasus VIII came out as the top real hit (score 7.6) from its own RR Lyrae star, DR4 1887914447608390784. It was absent from the exclusion list, and Legacy Surveys gave +6.1 sigma within 2 arcmin there.  Null test (same seeds shifted 0.8 deg in declination), real vs null out of 13,488 each: score > 4: 36 vs 38; > 5: 7 vs 10; > 6: 3 vs 3; > 7: 1 vs 1. The real list is indistinguishable from chance apart from Pegasus VIII, so there are no leads.
+  - Problems: - The Legacy Surveys check is incomplete. The Astro Data Lab service was slow and often refused connections. Of the 51 real seeds shortlisted by score, 21 (including Pegasus VIII) got a result, 5 had no usable Legacy Surveys data, and the rest were not finished. Those unfinished seeds are unchecked in imaging, but their Gaia scores are no higher than the null's. - DELVE and DES catalogues were not queried separately; Legacy Surveys DR10 was the only deep photometry used. - The search can only find systems that contain an RR Lyrae star in the DR4 table. It would miss ones like Hercules II, which has none. - Seeds within about 0.35 deg of known objects were excluded, so a new system next to a known one would be missed. - A few dozen seeds at most, in crowded fields, were lost to the Gaia archive's anonymous 50,000-row and 60-second limits. - Thresholds, the star-sequence shape and the Legacy Surveys filter are approximate, hand-set ridges, not fitted isochrones. - The three new candidates in arXiv 2612.17300 were not tested individually, and the CCATS cluster catalogue (arXiv 2612.39517, Zenodo) was read about but not cross-matched, because no lead needed it. - The run took well over the 25-minute target, mostly waiting on archives. - Working files: /tmp/claude-0/s/546954267046/scratchpad/wow/h/dwarfgal/ (notes.md, s.py, run.py, top.py, ls.py, rrl_clean.csv, pairs.csv, out/).
+- MPCORB of 2026-12-24 (1,603,985 orbits). I kept 1,327,543 with 3+ oppositions, the common epoch, a = 1.6-5.5 au and e < 0.6. The cut was a 5-D near-identity search in a, e, i, node and longitude of perihelion, since pairs younger than 20 kyr should still have aligned angles. It gave 185 pairs with distance D < 0.5, of which 73 already appear in the lists I checked. After removing likely duplicate designations (same mean anomaly, similar H), I took JPL orbits for 37 pairs with D < 0.13 and integrated them back 30 kyr (DE440 and ASSIST to the common epoch, then WHFast with the Sun and planets; Mercury merged into the Sun, no massive asteroids or relativity in the long run). Thirteen pairs, 11 of them candidates and 2 controls, were rerun with JPL covariance clones and Yarkovsky drift, and 2 of the leads plus 1 near miss got a close-encounter run. The Gaia DR4 table list I looked at showed no proper-element table, so osculating MPC/JPL elements were used instead.
+  - Problems: - Kyrylenko 2024 (A&A 689, A291) returned a bot check. I had sent a browser-like user agent on that request; after the block I did not try another route and relied on Johnston's list, which has 40 rows tagged to that paper, matching its stated 40 new pairs. - The Kuznetsov group paper (CAOSP 51, 226) failed to download, and Wang & Xu 2025 and the 2026 ApJ near-Earth pair paper were not read in full. A pair in a conference abstract, thesis or MPML post could have been missed. - claims() was not run on any lead, so VizieR was not checked. - The convergence test alone has a 1.4-2.7% luck rate per pair. The pairings are much firmer than the individual ages. - The < 0.05 m/s convergence cut and the choice of leads were made after seeing the nominal results. - The long integrations omit massive asteroids and relativity and merge Mercury into the Sun. Yarkovsky drift was a uniform guess scaled by size, with sizes from an assumed albedo of 0.2. - Pair 164489 - 2026 RA137 was skipped because JPL gives no covariance for the secondary. - The planet and asteroid ephemeris files were read from another agent's folder (darkcomet/eph) and not changed.

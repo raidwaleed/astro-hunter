@@ -9,3 +9,4 @@
 - 2957476: host obj -684582474510741422 at 68.4585,-51.0741 VIS 20.58 photz .32 [.21-.39 70%], VIS-H 1.2; streak objs -684613151510753381 (+ -684598485510746769) VIS 23.1+23.7, VIS-H ~0.1, photz .51/.40. ph.py = catalogue lookup on S3 parquet (fast). IRSA TAP/NED dropping out.
 - 2957476 measured: straight (rms .026"), offset of line from host nucleus .38+-.03", VIS FWHM .51", length to 11.5" from host, streak/host flux: g.13 r.14 i.14 z.09 VIS.11 Y.079 J.068 H.055 => g-r as host, r-H 1.0 bluer. width 2.4 kpc if z=.32 => tidal tail likely / RBH wake less so.
 - null.py: bright source at streak tip aligned vs rotated (>30sig): 51 vs 25.3+-3.5 of 809; excess partly star spikes
+- FINAL: lead = 2957476 only (tidal tail most likely). 3067224 (27.5716,-45.6315), 2031517, 2900333 = tidal/thin near misses. files z3.png, prof.py

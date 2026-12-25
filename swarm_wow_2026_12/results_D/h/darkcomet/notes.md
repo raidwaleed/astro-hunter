@@ -8,3 +8,7 @@ stamp.py: trailed TA56 image seen on predicted line in CFHT 942303/942307/942312
 GJ8 holdouts: drop 2007 -> A2=-3.05+-0.58e-12 & predicts 2007 to 0.3as (gravity-only misses 1.95as, 18 sig formal); drop 2012 -> -3.6+-0.6e-12 predicts 2012; drop 2023 -> -3.1+-1.4e-12
 null: 142 batch objects, robust std of A2/sigma=1.04; >3: 3. GJ8 systematics test robust (2002 shifts 0.4as, x2 sigmas, no 291 -> 3.9sig)
 GJ8 PS1 2012-10-30 z warps: no detection at either prediction (too shallow, inconclusive); 2012-11-11 g: off-camera
+Control 2003 RM water g(r): A2=3.26e-12+-0.04 vs JPL 3.29e-12+-0.03 OK. 2002 GJ8 was named a possible inactive comet on orbital instability by Fernandez+2014 (1405.1448) but no nongrav reported. NEODyS: no nongrav for TA56, GJ8, HY22.
+HY22 without NEOWISE: A2=-5.2+-2.5e-11 (2 sig) => near miss.
+GJ8 WARNING: passed Jupiter at 0.052 au on 2015-06-01; ASSIST has no Jupiter J2/Galilean moons. Testing with quadrupole kick. Night-correlated null: GJ8 3.8 sig, TA56 8.6, LU108 8.2, HY22 3.8
+GJ8 kick test: Jupiter quadrupole + equal random kicks leave A2 -3.1..-3.5e-12. FINAL leads: TA56, GJ8, LU108. Near miss HY22, 455185, 2019 PA

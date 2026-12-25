@@ -5,3 +5,4 @@ Validation (s.py, known centres): Peg VIII T=8.6, Her II 3.6; ~27/38 known MW dw
 Search (run.py): field RRL dm>17.6 seeds + null = same seeds shifted 0.8 deg in Dec. out/*.pkl
 RRL pair excess overall: none over expectation (pairs.csv).
 Blind run recovered Pegasus VIII as the top hit (RRL seed, T=7.6). Rest similar to null; LS check via ls.py/ls_top.py
+FINAL: 13,488 real seeds vs 13,488 shifted-null: T>4 36 vs 38, T>5 7 vs 10, T>6 3 vs 3, T>7 1 vs 1. Only real survivor = Pegasus VIII (already published 2612.35461). LS matched filter on the others: nothing >2.5 sigma. No leads. LS pass incomplete for the remaining T>3.4 seeds.
