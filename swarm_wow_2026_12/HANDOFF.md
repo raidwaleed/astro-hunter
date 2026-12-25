@@ -8,7 +8,7 @@ Branch: `claude/wave6-ffi-planet-hunt` (all hunt and check branches are merged i
 - One-page reports on the top four: `swarm_wow_2026_12/reports/`. Four Gmail drafts to experts exist, one per report. **Not sent.**
 - GitHub release v1.1.0 is published and archived as DOI 10.5281/zenodo.25620483. **Do not publish it again.**
 
-## To do in the owner's browser (each needs the owner's yes)
+## Done in the owner's browser on 25 December, 10:10 UTC (both checked live)
 1. **GitHub release v1.0.0:** change only the title, from "Astro-Hunter v1.0.0 — 135 Verified Astronomical Discoveries" to "Astro-Hunter v1.0.0 (superseded, see v1.1.0)".
 2. **Zenodo record 24984305 (version 1.0.0):** Edit, replace only the description with the text below, Publish. The DOI stays the same.
 
@@ -21,7 +21,7 @@ Look up each position in SIMBAD, NED and the Transient Name Server (TNS), and no
 
 | Lead | RA, Dec (J2000, degrees) | Look in |
 |---|---|---|
-| NVSS J145824-373010 | 224.6014, -37.5030 | SIMBAD, TNS, NED reference list (NED objects done; its PMN entry is now in report 1) |
+| NVSS J145824-373010 | 224.6014, -37.5030 | SIMBAD (NED and TNS done: see `RANKED.md`) |
 | 2CXO J184508.9-030446 | 281.2871, -3.0797 | SIMBAD |
 | GALEX J20530+0410 | 313.2543, +4.1764 | SIMBAD (also any spectrum) |
 | Gaia DR4 4223502720986764672 | 302.8994, -2.2280 | SIMBAD |
