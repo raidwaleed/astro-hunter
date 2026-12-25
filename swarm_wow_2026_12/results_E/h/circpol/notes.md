@@ -1,0 +1,11 @@
+# circpol notes
+- RACS-low2 V catalogue (221 rows, CASDA AS110.racs_low2_v_v01): only 'unclassified' = J094131.0-393356 (18.9 mJy, V/I +6.5%, 8.5 sigma). 7.3' from PSR J0941-39 (RRAT/pulsar, catalogued pos +-11'x15') -> likely its first arcsec position. CHECK literature.
+- Dismissed high-V/I 'AGN' at ~5 sigma V: J1706+3540, J1054-0841, J0633-5130, J1200+2932, J0100-0855, J0151-1013, J2125+2210, J0201-1122
+- VizieR CfA mirror returns 403 (failed check). casda cones slow.
+- J0941: RACS-low1 none, low2 18.9 mJy, mid 9.7 mJy, high none => on/off source; PSR J0941-39 switches pulsar/RRAT state; Sun+ 2311.05183 fluxes 23.9 (lowest band), 13.8 ... mJy and |fC|~5% match.
+- J0941 STRONG: Murriyang pulsar state 912 MHz 23.9 mJy, fC -5.4(3)% (PSR sign; flips to + in IAU) vs RACS-low2 18.9 mJy V/I +6.5(8)%; 1328 MHz 13.8 vs RACS-mid 9.7/10.4. Low1 epoch absent (noise .4). NVSS image has 9.5 mJy peak there. Only >4 mJy on/off compact source in 0.42 deg circle. psrcat 2.9.0 pos still bb10 (46 s x 15').
+- NULL: 607 pulsars with >1' positions; real V-source matches 3 (2 are known other pulsars in/near plane), 24 shifted trials mean 0.5. Expected non-star V sources in J0941 box: 0.00035.
+- Sep from catalogued position 7.2' (inside +-8.9' x +-15'). Nearest Gaia star 2.7" (G 17.9, plx 0.25; 5 stars within 11", so chance ~0.3).
+- On: NVSS ~9.5 mJy (image), RACS-mid 2021-01-24 9.7, RACS-low2 2022-04-08 18.9. Off: RACS-low1 (<~1.5), high (<~1), SUMSS, TGSS.
+- Not done: V-LoTSS (VizieR 403), UCD cross-match, V image cutouts of later ASKAP epochs (need CASDA login); NED, IRSA, noirlab, heasarc failed.
+- Dismissed ~5 sigma high-V/I "AGN": number consistent with noise (1.8 expected per independent beam searched per source).

@@ -1,0 +1,9 @@
+# jwstodd notes: DJA v4.6 merged table (99478 spectra, 47616 PRISM) downloaded; selecting BDs by synthetic medium band colours + ungraded
+BD cut (dark 2.5/3.0/3.35um, bright 4.1): 97 spectra unconfirmed/star; 525 z>0.05 gals pass same cut. Looked at 16. Standouts: bullet-bradac 7107197 (Y-dwarf-like, only flux >3.7um, 104.588228 -55.928541), gds-deep 35328 (same, 53.105583 -27.815106, grade 0), nexus-obs9 19100 (T, ungraded 268.537992 65.233048), nexus-obs9 20910 (T, ungraded 268.319759 65.222885), nexus-obs5 21738. Next: known lists
+Known: bullet 7107197/7107472 = Bradac+ 2604.23668; gds-deep 35328 = JADES-GS-BD-7. Remaining: NEXUS T dwarfs (5) no paper names them so far (RNAAS 10 290 Haynes+ uses NEXUS prism spectra - unread).
+Line-ratio search: HeII4686/Hb>0.4 : jades-gds06 162416 (z3.47, 1.57), diver-gdn-03 1188236 (z5.18, 2.14), rubies-egs61 70473, 952625. NIV]: GS_3073 (known), nexus-obs9 5819 z5.755 LRD.
+HeII>Hb ones are artefacts (2nd visit spectra do not repeat; diver one off-trace spike). z conflicts among repeats: 22, mostly neighbours/weak lines, not pursued.
+LEAD: nexus 5819/10347 RA 268.520051 Dec 65.164873 z=5.755: NIV]1486 EW~70A in several epochs. Checking.
+nexus 5819 = NX10347, already listed as LRD/BLAGN (Stone+ 2608.01647, z=5.753; monitoring of Ha), but no nitrogen/UV line mention in 2608.01647, 2606.09721, 2505.20393. Not in 2609.11094 (Tang), 2612.19264, 2606.18334, 2611.05349 by coord/z grep. Check Morel+.
+Own fit NIV] of 5819: S/N 4.8,6.4,5.8,9.4 in 4 epochs (2025-06..2026-05), EW 53-98A; null 36 line-free positions/epoch max S/N 2.8, EW<=23A. DJA prism z4.5-9 (4669 fits): only GS_3073 higher. Second: nexus-obs11 4316 z=6.03 (NX8409, 268.353201 65.152326) EW~68. Not in Morel 2511.20484/ Tang.
+Final: weighted NIV] EW 70+-5A, NIV]/CIV 0.76+-0.07, CIII] EW 20+-3, NIII] <12A(3sig). NX8409 S/N 3.9, 2.6. claims(): VizieR gave only all-sky boilerplate, NED failed.

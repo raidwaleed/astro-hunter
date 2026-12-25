@@ -1,0 +1,15 @@
+# spider: notes
+- 4FGL-DR4 v35; unassociated (class ''/unk/spp), r95<0.2 deg: 2340 sources (1516 at |b|>5) -> un.csv
+- main.py: all DR4 VARIABLE sources with G scatter>0.03 in 1.1x ellipses, with DR4 period features. X-ray: Swift LSXPS, eRASS1, XMM, CSC all complete (x_*.csv).
+- Prior lists: arXiv 2412.11616 (ZTF gold 24), 2605.15606 (TESS), 2610.00455, 2612.36793 (eRASS1 PLUIDs), 2512.10023 (Swift), SpiderCat.
+- 12 c/d (0.083 d) = Gaia alias, excluded within 0.12 c/d of multiples of 4 c/d.
+- TOP: 4FGL J1213.9-4416 / DR4 6144679731792483072 (183.493,-44.257) G19.67 P=0.242 d power .979 semiamp .53, check lists
+- J1213.9-4416: eRASS:4 X-ray source #15 in 2401.17295 at 183.49466 -44.25681 (R~4in) = 5.2in from star; no spider identification found yet
+- WARNING J1213.9-4416: flagged dagger in 2602.20811 = pulsar already discovered by another TRAPUM Fermi survey. likely KNOWN; checking
+- KNOWN PULSAR in 4FGL J1213.9-4416: TRAPUM table PSR J1213-4415, P=2.22 ms, DM 60.5, binary, found 2024-12-16 (UHF). Gaia star dec -44:15:25 matches name. Lead is now "optical companion + 5.815 h orbit of PSR J1213-4415", not in SpiderCat.
+- SCOOPED: github macrogrants/skydex PR 1811 + 3336 (24 Dec 2026) already claim the J1213-4415 companion at 5.8154 h with TESS+Swift. p_unreported ~0; keep as known/positive control.
+- NEW ANGLE: TRAPUM table (trapum.org/discoveries) lists unpublished binary MSPs in Fermi sources; match DR4 periodic variables to name boxes. First hit to check: PSR J0749-4421 (13.9 ms, binary) <-> DR4 5532139531921567360 G19.95 P=0.1588 d power .82 (4FGL J0749.8-4420).
+- J1215.5-5457/6076202559948311040 and J0641.4+3349/938737498511006592: RP amplitude > BP: hot WD/sdB + cool companion reflection, not spiders
+- box.py/bx.py: 39 TRAPUM binary MSP name boxes: 29 periodic variables vs null 11,17,10,13. Recovers J0838,J0955,J1036,J1213,J1803,J1910,J2333 counterparts. Unexplained: J0749-4421 (P=.1588), J0919-6206 (likely EW), J1757-6032 (P=.093, likely SX Phe).
+- LAT public pulsar list (confluence exportword 108698084; dl/lat.doc) has 0.01-deg positions of unpublished TRAPUM binaries. J0919-6206 EW star is 70in off -> rejected. J0749-4421 listed only to 0.1 deg. Now: lat.py matches all binary LAT pulsars to DR4 variables within 30in, + 4 offsets as null.
+- FINAL: no new lead. 544/2340 ellipses, 23840 variables. LAT-position match (172 pulsars): 35 periodic real vs 19,19,11,11 shifted; every plausible one known. Near misses: J1213-4415 companion (already on github skydex PR 1811/3336), J0749-4421 star (chance match likely, position unknown to 1in), J1204.5-5032 star 6129455172244698240 (P=.2278 contact binary on P-colour relation), J1215/J0641 reflection binaries. Full-ellipse shifted null NOT run (Gaia queue).

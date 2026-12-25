@@ -1,0 +1,684 @@
+[
+  {
+    "source_tns_name": "FRB20201130A",
+    "r_cc": 5.3e-18,
+    "localizations": [
+      {
+        "ra_deg": 64.39,
+        "ra_err_low_deg": 0.01,
+        "ra_err_high_deg": 0.01,
+        "dec_deg": 7.94,
+        "dec_err_low_deg": 0.01,
+        "dec_err_high_deg": 0.01,
+        "gl_deg": 185.4,
+        "gb_deg": -29.0,
+        "dm_ne2001": 56,
+        "dm_ymw16": 69
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 287.984,
+    "dm_fitburst_weighted_err_pc_cm3": 0.007,
+    "n_bursts": 12,
+    "exposure_upper_hr": 15,
+    "exposure_upper_err_hr": 11,
+    "completeness_upper_jy_ms": 10.4,
+    "burst_rate_per_hr_paper": "2.34(-2.01,+2.28)"
+  },
+  {
+    "source_tns_name": "FRB20191106C",
+    "r_cc": 3.1e-13,
+    "localizations": [
+      {
+        "ra_deg": 199.58,
+        "ra_err_low_deg": 0.01,
+        "ra_err_high_deg": 0.01,
+        "dec_deg": 43.002,
+        "dec_err_low_deg": 0.009,
+        "dec_err_high_deg": 0.009,
+        "gl_deg": 105.7,
+        "gb_deg": 73.2,
+        "dm_ne2001": 25,
+        "dm_ymw16": 21
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 333.4,
+    "dm_fitburst_weighted_err_pc_cm3": 0.02,
+    "n_bursts": 7,
+    "exposure_upper_hr": 66,
+    "exposure_upper_err_hr": 3,
+    "completeness_upper_jy_ms": 1.9,
+    "burst_rate_per_hr_paper": "2.54e-2(-1.35e-2,+2.23e-2)",
+    "paper_notes": [
+      "The best-known position lies between synthesized-beam FWHMs; exposure is reported at the nearest beam centre and completeness is scaled."
+    ]
+  },
+  {
+    "source_tns_name": "FRB20200619A",
+    "r_cc": 4.3e-11,
+    "localizations": [
+      {
+        "ra_deg": 272.6,
+        "ra_err_low_deg": 0.1,
+        "ra_err_high_deg": 0.1,
+        "dec_deg": 55.56,
+        "dec_err_low_deg": 0.06,
+        "dec_err_high_deg": 0.06,
+        "gl_deg": 84.0,
+        "gb_deg": 27.8,
+        "dm_ne2001": 51,
+        "dm_ymw16": 45
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 439.772,
+    "dm_fitburst_weighted_err_pc_cm3": 0.004,
+    "n_bursts": 5,
+    "exposure_upper_hr": 110,
+    "exposure_upper_err_hr": 6,
+    "completeness_upper_jy_ms": 2.5,
+    "burst_rate_per_hr_paper": "1.3e-2(-0.9e-2,+1.7e-2)"
+  },
+  {
+    "source_tns_name": "FRB20190804E",
+    "r_cc": 5.2e-11,
+    "localizations": [
+      {
+        "ra_deg": 261.34,
+        "ra_err_low_deg": 0.02,
+        "ra_err_high_deg": 0.02,
+        "dec_deg": 55.069,
+        "dec_err_low_deg": 0.008,
+        "dec_err_high_deg": 0.008,
+        "gl_deg": 82.9,
+        "gb_deg": 34.1,
+        "dm_ne2001": 43,
+        "dm_ymw16": 37
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 363.68,
+    "dm_fitburst_weighted_err_pc_cm3": 0.01,
+    "n_bursts": 6,
+    "exposure_upper_hr": 94,
+    "exposure_upper_err_hr": 4,
+    "completeness_upper_jy_ms": 1.9,
+    "burst_rate_per_hr_paper": "1.52e-2(-0.86e-2,+1.49e-2)"
+  },
+  {
+    "source_tns_name": "FRB20190915D",
+    "r_cc": 3e-10,
+    "localizations": [
+      {
+        "ra_deg": 11.78,
+        "ra_err_low_deg": 0.03,
+        "ra_err_high_deg": 0.03,
+        "dec_deg": 46.86,
+        "dec_err_low_deg": 0.02,
+        "dec_err_high_deg": 0.02,
+        "gl_deg": 122.2,
+        "gb_deg": -16.0,
+        "dm_ne2001": 89,
+        "dm_ymw16": 88
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 488.69,
+    "dm_fitburst_weighted_err_pc_cm3": 0.02,
+    "n_bursts": 7,
+    "exposure_upper_hr": 92,
+    "exposure_upper_err_hr": 1,
+    "completeness_upper_jy_ms": 11.3,
+    "burst_rate_per_hr_paper": "2.56e-1(-1.36e-1,+2.25e-1)"
+  },
+  {
+    "source_tns_name": "FRB20200929C",
+    "r_cc": 1e-9,
+    "localizations": [
+      {
+        "ra_deg": 17.04,
+        "ra_err_low_deg": 0.02,
+        "ra_err_high_deg": 0.02,
+        "dec_deg": 18.47,
+        "dec_err_low_deg": 0.01,
+        "dec_err_high_deg": 0.01,
+        "gl_deg": 128.5,
+        "gb_deg": -44.2,
+        "dm_ne2001": 38,
+        "dm_ymw16": 29
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 413.659,
+    "dm_fitburst_weighted_err_pc_cm3": 0.004,
+    "n_bursts": 7,
+    "exposure_upper_hr": 56,
+    "exposure_upper_err_hr": 2,
+    "completeness_upper_jy_ms": 5.5,
+    "burst_rate_per_hr_paper": "1.45e-1(-0.77e-1,+1.27e-1)",
+    "paper_notes": [
+      "The best-known position lies between synthesized-beam FWHMs; exposure is reported at the nearest beam centre and completeness is scaled."
+    ]
+  },
+  {
+    "source_tns_name": "FRB20201221B",
+    "r_cc": 8.3e-7,
+    "localizations": [
+      {
+        "ra_deg": 124.2,
+        "ra_err_low_deg": 0.03,
+        "ra_err_high_deg": 0.03,
+        "dec_deg": 48.78,
+        "dec_err_low_deg": 0.02,
+        "dec_err_high_deg": 0.02,
+        "gl_deg": 170.5,
+        "gb_deg": 33.8,
+        "dm_ne2001": 51,
+        "dm_ymw16": 46
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 510.42,
+    "dm_fitburst_weighted_err_pc_cm3": 0.05,
+    "n_bursts": 6,
+    "exposure_upper_hr": 90,
+    "exposure_upper_err_hr": 2,
+    "completeness_upper_jy_ms": 3.4,
+    "burst_rate_per_hr_paper": "3.78e-2(-2.13e-2,+3.68e-2)",
+    "paper_notes": [
+      "The best-known position lies between synthesized-beam FWHMs; exposure is reported at the nearest beam centre and completeness is scaled."
+    ]
+  },
+  {
+    "source_tns_name": "FRB20200809E",
+    "r_cc": 2.8e-6,
+    "localizations": [
+      {
+        "ra_deg": 20.0,
+        "ra_err_low_deg": 0.1,
+        "ra_err_high_deg": 0.1,
+        "dec_deg": 82.89,
+        "dec_err_low_deg": 0.02,
+        "dec_err_high_deg": 0.02,
+        "gl_deg": 123.9,
+        "gb_deg": 20.1,
+        "dm_ne2001": 74,
+        "dm_ymw16": 83
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 1703.48,
+    "dm_fitburst_weighted_err_pc_cm3": 0.01,
+    "n_bursts": 4,
+    "exposure_upper_hr": 510,
+    "exposure_upper_err_hr": 2,
+    "exposure_lower_hr": 410,
+    "exposure_lower_err_hr": 26,
+    "completeness_upper_jy_ms": 2.5,
+    "completeness_lower_jy_ms": 6.1,
+    "burst_rate_per_hr_paper": "2.81e-3(-1.85e-3,+3.61e-3)"
+  },
+  {
+    "source_tns_name": "FRB20190609C",
+    "r_cc": 4.8e-6,
+    "localizations": [
+      {
+        "ra_deg": 73.32,
+        "ra_err_low_deg": 0.01,
+        "ra_err_high_deg": 0.01,
+        "dec_deg": 24.068,
+        "dec_err_low_deg": 0.006,
+        "dec_err_high_deg": 0.006,
+        "gl_deg": 177.4,
+        "gb_deg": -12.4,
+        "dm_ne2001": 113,
+        "dm_ymw16": 154
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 479.602,
+    "dm_fitburst_weighted_err_pc_cm3": 0.009,
+    "n_bursts": 3,
+    "exposure_upper_hr": 72,
+    "exposure_upper_err_hr": 0,
+    "completeness_upper_jy_ms": 2.1,
+    "burst_rate_per_hr_paper": "7.3e-3(-6.0e-3,+15.7e-3)"
+  },
+  {
+    "source_tns_name": "FRB20190226B",
+    "r_cc": 8.7e-6,
+    "localizations": [
+      {
+        "ra_deg": 273.62,
+        "ra_err_low_deg": 0.34,
+        "ra_err_high_deg": 0.17,
+        "dec_deg": 61.67,
+        "dec_err_low_deg": 0.14,
+        "dec_err_high_deg": 0.41,
+        "gl_deg": 90.9,
+        "gb_deg": 28.0,
+        "dm_ne2001": 51,
+        "dm_ymw16": 45
+      },
+      {
+        "ra_deg": 270.25,
+        "ra_err_low_deg": 0.24,
+        "ra_err_high_deg": 0.38,
+        "dec_deg": 61.93,
+        "dec_err_low_deg": 0.41,
+        "dec_err_high_deg": 0.15,
+        "gl_deg": 91.1,
+        "gb_deg": 29.6,
+        "dm_ne2001": 48,
+        "dm_ymw16": 43
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 632.597,
+    "dm_fitburst_weighted_err_pc_cm3": 0.009,
+    "n_bursts": 3,
+    "exposure_upper_hr": 85,
+    "exposure_upper_err_hr": 52,
+    "completeness_upper_jy_ms": 1.1,
+    "burst_rate_per_hr_paper": "3.65e-3(-3.47e-3,+6.20e-3)",
+    "paper_notes": [
+      "Two equally likely islands in the 90% localization confidence region."
+    ]
+  },
+  {
+    "source_tns_name": "FRB20200223B",
+    "r_cc": 4.1e-5,
+    "localizations": [
+      {
+        "ra_deg": 8.265,
+        "ra_err_low_deg": 0.008,
+        "ra_err_high_deg": 0.008,
+        "dec_deg": 28.831,
+        "dec_err_low_deg": 0.007,
+        "dec_err_high_deg": 0.007,
+        "gl_deg": 118.1,
+        "gb_deg": -33.9,
+        "dm_ne2001": 46,
+        "dm_ymw16": 37
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 202.268,
+    "dm_fitburst_weighted_err_pc_cm3": 0.007,
+    "n_bursts": 5,
+    "exposure_upper_hr": 52,
+    "exposure_upper_err_hr": 2,
+    "completeness_upper_jy_ms": 7.6,
+    "burst_rate_per_hr_paper": "1.44e-1(-0.95e-1,+1.86e-1)",
+    "paper_notes": [
+      "The best-known position lies between synthesized-beam FWHMs; exposure is reported at the nearest beam centre and completeness is scaled."
+    ]
+  },
+  {
+    "source_tns_name": "FRB20200202A",
+    "r_cc": 2.8e-4,
+    "localizations": [
+      {
+        "ra_deg": 25.93,
+        "ra_err_low_deg": 0.02,
+        "ra_err_high_deg": 0.02,
+        "dec_deg": 44.29,
+        "dec_err_low_deg": 0.007,
+        "dec_err_high_deg": 0.007,
+        "gl_deg": 132.7,
+        "gb_deg": -17.6,
+        "dm_ne2001": 83,
+        "dm_ymw16": 84
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 722.37,
+    "dm_fitburst_weighted_err_pc_cm3": 0.07,
+    "n_bursts": 2,
+    "exposure_upper_hr": 62,
+    "exposure_upper_err_hr": 5,
+    "completeness_upper_jy_ms": 6.1,
+    "burst_rate_per_hr_paper": "6.53e-2(-4.78e-2,+10.40e-2)"
+  },
+  {
+    "source_tns_name": "FRB20190430C",
+    "r_cc": 4.7e-4,
+    "localizations": [
+      {
+        "ra_deg": 277.21,
+        "ra_err_low_deg": 0.009,
+        "ra_err_high_deg": 0.009,
+        "dec_deg": 24.77,
+        "dec_err_low_deg": 0.009,
+        "dec_err_high_deg": 0.009,
+        "gl_deg": 53.1,
+        "gb_deg": 15.7,
+        "dm_ne2001": 100,
+        "dm_ymw16": 84
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 400.57,
+    "dm_fitburst_weighted_err_pc_cm3": 0.01,
+    "n_bursts": 2,
+    "exposure_upper_hr": 29,
+    "exposure_upper_err_hr": 7,
+    "completeness_upper_jy_ms": 11.5,
+    "burst_rate_per_hr_paper": "2.36e-1(-2.02e-1,+5.11e-1)"
+  },
+  {
+    "source_tns_name": "FRB20200420A",
+    "r_cc": 0.0011,
+    "localizations": [
+      {
+        "ra_deg": 7.57,
+        "ra_err_low_deg": 0.02,
+        "ra_err_high_deg": 0.04,
+        "dec_deg": 37.26,
+        "dec_err_low_deg": 0.06,
+        "dec_err_high_deg": 0.04,
+        "gl_deg": 118.3,
+        "gb_deg": -25.4,
+        "dm_ne2001": 58,
+        "dm_ymw16": 50
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 671.5,
+    "dm_fitburst_weighted_err_pc_cm3": 0.4,
+    "n_bursts": 2,
+    "exposure_upper_hr": 55,
+    "exposure_upper_err_hr": 29,
+    "completeness_upper_jy_ms": 0.7,
+    "burst_rate_per_hr_paper": "9.58e-4(-10.40e-4,+36.20e-4)"
+  },
+  {
+    "source_tns_name": "FRB20200127B",
+    "r_cc": 0.017,
+    "localizations": [
+      {
+        "ra_deg": 119.2,
+        "ra_err_low_deg": 0.1,
+        "ra_err_high_deg": 0.1,
+        "dec_deg": 86.609,
+        "dec_err_low_deg": 0.008,
+        "dec_err_high_deg": 0.008,
+        "gl_deg": 126.6,
+        "gb_deg": 28.0,
+        "dm_ne2001": 54,
+        "dm_ymw16": 51
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 351.3,
+    "dm_fitburst_weighted_err_pc_cm3": 0.4,
+    "n_bursts": 2,
+    "exposure_upper_hr": 154,
+    "exposure_upper_err_hr": 13,
+    "exposure_lower_hr": 951,
+    "exposure_lower_err_hr": 18,
+    "completeness_upper_jy_ms": 3.7,
+    "completeness_lower_jy_ms": 5.3,
+    "burst_rate_per_hr_paper": "<1.05e-2"
+  },
+  {
+    "source_tns_name": "FRB20201114A",
+    "r_cc": 0.018,
+    "localizations": [
+      {
+        "ra_deg": 221.59,
+        "ra_err_low_deg": 0.08,
+        "ra_err_high_deg": 0.08,
+        "dec_deg": 71.79,
+        "dec_err_low_deg": 0.03,
+        "dec_err_high_deg": 0.03,
+        "gl_deg": 111.2,
+        "gb_deg": 42.6,
+        "dm_ne2001": 38,
+        "dm_ymw16": 31
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 322.23,
+    "dm_fitburst_weighted_err_pc_cm3": 0.01,
+    "n_bursts": 2,
+    "exposure_upper_hr": 135,
+    "exposure_upper_err_hr": 27,
+    "exposure_lower_hr": 83,
+    "exposure_lower_err_hr": 17,
+    "completeness_upper_jy_ms": 6.8,
+    "completeness_lower_jy_ms": 66.3,
+    "burst_rate_per_hr_paper": "2.33e-2(-1.98e-2,+5.03e-2)"
+  },
+  {
+    "source_tns_name": "FRB20190110C",
+    "r_cc": 0.021,
+    "localizations": [
+      {
+        "ra_deg": 249.33,
+        "ra_err_low_deg": 0.01,
+        "ra_err_high_deg": 0.01,
+        "dec_deg": 41.445,
+        "dec_err_low_deg": 0.009,
+        "dec_err_high_deg": 0.009,
+        "gl_deg": 65.6,
+        "gb_deg": 42.1,
+        "dm_ne2001": 37,
+        "dm_ymw16": 30
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 221.92,
+    "dm_fitburst_weighted_err_pc_cm3": 0.01,
+    "n_bursts": 3,
+    "exposure_upper_hr": 45,
+    "exposure_upper_err_hr": 11,
+    "completeness_upper_jy_ms": 1.2,
+    "burst_rate_per_hr_paper": "8e-3(-6e-3,+13e-3)"
+  },
+  {
+    "source_tns_name": "FRB20200118D",
+    "r_cc": 0.038,
+    "localizations": [
+      {
+        "ra_deg": 106.91,
+        "ra_err_low_deg": 0.01,
+        "ra_err_high_deg": 0.01,
+        "dec_deg": 42.837,
+        "dec_err_low_deg": 0.009,
+        "dec_err_high_deg": 0.009,
+        "gl_deg": 174.4,
+        "gb_deg": 20.9,
+        "dm_ne2001": 77,
+        "dm_ymw16": 92
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 625.57,
+    "dm_fitburst_weighted_err_pc_cm3": 0.03,
+    "n_bursts": 2,
+    "exposure_upper_hr": 72,
+    "exposure_upper_err_hr": 5,
+    "completeness_upper_jy_ms": 1.2,
+    "burst_rate_per_hr_paper": "3.3e-3(-2.7e-3,+7.1e-3)"
+  },
+  {
+    "source_tns_name": "FRB20181226F",
+    "r_cc": 0.049,
+    "localizations": [
+      {
+        "ra_deg": 95.87,
+        "ra_err_low_deg": 0.31,
+        "ra_err_high_deg": 0.23,
+        "dec_deg": 83.8,
+        "dec_err_low_deg": 0.16,
+        "dec_err_high_deg": 0.47,
+        "gl_deg": 129.8,
+        "gb_deg": 26.2,
+        "dm_ne2001": 58,
+        "dm_ymw16": 56
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 241.887,
+    "dm_fitburst_weighted_err_pc_cm3": 0.003,
+    "n_bursts": 3,
+    "exposure_upper_hr": 394,
+    "exposure_upper_err_hr": 192,
+    "exposure_lower_hr": 376,
+    "exposure_lower_err_hr": 215,
+    "completeness_upper_jy_ms": 4.8,
+    "completeness_lower_jy_ms": 10.6,
+    "burst_rate_per_hr_paper": "2.37e-3(-2.53e-3,+8.96e-3)"
+  },
+  {
+    "source_tns_name": "FRB20191013D",
+    "r_cc": 0.051,
+    "localizations": [
+      {
+        "ra_deg": 40.42,
+        "ra_err_low_deg": 0.02,
+        "ra_err_high_deg": 0.02,
+        "dec_deg": 13.63,
+        "dec_err_low_deg": 0.03,
+        "dec_err_high_deg": 0.03,
+        "gl_deg": 159.7,
+        "gb_deg": -41.3,
+        "dm_ne2001": 43,
+        "dm_ymw16": 36
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 523.57,
+    "dm_fitburst_weighted_err_pc_cm3": 0.03,
+    "n_bursts": 2,
+    "exposure_upper_hr": 67,
+    "exposure_upper_err_hr": 1,
+    "completeness_upper_jy_ms": 8.9,
+    "burst_rate_per_hr_paper": "7.09e-2(-5.83e-2,+15.20e-2)"
+  },
+  {
+    "source_tns_name": "FRB20191114A",
+    "r_cc": 0.066,
+    "localizations": [
+      {
+        "ra_deg": 273.57,
+        "ra_err_low_deg": 0.03,
+        "ra_err_high_deg": 0.03,
+        "dec_deg": 19.8,
+        "dec_err_low_deg": 0.04,
+        "dec_err_high_deg": 0.04,
+        "gl_deg": 47.0,
+        "gb_deg": 16.8,
+        "dm_ne2001": 98,
+        "dm_ymw16": 80
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 552.47,
+    "dm_fitburst_weighted_err_pc_cm3": 0.06,
+    "n_bursts": 3,
+    "exposure_upper_hr": 61,
+    "exposure_upper_err_hr": 5,
+    "completeness_upper_jy_ms": 2.1,
+    "burst_rate_per_hr_paper": "1.36e-2(-0.99e-2,+2.16e-2)"
+  },
+  {
+    "source_tns_name": "FRB20190113A",
+    "r_cc": 0.13,
+    "localizations": [
+      {
+        "ra_deg": 108.26,
+        "ra_err_low_deg": 0.26,
+        "ra_err_high_deg": 0.29,
+        "dec_deg": -2.98,
+        "dec_err_low_deg": 0.52,
+        "dec_err_high_deg": 0.51,
+        "gl_deg": 218.1,
+        "gb_deg": 3.4,
+        "dm_ne2001": 178,
+        "dm_ymw16": 251
+      },
+      {
+        "ra_deg": 106.56,
+        "ra_err_low_deg": 0.8,
+        "ra_err_high_deg": 0.78,
+        "dec_deg": -3.01,
+        "dec_err_low_deg": 0.56,
+        "dec_err_high_deg": 0.54,
+        "gl_deg": 217.3,
+        "gb_deg": 1.9,
+        "dm_ne2001": 187,
+        "dm_ymw16": 275
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 428.9,
+    "dm_fitburst_weighted_err_pc_cm3": 0.01,
+    "n_bursts": 2,
+    "exposure_upper_hr": 40,
+    "exposure_upper_err_hr": 25,
+    "completeness_upper_jy_ms": 5.0,
+    "burst_rate_per_hr_paper": "4.97e-2(-5.13e-2,+11.10e-2)",
+    "paper_notes": [
+      "Two equally likely islands in the 90% localization confidence region."
+    ]
+  },
+  {
+    "source_tns_name": "FRB20200913C",
+    "r_cc": 0.18,
+    "localizations": [
+      {
+        "ra_deg": 269.03,
+        "ra_err_low_deg": 0.06,
+        "ra_err_high_deg": 0.06,
+        "dec_deg": 65.8,
+        "dec_err_low_deg": 0.03,
+        "dec_err_high_deg": 0.03,
+        "gl_deg": 95.5,
+        "gb_deg": 30.2,
+        "dm_ne2001": 48,
+        "dm_ymw16": 43
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 576.88,
+    "dm_fitburst_weighted_err_pc_cm3": 0.003,
+    "n_bursts": 2,
+    "exposure_upper_hr": 156,
+    "exposure_upper_err_hr": 3,
+    "completeness_upper_jy_ms": 1.8,
+    "burst_rate_per_hr_paper": "2.85e-3(-2.34e-3,+6.12e-3)"
+  },
+  {
+    "source_tns_name": "FRB20200926A",
+    "r_cc": 0.22,
+    "localizations": [
+      {
+        "ra_deg": 283.28,
+        "ra_err_low_deg": 0.2,
+        "ra_err_high_deg": 0.18,
+        "dec_deg": 53.95,
+        "dec_err_low_deg": 0.31,
+        "dec_err_high_deg": 0.3,
+        "gl_deg": 83.7,
+        "gb_deg": 21.4,
+        "dm_ne2001": 64,
+        "dm_ymw16": 59
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 758.44,
+    "dm_fitburst_weighted_err_pc_cm3": 0.05,
+    "n_bursts": 3,
+    "exposure_upper_hr": 67,
+    "exposure_upper_err_hr": 43,
+    "completeness_upper_jy_ms": 0.5,
+    "burst_rate_per_hr_paper": "1.58e-3(-1.53e-3,+2.70e-3)"
+  },
+  {
+    "source_tns_name": "FRB20180910A",
+    "r_cc": 0.43,
+    "localizations": [
+      {
+        "ra_deg": 354.8,
+        "ra_err_low_deg": 0.9,
+        "ra_err_high_deg": 0.9,
+        "dec_deg": 89.01,
+        "dec_err_low_deg": 0.01,
+        "dec_err_high_deg": 0.01,
+        "gl_deg": 122.6,
+        "gb_deg": 26.2,
+        "dm_ne2001": 56,
+        "dm_ymw16": 55
+      }
+    ],
+    "dm_fitburst_weighted_pc_cm3": 684.408,
+    "dm_fitburst_weighted_err_pc_cm3": 0.001,
+    "n_bursts": 3,
+    "exposure_upper_hr": 3913,
+    "exposure_upper_err_hr": 270,
+    "exposure_lower_hr": 4335,
+    "exposure_lower_err_hr": 26,
+    "completeness_upper_jy_ms": 19.1,
+    "completeness_lower_jy_ms": 30.7,
+    "burst_rate_per_hr_paper": "3.83e-3(-3.16e-3,+8.23e-3)"
+  }
+]

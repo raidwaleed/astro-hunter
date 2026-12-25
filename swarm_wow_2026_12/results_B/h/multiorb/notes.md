@@ -1,0 +1,14 @@
+# multiorb notes
+- pulled nss_multiple_orbits(16681)+supp(1153), crit k2 (1088), masses. GitHub skydex PRs #5,#2901 (retrograde/mutual inclination lists of K2 triples) exist; contents not readable from here (403) => failed check.
+- arXiv 2612.06171 (DR4 team) covers 730 strict K2.
+- Known competitors: Zenodo 25467586 (492 CHTs, 11 retrograde), skydex #5, slopdealer AS-032/AS-047, arXiv 2612.07386 (SB1 paper: SB1SB1 class), 2612.15890. Retrograde K2 is well mined -> focus on SB1SB1/SB2SB1: dark outer companion, substellar pairs, stability violation.
+- Method: SB1SB1/SB2SB1 (inner+outer RV) matched to nss_two_body_orbit astrometric outer orbit (883 pairs) -> true m3 and photocentre ratio R=a_phot/a1. R=1 => dark tertiary. Looking for m3 too massive for MS star or MS pair at R~1. epoch RV product EPOCH_PARAMETERS_RVS_SINGLE works.
+- h.py: MC ranking. Shortlist dark m3 (MS-pair disfavoured): 1992958288135288192 (m3 1.49, G8.2), 4776477664398878848 (255d,1.4-1.5), 5319618610182331520 (212d,1.26), 2128548344084507776 (2.1), 4244478860224448384 (1.5), 2216169074236525952, 6916393472648618496 (2.2)
+- 1992958288135288192: RV refit confirms (K2 12.80+-0.25, P2 858+-4). Its RV plot is one of the example panels in DR4 SB1 paper 2612.07386 (Fig31) -> LISTED, nature (dark ~1.3-1.5 Msun tertiary) not noted there. 
+- GAMS (Shahaf 2612.15890, gams-triage.org TAP) has these sources but status=no_m1, no triage -> blind spot. 
+- calibration of R on faint tertiaries: pull med +0.73, sd 1.12
+- joint.py (epoch AL astrometry + epoch RV) on 1992958288135288192: R=1.033+-0.015, i=97.0, m3=1.50/1.57 for m1=2.42; m1 likely ~2.0 from CMD => m3~1.35-1.4
+- LEAD: 1992958288135288192 = HD 222029 = HIP 116524 = TIC 26362421 (V 8.2, A star, 227pc). Green+2023 ELL list Porb 2.310914; VSX Gaia DR3 class ACV; Gaia nss_masses ORBITAL_SB1_M1: M_in=2.58, m2=1.437[1.399,1.473], fluxratio -0.008[-0.014,-0.002].
+- BUG found: my m1 mixed nss_masses "Multiple" (inner total) with the SB1_M1 primary row. Fix: use SB1_M1 only.
+- fin.py: conservative: m3 1.34-1.51; single MS excluded ~6 sigma; equal K-dwarf pair only 1.5-2.7 sigma. shuffle null 0.11 matches/669 vs 37 real. arXiv/Zenodo no hits for HD 222029. NED/TIC zenodo not finished.
+- IR test (G-Ks vs 5097 field A stars): Ks excess 0.038+-0.03, H 0.071+-0.033; pair predicts ~0.08 => inconclusive. DONE; one lead.

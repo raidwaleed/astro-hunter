@@ -1,0 +1,12 @@
+# hyperv notes
+- Published: 2612.25759 (161 HVS cand. w/ RVS, plx>5sig), rpinho GitHub (RVS), slopdealer AS-018 (pm>=50 blue), AS-037, El-Badry 2606.11293 (blue).
+- Plan: RV-free lower limit. min over RV of |v_gc|, all-sky DR4, bias-corrected parallax >5 sigma. q.py -> c*.csv. Gap = pm<50 or red, no valid RVS.
+- 3749385125172101888 (G=13.3 giant, RV 281, P_unb .88/.64): already in rpinho repo tables (rejected/vetted there). 2365005019780879360 etc. in slopdealer AS-018 300 trap list. D6-2 recovered (control).
+- *** LEAD Gaia DR4 5380578244942648704: RA 178.9029 Dec -41.0903 G=13.89 bp-rp=-0.025, blue B star; plx_corr .111+-.016 (d~9kpc), RV-free min speed 532 km/s; GSP-Phot Teff 16.8k logg 3.98 AG .56. If BHB (MG~1) it is closer & bound; logg/spectrum decides. No RV in DR4 main. Not in the 3 github repos.
+- VSX lists it as variable P=0.0471813 d (68 min!), type VAR 'B', amp .07 G. GAIA DR3 plx .087+-.025, DR2 .098+-.048 consistent. XP-RV (Verberne) 719+-158 flagged warning 8 (unreliable).
+- TESS S37,64,100 (my TESScut): NO 68-min signal (<0.45 mmag at 21.195 c/d) so VSX/Gaia P is spurious; low freq peaks 1.8, 3.37-3.55 c/d at .5-.9 mmag repeating in 3 sectors (SPB-like, MS B).
+- DR4 ap_hot: Teff 16830+-500, logg 3.98+-.06, AG .56. Spectrophot. distance for MS (4.9 Msun) ~8.5 kpc = parallax distance 9.0 (indep). BHB would need plx .38.
+- CORRECTION: 6-sector TESS: low-f peaks do not repeat at the same f, map to other pixels -> red noise. No secure pulsation, 68 min period absent.
+- FINAL: DR4 GSP-Phot Teff 17.3k logg 3.95 M 4.97 R 3.9 d 9016 pc. P(unbound) for the worst-case RV = .76/.65/.46 for vesc(sun)=497/528/580. Any RV outside 0..350 raises it. No RV measured (epoch RVS request never answered).
+- Null: resampling errors of 91 other blue G<16 stars gives .43 fakes/realisation, .0105 with MG<-0.5.
+- Sky not searched: source_id 16ths 7, 10 and 1/3 of 9 (19%).

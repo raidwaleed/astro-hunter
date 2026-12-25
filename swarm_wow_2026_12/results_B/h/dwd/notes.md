@@ -1,0 +1,15 @@
+# dwd notes
+- Astrometric WD orbits already mined (2612.22381, 2612.36286, 2612.39784, slopdealer GitHub). So: (a) short-P photometric WDs, (b) spec-vs-phot mass overluminous massive pairs.
+- dwd_sp.py: Kepler+19 SDSS DR14 DA fits x GF21 Gaia: dM = M_G(obs)-M_G(spec Teff,logg). 95/663 massive (>0.72) DAs with dM<-0.4, vs 47 with dM>+0.4 (null). Many magnetic/ZZ-Teff-ambiguous. CLEAN near -0.75: J1700+4224, J1142+2201, J1608+0745 (S/N>45). Need spectra (Zeeman? split cores? RV by exposure).
+- SDSS spectra (sp/, sp1.png): cores sharp, no Zeeman splitting, no significant RV change over 1-2 h (J1700: 28->-19 km/s trend, chi2 7/8, not significant). Candidate = twin ~0.9+0.9 Msun (total ~1.7-1.8) for J1700+4224 (DR3 1354920727141456896), J1142+2201 (3979823800073408512), J1608+0745 (4451300502100567040).
+- gaia log10 on raw parallax makes queries fail: use log10(abs(plx)+1e-4)
+- NULL: S/N>=40, Teff 14-45 kK, clean DA, M>0.72: 76 stars, scatter 0.08; 3 at dM -0.73..-0.77 (exactly equal-twin -0.753), 1 at > +0.6. The three = J1700, J1142, J1608.
+- DR4: J1700/J1142/J1608 RUWE 0.96-0.99, ipd_multi_peak 0, no excess noise. J1700 flagged VARIABLE (checking). cmp.py: J1700 matches real SDSS spectra of logg~8.4 stars (chi2 0.8) not normal logg (3.3).
+- Lit: Genest-Beaulieu&Bergeron 2019 did same method on SDSS (no IDs given?), DBL survey uses overluminosity; neither names these (grep). 
+- dwd_pair.py two-temperature mixtures, DR4 parallax: total mass J1700 1.78 (1.64-1.91), J1142 1.70 (1.52-1.86), J1608 1.85 (1.70-1.98); P(>1.4)>0.999 for all (given catalogue Teff/logg, +-0.06 dex syst). DBL survey selects stars above the 0.6 Msun track, so these (which sit ON it) would be missed.
+- line-splitting limit from SDSS cores: twin dv < ~250 km/s at time of spectrum. J1608 has DESI DR1 spectrum (z=53.7+-6.5 km/s MJD59383 vs SDSS 62+-6): no RV change.
+- J1142: SDSS g is 0.28 mag too faint vs u,r (eclipse? glitch?) -> check ZTF + Gaia epoch phot.
+- J1142 SDSS g glitch is only in Kepler table; SDSS DR17 psf g=16.673 (clean). No eclipse/variability: ZTF 755 pts std 0.018/0.026, Gaia 68 transits no period above null. ZTF J1700, J1608 quiet too. None in CloseDWDbinaries 2026-12-18 (300 of 318 rows parsed).
+- no He I 4471/5876/6678 (EW<0.3 A): rules out hidden He raising the apparent gravity.
+- LEADS: J1700+4224, J1608+0745, J1142+2201 (super-Chandrasekhar total mass ~1.7-1.85, period unknown)
+- J1700 Gaia G scatter 0.8% vs 0.4% err, best P 1.2617 h only marginally above shuffles (0.281 vs 0.264), not in ZTF/BP/RP: not claimed. VizieR all-catalogue cone FAILED/returned nothing (check not done). gaia eb/short-timescale/nss bulk joins FAILED: photometric short-period channel not searched.

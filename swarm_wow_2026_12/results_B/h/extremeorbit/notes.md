@@ -1,0 +1,21 @@
+# extremeorbit notes
+- q1.py pulls; espec.csv = 7121 spectroscopic-type nss orbits with e>0.8 (ecc.csv capped at 50000!). rank.py: radius from SB, m2min -> periastron q', fill=R/(Roche lobe at periastron).
+- OpenOrbit 2612.30798 already has giant e=.966 BH40. DR4 SB1 paper 2612.07386.
+- first interest: 2113549115692123008 e=.987+-.002 P2819 G9.5 (record eccentricity?); giants with fill .7-1 & e>.9: 637791858793489664, 2093785630403206656
+- t_periastron zero point: obs_time_rv = T0 + 2739.375 (T0 from J2017.5). fit.py uses it; epoch RVs agree with catalogue orbits.
+- RV-only support for extreme e: 6462329706208638464 (e.9926 cat), 6868696383360601984 (.9725), 2113549115692123008 (.9872, RV-only e>.8 strongly), 6355120691072279040 (.985, giant, P=1095 = 3 yr suspicious, fill 1.1)
+- next: joint epoch astrometry + RV fits
+- Records (arXiv 2504.17858): spectroscopic binary record e=.97608 (GJ586A); overall WDS05354-3316 .985+-.002; BE Lyn .9989 (2601.12999, disputed O-C). So 2113549115692123008 (.987, G9.5, 132 pc) would be record for spectroscopic.
+- joint.py = AST-only, RV-only, joint e profiles
+- *** 2113549115692123008: linked fit (link.py) of epoch astrometry (83 transits) + 30 epoch RVs: chi2 single 84605 -> 52 total; e=.986 (dchi2=1 ~ +-.0015), .975 excluded by 50. M1 1.2 M2 .44 peri ~14 Rsun, d 132 pc.
+- 2113.. = TYC 3110-1502-1; not in SB9, WDS, VSX, DR3 NSS (rows checked). q sensitivity e .983-.986; injections e=.9/.95/.97/.986 recovered 6/6 each.
+- *** 6462329706208638464 linked fit e=.995 (>=.985 at 2sig), P~6290 d (> baseline; one periastron, Apr 2019, seen in both), K45, peri ~9-13 Rsun.
+- short-P giants: 12,245 SB1/SB2 orbits (P<32d, logg<3.6, MG<3): everything with fill>>1 is 12-epoch aliases near 0.25 d; real ones hug Roche edge at P>~4-9 d. no lead. near-miss 3356997707582630656 P8.6 K104 m2min 2.4 (out of topic).
+- 6355120691072279040: linked fit e=.94 (.9-.965), not .985 -> drop.
+- *** 6868696383360601984: linked e=.981 (.978-.984), P1376 (inside baseline), RV sampled near periastron, subgiant R 3.2, peri 13 Rsun = 4.1 R*. RV-only excludes e<.9 by dchi2 24. 
+- !!! 2093785630403206656: giant R~6, P1579, linked e=.986 (.98-.99) -> peri ~10 Rsun = 1.7 R*, Roche-overflowing at periastron?! cat e=.973+-.008. Checking outliers/jackknife.
+- 5867339880907940608 linked e=.960 giant R10.6 q/R 4.7.
+- 2093.. e=.986 chi2 80 vs .973 chi2 125; two astrometric transits 2.2 d from peri. Jackknife running (jk.py). TESS at periastron? Nov 2024 (JD 2460628.6), Jul 2020.
+- *** BEST: 2093785630403206656 = TYC 2651-253-1, G10.2 giant R~6, 584 pc. Jackknife (drop peri transits, drop near-peri RV, down-weight either set) e=.986-.989 always; >=.98 at ~2.5-3.6 sig. peri 10.2(+1.3-1.0) Rsun ~1.7 R*, Roche overflow at peri. Catalogue e .973+-.008 K38.9 underestimates. TESS misses both periastra (S26 ends 4 Jul 2020; peri ~8-21 Jul 2020, Nov 2024). next ~ Mar 2029.
+- 2093.. = KIC 1409347! Kepler periastron ~ Nov 2011 (JD 2455891+-15). Check Kepler LC + 2612.28167
+- FINAL leads: 2093785630403206656, 6868696383360601984, 2113549115692123008. Near miss 6462329706208638464 (P>baseline). R(2093) 5.9 (TIC) 6.15 (FLAME DR3) 6.6 (GSPphot). No Kepler LC for KIC 1409347 (404).

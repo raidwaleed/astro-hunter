@@ -1,0 +1,20 @@
+- 95 4FGL-DR4 unassoc |b|>10 V>27.69 (varunassoc.csv); LCR monthly light curves in lcr.pkl
+- J2317.7+2839: LCR giant flares 2022.84 (8.7e-7) and 2025.14 (9.3e-7), quiet before 2022. CHECK neighbour confusion.
+- J2317.7+2839 REJECTED: 1.43 deg from FSRQ 4C +27.50, whose ATel'd flares (15746 Nov 2022, 16718 2024, 17035 2025) match exactly. LCR artefact.
+- VizieR CfA mirror answered HTTP 403 "your request has been discarted" once (not retried hard). Using HEASARC/IRSA instead.
+- 1FLAT.fits (arXiv 2510.06962 source) in src1/: tells which of my 95 already have a published blazar counterpart (~46 "BLAZAR new"); ~49 are noC. Focus on noC. X-ray list: arXiv 2512.10023 table (J1106.7 -> J110636.6+362651 QSO).
+- J1514.8+4448 (sig 24, V163): Swift src J151451.0+444954 (published X-ray cp in 2110.04100, 2512.10023), no VLASS -> radio-quiet variable gamma source? J2347.9-5106 XRT J234804.2-510748. J0059.4-5654 XRT J005945.0-565306. J1535.9 = known QSO z=.6255 (2402.12081).
+- cp0.pkl HEASARC cones; neo.py queue does NEOWISE for noC V>35
+- VizieR CfA mirror 403 'request discarded' again at 07:1x: treat VizieR as FAILED check. RACS via CASDA TAP works (AS110.racs_mid_components_v01).
+*** J2347.9-5106: 23 sigma, V=88, b=-63, NO RACS source >1 mJy within 4'; X-ray (LSXPS J234804.7-510741 / 1eRASS J234804.6-510747) = blue Gaia DR3 6522143997756228352 G=19.56 bp_rp .47 pm~0. tMSP / radio-weak blazar? check Gaia DR4 epoch phot, spectra, literature.
+- J2347 cp in Gaia DR4 (6522143997756228352): qso_candidates z_qsoc=2.065 (flags 0), VARIABLE AGN range .84 mag, prob_blazar .67. Radio-quiet?? verify RACS coverage/images. Not in arXiv 2612.36793, 2612.10573, 2611.13095.
+- J2347 rival: 437 mJy RACS source at 356.8326 -51.1767, 7.3' off (r95 3.9'). Quasar itself <1 mJy in RACS. Test which one tracks gamma (Gaia DR4 epoch phot, NEOWISE).
+- KEY: radio source 356.8326 -51.1767 (437 mJy, 7.3' = 1.9 r95) shows W1 flare 2.5 mag peaking 2015.9, matching gamma year 8 peak -> it is the likely true counterpart, not the QSO. Same for J1514.8 (BZQ J1514+4450 at 1.4 r95, W1 amp 2.38). New method: search 0-3 r95 for bright radio + NEOWISE-gamma yearly correlation, null = swap gamma LCs.
+- LAT photon analysis (lat/, code/loc.py, code/fit.py; empirical PSF from Mkn421): J2347 2015.3-2016.8 flare localises on blazar 356.8328 -51.1767 (2.1'), other epochs localise EAST near 357.15 -51.065, close to SUMSS J234852-510311 (357.2214 -51.0535; the 3FGL association). Hypothesis: 4FGL J2347.9-5106 = blend of two blazars, X-ray quasar between them not needed.
+- J1514.8: single source, position consistent w/ XRT src & marginal BZQ. (BZQ was 3FGL assoc).
+- J2347 result: all-time TS: QSO only 176, free single pos 189, two blazars (A=SUMSS J234852-510311, B=PMN/SUMSS J234719-511036) 213 (n~175,104), adding QSO only 214. dTS(AB-Q)=37.7; null sims single source at QSO 0/300 (max -3.5).
+- B = PKS 2344-514 = 5BZQ J2347-5110 z=1.75 (eRASS+Swift). A = SUMSS J234852-510313 = LSXPS J234853.1-510312, Gaia DR3 6522165919269260800 G 18.25 bp_rp 1.07. Rotated-pair null: TS 213 at true angle, 151-204 at other angles beyond 15 deg. PSF scale 0.9-1.3 keeps dTS 19-45.
+- wide.pkl IR-gamma yearly corr: J2347/PKS2344-514 r=.92 zero-lag peak; J1514.8/BZQ J1514+4450 r=.93 p=.003; J0059.4-5654 / 14.694 -56.9868 479 mJy (PKS 0056-572) d=1.84 r95 r=.79 p=.012; J1419.5+2527 / CRATES J141914+252450 1.24 r95, IR flare y11-12, r=.60 p=.13.
+- J1419.5+2527: LAT position compatible w/ CRATES J141914+252450 (dTS 2 vs catalogue pos), IR 1.3 mag high 2020.0-2021.5; moderate.
+- J0059.4-5654 also looks a blend: 2008-2017 at 15.04 -56.89 (PKS 0056-572 n=0), from 2017 PKS 0056-572 (IR flares 2017.9, 2020.9, 2022.9). DR1/DR2 already had PKS 0056-572 as ASSOC2.
+- FINAL leads: J2347.9-5106 blend (A + PKS 2344-514), J0059.4-5654 blend (east source + PKS 0056-572), J1419.5+2527 = CRATES J141914+252450.

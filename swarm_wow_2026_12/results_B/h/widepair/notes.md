@@ -1,0 +1,19 @@
+# widepair notes
+- PLAN: DR4 ultracool dwarfs (M_G>15ish) x DR4 WDs / planet hosts / BH+NS systems: common PM+parallax+projected sep; keep those with no usable DR3 astrometry; null = shifted positions.
+- ESA async results are silently capped at 50000 rows (got exactly 50000 twice): split queries. GAVO has gaia.dr4lite (slow).
+- pair.py/run2.py: WDxUCD first pass (partial sky, capped pulls): 20 pairs <50kAU, shift null 0 within 20 kAU. Need M_G>17 (true BD).
+- run3.py planet hosts x UCD (null 0/6 shifts each): HIP 54597 (planet host) + DR4 5452634194009210112, M_G 17.24 (BD, ~L4-5), 51", 2026 AU  <- top so far. Also ASOI-00544 + M_G16.2; TOI-1203 + M_G15.8; G196-3B recovered (known).
+- ESA jobs ABORT at ~60 s now: use narrow parallax bands, halve on abort (bands.py)
+- log10(parallax) in ADQL errors when planner sees negative parallax: use parallax>power(10,(..)/5)
+- DR4-new (no DR3 parallax): ASOI-00544 host 3345757292835295872 + 3345757365849863552 (M_G 16.16, 20.1", 1733AU); ASOI-01200 host 196371544065786240 + 196371544069479168 (M_G 15.96, 3.7", 86AU, 23pc, pm 670). 2490794200879174912 is probably double cool WD (blended RP).
+- HIP 54597 B known (Reyle 2018, Baig 2024).
+- 544B: PS1 giy image shows an isolated very red point source at the DR4 position (img/544B.jpg) -> real ultracool dwarf. TOP LEAD. Sweep sid.py running (s_*.csv = 1/240 sky chunks).
+- LEAD ASOI-00544 = TYC 1314-1122-1 = TIC 434307728 (G8V/K0V, 86 pc): DR4 orbit P=1342+-77 d, e=.18, m2=0.00795 Msun (8.3 MJ [7.7-9.0]) planet candidate; wide comp 3345757365849863552 G20.65 M_G16.16, PS1 i20.00 z18.72 y17.66, 2MASS J15.96 K14.51 (M_J~11.3): ~L0-L2. 2MASS position matches backward PM.
+- ASOI-01200 B known (WDS CRC 49, M4V+M8V); orbit gof 20.8 -> drop.
+- ASOI-00544 = HD 253662; its companion is KNOWN: WDS 06139+1514 DEA 70, G8IV+L0.5 (Deacon+2014). Only the combination with the DR4 8 MJ candidate is new.
+- Competitors: Zenodo 24956918 (23 wide cool-WD/L0 systems DR4), skydex PR 535, arXiv 2612.17138 (Euclid UCD+WD).
+- *** HIP 65426 (imaged-planet host, LCC ~14 Myr) + DR4 6070033333337454976: 248.7", 27,000 AU, M_G 15.48 (~15 MJ if 14 Myr), plx 9.17+-.85 vs 9.18, dv .36+-.23 km/s. Caveat: LCC member chance alignment. CHECK.
+- HIP65426 cand: DR3 source had no parallax/PM -> DR4-new. 2MASS J15.89 H15.09 K14.47, VHS J15.78 Ks14.54, CatWISE W1 14.10 W2 13.83 pm(-37,-20) agrees. M_K 9.28 M_J 10.7. AllWISE J132457.94-513238.2. Next: chance-alignment within LCC, prior art, DR4 row of HIP 65426.
+- HIP65426 cand: dpm(DR4)=0.58+-0.33 mas/yr -> 0.30+-0.17 km/s, v_esc 0.36. BHAC15 at 15-20 Myr: M_J10.65/M_K9.3 = 0.015 Msun (~16 MJ). GBMS: banyan GRSCOS26 .9993, not in gbms_multiples. NOT the same as 2MASS J13242119-5129503 (142", rejected in arXiv 2011.03980).
+- Photometry also fits a field M9-L0 (M_J10.7,M_K9.3,W1-W2 .27): youth not shown. Local LCC star density: 0.7/deg2 with dpm<1.5 -> 0.011 stars, ~1e-3 substellar within 249". 2MASS(1998)->Gaia PM (-31,-22)+-5 agrees.
+- DONE; sweep stopped at ~100/240 chunks (+ capped partial pulls). Leads: HIP 65426 wide BD; HD 253662 (planet cand + known L0.5).
