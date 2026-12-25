@@ -13,3 +13,7 @@ A: L~23, R~7.5 Rsun, logg 2.8-3.03 -> M1 1.0-2.2 (centre 1.4-1.7). Inner pair 2x
 08:14 Gaia DR4 epoch G (own, gep.py): B 3 points in eclipse, depth 1.81,1.57,1.72% at P .2700687, shuffle p .0025 (resolved, undiluted, so target). C 5 in eclipse .5-1.3%, p<.0025. D 2 in eclipse, p .10 (P poorly known). B Gaia cos2 +.03+-.28 vs TESS -.93+-.15.
 E: hunter id ...352 does not exist in DR4 (float rounding); right id 3379522027909476480. P 53.447 K 34.4 reproduced (24 nights, chi2 15 vs next 892). Not in OpenOrbit either. Gaia teff 6690 vs LAMOST 5280, vsini ~33.
 A: LRS 2014 RV -99.45, zero point -5.5 (50 stars same spectrograph, scatter 4.6) -> -93.9 vs orbit -80.5: ~2-2.5 sigma off. TESS 8 QLP sectors: no eclipse/periodic dip (best BLS SNR 10 at 12.98 d vs 7.7 flipped; not significant).
+08:17 C ZTF (831 pts g/r/i): 10.5+-2.1 mmag at the TESS-predicted primary phase (4.9 sigma, null phases max 2.2); no secondary (0.7+-2.4). ZTF for B: timed out twice (NOT DONE).
+A MC: M2 = 1.41 [1.15,1.68] for M1 1.2+-.2; 1.57 [1.22,1.90] for M1 1.5+-.3 (RV a1). Photocentre with corrected plx: 1.33 / 1.49. A massive WD is allowed.
+Worters+2026 (2612.11861) table read in full text (362 TICs): B, C, D absent.
+VERDICTS: A already_known as an orbit row (OpenOrbit v2.4), signal reproduced, dark companion likely but inner pair 2x0.7 not excluded. B survives. C survives (best). D weakened: period/eclipse already on Zenodo 25314674, WD reading is new. E weakened: period reproduced, wrong DR4 id, nature unclear.

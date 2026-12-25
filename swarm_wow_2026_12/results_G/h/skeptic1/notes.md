@@ -6,3 +6,7 @@ A: DR4 nss_two_body_orbit EclipsingSpectroSB1 P 1.096016, K1 49.0+-1.3, q .213, 
 E: DR4 Orbital P 848.5+-3.3 e .046+-.026 i 65.9; SB1 832.6+-14.6 K1 8.62+-.33; nss_masses m1 1.17 m2 .62 fluxratio .038+-.016
 D (08:10): numax 221.7+-2.5, Dnu 16.12, DPi1 97.7: 15/15 dipole peaks fit, rms .037 uHz; best near 87: rms .375 with 5/15 -> not an alias. Mass from DR4 parallax+G colour relation+numax 1.31 (scatter 3.5%); Yu/Li list 1.41 (same star). Others with same DPi excess have Mg 1.49-1.74. Excess mass gap .2-.3, not >.3.
 E: m2 = .70 for M1 1.47, .62 for 1.17. K dwarf equally dark; WD .70 conflicts with old donor.
+(08:16) FINAL. None of A,B,C in any TESS GI tidally-tilted programme list (G05108,G06123,G07128,G08180; 546 lists scanned). A was observed as EB (Prsa) and as "flaring star" (G04234,G05143).
+A,B,C sidelobe spacings measured freely agree with forb (A <=0.0006 of 0.9124 in S57/S83; C k=-2 S59 .9483+-.0005 is 4 sigma off, k=-4 S19 .9517+-.0003: blending with 5.68/5.74 noise).
+Verdicts: A survives; B survives (signal), interpretation part; C weakened; D signal survives, interpretation weakened; E weakened.
+FAILED: VizieR cone for B, D, E (timeout), 2305.10578 full text, ADS not tried, KIC lists of 2207.11084 checked via html only (no hit).
