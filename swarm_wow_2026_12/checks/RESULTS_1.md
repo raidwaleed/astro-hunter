@@ -1,17 +1,16 @@
-# Results of check list 1 (FULL, except the lead 3 data check)
+# Results of check list 1 (FULL)
 
 Everything here is an **unconfirmed candidate**. Every lead was given two checkers working apart: D (new analysis of the raw data)
 and P (search for earlier reports). Full reports are in `reports_1/`; my own second look is in `reports_1/coordinator/`.
-23 of the 24 checks finished. Not done: lead 3 (D).
+All 24 checks finished. The lead 3 data check came in later than the rest.
 
 ## Short version
 
 | Lead | Result |
 |---|---|
-| 2, 6, 9, 11, 12b | Survive both checkers, no one found naming them |
+| 2, 3, 6, 9, 11, 12b | Survive both checkers, no one found naming them |
 | 1, 4, 5, 7, 8 | Signal real, but partly or already listed in public |
 | 10, 12a | Weakened: an ordinary explanation fits as well or better |
-| 3 | No earlier report found; data check not done |
 
 ## Survived both checkers
 
@@ -19,6 +18,14 @@ and P (search for earlier reports). Full reports are in `reports_1/`; my own sec
 in April 2023. The dip is on the star and no instrument fault was found. Gaia saw the same drop in July 2017, while 58 nearby stars in
 the same scans stayed steady. The period is unknown: 14 values from 65 to 712 days fit, and so does 2,135 days. The star also varies slowly, and a hidden faint
 eclipsing pair is not ruled out. No earlier report found, but the Planet Hunters forum could not be read. Real: about 0.90. Unreported: about 0.85.
+
+**Lead 3, TIC 324851034: one 11 hour dip in April 2026, about what a Jupiter-sized object would cause.** The data checker measured the raw TESS pixels again:
+3.3% deep (the hunter had 2.9%), symmetric, on this star, and absent from 34 other stars in the same field. No instrument fault was found, and no known neighbour
+fits as the source. There is only one event, so the period is unknown: about 280 to 760 days if the orbit is circular. Size 1.06 to 1.21 Jupiter radii if no
+hidden star adds light. Gaia positions show no wobble, which limits a dark companion to about 5 to 10 Jupiter masses for circular orbits of 285 to 1,000 days.
+The main doubt is a hidden eclipsing pair too close for Gaia to separate. The dip time agrees with the hunter's to within about 4 minutes, but the known
+timing fault in this sector's QLP light curves was not tested separately. No earlier report found, but the Planet Hunters forum and several large lists were
+not read. Dip real and on this star: 0.98. Jupiter-sized object: 0.87. Unreported: 0.8 to 0.88.
 
 **Lead 9, white dwarfs J1700+4224 and J1608+0745 (J1142+2201 is weaker): probable heavy pairs.** Their spectra say "heavy and small", but they are about twice as bright as
 one such star should be. Two stars together explain that, with a total of about 1.8 solar masses (1.6 to 1.7 for J1142). DESI spectra
@@ -72,17 +79,10 @@ a binary since 2019, though not as a dark-companion candidate. Single compact ob
 right alias is now clear. But the rough spectrum hints at hydrogen (2.9 sigma) and the outbursts are too short and rare. A spinning magnetic white dwarf in an
 ordinary binary fits better (about 0.75, against 0.10 for a helium system). No earlier report of the period was found.
 
-## Data check not done
-
-**Lead 3, TIC 324851034: one 11 hour dip in April 2026.** No earlier report found (about 0.88 unreported), but the Planet Hunters forum and several large lists were
-not read. **The data check was not done here**: that checker stopped at an approval prompt at about 07:03 UTC and was left there for the owner. The main hunt session
-says its own skeptic passed the dip, but also found that dilution by another star of up to five times fits equally well; I have not seen or checked that work.
-The dip time may need a correction of some minutes, because a known fault in the QLP light curves covers this sector.
-
 ## Limits of these checks
 
 - "No earlier report found" means not found in what could be opened. SIMBAD was offline; TNS, the Planet Hunters forum, parts of GitHub and some very large
   tables were mostly not readable. Each report lists its own gaps.
 - The probabilities are the checkers' judgement, not calculations.
 - This repository is public, so these leads and the hunters' notes can already be read by anyone.
-- My own second look covers leads 1, 2, 6, 9 and the first star of lead 10. Lead 11 rests on the two checkers' separate calculations, and lead 12b on the data checker.
+- My own second look covers leads 1, 2, 6, 9 and the first star of lead 10. Lead 3 rests on its data checker alone. Lead 11 rests on the two checkers' separate calculations, and lead 12b on the data checker.
