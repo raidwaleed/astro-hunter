@@ -14,7 +14,7 @@ neither do two later papers on such galaxies (arXiv 2509.22783 and 2604.27065). 
 explanation, so the scores below, set before this, are too high for this lead. The Transient Name Server lists nothing within 60".
 
 Eleven groups (A to I, plus two checking groups), about 220 agents. **Every object here is an unconfirmed candidate.**
-Nothing has been submitted anywhere, and nobody outside has checked any of it.
+Nothing has been submitted anywhere, and nobody outside has checked any of it. Report 1 was emailed to one expert on 25 December.
 
 Score = chance real x chance unreported x how remarkable (1 to 10). The chances are judgements by the checkers, not calculations.
 Differences under about 1 point mean nothing. "Rechecked" means that this main session measured it again from the raw data with its own code.

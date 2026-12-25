@@ -5,7 +5,7 @@ Branch: `claude/wave6-ffi-planet-hunt` (all hunt and check branches are merged i
 ## What is done
 - Planet hunt: `swarm_tess_planets/wave6_hunt_2026_12/HUNT_RESULTS.md`. Two unconfirmed candidates, TIC 276217653 and TIC 410308061.
 - Rare-object hunt: `swarm_wow_2026_12/RANKED.md` (15 leads, all unconfirmed).
-- One-page reports on the top four: `swarm_wow_2026_12/reports/`. Four Gmail drafts to experts exist, one per report. **Not sent.**
+- One-page reports on the top four: `swarm_wow_2026_12/reports/`. The email with report 1 was sent to Dr Goodwin on 25 December at the owner's request. Three Gmail drafts, for reports 2 to 4, are **not sent**: they wait for the SIMBAD check.
 - GitHub release v1.1.0 is published and archived as DOI 10.5281/zenodo.25620483. **Do not publish it again.**
 
 ## Done in the owner's browser on 25 December, 10:10 UTC (both checked live)
