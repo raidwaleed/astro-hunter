@@ -1,6 +1,6 @@
-# Group C results, version 4
+# Group C results, version 5
 
-Written 2026-12-25, about 08:15 UTC, from the hunters' notes, the skeptics' verdicts and my own rechecks. The workflow's final judge has not run, because two of its hunters are paused; this file is my own summary, not the judge's.
+Written 2026-12-25, about 08:30 UTC, from the hunters' notes, the skeptics' verdicts and my own rechecks. The workflow's final judge has not run, because two of its hunters are paused; this file is my own summary, not the judge's.
 Every object here is an **unconfirmed candidate**. "Unreported" means only that our searches found no earlier report. Probabilities are judgements, not measurements.
 
 ## Best leads so far
@@ -54,6 +54,16 @@ Checked by a skeptic from fresh data; I have not rechecked these myself. No spec
 - **Main risk:** arXiv 2511.11541 has 54 unnamed nova candidates, 14 with unclassified Gaia counterparts, and gives no positions. These three fit that description. The Transient Name Server and SIMBAD were not checked.
 - **Next observation:** ask those authors for positions; then a near-infrared spectrum.
 
+### 5. ASKAP J1745-5051: a radio-pulsing binary that may have a third star
+Gaia DR4 5946454415417964032 (the binary) and 5946454411127231488 (the neighbour, 0.91 arcsec away; probably a red dwarf), RA 266.2872, Dec -50.8639.
+
+- **What we see:** two papers call the neighbour unrelated (arXiv 2606.28993, because the older Gaia DR3 motions disagreed, and 2606.04232). In DR4 the motions agree, so it may be a wide companion, about 555 times the Earth-Sun distance away.
+- **Rechecked from the Gaia tables:** the DR4 motions differ by (-0.35, +0.18) mas/yr, with errors of about 0.2. Between the DR3 and DR4 positions the gap changed by (-0.4, -2.7) mas; the DR3 motions predicted (-7.0, +7.0).
+- **Chance match:** about 1 in 100,000 by the skeptic's estimate. A test on 626 other close pairs showed no general false agreement.
+- **Weak points:** the two distances differ by 2.3 sigma, and the relative speed is close to the limit for a bound pair.
+- Real 0.9, unreported 0.75.
+- **Next observation:** the neighbour's radial velocity, and later Gaia or adaptive-optics positions.
+
 ## Other leads that survived a skeptic
 
 | Lead | What it is | Real | Unreported | Main weakness |
@@ -66,6 +76,10 @@ Checked by a skeptic from fresh data; I have not rechecked these myself. No spec
 | WISEA J215556.16+210052.0 | Galaxy centre that dropped 1.8 mag by 2019 and recovered by 2023; infrared followed about a year later | 0.9 | 0.7 | Only one spectrum, so no proven change of type |
 | M33 star J013459.47+303701.9 | Dusty blue supergiant with a steady 245-day cycle since 2009 | 0.92 | 0.78 | A companion is not shown; a pulsation fits equally well |
 | Gaia DR4 2204136882281518080 (J2205+6156) | Two long, slow outbursts; possible helium-exchanging white dwarf pair | 0.55 | 0.72 | No period and no spectrum |
+| Gaia DR4 6468640074023886592 | Magnetic white dwarf binary (polar) candidate; 81.39-minute period in both Gaia and TESS, X-ray source 2.6 arcsec away | 0.98 period, 0.75 polar | 0.7 | No spectrum; one 2,544-star TESS table (arXiv 2603.03539) could not be checked |
+| MASTER OT J013730.51-585139.8 | Polar candidate; 82.45-minute period, filed as a dwarf nova | 0.97 period, 0.7 polar | 0.6 | Same table unchecked; no X-rays found |
+| IRAS 17379-3557 (Gaia DR4 4041149301746324224) | R Coronae Borealis candidate (carbon-rich star that puffs out soot); 3.8 mag fade in 2020 | 0.65 | 0.85 | Slow 2019 fade suits the related DY Per type (0.8 for either type); Gaia's classifier already says RCB |
+| GDS_J1626273-462251 | R Coronae Borealis candidate; fell 3.9 mag in 34 days | 0.7 | 0.85 | Weak spectrum; Gaia's two classifiers disagree |
 | LGGS J004459.11+412732.7 (M31) | Yellow supergiant fading for years | 0.97 | 0.6 | Not a failed supernova; already a row in a public project |
 
 ## Weakened, already known or refuted
@@ -81,8 +95,9 @@ Checked by a skeptic from fresh data; I have not rechecked these myself. No spec
 | WISEA J114908.79-650111.6 | Weakened | Known slow variable in VSX |
 | Gaia DR4 5350376142323594240 (Carina) | Weakened | Eruptive young star 0.45; bright nebulosity |
 | Quasar SDSS J145007.23+315050.6 | Weakened | The 586-day cycle reproduces, but quasars imitate cycles; poor evidence for two black holes (0.4) |
-| MASTER OT J013730.51-585139.8, helium-binary claim | Refuted | 82.45-minute period; see polar entry above |
-| Gaia DR4 6468640074023886592, helium-binary claim | Refuted | 81.39-minute period; see polar entry above |
+| MASTER OT J013730.51-585139.8, helium-binary claim | Refuted | 82.45-minute period; listed above as a polar candidate |
+| Gaia DR4 6468640074023886592, helium-binary claim | Refuted | 81.39-minute period; listed above as a polar candidate |
+| GDS_J1702257-450204 | Already known by class | Very good R Coronae Borealis candidate (0.88), but Gaia DR3 already labelled it so; no individual study found |
 | 2MASS J22361477+3940194 | Weakened | Known young star; only the long fade seems undescribed |
 | OGLE-2017-BLG-1216 | Weakened | Dark-lens reading only 0.3 likely; published mass (0.32 solar) also looks wrong |
 | KIC 12103379 | Weakened | Unreported only 0.4 |
@@ -90,14 +105,6 @@ Checked by a skeptic from fresh data; I have not rechecked these myself. No spec
 | OGLE-BLG-ELL-020666 | Weakened | Same, and the shrinking flattens after 2018 |
 | OGLE-BLG-ECL-268083 | Refuted as speeding up | Its period changed around 2016-18, then stayed constant |
 | K dwarf Gaia DR4 4267889936728497920, 2031 lensing | Weakened | Prediction only 0.65 likely to hold |
-
-## Claimed by a hunter, not yet judged
-
-Treat these as raw claims; checks are running.
-
-- **Possible R Coronae Borealis stars** (carbon-rich stars that puff out soot and fade): IRAS 17379-3557 (Gaia DR4 4041149301746324224), GDS_J1702257-450204, GDS_J1626273-462251.
-- **Possible triple system:** ASKAP J1745-5051, a known radio-pulsing binary, and its neighbour Gaia DR4 5946454411127231488, about 1 arcsec away.
-- **Two possible magnetic white dwarf binaries (polars):** MASTER OT J013730.51-585139.8 (82.45-minute period) and Gaia DR4 6468640074023886592 (81.39 minutes). Both came from a skeptic who refuted the original helium-binary claims.
 
 ## What each topic searched
 
@@ -120,7 +127,7 @@ Treat these as raw claims; checks are running.
 | merger | Finished | 257,182 OGLE binaries |
 | wdpulsar | **First hunter not finished**, replacement running | First hunter's command has been waiting since 06:48 UTC, probably for a permission |
 | rcb | Finished, partial | DR4 fading carbon stars; the light-curve and spectrum test passed 11 of 40 known stars and 1 of 185 controls |
-| longperiod | **Not finished** | Stopped at a permission prompt that only the owner can answer |
+| longperiod | **Hunter not finished** | Paused since 07:13 UTC at a permission prompt that only the owner can answer; its one lead (ASKAP J1745-5051) was checked separately |
 
 Extra search: 7,352 stars tested for deep dips. Lasting dips were no more common than lasting brightenings (20 each), so a Gaia dip alone proves nothing.
 
