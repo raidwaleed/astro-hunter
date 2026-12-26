@@ -6,6 +6,7 @@ known ExoFOP-TESS TOIs & cTOIs, downloads recent 2-minute SPOC light curve FITS 
 directly, and scans for isolated single-transit dips missed by automated pipelines.
 """
 
+import sys
 import os
 import re
 import time
@@ -22,6 +23,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "."))
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from discovery_pipeline.common.exofop_lists import load_known_tics  # noqa: E402
+
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results_tess")
 os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -30,21 +36,8 @@ def fetch_known_exofop_tics():
     """Download official ExoFOP-TESS TOI and cTOI tables to filter out known candidates."""
     print("[1/4] Fetching known TOI and cTOI lists from ExoFOP-TESS...", flush=True)
     known_tics = set()
-    for name, url in [
-        ("TOI", "https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv"),
-        ("cTOI", "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=csv"),
-    ]:
-        try:
-            r = requests.get(url, timeout=30)
-            r.raise_for_status()
-            df = pd.read_csv(StringIO(r.text))
-            tic_col = next((c for c in df.columns if "TIC" in c.upper()), None)
-            if tic_col:
-                tics = set(pd.to_numeric(df[tic_col], errors="coerce").dropna().astype(int))
-                known_tics.update(tics)
-                print(f"    Loaded {len(tics)} {name} TIC IDs.", flush=True)
-        except Exception as e:
-            print(f"    Warning: could not fetch {name} list ({e})", flush=True)
+    # Fail closed: without these lists known TOIs and cTOIs come back as new signals.
+    known_tics.update(load_known_tics(OUT_DIR, log=lambda msg: print(msg, flush=True)))
     return known_tics
 
 

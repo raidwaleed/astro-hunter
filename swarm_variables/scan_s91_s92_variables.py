@@ -5,6 +5,7 @@ Scans 1,200+ non-TOI/cTOI 2-min SPOC targets (prioritizing targets observed in B
 to discover genuine, uncatalogued eclipsing binaries (EA/EB/EW), heartbeat stars, and striking periodic variables.
 """
 
+import sys
 import os
 import re
 import time
@@ -20,6 +21,11 @@ import requests
 from astropy.io import fits
 from astropy.timeseries import LombScargle
 
+_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from discovery_pipeline.common.exofop_lists import load_known_tics  # noqa: E402
+
 OUT_DIR = "/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_variables"
 os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -29,21 +35,8 @@ SKIP_TICS = {419729543}
 def fetch_known_exofop_tics():
     print("[1/4] Fetching known TOI and cTOI lists from ExoFOP-TESS...", flush=True)
     known_tics = set(SKIP_TICS)
-    for name, url in [
-        ("TOI", "https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv"),
-        ("cTOI", "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=csv"),
-    ]:
-        try:
-            r = requests.get(url, timeout=30)
-            r.raise_for_status()
-            df = pd.read_csv(StringIO(r.text))
-            tic_col = next((c for c in df.columns if "TIC" in c.upper()), None)
-            if tic_col:
-                tics = set(pd.to_numeric(df[tic_col], errors="coerce").dropna().astype(int))
-                known_tics.update(tics)
-                print(f"    Loaded {len(tics)} {name} TIC IDs.", flush=True)
-        except Exception as e:
-            print(f"    Warning: could not fetch {name} list ({e})", flush=True)
+    # Fail closed: without these lists known TOIs and cTOIs come back as new signals.
+    known_tics.update(load_known_tics(os.path.dirname(os.path.abspath(__file__)), log=lambda msg: print(msg, flush=True)))
     return known_tics
 
 

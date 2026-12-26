@@ -1,5 +1,10 @@
 # All-Angles TESS Exoplanet Swarm — Independent Verification Report
 
+> **NOTE (2026-12-22): nothing in this report is confirmed or ready to submit.** The "Tier-1 gold" and
+> "submission-ready" labels below are those of an automated check. TIC 78893174 rests on three dips in one TESS
+> sector, has not been seen again, and is not among the candidates of the later, stricter hunts (waves 4 to 6).
+> ExoFOP accepts community candidates only from refereed papers. See [`../RETRACTIONS.md`](../RETRACTIONS.md).
+
 **Directory:** `/Users/a2251/.gemini/antigravity/scratch/astro-hunter/swarm_verified/exoplanets_all_angles/`
 
 ---
