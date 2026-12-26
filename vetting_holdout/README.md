@@ -16,7 +16,7 @@ Start with [TEST_PLAN.md](TEST_PLAN.md). It fixes the stars, the code and the pa
 `run_holdout.py` refuses every held-out star until `lock.json` records the archive's DOI and date.
 It needs the 134 public SPOC tables named in `lock.json`, from https://archive.stsci.edu/missions/tess/catalogs/tce/.
 
-Check the package: `pip install -r requirements.txt pytest`, then `python -m pytest tests/test_holdout.py`.
+Check the package: `pip install -r requirements.txt numba pytest` (`numba` is for the upside-down test), then `python -m pytest tests/test_holdout.py`.
 
 Source: https://github.com/raidwaleed/astro-hunter. The plan and code were written largely by Anthropic's Claude Code at the
 author's direction.

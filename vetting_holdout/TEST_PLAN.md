@@ -53,7 +53,7 @@ Known flaws, to be stated in the paper:
   already puts the upper limit at 1.005%, and at most 88 passes are allowed. So for H3 the worst case is reported beside
   the result and does not decide it, and a pass on H3 may not be called independent of Wave 5.
 - **NTP labels are not truth.** 1,017 binaries were left out because ExoMiner++ calls the same signal NTP. H2 is repeated
-  with them included. The labels also rest partly on SPOC measurements that our gates use, which favours us.
+  with them included, as a description only; `build_holdout.py` identifies them, and that script is not yet written. The labels also rest partly on SPOC measurements that our gates use, which favours us.
 - **Planets are easy to recognise.** They are TOIs, bright and well studied. Recall on them is an upper limit for new signals.
 
 ## 4. Confirmatory tests
