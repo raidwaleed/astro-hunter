@@ -53,8 +53,10 @@ def check_lock(lock: dict, which: str, tces: Path | None, repo: Path = REPO, her
         bad.append("holdout_manifest.csv")
     if "d1_stars_sha256" in lock and sha(here / "d1_stars.csv.gz") != lock["d1_stars_sha256"]:
         bad.append("d1_stars.csv.gz")
+    if "toi_labels_sha256" in lock and sha(here / "toi_labels.csv") != lock["toi_labels_sha256"]:
+        bad.append("toi_labels.csv")
     if tces is not None:
-        names = [n for n in lock["input_sha256"] if n.endswith("_dvr-tcestats.csv") or n == "toi.csv"]
+        names = [n for n in lock["input_sha256"] if n.endswith("_dvr-tcestats.csv")]
         bad += [n for n in names if not (tces / n).exists() or sha(tces / n) != lock["input_sha256"][n]]
     if bad:
         raise SystemExit(f"differs from lock.json, nothing run: {bad[:5]} ({len(bad)} in all)")
@@ -68,13 +70,13 @@ def check_lock(lock: dict, which: str, tces: Path | None, repo: Path = REPO, her
             raise SystemExit("H1 needs 'h1_exclude' in lock.json: the stars already used, or [] if that list is lost")
 
 
-def star_periods(which: str, tces: Path, lock: dict) -> dict[int, list[float]]:
+def star_periods(which: str, lock: dict, here: Path = HERE) -> dict[int, list[float]]:
     """Star -> catalogue periods of its labelled signal(s)."""
     if which in ("EB", "NTP", "PC"):
-        m = pd.read_csv(HERE / "holdout_manifest.csv")
+        m = pd.read_csv(here / "holdout_manifest.csv")
         m = m[m.cls == which].sort_values("run_order")
         return {int(t): [float(p)] for t, p in zip(m.tic, m.period)}
-    toi = pd.read_csv(tces / "toi.csv")
+    toi = pd.read_csv(here / "toi_labels.csv")            # ExoFOP changes daily, so its labels are kept with the plan
     disp = toi["TFOPWG Disposition"]
     want = toi[disp == "FP"] if which == "used-FP" else toi[disp.isin(["CP", "KP"])]
     used = set(lock.get("h1_exclude", ()))
@@ -129,7 +131,7 @@ def is_service_error(stage, result, keys) -> bool:
 
 
 def run_catalog(a, lock) -> None:
-    periods = star_periods(a.set, a.tces, lock)
+    periods = star_periods(a.set, lock)
     tces = load_tces(a.tces, periods)
     res, go = catalog_verdicts(tces, periods, FACTORS.get(a.set, (1.0,)))
     if a.set in ("EB", "NTP", "PC"):                     # keep the order the manifest fixed
@@ -149,7 +151,7 @@ def run_lightcurve(a, lock) -> None:
     from benchmark_lightcurve_stage import judge
 
     go = pd.read_csv(a.out / f"{a.set}_go.csv")
-    if strays := set(go.tic) - set(star_periods(a.set, a.tces, lock)):
+    if strays := set(go.tic) - set(star_periods(a.set, lock)):
         raise SystemExit(f"{len(strays)} stars in {a.set}_go.csv do not belong to this set: rerun the catalog stage")
     if cap := LIGHTCURVE_CAP.get(a.set):
         go = go.head(cap)
@@ -214,6 +216,7 @@ def run_neighbours(a, lock) -> None:
         chosen.append(r)
         band_n[band] = band_n.get(band, 0) + 1
     print(f"{len(chosen)} stars, per depth band {band_n}", flush=True)
+    pd.DataFrame({"tic": [r.tic for r in chosen]}).to_csv(a.out / "neighbour_stars.csv", index=False)
 
     def one(r):
         csv = folder / f"{r.tic}.csv"

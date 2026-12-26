@@ -21,8 +21,8 @@
   "swarm_tess_planets/wave6_hunt_2026_12/lc.py": "306ab7d77ab8c2e80511ef46128d6e5cfe9fc6598948104ee3221222ecae0ba7",
   "swarm_tess_planets/wave6_hunt_2026_12/survey.py": "cc4b6b12ed1adebb4ed0dc352e7266e85e0d26ac4c68d2b322fb43b8ec545827",
   "swarm_tess_planets/wave6_hunt_2026_12/false_alarms.py": "ba6f1a64cf0ed3781d587de73c626b26b6cebf2d5f8f773da16d34175e7de8c2",
-  "vetting_holdout/run_holdout.py": "98fb9b5728c3d228a390821d0af567bc02114aa9bc44a618188d391e9fed9cba",
-  "vetting_holdout/analyse_holdout.py": "29c0efb72237f71bbb8eeb3b55455b76335a55d57d3ed74d15089990ae31167d"
+  "vetting_holdout/run_holdout.py": "c7612fcf5d021e52f807ce906b140a8bcb5bf7b5434620a4fd7a7fe24f423e19",
+  "vetting_holdout/analyse_holdout.py": "7ec0212ec8a77f79f1683e50169db36a79df6960f9f3a80a64c03de24d0cdada"
  },
  "input_sha256": {
   "tess2018206190142-s0001-s0001_dvr-tcestats.csv": "0c8749091c304be6621ca863e2106e355a57ece507e4665dc94c8a8f7040e3f0",
@@ -159,7 +159,6 @@
   "tess2026221140108-s0107-s0107_dvr-tcestats.csv": "94a19264c671a0d3b6c1857ba4870d596bd882e05517bd599977645189947382",
   "tess2026250113507-s0108-s0108_dvr-tcestats.csv": "6049cd283033e183f3b6f4435f64405fa1194c64d812995a0cfb544e2e5e9104",
   "tess2026278012106-s0109-s0109_dvr-tcestats.csv": "e0a3751959fb6ec4b419a653a3faca46b2f274a23bc812a7f45992d8fb6be79c",
-  "toi.csv": "10cd0c82b7b65dbc69366fb1925918eb9123e7c039819abdd18358a914fa94d1",
   "ebs.csv": "97e81f6c01716a431379ab6bd37d1182b611a485107110e0eba830f817ba7a8f",
   "kostov_ebs.tsv": "e17900b76597ee75f04e7e03d619dd6f65467e0d336b535ee1b48ea220630c82",
   "exominer1_labeled.csv": "8c97e5bff6019cd7bd979e7ad21423448d67299bdf47a98f8510d25db4f197b2"
@@ -418,5 +417,6 @@
   470381900
  ],
  "used_planets_sha256": "7a8c921348031fd12a0df6b32a182eb6c31ce1aeea87e73f5b46d7578c204d72",
- "d1_stars_sha256": "beba069cce1b379d31a6736b056285a994f518f41d15dd51d18e9de8c7a83e65"
+ "d1_stars_sha256": "beba069cce1b379d31a6736b056285a994f518f41d15dd51d18e9de8c7a83e65",
+ "toi_labels_sha256": "f72077e7a44ab20e62d87ea05420e0bfcbfbcee34c991a1630f182b7c88962bc"
 }

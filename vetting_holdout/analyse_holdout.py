@@ -48,22 +48,26 @@ def leak(claim: str, n_all: int, n_go: int, lc: pd.DataFrame, extra_pass=frozens
 
     ``lc`` holds the ``len(lc)`` of ``n_go`` catalog survivors that were run.  When that is all of them the interval is
     exact; otherwise the limits of the two stages, each at half the error rate, are multiplied (conservative).
-    ``extra_pass``: stars counted as passing whatever the result (the worst case of section 3).
+    ``extra_pass``: stars counted as passing whatever the result (the worst case of section 3), also those that an
+    earlier stage rejected or that the cap left out.
     """
     unknown = lc.stage == "service"
     good = (lc.stage == "passed") | lc.tic.isin(extra_pass)
+    absent = len(set(extra_pass) - set(lc.tic))
 
     def limits(k, n):
         if n_go == len(lc):
+            k += absent
             return k / n_all, lower(k, n_all), upper(k, n_all)
         h = ALPHA / 2
-        return (n_go / n_all) * k / n, lower(n_go, n_all, h) * lower(k, n, h), upper(n_go, n_all, h) * upper(k, n, h)
+        lo, hi = lower(n_go, n_all, h) * lower(k, n, h), upper(n_go, n_all, h) * upper(k, n, h)
+        return tuple(min(1.0, v + absent / n_all) for v in ((n_go / n_all) * k / n, lo, hi))
 
     n_run = max(len(lc), 1)
     rate, lo, hi = limits(int(good.sum()), n_run)
     adverse = limits(int((good | unknown).sum()), n_run)[2]
     share = float(unknown.mean()) if len(lc) else 0.0
-    return {"claim": claim, "k": int(good.sum()), "n": n_all, "rate": rate, "low": lo, "high": hi, "adverse_limit": adverse,
+    return {"claim": claim, "k": int(good.sum()) + absent, "n": n_all, "rate": rate, "low": lo, "high": hi, "adverse_limit": adverse,
             "unknown": share, "verdict": verdict(adverse <= LIMITS[claim], share)}
 
 
@@ -94,7 +98,9 @@ def neighbour_leak(per_star: pd.DataFrame) -> dict:
             "adverse_limit": hi, "unknown": 0.0, "verdict": verdict(hi <= LIMITS["H4"], 0.0), "stars": len(k), "icc": icc}
 
 
-def neighbour_counts(folder: Path) -> tuple[pd.DataFrame, float]:
+def neighbour_counts(folder: Path, chosen: Path) -> tuple[pd.DataFrame, float]:
+    if missing := set(pd.read_csv(chosen).tic.astype(str)) - {f.stem for f in folder.glob("*.csv")}:
+        raise SystemExit(f"H4 is not finished, no trials yet for {sorted(missing)}")
     rows, own_k, own_n = [], 0, 0
     for f in sorted(folder.glob("*.csv")):
         d = pd.read_csv(f)
@@ -110,7 +116,7 @@ def main() -> None:
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     seen = pd.read_csv(HERE / "holdout_manifest.csv")
-    seen = frozenset(seen.loc[seen.w5_first_survivor, "tic"])
+    seen = {c: frozenset(seen.loc[seen.w5_first_survivor & (seen.cls == c), "tic"]) for c in ("EB", "NTP")}
     rows = []
 
     def read(s):
@@ -122,16 +128,19 @@ def main() -> None:
     for claim, s in (("H2", "EB"), ("H3", "NTP")):
         if d := read(s):
             rows.append(leak(claim, len(d[0]), len(d[1]), d[2]))
-            rows.append({**leak(claim, len(d[0]), len(d[1]), d[2], seen), "reading": "Wave 5 survivors counted as passing"})
+            worst = {**leak(claim, len(d[0]), len(d[1]), d[2], seen[s]), "reading": "Wave 5 survivors counted as passing"}
+            if claim == "H3":                             # 89 such stars, and at most 88 passes are allowed: section 3
+                worst["verdict"] = "REPORTED ONLY"
+            rows.append(worst)
     if (a.out / "neighbours").is_dir():
-        per_star, own = neighbour_counts(a.out / "neighbours")
+        per_star, own = neighbour_counts(a.out / "neighbours", a.out / "neighbour_stars.csv")
         rows.append({**neighbour_leak(per_star), "reading": f"dips on the star itself, ON-TARGET without warning: {own:.1%}"})
     if not rows:
         raise SystemExit("no finished result files in " + str(a.out))
     res = pd.DataFrame(rows)
     res.to_csv(a.out / "claims.csv", index=False)
     print(res.to_string(index=False, float_format=lambda v: f"{v:.4f}"))
-    print("A claim holds only if every row of it holds.  adverse_limit counts unknown stars against us.")
+    print("A claim holds only if every row of it holds, apart from rows marked REPORTED ONLY.  adverse_limit counts unknown stars against us.")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,8 @@
 # Held-out test of the vetting gates: frozen plan
 
 **Status.** This version is frozen from the publication date of the archive (Zenodo) that contains it. Without that archive
-it is a draft: being in the repository freezes nothing. No held-out star had been scored when it was written, 2026-12-25.
+it is a draft: being in the repository freezes nothing. When it was written (2026-12-25, amended 2026-12-26), no held-out
+star had been scored with these frozen gates. An earlier hunt had judged 801 of them with earlier rules (section 3).
 The scripts for diagnostics D2 and D3 were not yet written; neither can change the verdict on H1-H4.
 
 **Question.** Do gates tuned after four withdrawn candidates work on stars that played no part in the tuning, and
@@ -9,11 +10,13 @@ what does passing them mean?
 
 ## 1. What is frozen
 
-- **Code:** commit `164637ddd9802f5240aa293b85675c4ecfa34e61`. `lock.json` holds the SHA-256 of the 15 files that contain
-  thresholds, search or benchmark logic, and of all 138 input files.
+- **Code:** commit `164637ddd9802f5240aa293b85675c4ecfa34e61`. `lock.json` holds the SHA-256 of 15 code files: 13 with
+  thresholds, search or benchmark logic, as in that commit, and the runner and analysis script in this archive. It also
+  holds those of 137 public input files.
 - **Settings:** `DEFAULT_CUTS`, the sibling check, and every constant as in that commit. Environment overrides unset.
 - **Stars:** `holdout_manifest.csv`, SHA-256 `b2d3963600385126a5928708e534fca5750591f60a88f9b18b835f9d2e969be9`, drawn by
-  `build_holdout.py` with seed 20261225. Two independent builds gave the same file.
+  `build_holdout.py` with seed 20261225. Two independent builds gave the same file. The planet and
+  false-positive labels are in `toi_labels.csv`, because the public list changes daily.
 
 A bug found after the freeze may be fixed only if it is described in a deviations log and results are given **before and
 after** the fix. No threshold changes.
@@ -46,7 +49,9 @@ Known flaws, to be stated in the paper:
 - **Wave 5 met some of these stars.** The manifest flags 25 EB and 776 NTP stars whose light curves it judged; 3 and 89
   survived its first pass, and four guards were set after reading those survivors. They stay in, because removing
   survivors would remove the hardest cases. H2 and H3 are also reported with every flagged first-pass survivor **counted
-  as passing**, which is the worst case. The claim must hold there too.
+  as passing**, even if a later rule rejects them, which is the worst case. H2 must hold there too. H3 cannot: 89 of 11,195
+  already puts the upper limit at 1.005%, and at most 88 passes are allowed. So for H3 the worst case is reported beside
+  the result and does not decide it, and a pass on H3 may not be called independent of Wave 5.
 - **NTP labels are not truth.** 1,017 binaries were left out because ExoMiner++ calls the same signal NTP. H2 is repeated
   with them included. The labels also rest partly on SPOC measurements that our gates use, which favours us.
 - **Planets are easy to recognise.** They are TOIs, bright and well studied. Recall on them is an upper limit for new signals.
@@ -122,6 +127,11 @@ comparison group. The gates may not be called new either; most have precedents (
       pass, against 40 of 128 published (the extra star also has a planet label). Recovered 150 planets: 114 pass, against
       115. Neighbour step: 3 stars, 8 trials each; too few to say anything about H4.
 - [x] The author reviewed the four limits in section 4 and kept them as written (2026-12-25).
+- [x] Changes of 2026-12-26, before any held-out star was run; the author approves them by publishing this archive. No limit
+      changed. (1) The H3 worst case is reported, not required: as first written it could not be met whatever the gates did.
+      (2) The code now counts every flagged star in the worst case; it had left out those rejected at the catalog stage.
+      (3) `toi_labels.csv` replaces a download that would no longer match its hash. It gives the same 251 exclusions and the
+      same 811 planets for H1. (4) H4 is refused while a chosen star has no result; it had been skipped in silence.
 - [ ] Commit, push, and archive on Zenodo or OSF for an independent timestamp. Record the DOI here and in `lock.json`
       (`"frozen": {"archive_doi": ..., "date": ...}`). Until then `run_holdout.py` refuses every held-out star.
 - [ ] Only then run H1-H4, once.

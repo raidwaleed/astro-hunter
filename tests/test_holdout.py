@@ -65,10 +65,10 @@ class TestUsedPlanets(unittest.TestCase):
     def test_used_and_held_out_planets_never_overlap(self):
         with TemporaryDirectory() as tmp:
             pd.DataFrame({"TIC ID": [1, 2, 3, 4], "Period (days)": [1.0, 2.0, 3.0, 4.0],
-                          "TFOPWG Disposition": ["CP", "KP", "CP", "FP"]}).to_csv(Path(tmp) / "toi.csv", index=False)
-            sets = {w: set(R.star_periods(w, Path(tmp), {"h1_exclude": [2]})) for w in ("used-planet", "H1", "used-FP")}
+                          "TFOPWG Disposition": ["CP", "KP", "CP", "FP"]}).to_csv(Path(tmp) / "toi_labels.csv", index=False)
+            sets = {w: set(R.star_periods(w, {"h1_exclude": [2]}, Path(tmp))) for w in ("used-planet", "H1", "used-FP")}
             self.assertEqual(sets, {"used-planet": {2}, "H1": {1, 3}, "used-FP": {4}})
-            self.assertEqual(R.star_periods("used-planet", Path(tmp), {}), {})
+            self.assertEqual(R.star_periods("used-planet", {}, Path(tmp)), {})
 
     def test_recovery_covers_a_pool_with_one_star_since_gone(self):
         pool = np.arange(1000, 2061)
@@ -106,7 +106,27 @@ class TestStatistics(unittest.TestCase):
     def test_unknown_and_already_seen_stars_count_against_us(self):
         r = A.leak("H3", 1000, 50, lc(0, 48, 2))
         self.assertAlmostEqual(r["adverse_limit"], A.upper(2, 1000))
-        self.assertEqual(A.leak("H3", 1000, 50, lc(1, 49), {10, 11, 999})["k"], 3)
+        self.assertEqual(A.leak("H3", 1000, 50, lc(1, 49), {10, 11, 999})["k"], 4)     # 999 was rejected before this stage
+
+    def test_seen_stars_outside_the_capped_run_still_count(self):
+        a, b = A.leak("H2", 3000, 800, lc(20, 380)), A.leak("H2", 3000, 800, lc(20, 380), {991, 992, 993})
+        self.assertAlmostEqual(b["high"] - a["high"], 0.001)
+
+    def test_every_flagged_noise_star_passing_exceeds_the_h3_limit(self):
+        m = pd.read_csv(A.HERE / "holdout_manifest.csv")
+        n, k = (m.cls == "NTP").sum(), (m.w5_first_survivor & (m.cls == "NTP")).sum()
+        self.assertEqual((n, k), (11195, 89))
+        self.assertGreater(A.upper(k, n), A.LIMITS["H3"])
+        self.assertLessEqual(A.upper(k - 1, n), A.LIMITS["H3"])
+
+    def test_h4_refuses_an_unfinished_star(self):
+        with TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "n").mkdir()
+            pd.DataFrame({"tic": [1, 2]}).to_csv(d / "s.csv", index=False)
+            pd.DataFrame({"flag": ["ON-TARGET"], "warning": [""], "place": ["the star"]}).to_csv(d / "n/1.csv", index=False)
+            with self.assertRaises(SystemExit):
+                A.neighbour_counts(d / "n", d / "s.csv")
 
     def test_h4_limit_grows_when_failures_sit_on_few_stars(self):
         spread = A.neighbour_leak(pd.DataFrame({"k": [1] * 40, "n": [100] * 40}))
